@@ -5,21 +5,11 @@ import { completeJson, LlmUnavailableError, parseJsonLoose } from '@/lib/ai/llm'
 import { tenantDb } from '@/lib/db/tenant'
 import type { Workspace } from '@/lib/workspace/types'
 
-// AI-assisted bulk import of services and FAQs, phrased with the
-// workspace's own industry nouns and currency.
+// AI-assisted bulk import of FAQs, phrased with the workspace's own
+// industry nouns.
 
-export const MAX_SERVICES = 60
 export const MAX_FAQS = 50
 export const MAX_TEXT = 30_000
-
-export interface ImportedService {
-  name: string
-  description: string
-  category: string
-  price: number
-  price_is_from: boolean
-  duration_minutes: number
-}
 
 export interface ImportedFaq {
   question: string
@@ -32,26 +22,6 @@ function businessLine(ws: Workspace) {
   const preset = getPreset(ws.industry)
   const kind = ws.business_type_detail ? `${preset.name.en} (${ws.business_type_detail})` : preset.name.en
   return { loc, preset, kind }
-}
-
-export function servicesPrompt(ws: Workspace): string {
-  const { loc, kind } = businessLine(ws)
-  const service = industryLabel(ws.industry, 'service', 'en', ws.settings)
-  const services = industryLabel(ws.industry, 'servicePlural', 'en', ws.settings)
-  return `You are a data extraction assistant for "${ws.name}", a business of type: ${kind}.
-The business calls what it sells "${services}" (singular "${service}").
-Analyze the raw text (copied from a price list, menu, Excel, Word or PDF) and extract a clean list of ${services.toLowerCase()}.
-
-For each item extract:
-- "name": item name.
-- "description": short description under 120 characters ("" if none).
-- "category": group/section it belongs to if the text has one ("" if none).
-- "price": number in ${ws.currency}, digits only (no symbols or thousand separators). 0 if not stated.
-- "price_is_from": true when the price is a starting price ("from", "desde", "a partir de", ranges), else false.
-- "duration_minutes": integer duration in minutes; 30 if not stated.
-
-Keep the original language of the text (the business works in ${loc === 'es' ? 'Spanish' : 'English'}). Never invent items.
-Return at most ${MAX_SERVICES} items as JSON: {"services":[...]}. If nothing is found return {"services":[]}.`
 }
 
 export function faqsPrompt(ws: Workspace): string {
@@ -67,28 +37,6 @@ For each FAQ extract:
 
 Keep the original language of the content (the business works in ${loc === 'es' ? 'Spanish' : 'English'}). Never invent answers that are not in the content.
 Return at most ${MAX_FAQS} items as JSON: {"faqs":[...]}. If nothing is found return {"faqs":[]}.`
-}
-
-export const SERVICES_SCHEMA = {
-  type: 'OBJECT',
-  properties: {
-    services: {
-      type: 'ARRAY',
-      items: {
-        type: 'OBJECT',
-        properties: {
-          name: { type: 'STRING' },
-          description: { type: 'STRING' },
-          category: { type: 'STRING' },
-          price: { type: 'NUMBER' },
-          price_is_from: { type: 'BOOLEAN' },
-          duration_minutes: { type: 'INTEGER' },
-        },
-        required: ['name'],
-      },
-    },
-  },
-  required: ['services'],
 }
 
 export const FAQS_SCHEMA = {
@@ -112,37 +60,6 @@ export const FAQS_SCHEMA = {
 
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 
-function num(v: unknown): number {
-  if (typeof v === 'number') return Number.isFinite(v) ? v : 0
-  if (typeof v === 'string') {
-    const n = Number(v.replace(/[^\d.,-]/g, '').replace(/,(?=\d{3}\b)/g, '').replace(',', '.'))
-    return Number.isFinite(n) ? n : 0
-  }
-  return 0
-}
-
-/** Accepts the old clinic field names too (service_name, starting_price, duration). */
-export function normalizeServices(raw: unknown): ImportedService[] {
-  if (!Array.isArray(raw)) return []
-  const out: ImportedService[] = []
-  for (const r of raw.slice(0, MAX_SERVICES)) {
-    if (!r || typeof r !== 'object') continue
-    const o = r as Record<string, unknown>
-    const name = str(o.name ?? o.service_name, 160)
-    if (!name) continue
-    const duration = Math.round(num(o.duration_minutes ?? o.duration))
-    out.push({
-      name,
-      description: str(o.description, 1000),
-      category: str(o.category, 80),
-      price: Math.max(0, num(o.price ?? o.starting_price)),
-      price_is_from: o.price_is_from === true,
-      duration_minutes: duration >= 5 && duration <= 1440 ? duration : 30,
-    })
-  }
-  return out
-}
-
 export function normalizeFaqs(raw: unknown): ImportedFaq[] {
   if (!Array.isArray(raw)) return []
   const out: ImportedFaq[] = []
@@ -162,7 +79,7 @@ export async function extract(
   system: string,
   content: string,
   schema: Record<string, unknown>,
-  key: 'services' | 'faqs',
+  key: 'faqs',
   workspaceId: string,
 ) {
   const text = await completeJson({
@@ -187,14 +104,6 @@ export function importError(err: unknown) {
     { error: aborted ? 'The AI took too long to answer. Try with less text.' : 'Could not analyze the content.' },
     { status: aborted ? 504 : 500 },
   )
-}
-
-export async function saveServices(workspaceId: string, items: ImportedService[]) {
-  if (items.length === 0) return 0
-  const { count } = await tenantDb(workspaceId).services.createMany({
-    data: items.map((s) => ({ ...s, description: s.description || null, category: s.category || null, is_active: true, workspace_id: workspaceId })),
-  })
-  return count
 }
 
 export async function saveFaqs(workspaceId: string, items: ImportedFaq[]) {

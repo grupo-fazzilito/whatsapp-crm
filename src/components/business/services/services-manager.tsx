@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { BriefcaseBusiness, Pencil, Plus, Search, Sparkles, Trash2 } from 'lucide-react';
+import { BriefcaseBusiness, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { useI18n, useT } from '@/i18n/client';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { api } from '../api';
@@ -15,7 +15,6 @@ import { ConfirmationDialog } from '@/components/ui/confirmation-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 import { moneyLocale, EmptyState, LoadingBlock, Notice, PageHeader, selectClass, type Service } from '../shared';
-import { BulkImportDialog } from '../bulk-import-dialog';
 import { ServiceEditor } from './service-editor';
 
 export function ServicesManager() {
@@ -29,7 +28,6 @@ export function ServicesManager() {
   const [category, setCategory] = useState('');
   const [editing, setEditing] = useState<Service | null | undefined>(undefined);
   const [deleting, setDeleting] = useState<Service | null>(null);
-  const [importOpen, setImportOpen] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -98,10 +96,6 @@ export function ServicesManager() {
         actions={
           isAdmin && (
             <>
-              <Button variant="outline" onClick={() => setImportOpen(true)}>
-                <Sparkles className="size-4" />
-                {t('business.import.button')}
-              </Button>
               <Button onClick={() => setEditing(null)}>
                 <Plus className="size-4" />
                 {t('business.common.newItem', { item: noun.toLowerCase() })}
@@ -123,10 +117,6 @@ export function ServicesManager() {
           action={
             isAdmin && (
               <div className="flex flex-wrap justify-center gap-2">
-                <Button variant="outline" onClick={() => setImportOpen(true)}>
-                  <Sparkles className="size-4" />
-                  {t('business.import.button')}
-                </Button>
                 <Button onClick={() => setEditing(null)}>
                   <Plus className="size-4" />
                   {t('business.common.newItem', { item: noun.toLowerCase() })}
@@ -245,7 +235,6 @@ export function ServicesManager() {
         />
       )}
 
-      {isAdmin && <BulkImportDialog kind="services" open={importOpen} onOpenChange={setImportOpen} onImported={load} />}
 
       <ConfirmationDialog
         isOpen={!!deleting}
