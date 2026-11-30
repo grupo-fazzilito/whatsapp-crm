@@ -25,6 +25,7 @@ import { AuroraBackground } from "@/components/marketing/aurora-background";
 import { GlassNavbar } from "@/components/marketing/navbar";
 import { Footer } from "@/components/marketing/footer";
 import { getLocale } from "@/i18n/server";
+import { SiteAnalytics } from "@/components/analytics/site-analytics";
 
 export default async function AuthLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale();
@@ -38,6 +39,7 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
           <Footer />
         </AuroraBackground>
       </MarketingThemeProvider>
+      <SiteAnalytics />
     </I18nProvider>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { headers } from 'next/headers';
-import { GoogleAnalytics } from '@next/third-parties/google';
+import { SiteAnalytics } from '@/components/analytics/site-analytics';
 import { notFound } from 'next/navigation';
 import { AuroraBackground } from '@/components/marketing/aurora-background';
 import { GlassNavbar } from '@/components/marketing/navbar';
@@ -11,10 +11,6 @@ import { I18nProvider } from '@/i18n/client';
 import { isLocale } from '@/i18n/config';
 import { languageAlternates, localizedPath } from '@/i18n/marketing-routes';
 import { createTranslator } from '@/i18n/translate';
-
-// Google Analytics 4, only on the public site and only in production
-// (no visits from local development).
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-QR710MFT5T';
 
 type Props = { children: ReactNode; params: Promise<{ lang: string }> };
 
@@ -53,7 +49,7 @@ export default async function MarketingLayout({ children, params }: Props) {
           <Footer />
         </AuroraBackground>
       </MarketingThemeProvider>
-      {process.env.NODE_ENV === 'production' && GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+      <SiteAnalytics />
     </I18nProvider>
   );
 }
