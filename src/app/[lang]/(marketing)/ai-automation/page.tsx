@@ -119,7 +119,7 @@ export default function AIAutomationPage() {
           <p className="text-xs text-[var(--m-text-tertiary)] mt-2 leading-relaxed">
             {t("mktAiAutomation.benefits.mcpDesc")}
           </p>
-          <Link href={`${lp("/integrations")}#mcp`} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300">
+          <Link href={`${lp("/api-docs")}#mcp`} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300">
             {t("mktAiAutomation.benefits.mcpLink")} <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         </SpotlightCard>

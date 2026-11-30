@@ -18,7 +18,7 @@ export function AuroraBackground({
   return (
     <div
       className={cn(
-        "relative flex flex-col items-center justify-start min-h-screen overflow-hidden select-none transition-colors duration-300 bg-[var(--m-bg-primary)] text-[var(--m-text-primary)]",
+        "relative flex flex-col items-center justify-start min-h-screen overflow-x-clip select-none transition-colors duration-300 bg-[var(--m-bg-primary)] text-[var(--m-text-primary)]",
         className
       )}
       {...props}

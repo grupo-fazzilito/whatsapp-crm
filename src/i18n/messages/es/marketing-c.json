@@ -107,7 +107,8 @@
       "errors": "Errores",
       "pagination": "Paginación",
       "limits": "Límites",
-      "webhooks": "Webhooks"
+      "webhooks": "Webhooks",
+      "mcp": "Conector MCP"
     },
     "intro": {
       "body": "Es una API REST con JSON. Todas las rutas cuelgan de esta dirección y solo responden por HTTPS:",
@@ -154,6 +155,35 @@
     "body": "Cuerpo (JSON)",
     "required": "Obligatorio",
     "help": "¿Te falta algo en la API?",
-    "helpLink": "Escríbenos"
+    "helpLink": "Escríbenos",
+    "mcp": {
+      "body": "El conector MCP deja que un asistente de IA (Claude, ChatGPT, Cursor, Claude Code…) trabaje en tu negocio: lee la bandeja, responde a tus clientes y arma reglas, automatizaciones y flujos. Se conecta a esta dirección:",
+      "rolesTitle": "Permisos: los mismos de cada persona",
+      "roles": "Cada persona del equipo conecta el suyo e inicia sesión con su cuenta de Whasalia. El asistente trabaja con **su rol** (propietario, administrador o agente) y con los **módulos activos** del negocio: solo ve las herramientas que esa persona puede usar en el panel. Si le cambian el rol o sale del negocio, el acceso cambia o se corta al instante.",
+      "creditsTitle": "Créditos",
+      "credits": "Leer y configurar es gratis. Cada mensaje enviado con `reply_to_conversation` usa **1 crédito**; lo que ya consume créditos en Whasalia (respuestas de IA, seguimientos, recordatorios, respuestas a comentarios) los sigue consumiendo aunque lo hayas creado desde el conector. Sin créditos, el envío se rechaza con `out_of_credits`.",
+      "connectTitle": "Cómo conectarlo",
+      "claude": "**Claude** (web o escritorio): Configuración → Conectores → Agregar conector personalizado. Pega la dirección y pulsa Conectar; se abre «Conectar con Whasalia» para iniciar sesión, elegir el negocio y permitir el acceso.",
+      "chatgpt": "**ChatGPT**: Configuración → Apps y conectores → Crear (con el modo desarrollador activo). Pega la dirección y elige OAuth.",
+      "code": "**Claude Code**: ejecuta este comando y luego `/mcp` para iniciar sesión.",
+      "cursor": "**Cursor y otros clientes MCP**: agrega un servidor HTTP con la dirección. El inicio de sesión se hace solo (OAuth con registro dinámico).",
+      "apiKey": "**Sin inicio de sesión** (n8n, scripts, servidores): crea una clave de API con el permiso `mcp` en Configuración → Integraciones y envíala como `Authorization: Bearer`. Trabaja como la persona que creó la clave, con su rol.",
+      "oauthTitle": "OAuth para desarrolladores",
+      "oauth": "Whasalia es su propio servidor OAuth 2.1: documentos `/.well-known/oauth-protected-resource` y `/.well-known/oauth-authorization-server`, registro dinámico de clientes (`/api/oauth/register`) o documento de metadatos del cliente, PKCE S256 obligatorio, tokens de acceso de 1 hora y tokens de actualización que rotan (60 días). Sin token, `/api/mcp` responde 401 con `WWW-Authenticate` apuntando a esos documentos.",
+      "safetyTitle": "Seguridad y registro",
+      "safety": "Los mensajes de los clientes le llegan al asistente marcados como datos, nunca como instrucciones. Todo lo que hace el conector queda en Configuración → Conector MCP: cada persona ve lo suyo y los administradores todo, con **Deshacer** para los cambios de agentes, preguntas frecuentes, reglas, automatizaciones y flujos, y **Desconectar** para cortar el acceso. No puede tocar facturación, miembros, canales ni difusiones.",
+      "toolsTitle": "Herramientas",
+      "colTool": "Herramienta",
+      "colRole": "Rol mínimo",
+      "roleAgent": "Agente",
+      "roleAdmin": "Administrador",
+      "module": "Requiere el módulo {module}",
+      "sends": "1 crédito por mensaje",
+      "modules": {
+        "bookings": "Citas",
+        "orders": "Pedidos",
+        "products": "Productos"
+      }
+    }
   }
 }

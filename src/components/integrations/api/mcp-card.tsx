@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { Copy, HelpCircle, Loader2, PlugZap, Undo2, Unplug } from 'lucide-react';
+import { Copy, ExternalLink, HelpCircle, Loader2, PlugZap, Undo2, Unplug } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -198,6 +198,10 @@ export function McpCard() {
               <p className="font-medium text-foreground">{t('mcp.help.safetyTitle')}</p>
               <p>{t('mcp.help.safety')}</p>
             </div>
+            <a href={`/${locale === 'en' ? 'en' : 'es'}/api-docs#mcp`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
+              {t('mcp.help.docs')}
+              <ExternalLink className="size-3.5" aria-hidden />
+            </a>
           </div>
         </DialogContent>
       </Dialog>

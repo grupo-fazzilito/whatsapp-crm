@@ -29,7 +29,7 @@ export function protectedResourceMetadata(env: Record<string, string | undefined
     scopes_supported: [MCP_SCOPE],
     bearer_methods_supported: ['header'],
     resource_name: 'Whasalia',
-    resource_documentation: `${u.issuer}/es/integrations#mcp`,
+    resource_documentation: `${u.issuer}/es/api-docs#mcp`,
   }
 }
 
@@ -50,7 +50,7 @@ export function authorizationServerMetadata(env: Record<string, string | undefin
     token_endpoint_auth_methods_supported: ['none', 'client_secret_post', 'client_secret_basic'],
     revocation_endpoint_auth_methods_supported: ['none', 'client_secret_post', 'client_secret_basic'],
     client_id_metadata_document_supported: true,
-    service_documentation: `${u.issuer}/es/integrations#mcp`,
+    service_documentation: `${u.issuer}/es/api-docs#mcp`,
   }
 }
 

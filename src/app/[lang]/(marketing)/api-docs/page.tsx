@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { BookOpen, Terminal } from "lucide-react";
 import { useI18n, useLocalePath } from "@/i18n/client";
@@ -16,8 +16,10 @@ import {
   type DocEndpoint,
   type DocParam,
 } from "@/lib/public-api/docs";
+import { MCP_API_KEY_CONFIG, MCP_CLIENT_CONFIG, MCP_PATH_DOC, MCP_TOOL_GROUPS } from "@/lib/mcp/docs";
 
 const BASE_URL = `https://whasalia.com${API_BASE_PATH}`;
+const MCP_URL = `https://whasalia.com${MCP_PATH_DOC}`;
 
 const METHOD_CLS: Record<DocEndpoint["method"], string> = {
   GET: "border-sky-500/30 bg-sky-500/10 text-sky-400 [[data-mtheme=light]_&]:text-sky-700",
@@ -129,7 +131,24 @@ export default function ApiDocsPage() {
     { id: "limits", label: t("mktApiDocs.toc.limits") },
     ...API_RESOURCES.map((r) => ({ id: r.id, label: r.title[lang] })),
     { id: "webhooks", label: t("mktApiDocs.toc.webhooks") },
+    { id: "mcp", label: t("mktApiDocs.toc.mcp") },
   ];
+
+  // Highlights the section being read in the index.
+  const [active, setActive] = useState("intro");
+  useEffect(() => {
+    const sections = toc.map((s) => document.getElementById(s.id)).filter((el): el is HTMLElement => !!el);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-112px 0px -60% 0px" },
+    );
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the index is fixed for the page's language
+  }, [lang]);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-16 md:px-6 md:py-20">
@@ -142,14 +161,21 @@ export default function ApiDocsPage() {
       </header>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[200px_minmax(0,1fr)]">
-        <nav aria-label={t("mktApiDocs.tocLabel")} className="lg:sticky lg:top-28 lg:self-start">
+        <nav aria-label={t("mktApiDocs.tocLabel")} className="lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-2">
           <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--m-text-muted)]">
             <BookOpen className="size-3.5" aria-hidden /> {t("mktApiDocs.tocLabel")}
           </p>
           <ol className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm lg:flex-col">
             {toc.map((s) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="text-[var(--m-text-tertiary)] hover:text-emerald-500 [[data-mtheme=light]_&]:hover:text-emerald-700">
+                <a
+                  href={`#${s.id}`}
+                  aria-current={active === s.id ? "location" : undefined}
+                  className={cn(
+                    "block border-l-2 py-0.5 pl-2 hover:text-emerald-500 [[data-mtheme=light]_&]:hover:text-emerald-700",
+                    active === s.id ? "border-emerald-500 font-medium text-[var(--m-text-heading)]" : "border-transparent text-[var(--m-text-tertiary)]",
+                  )}
+                >
                   {s.label}
                 </a>
               </li>
@@ -281,6 +307,80 @@ export default function ApiDocsPage() {
                 <Rich key="x" text={e.desc[lang]} />,
               ])}
             />
+          </Section>
+
+          <Section id="mcp" title={t("mktApiDocs.toc.mcp")}>
+            <P>
+              <Rich text={t("mktApiDocs.mcp.body")} />
+            </P>
+            <Code>{MCP_URL}</Code>
+
+            <h3 className="text-lg font-semibold text-[var(--m-text-heading)]">{t("mktApiDocs.mcp.connectTitle")}</h3>
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--m-text-secondary)]">
+              {(["claude", "chatgpt", "code"] as const).map((k) => (
+                <li key={k}>
+                  <Rich text={t(`mktApiDocs.mcp.${k}`)} />
+                </li>
+              ))}
+            </ul>
+            <Code>{`claude mcp add --transport http whasalia ${MCP_URL}`}</Code>
+            <P>
+              <Rich text={t("mktApiDocs.mcp.cursor")} />
+            </P>
+            <Code>{MCP_CLIENT_CONFIG(MCP_URL)}</Code>
+            <P>
+              <Rich text={t("mktApiDocs.mcp.apiKey")} />
+            </P>
+            <Code>{MCP_API_KEY_CONFIG(MCP_URL)}</Code>
+
+            <h3 className="text-lg font-semibold text-[var(--m-text-heading)]">{t("mktApiDocs.mcp.rolesTitle")}</h3>
+            <P>
+              <Rich text={t("mktApiDocs.mcp.roles")} />
+            </P>
+            <h3 className="text-lg font-semibold text-[var(--m-text-heading)]">{t("mktApiDocs.mcp.creditsTitle")}</h3>
+            <P>
+              <Rich text={t("mktApiDocs.mcp.credits")} />
+            </P>
+
+            <h3 className="text-lg font-semibold text-[var(--m-text-heading)]">{t("mktApiDocs.mcp.toolsTitle")}</h3>
+            {MCP_TOOL_GROUPS.map((g) => (
+              <div key={g.id} className="space-y-2">
+                <h4 className="text-xs font-semibold uppercase tracking-wide text-[var(--m-text-muted)]">{g.title[lang]}</h4>
+                <Table
+                  head={[t("mktApiDocs.mcp.colTool"), t("mktApiDocs.mcp.colRole"), t("mktApiDocs.col.description")]}
+                  rows={g.tools.map((tool) => [
+                    <code key="n" className="font-mono text-xs text-[var(--m-text-heading)]">{tool.name}</code>,
+                    <span key="r" className="whitespace-nowrap text-xs">{tool.role === "admin" ? t("mktApiDocs.mcp.roleAdmin") : t("mktApiDocs.mcp.roleAgent")}</span>,
+                    <span key="d">
+                      {tool.desc[lang]}
+                      {(tool.module || tool.sends) && (
+                        <span className="mt-1 flex flex-wrap gap-1">
+                          {tool.module && (
+                            <span className="rounded-full border border-[var(--m-border-primary)] px-2 py-0.5 text-[11px] text-[var(--m-text-muted)]">
+                              {t("mktApiDocs.mcp.module", { module: t(`mktApiDocs.mcp.modules.${tool.module}`) })}
+                            </span>
+                          )}
+                          {tool.sends && (
+                            <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-500 [[data-mtheme=light]_&]:text-amber-800">
+                              {t("mktApiDocs.mcp.sends")}
+                            </span>
+                          )}
+                        </span>
+                      )}
+                    </span>,
+                  ])}
+                />
+              </div>
+            ))}
+
+            <h3 className="text-lg font-semibold text-[var(--m-text-heading)]">{t("mktApiDocs.mcp.safetyTitle")}</h3>
+            <P>
+              <Rich text={t("mktApiDocs.mcp.safety")} />
+            </P>
+            <h3 className="text-lg font-semibold text-[var(--m-text-heading)]">{t("mktApiDocs.mcp.oauthTitle")}</h3>
+            <P>
+              <Rich text={t("mktApiDocs.mcp.oauth")} />
+            </P>
           </Section>
 
           <p className="border-t border-[var(--m-border-primary)] pt-8 text-sm text-[var(--m-text-tertiary)]">

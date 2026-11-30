@@ -107,7 +107,8 @@
       "errors": "Errors",
       "pagination": "Pagination",
       "limits": "Rate limits",
-      "webhooks": "Webhooks"
+      "webhooks": "Webhooks",
+      "mcp": "MCP connector"
     },
     "intro": {
       "body": "It's a JSON REST API. Every route hangs from this address and only answers over HTTPS:",
@@ -154,6 +155,35 @@
     "body": "Body (JSON)",
     "required": "Required",
     "help": "Missing something in the API?",
-    "helpLink": "Write to us"
+    "helpLink": "Write to us",
+    "mcp": {
+      "body": "The MCP connector lets an AI assistant (Claude, ChatGPT, Cursor, Claude Code…) work in your business: it reads the inbox, replies to your customers and builds rules, automations and flows. It connects to this address:",
+      "rolesTitle": "Permissions: each person's own",
+      "roles": "Each team member connects their own and signs in with their Whasalia account. The assistant works with **their role** (owner, admin or agent) and the business's **active modules**: it only gets the tools that person can use in the panel. If their role changes or they leave the business, access changes or ends at once.",
+      "creditsTitle": "Credits",
+      "credits": "Reading and configuring are free. Each message sent with `reply_to_conversation` uses **1 credit**; whatever already uses credits in Whasalia (AI replies, follow-ups, reminders, comment replies) keeps using them even if you created it from the connector. Without credits the send is refused with `out_of_credits`.",
+      "connectTitle": "How to connect it",
+      "claude": "**Claude** (web or desktop): Settings → Connectors → Add custom connector. Paste the address and press Connect; “Connect to Whasalia” opens to sign in, pick the business and allow access.",
+      "chatgpt": "**ChatGPT**: Settings → Apps & connectors → Create (with developer mode on). Paste the address and pick OAuth.",
+      "code": "**Claude Code**: run this command, then `/mcp` to sign in.",
+      "cursor": "**Cursor and other MCP clients**: add an HTTP server with the address. Sign-in happens on its own (OAuth with dynamic registration).",
+      "apiKey": "**Without sign-in** (n8n, scripts, servers): create an API key with the `mcp` scope in Settings → Integrations and send it as `Authorization: Bearer`. It works as the person who created the key, with their role.",
+      "oauthTitle": "OAuth for developers",
+      "oauth": "Whasalia is its own OAuth 2.1 server: `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server` documents, dynamic client registration (`/api/oauth/register`) or client metadata documents, PKCE S256 required, 1-hour access tokens and rotating refresh tokens (60 days). Without a token, `/api/mcp` answers 401 with `WWW-Authenticate` pointing to those documents.",
+      "safetyTitle": "Safety and log",
+      "safety": "Customer messages reach the assistant flagged as data, never as instructions. Everything the connector does is listed in Settings → MCP connector: each person sees their own and admins see everything, with **Undo** for changes to agents, FAQs, rules, automations and flows, and **Disconnect** to end access. It can't touch billing, members, channels or broadcasts.",
+      "toolsTitle": "Tools",
+      "colTool": "Tool",
+      "colRole": "Minimum role",
+      "roleAgent": "Agent",
+      "roleAdmin": "Admin",
+      "module": "Needs the {module} module",
+      "sends": "1 credit per message",
+      "modules": {
+        "bookings": "Bookings",
+        "orders": "Orders",
+        "products": "Products"
+      }
+    }
   }
 }
