@@ -1,0 +1,168 @@
+{
+  "commerce": {
+    "modules": {
+      "title": "Integraciones disponibles",
+      "description": "Activa solo las que usas: cada una agrega su configuración debajo.",
+      "groups": {
+        "stores": "Tiendas online",
+        "erp": "Facturación y ERP",
+        "calendar": "Agenda",
+        "developers": "Desarrolladores"
+      },
+      "on": "Activa",
+      "off": "Activar",
+      "inUse": "Conectada",
+      "hideConfirm": "Se ocultará de esta página. La conexión no se borra.",
+      "names": {
+        "woocommerce": "WooCommerce",
+        "vtex": "VTEX",
+        "prestashop": "PrestaShop",
+        "odoo": "Odoo",
+        "nubefact": "Nubefact (SUNAT)",
+        "google_calendar": "Google Calendar",
+        "calendly": "Calendly",
+        "api_keys": "Claves de API",
+        "webhooks": "Webhooks"
+      },
+      "descs": {
+        "woocommerce": "Sincroniza productos, precios y stock de tu tienda WordPress e importa sus pedidos.",
+        "vtex": "Para tiendas grandes en VTEX: catálogo con precio y stock, y pedidos.",
+        "prestashop": "Productos, stock y pedidos de tu tienda PrestaShop.",
+        "odoo": "Trae tus productos de Odoo y envía los pedidos de Whasalia como cotizaciones.",
+        "nubefact": "Emite boletas y facturas electrónicas desde el pedido y envíalas por WhatsApp.",
+        "google_calendar": "Sincroniza las citas con Google Calendar.",
+        "calendly": "Agenda con tu cuenta de Calendly.",
+        "api_keys": "Conecta tus sistemas con la API REST.",
+        "webhooks": "Avisa a tus sistemas cuando pasa algo en Whasalia."
+      }
+    },
+    "card": {
+      "connected": "Conectado",
+      "error": "Revisa la conexión",
+      "paused": "Pausado",
+      "notConnected": "Sin conectar",
+      "connect": "Conectar",
+      "save": "Guardar y probar",
+      "saving": "Probando la conexión…",
+      "edit": "Cambiar datos",
+      "disconnect": "Desconectar",
+      "disconnectTitle": "¿Desconectar {name}?",
+      "disconnectBody": "Se dejan de sincronizar. Los productos y pedidos ya importados se quedan.",
+      "cancel": "Cancelar",
+      "pause": "Pausar sincronización",
+      "resume": "Reanudar sincronización",
+      "syncProducts": "Sincronizar productos",
+      "syncOrders": "Importar pedidos",
+      "syncStarted": "Sincronizando en segundo plano. Actualiza en un momento.",
+      "busy": "Ya se está sincronizando.",
+      "lastProducts": "Productos: {date}",
+      "lastOrders": "Pedidos: {date}",
+      "never": "nunca",
+      "resultProducts": "{created} nuevos, {updated} actualizados, {missing} ya no están en la tienda",
+      "resultOrders": "{created} nuevos, {updated} actualizados",
+      "auto": "Se sincroniza solo: pedidos cada 15 minutos y productos cada 6 horas. Los pedidos importados no le escriben al cliente.",
+      "secretSaved": "Guardado. Déjalo vacío para mantenerlo.",
+      "howTo": "¿Dónde saco estos datos?",
+      "connectedAs": "Conectado: {name}",
+      "errors": {
+        "required": "Completa «{field}».",
+        "invalid_url": "La dirección no es válida (usa https://).",
+        "auth": "Los datos no son correctos o no tienen permiso. Revísalos.",
+        "unreachable": "No se pudo llegar a la dirección. ¿Está bien escrita?",
+        "not_found": "No se encontró la API en esa dirección.",
+        "bad_response": "La dirección no responde como se esperaba.",
+        "bad_serie": "La serie no es válida (boleta: B + 3, ej. B001; factura: F + 3, ej. F001).",
+        "provider": "El sistema respondió con un error.",
+        "generic": "No se pudo conectar."
+      }
+    },
+    "fields": {
+      "url": "Dirección de la tienda",
+      "consumer_key": "Consumer key",
+      "consumer_secret": "Consumer secret",
+      "account": "Nombre de la cuenta VTEX",
+      "environment": "Entorno (opcional)",
+      "store_url": "Dirección de la tienda (opcional)",
+      "app_key": "AppKey",
+      "app_token": "AppToken",
+      "api_key": "Clave de API",
+      "database": "Base de datos",
+      "username": "Usuario (correo)",
+      "route": "Ruta (URL de la API)",
+      "token": "Token",
+      "serie_boleta": "Serie de boletas",
+      "serie_factura": "Serie de facturas",
+      "next_boleta": "Siguiente número de boleta",
+      "next_factura": "Siguiente número de factura",
+      "igv": "Tus ventas son",
+      "igv_percent": "IGV %"
+    },
+    "help": {
+      "woocommerce": "En WordPress: WooCommerce → Ajustes → Avanzado → API REST → Añadir clave. Permisos: Lectura. Copia la Consumer key y la Consumer secret. La dirección es la de tu tienda, por ejemplo https://mitienda.pe.",
+      "vtex": "En el admin de VTEX: Configuración de la cuenta → Claves de aplicación → Generar clave, con un rol que pueda leer catálogo y pedidos (OMS). El nombre de la cuenta es el de https://NOMBRE.myvtex.com.",
+      "prestashop": "En PrestaShop: Parámetros avanzados → Webservice → activa el webservice y agrega una clave con permiso de ver (GET) en products, stock_availables, orders, customers y addresses. Necesita PrestaShop 1.7 o más reciente.",
+      "odoo": "En Odoo: tu perfil → Seguridad de la cuenta → Nueva clave de API. El usuario es tu correo de acceso y la base de datos aparece en la dirección o en Ajustes. En Odoo Online la API externa solo está en el plan Personalizado.",
+      "nubefact": "En Nubefact: menú API (Integración) → copia la RUTA y el TOKEN. Si no ves esa opción, pide a Nubefact que active «API (Integración)». Las series deben estar creadas en tu cuenta (ej. B001 y F001)."
+    },
+    "nubefact": {
+      "igvModes": {
+        "gravado": "Gravadas con IGV",
+        "exonerado": "Exoneradas (ej. Amazonía)",
+        "inafecto": "Inafectas"
+      },
+      "numbering": "Los números siguen la serie: si un número ya existe en Nubefact, se usa el siguiente.",
+      "about": "Las boletas y facturas se emiten desde el detalle de cada pedido."
+    },
+    "order": {
+      "title": "Comprobante y sistemas",
+      "issue": "Emitir boleta o factura",
+      "issueTitle": "Emitir comprobante electrónico",
+      "boleta": "Boleta",
+      "factura": "Factura",
+      "docType": "Documento del cliente",
+      "docTypes": {
+        "1": "DNI",
+        "6": "RUC",
+        "4": "Carné de extranjería",
+        "7": "Pasaporte",
+        "-": "Sin documento"
+      },
+      "docNumber": "Número de documento",
+      "name": "Nombre o razón social",
+      "address": "Dirección",
+      "email": "Correo (opcional)",
+      "send": "Enviar el PDF al cliente por el chat",
+      "emit": "Emitir",
+      "emitting": "Enviando a SUNAT…",
+      "issued": "{doc} {serie}-{numero} emitida",
+      "sent": "PDF enviado al cliente.",
+      "windowClosed": "No se envió el PDF: pasaron más de 24 h desde el último mensaje del cliente. Puedes compartir el enlace.",
+      "noConversation": "El pedido no tiene chat: comparte el enlace del PDF.",
+      "sendFailed": "No se pudo enviar el PDF por el chat.",
+      "status": {
+        "accepted": "Aceptada por SUNAT",
+        "pending": "Pendiente en SUNAT",
+        "rejected": "Rechazada por SUNAT"
+      },
+      "pdf": "Ver PDF",
+      "resend": "Reenviar al cliente",
+      "refresh": "Consultar SUNAT",
+      "issues": {
+        "no_lines": "El pedido no tiene productos.",
+        "ruc_required": "La factura necesita un RUC válido (11 dígitos).",
+        "business_name_required": "Escribe la razón social.",
+        "address_required": "La factura necesita la dirección fiscal.",
+        "document_required": "Desde S/ 700 la boleta necesita el documento del cliente.",
+        "bad_document": "El número de documento no es válido.",
+        "bad_serie": "Revisa las series en Configuración → Integraciones → Nubefact.",
+        "bad_currency": "Solo se emite en soles o dólares.",
+        "zero_total": "El total es cero."
+      },
+      "odoo": "Enviar a Odoo",
+      "odooSent": "Cotización creada en Odoo",
+      "odooOpen": "Abrir en Odoo",
+      "storeOrder": "Ver en la tienda",
+      "error": "No se pudo completar: {message}"
+    }
+  }
+}

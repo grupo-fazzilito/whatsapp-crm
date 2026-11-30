@@ -15,6 +15,7 @@ import { runBillingCron } from '@/lib/billing/payments'
 import { syncAllCatalogs } from '@/lib/meta-catalog/sync'
 import { runSocialCron } from '@/lib/social/server'
 import { runMessengerBroadcasts } from '@/lib/messenger-marketing/server'
+import { runCommerceCron } from '@/lib/commerce/sync'
 
 /**
  * Drain due `automation_pending_executions` rows, then fire due
@@ -162,5 +163,13 @@ export async function GET(request: Request) {
     messengerBroadcasts = { error: err instanceof Error ? err.message : String(err) }
   }
 
-  return NextResponse.json({ processed, followups, abandonedCarts, taskReminders, googleCalendar, calendly, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts })
+  // Online stores and Odoo: orders every 15 min, products every 6 h.
+  let commerce: Awaited<ReturnType<typeof runCommerceCron>> | { error: string }
+  try {
+    commerce = await runCommerceCron()
+  } catch (err) {
+    commerce = { error: err instanceof Error ? err.message : String(err) }
+  }
+
+  return NextResponse.json({ processed, followups, abandonedCarts, taskReminders, googleCalendar, calendly, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, commerce })
 }

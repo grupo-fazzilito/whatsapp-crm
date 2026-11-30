@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { PaymentChip, StatusChip, useMediaSrc } from './chips';
+import { OrderIntegrations } from './order-integrations';
 import {
   isClosed,
   nextActions,
@@ -335,6 +336,8 @@ function DetailBody({ orderId, refreshKey, onChanged }: { orderId: string; refre
             </Button>
           )}
         </section>
+
+        <OrderIntegrations orderId={order.id} />
 
         {/* Timeline */}
         <section className="grid gap-2">

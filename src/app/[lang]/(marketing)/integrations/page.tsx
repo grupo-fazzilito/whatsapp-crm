@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, CalendarClock, Check, Code2, Camera, Globe, MessageCircle, MessagesSquare, PlugZap, Send, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Boxes, CalendarCheck, CalendarClock, Check, Code2, Camera, FileText, Globe, MessageCircle, MessagesSquare, PlugZap, Send, ShieldCheck, ShoppingCart, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/marketing/spotlight-card";
 import { useI18n, useLocalePath } from "@/i18n/client";
 
@@ -16,6 +16,11 @@ const ITEMS = [
   { key: "telegram", icon: Send, category: "channels" },
   { key: "webchat", icon: Globe, category: "channels" },
   { key: "calendly", icon: CalendarClock, category: "schedule" },
+  { key: "nubefact", icon: FileText, category: "erp" },
+  { key: "odoo", icon: Boxes, category: "erp" },
+  { key: "woocommerce", icon: ShoppingCart, category: "stores" },
+  { key: "vtex", icon: ShoppingCart, category: "stores" },
+  { key: "prestashop", icon: ShoppingCart, category: "stores" },
   { key: "mcp", icon: PlugZap, category: "dev" },
   { key: "api", icon: Code2, category: "dev" },
 ] as const;
