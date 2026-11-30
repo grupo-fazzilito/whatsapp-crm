@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { culqi3DS, culqiCardToken, culqiDeviceId, type Culqi3DSResult } from './culqi-checkout';
 import { OverageLimit } from './overage-limit';
 import { AccountForm, accountComplete, type BillingAccount } from './top-up';
+import { trackPurchase } from '@/components/analytics/events';
 
 export interface SubscriptionView {
   tokens: number;
@@ -148,6 +149,9 @@ export function SubscriptionCard({
       }
       return;
     }
+    // A charge went through: the first payment of the plan, or a pending one paid with a new card.
+    if (action === 'subscribe' || (action === 'card' && subscription?.status === 'past_due'))
+      trackPurchase({ value: planCents(pricing) / 100, currency: pricing.currency, item: 'whasalia_monthly' });
     toast.success(t(`subscription.culqi.done.${action === 'card' && subscription?.status === 'past_due' ? 'paid' : action}`));
     onChanged();
   };
