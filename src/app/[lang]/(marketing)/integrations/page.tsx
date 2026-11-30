@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, CalendarClock, Check, Code2, Camera, Globe, MessageCircle, MessagesSquare, Send, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarCheck, CalendarClock, Check, Code2, Camera, Globe, MessageCircle, MessagesSquare, PlugZap, Send, ShieldCheck, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/marketing/spotlight-card";
 import { useI18n, useLocalePath } from "@/i18n/client";
 
@@ -16,6 +16,7 @@ const ITEMS = [
   { key: "telegram", icon: Send, category: "channels" },
   { key: "webchat", icon: Globe, category: "channels" },
   { key: "calendly", icon: CalendarClock, category: "schedule" },
+  { key: "mcp", icon: PlugZap, category: "dev" },
   { key: "api", icon: Code2, category: "dev" },
 ] as const;
 
@@ -91,7 +92,8 @@ export default function IntegrationsPage() {
           {ITEMS.map((item) => {
             const Icon = item.icon;
             return (
-              <SpotlightCard key={item.key} interactive={false} glowColor="rgba(16, 185, 129, 0.1)">
+              <div key={item.key} id={item.key} className="scroll-mt-24">
+              <SpotlightCard interactive={false} glowColor="rgba(16, 185, 129, 0.1)">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="flex size-9 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
@@ -105,6 +107,7 @@ export default function IntegrationsPage() {
                   <p className="text-xs leading-relaxed text-[var(--m-text-tertiary)]">{t(`mktIntegrations.items.${item.key}.desc`)}</p>
                 </div>
               </SpotlightCard>
+              </div>
             );
           })}
         </div>

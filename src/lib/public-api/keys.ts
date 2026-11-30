@@ -60,7 +60,8 @@ export function maskedKey(prefix: string): string {
 // ------------------------------------------------------------
 // `read` = every GET, `write` = every GET + write. Resource scopes grant
 // read and write on that resource only. Sending messages needs
-// `messages:send` (or `write`).
+// `messages:send` (or `write`). `mcp` lets the key open the MCP connector
+// (/api/mcp) as the person who created it; `write` does not include it.
 export const API_SCOPES = [
   'read',
   'write',
@@ -71,6 +72,7 @@ export const API_SCOPES = [
   'orders',
   'bookings',
   'crm',
+  'mcp',
 ] as const
 export type ApiScope = (typeof API_SCOPES)[number]
 

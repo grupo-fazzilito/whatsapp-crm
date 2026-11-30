@@ -50,7 +50,8 @@
         "catalog": "Catalog",
         "orders": "Orders",
         "bookings": "Bookings / appointments",
-        "crm": "CRM: deals, tasks, team"
+        "crm": "CRM: deals, tasks, team",
+        "mcp": "MCP connector (Claude, ChatGPT, Cursor…)"
       },
       "errors": {
         "name_required": "Enter a name.",

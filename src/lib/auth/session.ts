@@ -1,6 +1,7 @@
 import 'server-only'
 import { headers } from 'next/headers'
 import { auth } from './server'
+import { currentMcpActor } from '@/lib/mcp/actor'
 
 /** The signed-in user (replaces Supabase's auth.getUser()). */
 export interface AppUser {
@@ -14,6 +15,9 @@ export interface AppUser {
 
 /** Current user from the session cookie, or null. Banned users get null. */
 export async function getSessionUser(requestHeaders?: Headers): Promise<AppUser | null> {
+  // Inside an MCP tool call: the person who approved the connection.
+  const actor = currentMcpActor()
+  if (actor) return actor.user
   const session = await auth()
     .api.getSession({ headers: requestHeaders ?? (await headers()) })
     .catch(() => null)

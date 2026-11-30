@@ -6,6 +6,7 @@ import { prisma } from '@/lib/db/prisma'
 import { tenantDb, type TenantDb } from '@/lib/db/tenant'
 import { WORKSPACE_COOKIE, hasRole, isUuid, type WorkspaceRole } from './constants'
 import type { Workspace } from './types'
+import { currentMcpActor } from '@/lib/mcp/actor'
 
 export interface WorkspaceContext {
   user: AppUser
@@ -39,6 +40,11 @@ export async function listMemberships(userId: string): Promise<Membership[]> {
  * the user has no workspace at all.
  */
 export async function getWorkspaceContext(): Promise<WorkspaceContext | null> {
+  // Inside an MCP tool call: the business the connection was approved for
+  // (membership and role checked by /api/mcp on every request).
+  const actor = currentMcpActor()
+  if (actor) return { user: actor.user, workspace: actor.workspace, role: actor.role, db: tenantDb(actor.workspace.id) }
+
   const user = await getSessionUser()
   if (!user) return null
 

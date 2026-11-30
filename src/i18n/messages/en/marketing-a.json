@@ -142,6 +142,10 @@
       "api": {
         "name": "API and webhooks",
         "desc": "API keys and webhooks to connect Whasalia with your own systems."
+      },
+      "mcp": {
+        "name": "MCP connector (Claude, ChatGPT, Cursor)",
+        "desc": "Connect your AI assistant: it reads the inbox, replies to your customers and creates rules, automations and flows. You sign in with your Whasalia account; each message sent costs 1 credit."
       }
     }
   },

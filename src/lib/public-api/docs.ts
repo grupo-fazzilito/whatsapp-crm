@@ -451,6 +451,13 @@ export const API_SCOPE_DOCS: DocScope[] = [
   { scope: 'orders', desc: { es: 'Pedidos.', en: 'Orders.' } },
   { scope: 'bookings', desc: { es: 'Reservas y citas.', en: 'Bookings.' } },
   { scope: 'crm', desc: { es: 'Oportunidades, tareas, embudos y equipo.', en: 'Deals, tasks, pipelines and team.' } },
+  {
+    scope: 'mcp',
+    desc: {
+      es: 'Usar el conector MCP (/api/mcp) como la persona que creó la clave; debe ser propietaria o administradora. No lo incluye `write`.',
+      en: 'Use the MCP connector (/api/mcp) as the person who created the key, who must be an owner or admin. Not included in `write`.',
+    },
+  },
 ]
 
 export interface DocError {

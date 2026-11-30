@@ -103,6 +103,7 @@
     "bubble": {
       "fromPhone": "Enviado desde el celular (WhatsApp Business)",
       "fromTiktok": "Enviado desde TikTok",
+      "fromMcp": "Enviado desde {app} (MCP)",
       "history": "Historial importado"
     }
   }

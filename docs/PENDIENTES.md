@@ -3,7 +3,7 @@
 Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fecha.
 **Quién:** 🧑 = Toño · 🤖 = Claude · 🧑→🤖 = Toño da los datos y Claude lo configura.
 
-Última actualización: 2026-10-14
+Última actualización: 2026-11-30
 
 ---
 
@@ -177,6 +177,13 @@ Cada cuenta tiene una región (`pe`, `ve`, `us`) con su moneda, precios y pasare
 - [ ] Difusiones por Telegram (a quien ya le escribió al bot), con límites para evitar spam — 🤖
 - [ ] Unir el contacto de Telegram con el de WhatsApp cuando el cliente comparte un número que ya existe (hoy solo se guarda el número en el contacto de Telegram) — 🤖
 - [ ] Probar con un bot real en producción (crear uno en @BotFather y conectarlo) — 🧑
+
+## 8d. Conector MCP (Claude, ChatGPT, Cursor)
+
+- [x] Servidor MCP en `/api/mcp` con inicio de sesión OAuth «Conectar con Whasalia» (registro dinámico, documento de metadatos del cliente, PKCE, tokens que rotan) y claves de API con el permiso «Conector MCP». Lee la bandeja, responde (1 crédito por mensaje), crea agentes, preguntas frecuentes, reglas, respuestas rápidas, automatizaciones y flujos; lo que ya cobra créditos los sigue cobrando. Desde el plan gratis; solo propietarios y administradores lo conectan. Historial con «Deshacer» y «Desconectar» en Configuración → Integraciones — 🤖 (2026-11-30, rama `feat/mcp-server`)
+- [ ] Probarlo en producción: agregar `https://whasalia.com/api/mcp` como conector personalizado en Claude y en ChatGPT (modo desarrollador), aprobar, leer un chat, responder uno y deshacer un cambio — 🧑
+- [ ] Ver si conviene publicarlo en el directorio de conectores de Claude y en las apps de ChatGPT (cada uno tiene su revisión) — 🧑🤖
+- [ ] Herramientas que faltan si se piden: editar/borrar automatizaciones y flujos existentes, citas y pedidos (crear/cambiar), difusiones (no incluidas a propósito) — 🤖
 
 ## 8c. Tienda online y venta en redes
 

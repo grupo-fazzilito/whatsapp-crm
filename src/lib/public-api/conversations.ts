@@ -118,7 +118,7 @@ export async function listMessages(workspaceId: string, conversationId: string, 
  *   { type: 'template', template_name, language?, params?: string[] }   (WhatsApp)
  * Outside the channel's reply window (24 h on WhatsApp) only templates go out.
  */
-export async function sendConversationMessage(ctx: ApiContext, conversationId: string, body: Record<string, unknown>) {
+export async function sendConversationMessage(ctx: ApiContext, conversationId: string, body: Record<string, unknown>, opts: { source?: 'api' | 'mcp'; senderUserId?: string | null } = {}) {
   const ws = ctx.workspace.id
   const conv = await conversationRow(ws, conversationId)
   const channelType = (conv.channel?.type ?? 'whatsapp') as (typeof CHANNEL_TYPES)[number]
@@ -161,8 +161,8 @@ export async function sendConversationMessage(ctx: ApiContext, conversationId: s
     workspaceId: ws,
     conversationId,
     content,
-    sender: { type: 'agent', userId: null },
-    metadata: { source: 'api', api_key_id: ctx.keyId, api_key_name: ctx.keyName },
+    sender: { type: 'agent', userId: opts.senderUserId ?? null },
+    metadata: opts.source === 'mcp' ? { source: 'mcp', mcp_client: ctx.keyName } : { source: 'api', api_key_id: ctx.keyId, api_key_name: ctx.keyName },
   })
 
   const row = await tenantDb(ws)
