@@ -35,7 +35,7 @@ async function send(url: string, method: string, body?: unknown) {
   return { ok: res.ok, status: res.status, data: (await res.json().catch(() => ({}))) as Record<string, string> };
 }
 
-/** One store / Odoo / Nubefact connection: its form, status, syncs. */
+/** One store / Odoo connection: its form, status, syncs. */
 export function ProviderCard({ provider, integration, onChanged }: { provider: BusinessProvider; integration: IntegrationView | null; onChanged: () => void }) {
   const { t, locale } = useI18n();
   const fields = PROVIDER_FIELDS[provider];
@@ -46,15 +46,7 @@ export function ProviderCard({ provider, integration, onChanged }: { provider: B
   const [values, setValues] = useState<Record<string, string>>(() => {
     const v: Record<string, string> = {};
     for (const f of fields) if (!f.secret) v[f.key] = String(integration?.config[f.key] ?? '');
-    if (provider === 'nubefact') {
-      const c = integration?.config ?? {};
-      v.serie_boleta = String(c.serie_boleta ?? 'B001');
-      v.serie_factura = String(c.serie_factura ?? 'F001');
-      v.next_boleta = String(c.next_boleta ?? 1);
-      v.next_factura = String(c.next_factura ?? 1);
-      v.igv = String(c.igv ?? 'gravado');
-      v.igv_percent = String(c.igv_percent ?? 18);
-    }
+    if (provider === 'woocommerce') v.push_orders = String(integration?.config.push_orders ?? 'off');
     return v;
   });
   const [busy, setBusy] = useState<string | null>(null);
@@ -67,11 +59,6 @@ export function ProviderCard({ provider, integration, onChanged }: { provider: B
     setBusy('save');
     setError(null);
     const body: Record<string, unknown> = { ...values };
-    if (provider === 'nubefact') {
-      body.next_boleta = Number(values.next_boleta) || 1;
-      body.next_factura = Number(values.next_factura) || 1;
-      body.igv_percent = Number(values.igv_percent) || 18;
-    }
     const r = await send(base, 'PUT', body);
     setBusy(null);
     if (!r.ok) {
@@ -157,7 +144,7 @@ export function ProviderCard({ provider, integration, onChanged }: { provider: B
                 <p className="text-xs text-muted-foreground">{t('commerce.card.auto')}</p>
               </>
             )}
-            {provider === 'nubefact' && <p className="text-muted-foreground">{t('commerce.nubefact.about')}</p>}
+            {caps.pushOrders && <p className="text-xs text-muted-foreground">{t(`commerce.push.modes.${String(integration.config.push_orders ?? 'off')}`)}</p>}
             <div className="flex flex-wrap gap-2">
               {caps.products && (
                 <Button variant="outline" size="sm" onClick={() => sync('products')} disabled={!!busy || integration.syncing}>
@@ -213,29 +200,23 @@ export function ProviderCard({ provider, integration, onChanged }: { provider: B
                 </div>
               );
             })}
-            {provider === 'nubefact' && (
-              <>
-                {(['next_boleta', 'next_factura'] as const).map((k) => (
-                  <div key={k} className="grid gap-1">
-                    <Label htmlFor={`int-nb-${k}`}>{t(`commerce.fields.${k}`)}</Label>
-                    <Input id={`int-nb-${k}`} type="number" min={1} value={values[k]} onChange={(e) => setValues((v) => ({ ...v, [k]: e.target.value }))} />
-                  </div>
-                ))}
-                <div className="grid gap-1">
-                  <Label htmlFor="int-nb-igv">{t('commerce.fields.igv')}</Label>
-                  <select id="int-nb-igv" className="h-9 rounded-md border border-input bg-background px-3 text-sm" value={values.igv} onChange={(e) => setValues((v) => ({ ...v, igv: e.target.value }))}>
-                    {(['gravado', 'exonerado', 'inafecto'] as const).map((m) => (
-                      <option key={m} value={m}>
-                        {t(`commerce.nubefact.igvModes.${m}`)}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="grid gap-1">
-                  <Label htmlFor="int-nb-pct">{t('commerce.fields.igv_percent')}</Label>
-                  <Input id="int-nb-pct" type="number" min={1} max={30} step="0.5" value={values.igv_percent} onChange={(e) => setValues((v) => ({ ...v, igv_percent: e.target.value }))} disabled={values.igv !== 'gravado'} />
-                </div>
-              </>
+            {caps.pushOrders && (
+              <div className="grid gap-1 sm:col-span-2">
+                <Label htmlFor={`int-${provider}-push`}>{t('commerce.push.label')}</Label>
+                <select
+                  id={`int-${provider}-push`}
+                  className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                  value={values.push_orders ?? 'off'}
+                  onChange={(e) => setValues((v) => ({ ...v, push_orders: e.target.value }))}
+                >
+                  {(['off', 'on_confirm', 'on_create'] as const).map((m) => (
+                    <option key={m} value={m}>
+                      {t(`commerce.push.options.${m}`)}
+                    </option>
+                  ))}
+                </select>
+                <span className="text-xs text-muted-foreground">{t('commerce.push.help')}</span>
+              </div>
             )}
             {error && (
               <p role="alert" className="text-sm text-destructive sm:col-span-2">

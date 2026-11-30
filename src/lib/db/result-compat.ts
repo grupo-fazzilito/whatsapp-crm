@@ -568,10 +568,5 @@ export const resultCompat = Prisma.defineExtension({
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
     },
-    e_invoices: {
-      total: { needs: { total: true }, compute: (r) => r.total.toNumber() },
-      sent_to_customer_at: { needs: { sent_to_customer_at: true }, compute: (r) => r.sent_to_customer_at === null ? null : r.sent_to_customer_at.toISOString() },
-      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
-    },
   },
 })

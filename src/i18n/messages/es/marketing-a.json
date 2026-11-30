@@ -101,7 +101,7 @@
       "channels": "Canal de mensajería",
       "schedule": "Agenda",
       "dev": "Desarrolladores",
-      "erp": "Facturación y ERP",
+      "erp": "ERP",
       "stores": "Tiendas online"
     },
     "google": {
@@ -154,17 +154,13 @@
         "desc": "Conecta tu asistente de IA: lee la bandeja, responde a tus clientes y crea reglas, automatizaciones y flujos. Inicias sesión con tu cuenta de Whasalia; cada mensaje enviado cuesta 1 crédito.",
         "docs": "Ver documentación"
       },
-      "nubefact": {
-        "name": "Nubefact (boletas y facturas SUNAT)",
-        "desc": "Emite la boleta o factura electrónica desde el pedido con tu cuenta de Nubefact y envía el PDF al cliente por WhatsApp."
-      },
       "odoo": {
         "name": "Odoo",
         "desc": "Trae tus productos con precio y stock desde Odoo y envía los pedidos de Whasalia como cotizaciones."
       },
       "woocommerce": {
         "name": "WooCommerce",
-        "desc": "Sincroniza productos, precios y stock de tu tienda, e importa sus pedidos para que tu equipo y la IA los tengan a mano."
+        "desc": "Sincroniza productos, precios y stock, importa los pedidos de tu tienda y envía allí los pedidos que nacen en WhatsApp."
       },
       "vtex": {
         "name": "VTEX",

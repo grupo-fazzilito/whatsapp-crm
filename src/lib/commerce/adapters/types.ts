@@ -12,6 +12,22 @@ export interface StoreAdapter {
    * so connectors that need one call per order can skip them.
    */
   ordersSince(since: Date | null, max: number, known?: (externalId: string, status: ExternalOrderStatus) => boolean): Promise<ExternalOrder[]>
+  /** Creates a Whasalia order in the store (stores that support it). */
+  pushOrder?(order: OutgoingOrder): Promise<{ externalId: string; reference: string; url: string | null }>
+}
+
+/** A Whasalia order on its way to the store. */
+export interface OutgoingOrder {
+  number: number
+  paid: boolean
+  currency: string
+  customer: { name: string | null; phone: string | null; email: string | null }
+  address: string | null
+  notes: string | null
+  items: { name: string; variantName: string | null; sku: string | null; quantity: number; unitPrice: number; storeProductId: string | null }[]
+  delivery: number
+  fees: number
+  discount: number
 }
 
 export const THIRTY_DAYS_MS = 30 * 86_400_000

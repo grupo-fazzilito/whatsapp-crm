@@ -176,13 +176,15 @@ const PAYMENT = (paid: boolean) => (paid ? 'paid' : 'unpaid')
 /** Saves one store order (new or changed). Returns 'created' | 'updated' | 'skipped'. */
 export async function upsertOrder(ws: Workspace, provider: string, o: ExternalOrder): Promise<'created' | 'updated' | 'skipped'> {
   const db = tenantDb(ws.id)
-  const existing = await db.orders.findFirst({ where: { external_source: provider, external_id: o.externalId }, select: { id: true, status: true, payment_status: true } })
+  const existing = await db.orders.findFirst({ where: { external_source: provider, external_id: o.externalId }, select: { id: true, status: true, payment_status: true, source: true } })
   if (existing) {
     const payment = existing.payment_status === 'paid' || o.paid ? 'paid' : existing.payment_status
-    if (existing.status === o.status && existing.payment_status === payment) return 'skipped'
+    // An order sent from Whasalia keeps its own progress; the store only adds shipping, delivery or cancellation.
+    const status = existing.source === 'external' || ['shipped', 'delivered', 'cancelled'].includes(o.status) ? o.status : existing.status
+    if (existing.status === status && existing.payment_status === payment) return 'skipped'
     await db.orders.updateMany({
       where: { id: existing.id },
-      data: { status: o.status, payment_status: payment, ...(payment === 'paid' && existing.payment_status !== 'paid' ? { paid_at: new Date() } : {}) },
+      data: { status, payment_status: payment, ...(payment === 'paid' && existing.payment_status !== 'paid' ? { paid_at: new Date() } : {}) },
     })
     return 'updated'
   }
@@ -281,8 +283,8 @@ export async function syncOrders(integrationId: string): Promise<SyncResult | { 
  * Cron (every 5 minutes, from /api/automations/cron): orders every 15
  * minutes and products every 6 hours, a few integrations per tick.
  */
-export async function runCommerceCron(now = new Date()): Promise<{ products: number; orders: number; failed: number }> {
-  const out = { products: 0, orders: 0, failed: 0 }
+export async function runCommerceCron(now = new Date()): Promise<{ products: number; orders: number; pushed: number; failed: number }> {
+  const out = { products: 0, orders: 0, pushed: 0, failed: 0 }
   const rows = await prisma.business_integrations.findMany({
     where: { status: 'active', provider: { in: [...STORE_PROVIDERS, 'odoo'] }, syncing_since: null },
     orderBy: { updated_at: 'asc' },
@@ -293,6 +295,7 @@ export async function runCommerceCron(now = new Date()): Promise<{ products: num
     if (Date.now() - started > 4 * 60_000) break
     const caps = PROVIDER_CAPS[row.provider as BusinessProvider]
     try {
+      if (caps.pushOrders) out.pushed += (await pushPendingOrders(row.id)).sent
       if (caps.orders && (!row.last_orders_sync_at || now.getTime() - new Date(row.last_orders_sync_at).getTime() >= ORDERS_EVERY_MS)) {
         await syncOrders(row.id)
         out.orders++
@@ -304,6 +307,110 @@ export async function runCommerceCron(now = new Date()): Promise<{ products: num
     } catch (err) {
       out.failed++
       console.error(`[commerce] ${row.provider} sync for ${row.workspace_id} failed:`, err instanceof Error ? err.message : err)
+    }
+  }
+  return out
+}
+
+// ── Whasalia orders → the store ────────────────────────────────────────────
+
+/** Marks an order whose automatic send failed (the button retries it). */
+const failedMark = (provider: string) => `${provider}:failed`
+
+export type PushResult = { ok: true; externalId: string; reference: string; url: string | null; already?: boolean } | { ok: false; error: string; message?: string }
+
+/** Sends one Whasalia order to the business's store (once). */
+export async function pushOrderToStore(workspaceId: string, orderId: string, provider: StoreProvider = 'woocommerce'): Promise<PushResult> {
+  const row = await prisma.business_integrations.findFirst({ where: { workspace_id: workspaceId, provider } })
+  if (!row || row.status === 'paused') return { ok: false, error: 'not_connected' }
+  const adapter = storeAdapter(provider, (row.config ?? {}) as Record<string, unknown>, openSecrets(row.secrets))
+  if (!adapter.pushOrder) return { ok: false, error: 'not_supported' }
+  const db = tenantDb(workspaceId)
+  const order = await db.orders.findFirst({
+    where: { id: orderId },
+    select: {
+      id: true,
+      number: true,
+      source: true,
+      external_source: true,
+      external_id: true,
+      external_url: true,
+      payment_status: true,
+      currency: true,
+      customer_name: true,
+      customer_phone: true,
+      customer_email: true,
+      address: true,
+      notes: true,
+      delivery_fee: true,
+      fees_total: true,
+      discount: true,
+      order_items: { select: { name: true, variant_name: true, sku: true, quantity: true, unit_price: true, products: { select: { external_source: true, external_id: true } } }, orderBy: { sort_order: 'asc' } },
+    },
+  })
+  if (!order) return { ok: false, error: 'order_not_found' }
+  if (order.external_id) return { ok: true, externalId: order.external_id, reference: order.external_id, url: order.external_url, already: true }
+  if (order.source === 'external') return { ok: false, error: 'from_store' }
+  try {
+    const sent = await adapter.pushOrder({
+      number: Number(order.number),
+      paid: order.payment_status === 'paid',
+      currency: order.currency,
+      customer: { name: order.customer_name, phone: order.customer_phone, email: order.customer_email },
+      address: order.address,
+      notes: order.notes,
+      items: order.order_items.map((i) => ({
+        name: i.name,
+        variantName: i.variant_name,
+        sku: i.sku,
+        quantity: i.quantity,
+        unitPrice: Number(i.unit_price),
+        storeProductId: i.products?.external_source === provider ? i.products.external_id : null,
+      })),
+      delivery: Number(order.delivery_fee),
+      fees: Number(order.fees_total),
+      discount: Number(order.discount),
+    })
+    // From now on the store's status changes come back with the order import.
+    await db.orders.updateMany({ where: { id: order.id, external_id: null }, data: { external_source: provider, external_id: sent.externalId, external_url: sent.url } })
+    return { ok: true, ...sent }
+  } catch (err) {
+    await db.orders.updateMany({ where: { id: order.id, external_id: null }, data: { external_source: failedMark(provider) } })
+    const message = err instanceof Error ? err.message : String(err)
+    if (err instanceof IntegrationError && err.code === 'auth') return { ok: false, error: 'auth', message: 'The REST key needs Read/Write permission to create orders.' }
+    return { ok: false, error: err instanceof IntegrationError ? err.code : 'provider', message }
+  }
+}
+
+/** Automatic sends (cron): orders made since the option was turned on, by its mode. */
+export async function pushPendingOrders(integrationId: string): Promise<{ sent: number; failed: number }> {
+  const row = await prisma.business_integrations.findUniqueOrThrow({ where: { id: integrationId } })
+  const config = (row.config ?? {}) as Record<string, unknown>
+  const mode = config.push_orders
+  const out = { sent: 0, failed: 0 }
+  if (row.status !== 'active' || (mode !== 'on_confirm' && mode !== 'on_create') || typeof config.push_since !== 'string') return out
+  const candidates = await tenantDb(row.workspace_id).orders.findMany({
+    where: {
+      source: { not: 'external' },
+      external_source: null,
+      checkout_pending: false,
+      status: { not: 'cancelled' },
+      created_at: { gte: new Date(config.push_since) },
+      ...(mode === 'on_confirm' ? { OR: [{ status: { in: ['confirmed', 'preparing', 'ready', 'shipped', 'delivered'] } }, { payment_status: 'paid' }] } : {}),
+    },
+    select: { id: true },
+    orderBy: { created_at: 'asc' },
+    take: 20,
+  })
+  for (const c of candidates) {
+    const r = await pushOrderToStore(row.workspace_id, c.id, row.provider as StoreProvider)
+    if (r.ok) out.sent++
+    else {
+      out.failed++
+      if (r.error === 'auth') {
+        await prisma.business_integrations.updateMany({ where: { id: row.id }, data: { last_error: r.message ?? 'auth', updated_at: new Date() } })
+        break
+      }
     }
   }
   return out

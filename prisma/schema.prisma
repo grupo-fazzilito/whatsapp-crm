@@ -1488,7 +1488,6 @@ model orders {
   external_id          String?
   external_url         String?
   odoo_order_id        String?
-  e_invoices           e_invoices[]
   bookings             bookings?          @relation(fields: [booking_id], references: [id], onUpdate: NoAction)
   shipping_profiles    shipping_profiles? @relation(fields: [shipping_profile_id], references: [id], onUpdate: NoAction)
   created_by           String?            @default(dbgenerated("app_user_id()")) @db.Uuid
@@ -2162,7 +2161,6 @@ model users {
   mcp_connections                                             mcp_connections[]
   mcp_activity                                                mcp_activity[]                  @relation("mcp_activity_user")
   business_integrations                                       business_integrations[]
-  e_invoices                                                  e_invoices[]
   mcp_activity_undone                                         mcp_activity[]                  @relation("mcp_activity_undone_by")
 }
 
@@ -2465,7 +2463,6 @@ model workspaces {
   mcp_connections       mcp_connections[]
   mcp_activity          mcp_activity[]
   business_integrations business_integrations[]
-  e_invoices            e_invoices[]
 
   @@index([plan_id], map: "idx_workspaces_plan_id")
 }
@@ -2876,34 +2873,4 @@ model business_integrations {
   users                 users?     @relation(fields: [connected_by], references: [id], onUpdate: NoAction)
 
   @@unique([workspace_id, provider])
-}
-
-model e_invoices {
-  id                  String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  workspace_id        String     @db.Uuid
-  order_id            String?    @db.Uuid
-  provider            String     @default("nubefact")
-  doc_type            String
-  serie               String
-  numero              Int
-  customer_doc_type   String
-  customer_doc_number String?
-  customer_name       String
-  currency            String
-  total               Decimal    @db.Decimal(14, 2)
-  status              String
-  sunat_description   String?
-  link                String?
-  pdf_url             String?
-  xml_url             String?
-  sent_to_customer_at DateTime?  @db.Timestamptz(6)
-  created_by          String?    @db.Uuid
-  created_at          DateTime   @default(now()) @db.Timestamptz(6)
-  workspaces          workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  orders              orders?    @relation(fields: [order_id], references: [id], onUpdate: NoAction)
-  users               users?     @relation(fields: [created_by], references: [id], onUpdate: NoAction)
-
-  @@unique([workspace_id, serie, numero])
-  @@index([order_id], map: "e_invoices_order")
-  @@index([workspace_id, created_at(sort: Desc)], map: "e_invoices_ws")
 }

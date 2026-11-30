@@ -5,7 +5,7 @@
       "description": "Turn on only the ones you use: each one adds its settings below.",
       "groups": {
         "stores": "Online stores",
-        "erp": "Invoicing & ERP",
+        "erp": "ERP",
         "calendar": "Calendar",
         "developers": "Developers"
       },
@@ -18,18 +18,16 @@
         "vtex": "VTEX",
         "prestashop": "PrestaShop",
         "odoo": "Odoo",
-        "nubefact": "Nubefact (SUNAT)",
         "google_calendar": "Google Calendar",
         "calendly": "Calendly",
         "api_keys": "API keys",
         "webhooks": "Webhooks"
       },
       "descs": {
-        "woocommerce": "Sync products, prices and stock from your WordPress store and import its orders.",
+        "woocommerce": "Sync products, prices and stock from your WordPress store, import its orders and send Whasalia orders there.",
         "vtex": "For large VTEX stores: catalog with price and stock, and orders.",
         "prestashop": "Products, stock and orders from your PrestaShop store.",
         "odoo": "Bring your products from Odoo and send Whasalia orders as quotations.",
-        "nubefact": "Issue electronic boletas and facturas from the order and send them on WhatsApp.",
         "google_calendar": "Sync appointments with Google Calendar.",
         "calendly": "Book with your Calendly account.",
         "api_keys": "Connect your systems with the REST API.",
@@ -71,7 +69,6 @@
         "unreachable": "Couldn't reach the address. Is it right?",
         "not_found": "No API found at that address.",
         "bad_response": "The address doesn't answer as expected.",
-        "bad_serie": "Invalid series (boleta: B + 3, e.g. B001; factura: F + 3, e.g. F001).",
         "provider": "The system answered with an error.",
         "generic": "Couldn't connect."
       }
@@ -87,82 +84,39 @@
       "app_token": "AppToken",
       "api_key": "API key",
       "database": "Database",
-      "username": "User (email)",
-      "route": "Route (API URL)",
-      "token": "Token",
-      "serie_boleta": "Boleta series",
-      "serie_factura": "Factura series",
-      "next_boleta": "Next boleta number",
-      "next_factura": "Next factura number",
-      "igv": "Your sales are",
-      "igv_percent": "IGV %"
+      "username": "User (email)"
     },
     "help": {
-      "woocommerce": "In WordPress: WooCommerce → Settings → Advanced → REST API → Add key. Permissions: Read. Copy the Consumer key and Consumer secret. The address is your store's, e.g. https://mystore.com.",
+      "woocommerce": "In WordPress: WooCommerce → Settings → Advanced → REST API → Add key. Permissions: Read (or Read/Write if you will send orders to the store). Copy the Consumer key and Consumer secret. The address is your store's, e.g. https://mystore.com.",
       "vtex": "In the VTEX admin: Account settings → Application keys → Generate key, with a role that can read catalog and orders (OMS). The account name is the one in https://NAME.myvtex.com.",
       "prestashop": "In PrestaShop: Advanced parameters → Webservice → enable it and add a key with view (GET) on products, stock_availables, orders, customers and addresses. Needs PrestaShop 1.7 or newer.",
-      "odoo": "In Odoo: your profile → Account security → New API key. The user is your login email; the database shows in the address or in Settings. On Odoo Online the external API needs the Custom plan.",
-      "nubefact": "In Nubefact: API (Integración) menu → copy the RUTA and the TOKEN. If you don't see it, ask Nubefact to enable “API (Integración)”. The series must exist in your account (e.g. B001 and F001)."
-    },
-    "nubefact": {
-      "igvModes": {
-        "gravado": "Taxed with IGV",
-        "exonerado": "Exempt (e.g. Amazon region)",
-        "inafecto": "Not subject"
-      },
-      "numbering": "Numbers follow the series: if a number already exists in Nubefact, the next one is used.",
-      "about": "Boletas and facturas are issued from each order's detail."
+      "odoo": "In Odoo: your profile → Account security → New API key. The user is your login email; the database shows in the address or in Settings. On Odoo Online the external API needs the Custom plan."
     },
     "order": {
-      "title": "Receipt and systems",
-      "issue": "Issue boleta or factura",
-      "issueTitle": "Issue electronic receipt",
-      "boleta": "Boleta",
-      "factura": "Factura",
-      "docType": "Customer document",
-      "docTypes": {
-        "1": "DNI",
-        "6": "RUC",
-        "4": "Foreigner ID",
-        "7": "Passport",
-        "-": "No document"
-      },
-      "docNumber": "Document number",
-      "name": "Name or business name",
-      "address": "Address",
-      "email": "Email (optional)",
-      "send": "Send the PDF to the customer in the chat",
-      "emit": "Issue",
-      "emitting": "Sending to SUNAT…",
-      "issued": "{doc} {serie}-{numero} issued",
-      "sent": "PDF sent to the customer.",
-      "windowClosed": "The PDF wasn't sent: more than 24 h since the customer's last message. You can share the link.",
-      "noConversation": "The order has no chat: share the PDF link.",
-      "sendFailed": "Couldn't send the PDF in the chat.",
-      "status": {
-        "accepted": "Accepted by SUNAT",
-        "pending": "Pending at SUNAT",
-        "rejected": "Rejected by SUNAT"
-      },
-      "pdf": "View PDF",
-      "resend": "Send to customer again",
-      "refresh": "Check SUNAT",
-      "issues": {
-        "no_lines": "The order has no products.",
-        "ruc_required": "A factura needs a valid RUC (11 digits).",
-        "business_name_required": "Write the business name.",
-        "address_required": "A factura needs the tax address.",
-        "document_required": "From S/ 700 a boleta needs the customer's document.",
-        "bad_document": "The document number is not valid.",
-        "bad_serie": "Check the series in Settings → Integrations → Nubefact.",
-        "bad_currency": "Only soles or dollars.",
-        "zero_total": "The total is zero."
-      },
+      "title": "Store and systems",
       "odoo": "Send to Odoo",
       "odooSent": "Quotation created in Odoo",
       "odooOpen": "Open in Odoo",
       "storeOrder": "View in the store",
-      "error": "Couldn't complete it: {message}"
+      "error": "Couldn't complete it: {message}",
+      "push": "Send to {store}",
+      "pushed": "Sent to {store}",
+      "pushedAs": "In {store}: order #{ref}",
+      "pushHint": "Creates the order in your store: it takes its stock and triggers what you have there (emails, invoicing)."
+    },
+    "push": {
+      "label": "Send orders made in Whasalia to the store",
+      "options": {
+        "off": "No, only with the order’s button",
+        "on_confirm": "Yes, when confirmed or paid",
+        "on_create": "Yes, as soon as they are created"
+      },
+      "modes": {
+        "off": "Whasalia orders go to the store with the order’s button.",
+        "on_confirm": "Whasalia orders go to the store on their own when confirmed or paid (checked every 5 minutes).",
+        "on_create": "Whasalia orders go to the store on their own as soon as they are created (checked every 5 minutes)."
+      },
+      "help": "To send orders the REST key needs Read/Write permission. Only orders created after you turn it on are sent."
     }
   }
 }

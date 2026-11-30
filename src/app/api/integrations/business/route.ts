@@ -5,7 +5,7 @@ import { INTEGRATION_MODULES } from '@/lib/commerce/modules'
 
 /**
  * GET /api/integrations/business → { integrations, modules, in_use } (admins)
- * Connected stores / Odoo / Nubefact (no secrets), the switched-on modules
+ * Connected stores / Odoo (no secrets), the switched-on modules
  * and which modules are already in use.
  */
 export async function GET() {

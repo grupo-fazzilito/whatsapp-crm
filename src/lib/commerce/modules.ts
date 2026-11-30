@@ -2,12 +2,12 @@
 // by the business; only switched-on (or already connected) ones show their
 // settings. Pure — safe on the client.
 
-export const INTEGRATION_MODULES = ['google_calendar', 'calendly', 'woocommerce', 'vtex', 'prestashop', 'odoo', 'nubefact', 'api_keys', 'webhooks'] as const
+export const INTEGRATION_MODULES = ['google_calendar', 'calendly', 'woocommerce', 'vtex', 'prestashop', 'odoo', 'api_keys', 'webhooks'] as const
 export type IntegrationModule = (typeof INTEGRATION_MODULES)[number]
 
 export const MODULE_GROUPS: { id: 'calendar' | 'stores' | 'erp' | 'developers'; modules: IntegrationModule[] }[] = [
   { id: 'stores', modules: ['woocommerce', 'vtex', 'prestashop'] },
-  { id: 'erp', modules: ['nubefact', 'odoo'] },
+  { id: 'erp', modules: ['odoo'] },
   { id: 'calendar', modules: ['google_calendar', 'calendly'] },
   { id: 'developers', modules: ['api_keys', 'webhooks'] },
 ]
