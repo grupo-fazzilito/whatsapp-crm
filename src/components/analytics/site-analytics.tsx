@@ -1,11 +1,10 @@
 import { GoogleAnalytics } from '@next/third-parties/google';
+import { GA_ENABLED, GA_ID } from './ga-id';
 
-// Google Analytics 4 on the public site and the signup pages, only in
-// production (no visits from local development). Never inside the app:
-// its URLs carry customers' conversations and contacts.
-export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-QR710MFT5T';
-
+// Google Analytics 4 on the public site and the signup pages. Never as a
+// page tracker inside the app: its URLs carry customers' conversations and
+// contacts (the app only sends the purchase event, see events.ts).
 export function SiteAnalytics() {
-  if (process.env.NODE_ENV !== 'production' || !GA_ID) return null;
+  if (!GA_ENABLED) return null;
   return <GoogleAnalytics gaId={GA_ID} />;
 }
