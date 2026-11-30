@@ -18,6 +18,7 @@ import { PRESETS } from "@/lib/industries";
 import { COUNTRIES, countryDefaults } from "@/lib/workspace/countries";
 import { useI18n } from "@/i18n/client";
 import { SocialButtons } from "@/components/auth/social-buttons";
+import { trackSignUp } from "@/components/analytics/events";
 import type { SocialProvider } from "@/lib/auth/server";
 
 type SignupStep = "details" | "otp" | "success";
@@ -287,6 +288,9 @@ export function SignupForm({ providers, socialError }: { providers: SocialProvid
         setTimeout(() => setIsShaking(false), 500);
         return;
       }
+
+      // A new business account (not someone joining a team by invite).
+      if (!inviteToken) trackSignUp("email");
 
       // Automatically sign in the user
       const { error: loginErr } = await authClient.signIn.email({ email, password });

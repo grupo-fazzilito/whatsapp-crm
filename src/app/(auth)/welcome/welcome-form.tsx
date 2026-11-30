@@ -13,6 +13,7 @@ import { InteractiveGrid } from "@/components/marketing/interactive-grid";
 import { PRESETS } from "@/lib/industries";
 import { COUNTRIES, countryDefaults } from "@/lib/workspace/countries";
 import { useI18n } from "@/i18n/client";
+import { trackSignUp } from "@/components/analytics/events";
 
 const fieldCls =
   "h-9.5 w-full border border-[var(--m-input-border)] bg-[var(--m-input-bg)] text-xs text-[var(--m-text-primary)] rounded-lg px-3 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20";
@@ -53,6 +54,8 @@ export function WelcomeForm() {
       setLoading(false);
       return;
     }
+    // Signed up with Google/Facebook: the account is complete once the business exists.
+    trackSignUp("social");
     router.replace("/dashboard");
     router.refresh();
   };
