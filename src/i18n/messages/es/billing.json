@@ -224,7 +224,8 @@
       "hint": "Perú (Culqi, soles): precio del plan al mes y de cada 1,000 créditos adicionales (se cobran prorrateados). Los precios en US$ (Stripe) quedan para más adelante.",
       "base_price": "Plan (US$, Stripe)",
       "step_price": "Adicionales por 1,000 (US$, Stripe)",
-      "step_tokens": "Créditos del plan",
+      "plan_tokens": "Créditos del plan al mes",
+      "step_tokens": "Créditos por bloque adicional",
       "max_tokens": "Máximo (sin uso)",
       "pen_base_price": "Plan en Perú (S/ al mes)",
       "pen_step_price": "Adicionales en Perú (S/ por cada 1,000)"

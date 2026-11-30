@@ -1,11 +1,14 @@
-// The credit plan: base_price buys step_tokens credits a month; extra credits
+// The credit plan: base_price buys plan_tokens credits a month; extra credits
 // cost step_price per step_tokens, prorated. Prices in dollars (Stripe, every
-// region but Peru) and in soles (Peru, charged with Culqi): US$ 9.90 + US$ 3,
-// S/ 39.90 + S/ 14.90. Edited in the admin billing settings. Pure — safe on the client.
+// region but Peru) and in soles (Peru, charged with Culqi): S/ 39.90 for 2,000
+// credits + S/ 14.90 per 1,000 extra. Edited in the admin billing settings.
+// Pure — safe on the client.
 
 export interface SubscriptionPricing {
   currency: 'USD' | 'PEN'
-  /** Tokens per step (and the smallest plan). */
+  /** Credits the plan gives each month. */
+  plan_tokens: number
+  /** Credits per block of extra credits (the overage limit moves in these steps). */
   step_tokens: number
   /** Price of the first step, in dollars. */
   base_price: number
@@ -20,6 +23,7 @@ export interface SubscriptionPricing {
 
 export const DEFAULT_SUBSCRIPTION: SubscriptionPricing = {
   currency: 'USD',
+  plan_tokens: 2000,
   step_tokens: 1000,
   base_price: 9.9,
   step_price: 3,
@@ -39,6 +43,7 @@ export function normalizeSubscription(s: Partial<SubscriptionPricing> | null | u
   const max = Math.round(num(v.max_tokens, step_tokens, 10_000_000, DEFAULT_SUBSCRIPTION.max_tokens))
   return {
     currency: 'USD',
+    plan_tokens: Math.round(num(v.plan_tokens, 100, 10_000_000, DEFAULT_SUBSCRIPTION.plan_tokens)),
     step_tokens,
     base_price: Math.round(num(v.base_price, 0.5, 100_000, DEFAULT_SUBSCRIPTION.base_price) * 100) / 100,
     step_price: Math.round(num(v.step_price, 0, 100_000, DEFAULT_SUBSCRIPTION.step_price) * 100) / 100,
@@ -54,6 +59,11 @@ export function validTokens(raw: unknown, p: SubscriptionPricing): number | null
   const n = typeof raw === 'string' ? Number(raw) : raw
   if (typeof n !== 'number' || !Number.isInteger(n) || n < p.step_tokens || n > p.max_tokens || n % p.step_tokens !== 0) return null
   return n
+}
+
+/** The plan's monthly price in cents (it gives plan_tokens credits). */
+export function planCents(p: SubscriptionPricing): number {
+  return Math.round(p.base_price * 100)
 }
 
 /** Monthly price in cents: base for the first step, plus the step price for each one after it. */

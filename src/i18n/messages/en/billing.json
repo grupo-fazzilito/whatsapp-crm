@@ -224,7 +224,8 @@
       "hint": "Peru (Culqi, soles): monthly plan price and price per 1,000 extra credits (billed prorated). US$ prices (Stripe) are kept for later.",
       "base_price": "Plan (US$, Stripe)",
       "step_price": "Extra per 1,000 (US$, Stripe)",
-      "step_tokens": "Plan credits",
+      "plan_tokens": "Plan credits a month",
+      "step_tokens": "Credits per extra block",
       "max_tokens": "Max (unused)",
       "pen_base_price": "Plan in Peru (S/ a month)",
       "pen_step_price": "Extra in Peru (S/ per 1,000)"

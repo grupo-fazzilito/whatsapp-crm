@@ -190,7 +190,7 @@ export function BillingCard() {
         <legend className="text-xs font-bold uppercase tracking-wide text-slate-200 mb-3">{t("billingAdmin.sub.title")}</legend>
         <p className="text-xs text-slate-400">{t("billingAdmin.sub.hint")}</p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {(["pen_base_price", "pen_step_price", "base_price", "step_price", "step_tokens", "max_tokens"] as const).map((k) => (
+          {(["pen_base_price", "plan_tokens", "pen_step_price", "step_tokens", "base_price", "step_price", "max_tokens"] as const).map((k) => (
             <div key={k}>
               <label htmlFor={`bill-sub-${k}`} className={labelCls}>{t(`billingAdmin.sub.${k}`)}</label>
               <input

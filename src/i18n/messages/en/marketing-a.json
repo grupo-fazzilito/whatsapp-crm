@@ -187,7 +187,8 @@
       "cta": "Create a free account",
       "note": "No card and no trial period.",
       "accounts": "1 account per service: 1 WhatsApp, 1 Instagram, 1 Facebook, 1 TikTok, 1 Telegram and 1 web chat",
-      "broadcasts": "Up to 500 broadcast sends a month"
+      "broadcasts": "Up to 1,000 broadcast sends a month",
+      "mcp": "MCP connector for Claude, ChatGPT and Cursor, with each person's permissions: reading and configuring are free; each message sent from the connector uses 1 credit"
     },
     "features": {
       "channels": "Shared inbox for WhatsApp, Instagram, Messenger, Telegram and web chat",
@@ -208,8 +209,8 @@
     },
     "costs": {
       "title": "What uses tokens?",
-      "subtitle": "Only AI actions and automatically answered comments. Everything else is free.",
-      "action": "AI action",
+      "subtitle": "Only AI actions, automatically answered comments and messages sent from the MCP connector or the API. Everything else is free.",
+      "action": "Action",
       "cost": "Cost",
       "free": "If you run out of tokens, your AI agents and comment replies pause and messages go to the inbox for your team to answer. Nothing else stops."
     },
@@ -227,7 +228,8 @@
       "limit": "You pick the extra usage limit; it's billed on the next month's invoice",
       "renews": "Monthly subscription: your credits renew every month and unused ones expire. Cancel anytime.",
       "payment": "Card payment through Culqi, in soles. All prices include IGV.",
-      "broadcasts": "Unlimited broadcasts (Meta bills each WhatsApp message separately)"
+      "broadcasts": "Unlimited broadcasts (Meta bills each WhatsApp message separately)",
+      "mcp": "MCP connector for Claude, ChatGPT and Cursor for the whole team: each message sent from the connector or the API uses 1 credit"
     }
   }
 }

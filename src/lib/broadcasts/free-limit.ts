@@ -8,7 +8,7 @@ import { cycleBounds } from './cycle'
 // → 12th to 12th). WhatsApp and Messenger together; failed sends don't count.
 // The paid plan has no limit.
 
-export const FREE_BROADCAST_LIMIT = 500
+export const FREE_BROADCAST_LIMIT = 1000
 
 export interface BroadcastQuota {
   /** null: no limit (paid plan). */
