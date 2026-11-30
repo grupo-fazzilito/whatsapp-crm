@@ -113,6 +113,11 @@ describe.skipIf(!pg)('MCP connector', async () => {
     const list = await rpc(token, 'tools/list')
     const names = ((list.body?.result as { tools: { name: string }[] }).tools ?? []).map((t) => t.name)
     expect(names).toEqual(expect.arrayContaining(['list_conversations', 'reply_to_conversation', 'create_automation', 'create_flow', 'update_agent']))
+    // The public docs (/api-docs#mcp) list exactly the tools the server has.
+    const { MCP_TOOL_GROUPS } = await import('./docs')
+    const documented = MCP_TOOL_GROUPS.flatMap((g) => g.tools)
+    for (const n of names) expect(documented.map((d) => d.name)).toContain(n)
+    for (const d of documented) if (!d.module) expect(names).toContain(d.name)
 
     const biz = await call(token, 'get_business')
     expect(biz.data.id).toBe(owner.workspaceId)

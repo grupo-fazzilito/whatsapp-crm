@@ -65,7 +65,8 @@
         "steps": "Add an HTTP MCP server with the address. If the app can't sign in, create an API key with the \"MCP connector\" permission and send it as Authorization: Bearer."
       },
       "safetyTitle": "Safety",
-      "safety": "The connected AI acts as the person who approved access, with their role: an agent can't change AI agents, automations or flows. Everything is logged below and changes can be undone. Admins see and can disconnect the whole team's apps."
+      "safety": "The connected AI acts as the person who approved access, with their role: an agent can't change AI agents, automations or flows. Everything is logged below and changes can be undone. Admins see and can disconnect the whole team's apps.",
+      "docs": "See the full documentation (tools, permissions and OAuth)"
     }
   }
 }

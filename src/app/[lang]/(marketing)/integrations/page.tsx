@@ -105,6 +105,11 @@ export default function IntegrationsPage() {
                   </div>
                   <h3 className="text-sm font-bold text-[var(--m-text-secondary)]">{t(`mktIntegrations.items.${item.key}.name`)}</h3>
                   <p className="text-xs leading-relaxed text-[var(--m-text-tertiary)]">{t(`mktIntegrations.items.${item.key}.desc`)}</p>
+                  {item.key === "mcp" && (
+                    <a href={`${lp("/api-docs")}#mcp`} className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300">
+                      {t("mktIntegrations.items.mcp.docs")} <ArrowRight className="size-3.5" aria-hidden />
+                    </a>
+                  )}
                 </div>
               </SpotlightCard>
               </div>

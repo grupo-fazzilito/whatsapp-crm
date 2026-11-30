@@ -65,7 +65,8 @@
         "steps": "Agrega un servidor MCP de tipo HTTP con la dirección. Si la app no admite inicio de sesión, crea una clave de API con el permiso «Conector MCP» y envíala como Authorization: Bearer."
       },
       "safetyTitle": "Seguridad",
-      "safety": "La IA conectada actúa como la persona que aprobó el acceso, con su rol: un agente no puede cambiar agentes de IA, automatizaciones ni flujos. Todo queda registrado abajo y los cambios se pueden deshacer. Los administradores ven y pueden desconectar las apps de todo el equipo."
+      "safety": "La IA conectada actúa como la persona que aprobó el acceso, con su rol: un agente no puede cambiar agentes de IA, automatizaciones ni flujos. Todo queda registrado abajo y los cambios se pueden deshacer. Los administradores ven y pueden desconectar las apps de todo el equipo.",
+      "docs": "Ver la documentación completa (herramientas, permisos y OAuth)"
     }
   }
 }
