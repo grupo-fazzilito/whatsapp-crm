@@ -41,6 +41,10 @@
         "name": "Catálogo, pedidos y reservas",
         "desc": "Sube tus productos y servicios uno por uno o desde un archivo CSV o Excel, recibe pedidos por chat y deja que tus clientes reserven en los horarios libres de tu equipo."
       },
+      "mcp": {
+        "name": "Conector MCP para Claude, ChatGPT y Cursor",
+        "desc": "Conecta tu asistente de IA a Whasalia: lee la bandeja, responde a tus clientes y crea reglas, automatizaciones y flujos con los permisos de cada persona. Cada mensaje enviado usa 1 crédito; leer y configurar es gratis."
+      },
       "integrations": {
         "name": "Integraciones y API",
         "desc": "Google Calendar y Calendly para tus citas, y una API REST con webhooks para conectar n8n, Make, Zapier o tu propio sistema."
@@ -176,7 +180,10 @@
       "vectorTitle": "Sincronización vectorial semántica",
       "vectorDesc": "Sincroniza tus preguntas frecuentes, catálogos de productos y artículos de ayuda con bases vectoriales para que el agente siempre hable con la voz de tu marca.",
       "handoffTitle": "Traspaso híbrido a humanos",
-      "handoffDesc": "El agente detiene las respuestas automáticas en cuanto interviene una persona de tu equipo. Configura disparadores para recibir alertas de asistencia humana al instante."
+      "handoffDesc": "El agente detiene las respuestas automáticas en cuanto interviene una persona de tu equipo. Configura disparadores para recibir alertas de asistencia humana al instante.",
+      "mcpTitle": "Tu asistente de IA conectado (MCP)",
+      "mcpDesc": "Agrega Whasalia como conector en Claude, ChatGPT o Cursor. Pregúntale qué pasó hoy en la bandeja, pídele que responda o que arme una automatización: trabaja con tus permisos y todo queda registrado para deshacerlo.",
+      "mcpLink": "Cómo conectarlo"
     }
   },
   "mktPlans": {

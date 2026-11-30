@@ -20,6 +20,7 @@ import {
   BarChart3,
   Lock,
   ArrowRight,
+  PlugZap,
 } from "lucide-react";
 import { useI18n, useLocalePath } from "@/i18n/client";
 
@@ -76,6 +77,11 @@ export default function FeaturesPage() {
       name: t("mktFeatures.caps.integrations.name"),
       desc: t("mktFeatures.caps.integrations.desc"),
       icon: <Link2 className="size-5 text-pink-400" />
+    },
+    {
+      name: t("mktFeatures.caps.mcp.name"),
+      desc: t("mktFeatures.caps.mcp.desc"),
+      icon: <PlugZap className="size-5 text-violet-400" />
     },
     {
       name: t("mktFeatures.caps.reports.name"),

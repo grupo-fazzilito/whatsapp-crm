@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { Bot, Sparkles, Brain, Check, Calendar, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { Bot, Sparkles, Brain, Check, Calendar, ArrowRight, PlugZap } from "lucide-react";
 import { SpotlightCard } from "@/components/marketing/spotlight-card";
 import { AIChatSimulation } from "@/components/marketing/ai-chat-simulation";
-import { useI18n } from "@/i18n/client";
+import { useI18n, useLocalePath } from "@/i18n/client";
 
 export default function AIAutomationPage() {
   const { t } = useI18n();
+  const lp = useLocalePath();
   const [modelType, setModelType] = useState<"gpt-4" | "claude-3" | "custom">("gpt-4");
 
   const prompts = {
@@ -86,7 +88,7 @@ export default function AIAutomationPage() {
       </div>
 
       {/* Grid of benefits */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <SpotlightCard>
           <Calendar className="size-5 text-emerald-400 mb-3" />
           <h4 className="text-sm font-bold text-[var(--m-text-secondary)]">{t("mktAiAutomation.benefits.calendarTitle")}</h4>
@@ -109,6 +111,17 @@ export default function AIAutomationPage() {
           <p className="text-xs text-[var(--m-text-tertiary)] mt-2 leading-relaxed">
             {t("mktAiAutomation.benefits.handoffDesc")}
           </p>
+        </SpotlightCard>
+
+        <SpotlightCard glowColor="rgba(139, 92, 246, 0.12)">
+          <PlugZap className="size-5 text-violet-400 mb-3" />
+          <h4 className="text-sm font-bold text-[var(--m-text-secondary)]">{t("mktAiAutomation.benefits.mcpTitle")}</h4>
+          <p className="text-xs text-[var(--m-text-tertiary)] mt-2 leading-relaxed">
+            {t("mktAiAutomation.benefits.mcpDesc")}
+          </p>
+          <Link href={`${lp("/integrations")}#mcp`} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300">
+            {t("mktAiAutomation.benefits.mcpLink")} <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
         </SpotlightCard>
       </div>
     </div>
