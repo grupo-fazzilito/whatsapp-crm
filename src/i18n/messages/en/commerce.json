@@ -32,7 +32,15 @@
         "calendly": "Book with your Calendly account.",
         "api_keys": "Connect your systems with the REST API.",
         "webhooks": "Notify your systems when something happens in Whasalia."
-      }
+      },
+      "add": "New integration",
+      "modalTitle": "New integration",
+      "modalDescription": "Turn on the ones you use: each adds its settings to this page. Turning one off only hides it; the connection stays.",
+      "emptyTitle": "No integrations turned on yet",
+      "emptyBody": "Connect your store, ERP, calendar or systems with Whasalia.",
+      "activeTitle": "Integrations",
+      "activeDescription": "Your business’s active integrations.",
+      "done": "Done"
     },
     "card": {
       "connected": "Connected",

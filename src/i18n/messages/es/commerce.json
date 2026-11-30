@@ -32,7 +32,15 @@
         "calendly": "Agenda con tu cuenta de Calendly.",
         "api_keys": "Conecta tus sistemas con la API REST.",
         "webhooks": "Avisa a tus sistemas cuando pasa algo en Whasalia."
-      }
+      },
+      "add": "Nueva integración",
+      "modalTitle": "Nueva integración",
+      "modalDescription": "Activa las que usas: cada una agrega su configuración en esta página. Desactivarla solo la oculta, no borra la conexión.",
+      "emptyTitle": "Aún no tienes integraciones activas",
+      "emptyBody": "Conecta tu tienda, tu ERP, tu agenda o tus sistemas con Whasalia.",
+      "activeTitle": "Integraciones",
+      "activeDescription": "Las integraciones activas de tu negocio.",
+      "done": "Listo"
     },
     "card": {
       "connected": "Conectado",
