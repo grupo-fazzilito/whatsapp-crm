@@ -5,7 +5,7 @@ import { getBillingSettings } from './settings'
 import { BILLING_LINK, notifyBilling } from './credits'
 import { closeOverage } from './overage'
 import { cardLabel, chargeCard, createCard, createCustomer, culqiConfig, CulqiError, needs3DS, type CulqiCard, type CulqiConfig, type Culqi3DSResult } from './culqi'
-import { defaultOverageLimit, monthlyCents, pricingForProvider, validOverageLimit, type SubscriptionPricing } from './subscription-pricing'
+import { defaultOverageLimit, planCents, pricingForProvider, validOverageLimit, type SubscriptionPricing } from './subscription-pricing'
 
 // The credit plan charged with Culqi (Peru, soles). Culqi Checkout turns the
 // card into a token in the browser; we charge the token (the first month,
@@ -153,8 +153,8 @@ export async function subscribeCulqi(input: { workspaceId: string; tokenId: unkn
     return { ok: false, ...failure(err) }
   }
 
-  const tokens = pricing.step_tokens
-  const priceCents = monthlyCents(tokens, pricing)
+  const tokens = pricing.plan_tokens
+  const priceCents = planCents(pricing)
   let charge
   try {
     charge = await chargeCard(cfg, {
@@ -371,11 +371,14 @@ async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, presen
   }
 
   const nextEnd = addMonth(periodEnd)
+  // A plan that now gives more credits (e.g. 1,000 → 2,000) applies to
+  // subscribers from their next month, at the price they pay.
+  const planTokens = Math.max(row.tokens, (await getBillingSettings()).subscription.plan_tokens)
   await prisma.token_subscriptions.updateMany({
     where: { workspace_id: workspaceId },
-    data: { status: 'active', current_period_end: nextEnd, renewing_at: null, last_error: null, updated_at: now },
+    data: { status: 'active', current_period_end: nextEnd, renewing_at: null, last_error: null, updated_at: now, tokens: planTokens },
   })
-  await applyPaidMonth({ workspaceId, chargeId: chargeId!, reason: 'subscription_cycle', tokens: row.tokens, amountCents: total, periodStart: periodEnd, periodEnd: nextEnd })
+  await applyPaidMonth({ workspaceId, chargeId: chargeId!, reason: 'subscription_cycle', tokens: planTokens, amountCents: total, periodStart: periodEnd, periodEnd: nextEnd })
   return { outcome: 'renewed' }
 }
 

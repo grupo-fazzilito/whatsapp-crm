@@ -68,7 +68,7 @@ describe.skipIf(!pg)('Culqi plan (soles)', async () => {
     expect(culqi).toHaveLength(0)
   })
 
-  it('subscribing saves the card, charges S/ 39.90 and gives 1,000 credits', async () => {
+  it('subscribing saves the card, charges S/ 39.90 and gives 2,000 credits', async () => {
     const details = { doc_type: 1, doc_number: '12345678', legal_name: 'Ana Pérez', email: 'ana@example.com', address: 'Av. Larco 123', city: 'Lima', phone: '987654321' }
     await prisma.billing_accounts.upsert({ where: { workspace_id: ws.workspaceId }, create: { workspace_id: ws.workspaceId, ...details }, update: details })
     expect(await subs.subscribeCulqi({ workspaceId: ws.workspaceId, tokenId: 'tkn_test_abc', overageLimit: 2000 })).toEqual({ ok: true })
@@ -78,13 +78,13 @@ describe.skipIf(!pg)('Culqi plan (soles)', async () => {
     expect(charges()[0].body).toMatchObject({ amount: 3990, currency_code: 'PEN', source_id: 'tkn_test_abc', email: 'ana@example.com', antifraud_details: { first_name: 'Ana', phone_number: '987654321' } })
     expect(culqi[3].body).toMatchObject({ token_id: 'tkn_test_abc' })
     expect(await row()).toMatchObject({ provider: 'culqi', status: 'active', currency: 'PEN', price_cents: 3990, overage_limit: 2000, card_label: 'Visa •••• 1111' })
-    expect(await credits.creditBalance(ws.workspaceId)).toBe(1000)
+    expect(await credits.creditBalance(ws.workspaceId)).toBe(2000)
     expect(await hasActiveSubscription(ws.workspaceId)).toBe(true)
     expect(await subs.subscribeCulqi({ workspaceId: ws.workspaceId, tokenId: 'tkn_test_abc' })).toMatchObject({ ok: false, error: 'already_subscribed' })
   })
 
   it('the month after: plan + extra credits used (S/ 14.90 per 1,000, prorated) in one charge', async () => {
-    await credits.spendCredits({ workspaceId: ws.workspaceId, amount: 1000, action: 'reply' })
+    await credits.spendCredits({ workspaceId: ws.workspaceId, amount: 2000, action: 'reply' })
     expect(await credits.spend(ws.workspaceId, 'reply', { times: 100 })).toBe(900) // extra credits handed out
     expect(await overageUsage(ws.workspaceId)).toMatchObject({ credits: 100, cents: 149 })
     const end = new Date((await row()).current_period_end!)
@@ -100,10 +100,10 @@ describe.skipIf(!pg)('Culqi plan (soles)', async () => {
     const r = await row()
     expect(r.status).toBe('active')
     expect(new Date(r.current_period_end!).getTime()).toBeGreaterThan(end.getTime() + 27 * 86_400_000)
-    // The new month: 1,000 fresh credits, last month's leftovers gone.
-    expect(await credits.creditBalance(ws.workspaceId)).toBe(1000)
+    // The new month: 2,000 fresh credits, last month's leftovers gone.
+    expect(await credits.creditBalance(ws.workspaceId)).toBe(2000)
     const invoices = await subscriptionInvoices(ws.workspaceId)
-    expect(invoices[0]).toMatchObject({ amount_cents: 4139, currency: 'PEN', credits: 1000, overage_credits: 100, overage_cents: 149 })
+    expect(invoices[0]).toMatchObject({ amount_cents: 4139, currency: 'PEN', credits: 2000, overage_credits: 100, overage_cents: 149 })
   })
 
   it('a declined renewal: past due, retried daily, a new card charges it; after the grace days the plan ends', async () => {

@@ -6,7 +6,7 @@ import { CreditCard, ExternalLink, Loader2, Repeat, Save, XCircle } from 'lucide
 import { useI18n } from '@/i18n/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { defaultOverageLimit, formatPlanCents, monthlyCents, type SubscriptionPricing } from '@/lib/billing/subscription-pricing';
+import { defaultOverageLimit, formatPlanCents, planCents, type SubscriptionPricing } from '@/lib/billing/subscription-pricing';
 import { ConfirmationDialog } from '@/components/ui/confirmation-dialog';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { culqi3DS, culqiCardToken, culqiDeviceId, type Culqi3DSResult } from './culqi-checkout';
@@ -36,7 +36,7 @@ export interface OverageView {
 const ACTIVE = new Set(['active', 'trialing', 'past_due']);
 
 /**
- * Settings → Billing: the plan (S/ 39.90 for 1,000 credits a month, unlimited
+ * Settings → Billing: the plan (S/ 39.90 for 2,000 credits a month, unlimited
  * accounts), the extra-credit limit, and the card / cancellation. Peru: Culqi
  * (card saved through Culqi Checkout, charged by us); Stripe kept for later.
  */
@@ -81,7 +81,7 @@ export function SubscriptionCard({
   const nf = new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-PE');
   // Date and time: the charge happens at that exact moment.
   const date = (iso: string) => new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'es-PE', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
-  const price = money(monthlyCents(pricing.step_tokens, pricing));
+  const price = money(planCents(pricing));
 
   const fail = async (res: Response) => {
     const body = (await res.json().catch(() => ({}))) as { error?: string };
@@ -109,7 +109,7 @@ export function SubscriptionCard({
         return;
       }
       try {
-        token = await culqiCardToken({ publicKey: culqiPublicKey, amountCents: monthlyCents(pricing.step_tokens, pricing), email, title: 'Whasalia' });
+        token = await culqiCardToken({ publicKey: culqiPublicKey, amountCents: planCents(pricing), email, title: 'Whasalia' });
       } catch (err) {
         toast.error(err instanceof Error && err.message !== 'culqi_error' && err.message !== 'culqi_script' ? err.message : t('subscription.errors.generic'));
         return;
@@ -196,7 +196,7 @@ export function SubscriptionCard({
       <CardContent className="space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-border p-3">
           <div>
-            <p className="text-sm font-medium text-foreground">{t('subscription.plan', { n: nf.format(pricing.step_tokens) })}</p>
+            <p className="text-sm font-medium text-foreground">{t('subscription.plan', { n: nf.format(pricing.plan_tokens) })}</p>
             <p className="text-xs text-muted-foreground">{t('subscription.planIncludes')}</p>
           </div>
           <p className="text-xl font-bold text-foreground">

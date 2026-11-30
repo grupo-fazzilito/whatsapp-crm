@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatMoney } from '@/lib/regions';
-import { formatPlanCents, monthlyCents } from '@/lib/billing/subscription-pricing';
+import { formatPlanCents, planCents } from '@/lib/billing/subscription-pricing';
 import { SubscriptionCard } from './subscription-card';
 import { DOC_TYPES } from '@/lib/billing/account';
 import { AccountForm, useBillingError } from './top-up';
@@ -99,7 +99,7 @@ export function InvoicingPanel() {
   if (!active) {
     rows.push({
       label: t('invoicing.fields.paidPlan'),
-      value: t('invoicing.paidPlanValue', { price: money(monthlyCents(pricing.step_tokens, pricing)), n: nf.format(pricing.step_tokens) }),
+      value: t('invoicing.paidPlanValue', { price: money(planCents(pricing)), n: nf.format(pricing.plan_tokens) }),
     });
   }
   if (data.next_expiry) rows.push({ label: t('invoicing.fields.expiry'), value: t(data.next_expiry.renews ? 'billing.nextRenewal' : 'billing.nextExpiry', { credits: nf.format(data.next_expiry.credits), date: date(data.next_expiry.at, true) }) });

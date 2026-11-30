@@ -3,7 +3,7 @@ import { prisma } from '@/lib/db/prisma'
 import { normalizeRaw } from '@/lib/db/compat'
 import { getBillingSettings } from './settings'
 import { notifyBilling } from './credits'
-import { defaultOverageLimit, monthlyCents, validOverageLimit } from './subscription-pricing'
+import { defaultOverageLimit, planCents, validOverageLimit } from './subscription-pricing'
 import { closeOverage, invoiceOverageAfterCancel } from './overage'
 import {
   changeSubscriptionPlan,
@@ -20,8 +20,8 @@ import {
   type StripeSubscription,
 } from './stripe'
 
-// Monthly credit subscription (Stripe, US$, every region): one plan, US$ 9.90
-// for 1,000 credits, plus extra credits when they run out, billed prorated on
+// Monthly credit subscription (Stripe, US$, every region): one plan
+// (plan_tokens credits), plus extra credits when they run out, billed prorated on
 // the next invoice (see ./overage). Credits come from paid invoices only: each one is read back
 // from Stripe's API and applied once (subscription_invoices). On a new month
 // the unused credits of the previous one (plan and extra) expire and the
@@ -114,8 +114,8 @@ export async function subscribe(input: {
     // Resume: same plan as today.
     return changePlan(cfg, input.workspaceId, current.subscription_id, current.tokens, current.price_cents)
   }
-  const tokens = pricing.step_tokens
-  const priceCents = monthlyCents(tokens, pricing)
+  const tokens = pricing.plan_tokens
+  const priceCents = planCents(pricing)
 
   const [account, profile, ws] = await Promise.all([
     prisma.billing_accounts.findFirst({ where: { workspace_id: input.workspaceId }, select: { email: true } }),
