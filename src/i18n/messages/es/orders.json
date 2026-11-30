@@ -50,7 +50,8 @@
       "manual": "Registrado por el equipo",
       "webchat": "Chat web",
       "store": "Tienda online",
-      "whatsapp_catalog": "Catálogo de WhatsApp"
+      "whatsapp_catalog": "Catálogo de WhatsApp",
+      "external": "Tienda conectada (WooCommerce, VTEX, PrestaShop)"
     },
     "channel": {
       "whatsapp": "WhatsApp",

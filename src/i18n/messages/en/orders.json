@@ -50,7 +50,8 @@
       "manual": "Entered by the team",
       "webchat": "Web chat",
       "store": "Online store",
-      "whatsapp_catalog": "WhatsApp catalog"
+      "whatsapp_catalog": "WhatsApp catalog",
+      "external": "Connected store (WooCommerce, VTEX, PrestaShop)"
     },
     "channel": {
       "whatsapp": "WhatsApp",

@@ -42,7 +42,7 @@ export interface OrderRow {
   payment_method_name: string | null;
   payment_proof_url: string | null;
   paid_at: string | null;
-  source: 'ai' | 'chat_buttons' | 'manual' | 'webchat' | 'store' | 'whatsapp_catalog';
+  source: 'ai' | 'chat_buttons' | 'manual' | 'webchat' | 'store' | 'whatsapp_catalog' | 'external';
   /** Sent from the WhatsApp cart; the customer hasn't picked shipping and payment yet. */
   checkout_pending?: boolean;
   /** Store orders: what the customer typed at checkout. */

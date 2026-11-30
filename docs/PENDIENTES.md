@@ -186,6 +186,18 @@ Cada cuenta tiene una región (`pe`, `ve`, `us`) con su moneda, precios y pasare
 - [ ] Ver si conviene publicarlo en el directorio de conectores de Claude y en las apps de ChatGPT (cada uno tiene su revisión) — 🧑🤖
 - [ ] Herramientas que faltan si se piden: editar/borrar automatizaciones y flujos existentes, citas y pedidos (crear/cambiar), difusiones (no incluidas a propósito) — 🤖
 
+## 8e. Tiendas, ERP y facturación electrónica
+
+- [x] Integraciones como **módulos** (Configuración → Integraciones): se activan desde un catálogo y solo las activas o ya conectadas muestran su configuración — 🤖 (2026-11-30, rama `feat/commerce-integrations`)
+- [x] **Nubefact**: boleta o factura desde el pedido (IGV gravado/exonerado/inafecto, descuentos repartidos, numeración por serie que salta números ya usados), estado SUNAT y PDF enviado al cliente por el chat — 🤖
+- [x] **Odoo** (JSON-RPC, Odoo 14–19): importa productos con precio y stock; botón «Enviar a Odoo» crea la cotización con el cliente — 🤖
+- [x] **WooCommerce, VTEX, PrestaShop**: productos (precio, stock, fotos, enlace, variantes) cada 6 h y pedidos cada 15 min (sin escribirle al cliente), con botón para sincronizar ya — 🤖
+- [ ] Probar con cuentas reales: Nubefact demo (pedir «API (Integración)» a Nubefact), una tienda WooCommerce, un Odoo con plan Custom o instalado — 🧑
+- [ ] **Shopify**: necesita una app propia (desde 2026 ya no se crean apps desde el admin de la tienda): crearla en el Dev Dashboard y pasar por su revisión — 🧑🤖
+- [ ] **Tiendanube** y **Wix**: solo con app registrada en su portal de partners (OAuth) — 🧑🤖
+- [ ] Odoo: pasar a la API JSON-2 antes de que Odoo quite JSON-RPC (Odoo Online 21.1, invierno 2027; Odoo 22) — 🤖
+- [ ] Ideas: notas de crédito en Nubefact, emitir automáticamente al marcar pagado, enviar la cotización de Odoo como PDF, pedidos de la tienda como disparador de automatizaciones — 🤖
+
 ## 8c. Tienda online y venta en redes
 
 - [x] Tienda pública por negocio (`/tienda/<slug>`): catálogo con búsqueda y categorías, ficha de producto con variantes, carrito lateral (drawer), checkout con datos del cliente, entrega y pago, y página del pedido con el QR y "Enviar comprobante por WhatsApp" — 🤖 (2026-11-04)

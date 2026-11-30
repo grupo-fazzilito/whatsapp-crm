@@ -100,7 +100,9 @@
     "categories": {
       "channels": "Canal de mensajería",
       "schedule": "Agenda",
-      "dev": "Desarrolladores"
+      "dev": "Desarrolladores",
+      "erp": "Facturación y ERP",
+      "stores": "Tiendas online"
     },
     "google": {
       "tag": "Integración opcional para citas y reservas",
@@ -151,6 +153,26 @@
         "name": "Conector MCP (Claude, ChatGPT, Cursor)",
         "desc": "Conecta tu asistente de IA: lee la bandeja, responde a tus clientes y crea reglas, automatizaciones y flujos. Inicias sesión con tu cuenta de Whasalia; cada mensaje enviado cuesta 1 crédito.",
         "docs": "Ver documentación"
+      },
+      "nubefact": {
+        "name": "Nubefact (boletas y facturas SUNAT)",
+        "desc": "Emite la boleta o factura electrónica desde el pedido con tu cuenta de Nubefact y envía el PDF al cliente por WhatsApp."
+      },
+      "odoo": {
+        "name": "Odoo",
+        "desc": "Trae tus productos con precio y stock desde Odoo y envía los pedidos de Whasalia como cotizaciones."
+      },
+      "woocommerce": {
+        "name": "WooCommerce",
+        "desc": "Sincroniza productos, precios y stock de tu tienda, e importa sus pedidos para que tu equipo y la IA los tengan a mano."
+      },
+      "vtex": {
+        "name": "VTEX",
+        "desc": "Catálogo con precio y stock, y pedidos de tu tienda VTEX en el CRM."
+      },
+      "prestashop": {
+        "name": "PrestaShop",
+        "desc": "Productos, stock y pedidos de tu tienda PrestaShop en Whasalia."
       }
     }
   },

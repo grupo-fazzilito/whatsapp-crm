@@ -1152,6 +1152,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "paid_at": "timestamp",
     "weight_kg": "decimal",
     "fees_total": "decimal",
+    "e_invoices": {
+      "rel": "e_invoices"
+    },
     "bookings": {
       "rel": "bookings"
     },
@@ -1819,6 +1822,12 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "mcp_activity": {
       "rel": "mcp_activity"
     },
+    "business_integrations": {
+      "rel": "business_integrations"
+    },
+    "e_invoices": {
+      "rel": "e_invoices"
+    },
     "mcp_activity_undone": {
       "rel": "mcp_activity"
     }
@@ -2219,6 +2228,12 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     },
     "mcp_activity": {
       "rel": "mcp_activity"
+    },
+    "business_integrations": {
+      "rel": "business_integrations"
+    },
+    "e_invoices": {
+      "rel": "e_invoices"
     }
   },
   "platform_webhook_endpoints": {
@@ -2469,6 +2484,33 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
       "rel": "users"
     },
     "undone_by_user": {
+      "rel": "users"
+    }
+  },
+  "business_integrations": {
+    "last_products_sync_at": "timestamp",
+    "last_orders_sync_at": "timestamp",
+    "syncing_since": "timestamp",
+    "created_at": "timestamp",
+    "updated_at": "timestamp",
+    "workspaces": {
+      "rel": "workspaces"
+    },
+    "users": {
+      "rel": "users"
+    }
+  },
+  "e_invoices": {
+    "total": "decimal",
+    "sent_to_customer_at": "timestamp",
+    "created_at": "timestamp",
+    "workspaces": {
+      "rel": "workspaces"
+    },
+    "orders": {
+      "rel": "orders"
+    },
+    "users": {
       "rel": "users"
     }
   }

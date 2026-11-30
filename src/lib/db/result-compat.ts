@@ -561,5 +561,17 @@ export const resultCompat = Prisma.defineExtension({
       undone_at: { needs: { undone_at: true }, compute: (r) => r.undone_at === null ? null : r.undone_at.toISOString() },
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
     },
+    business_integrations: {
+      last_products_sync_at: { needs: { last_products_sync_at: true }, compute: (r) => r.last_products_sync_at === null ? null : r.last_products_sync_at.toISOString() },
+      last_orders_sync_at: { needs: { last_orders_sync_at: true }, compute: (r) => r.last_orders_sync_at === null ? null : r.last_orders_sync_at.toISOString() },
+      syncing_since: { needs: { syncing_since: true }, compute: (r) => r.syncing_since === null ? null : r.syncing_since.toISOString() },
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+      updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
+    },
+    e_invoices: {
+      total: { needs: { total: true }, compute: (r) => r.total.toNumber() },
+      sent_to_customer_at: { needs: { sent_to_customer_at: true }, compute: (r) => r.sent_to_customer_at === null ? null : r.sent_to_customer_at.toISOString() },
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+    },
   },
 })
