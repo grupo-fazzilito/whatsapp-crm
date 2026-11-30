@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { Bot, FileQuestion, Pencil, Plus, Search, Sparkles, Trash2 } from 'lucide-react';
+import { Bot, FileQuestion, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { useT } from '@/i18n/client';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { api } from '../api';
@@ -13,7 +13,6 @@ import { Input } from '@/components/ui/input';
 import { ConfirmationDialog } from '@/components/ui/confirmation-dialog';
 import { cn } from '@/lib/utils';
 import { EmptyState, LoadingBlock, Notice, PageHeader, selectClass, type AgentRef, type Faq } from '../shared';
-import { BulkImportDialog } from '../bulk-import-dialog';
 import { FaqEditor } from './faq-editor';
 
 export function FaqsManager() {
@@ -27,7 +26,6 @@ export function FaqsManager() {
   const [agentFilter, setAgentFilter] = useState('');
   const [editing, setEditing] = useState<Faq | null | undefined>(undefined);
   const [deleting, setDeleting] = useState<Faq | null>(null);
-  const [importOpen, setImportOpen] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -76,10 +74,6 @@ export function FaqsManager() {
         actions={
           isAdmin && (
             <>
-              <Button variant="outline" onClick={() => setImportOpen(true)}>
-                <Sparkles className="size-4" />
-                {t('business.import.button')}
-              </Button>
               <Button onClick={() => setEditing(null)}>
                 <Plus className="size-4" />
                 {t('business.faqs.new')}
@@ -100,10 +94,6 @@ export function FaqsManager() {
           action={
             isAdmin && (
               <div className="flex flex-wrap justify-center gap-2">
-                <Button variant="outline" onClick={() => setImportOpen(true)}>
-                  <Sparkles className="size-4" />
-                  {t('business.import.button')}
-                </Button>
                 <Button onClick={() => setEditing(null)}>
                   <Plus className="size-4" />
                   {t('business.faqs.new')}
@@ -211,7 +201,6 @@ export function FaqsManager() {
         />
       )}
 
-      {isAdmin && <BulkImportDialog kind="faqs" open={importOpen} onOpenChange={setImportOpen} onImported={load} />}
 
       <ConfirmationDialog
         isOpen={!!deleting}

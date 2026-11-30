@@ -2,10 +2,6 @@
   "catalogImport": {
     "title": "Importar {items}",
     "description": "Sube un archivo CSV o Excel, o pega una lista y deja que la IA la ordene. Revisarás todo antes de guardar.",
-    "tabs": {
-      "file": "Archivo",
-      "ai": "Pegar texto / Con IA"
-    },
     "steps": {
       "source": "Origen",
       "mapping": "Columnas",
@@ -24,15 +20,6 @@
       "unsupported": "Formato no soportado. Usa CSV, XLSX o XLS.",
       "tooBig": "El archivo es demasiado grande (máx. 10 MB).",
       "failed": "No se pudo leer el archivo."
-    },
-    "ai": {
-      "label": "Lista en texto libre",
-      "placeholder": "Pega aquí tu menú de WhatsApp, lista de precios o fichas de {items}…\n\nEj.:\nENTRADAS\nCeviche clásico - S/ 35\nCausa limeña - S/ 22",
-      "hint": "La IA detecta nombre, descripción, precio, categoría y los campos de tu negocio. Nada se guarda hasta que confirmes.",
-      "analyze": "Analizar con IA",
-      "analyzing": "Analizando…",
-      "nothingFound": "La IA no encontró {items} en el texto.",
-      "failed": "No se pudo analizar el texto."
     },
     "mapping": {
       "intro": "{file} · {count} filas. Indica a qué campo corresponde cada columna.",

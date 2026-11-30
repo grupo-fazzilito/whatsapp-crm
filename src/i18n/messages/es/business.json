@@ -296,21 +296,6 @@
         "agentsHint": "Sin selección = todos los agentes pueden usarla."
       }
     },
-    "import": {
-      "button": "Importar con IA",
-      "title": "Importar {items}",
-      "faqsHint": "Pega preguntas y respuestas o sube un documento. Revisa el resultado antes de guardar.",
-      "faqsPlaceholder": "¿Aceptan tarjeta? Sí, aceptamos todas las tarjetas.\n¿Tienen estacionamiento? …",
-      "pasteLabel": "Texto a importar",
-      "uploadFile": "Subir archivo",
-      "fileTypes": "Word, Excel, TXT o CSV · máx. 8 MB",
-      "analyze": "Analizar",
-      "review": "Se encontraron {count}. Desmarca los que no quieras guardar.",
-      "saveSelected": "Guardar {count}",
-      "saved": "{count} registros importados",
-      "nothingFound": "No se encontró nada para importar.",
-      "failed": "No se pudo importar."
-    },
     "dashboard": {
       "title": "Resumen del negocio",
       "description": "Actividad de reservas y de tus agentes de IA.",
