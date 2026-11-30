@@ -299,9 +299,7 @@
     "import": {
       "button": "Import with AI",
       "title": "Import {items}",
-      "servicesHint": "Paste your price list or menu (from Excel, Word, PDF…). The AI turns it into records you can review before saving.",
       "faqsHint": "Paste questions and answers or upload a document. Review the result before saving.",
-      "servicesPlaceholder": "Classic cut — $15 — 30 min\nCut + beard — from $25 — 45 min",
       "faqsPlaceholder": "Do you take cards? Yes, all major cards.\nIs there parking? …",
       "pasteLabel": "Text to import",
       "uploadFile": "Upload file",

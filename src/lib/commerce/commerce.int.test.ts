@@ -1,5 +1,4 @@
-// Store sync and Nubefact against a real PostgreSQL, with the store and
-// Nubefact simulated (fetch stub).
+// Store sync against a real PostgreSQL, with the store simulated (fetch stub).
 //   TEST_DATABASE_URL=postgresql://crm:crm@127.0.0.1:5434/crm npx vitest run src/lib/commerce/commerce.int
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { pgTest } from '@/lib/test-utils/pg'
@@ -25,8 +24,7 @@ describe.skipIf(!pg)('business integrations', async () => {
   if (!pg) return
   const { prisma, workspace, cleanup } = pg
   const { connectIntegration } = await import('./store')
-  const { syncOrders, syncProducts } = await import('./sync')
-  const { issueInvoice } = await import('./nubefact')
+  const { pushOrderToStore, pushPendingOrders, syncOrders, syncProducts } = await import('./sync')
   const ws = await workspace({ name: 'Tienda Woo' })
   const wsRow = (await prisma.workspaces.findUniqueOrThrow({ where: { id: ws.workspaceId } })) as never
   afterAll(async () => {
@@ -104,34 +102,56 @@ describe.skipIf(!pg)('business integrations', async () => {
     expect(await syncOrders(row.id)).toMatchObject({ created: 0, updated: 0, skipped: 1 })
   })
 
-  it('issues a boleta through Nubefact, skipping a number already used there', async () => {
-    let used = false
+  it('sends Whasalia orders to WooCommerce: by button, automatically on confirm, once', async () => {
+    const created: Record<string, unknown>[] = []
+    let canWrite = false
     handler = (url, init) => {
-      const body = JSON.parse(String(init.body ?? '{}'))
-      if (body.operacion === 'consultar_comprobante') return { status: 400, body: { errors: 'El documento no existe', codigo: 24 } }
-      if (!used) {
-        used = true
-        return { status: 400, body: { errors: 'Este documento ya existe en NubeFacT', codigo: 23 } }
+      if (init.method === 'POST' && url.pathname.endsWith('/orders')) {
+        if (!canWrite) return { status: 401, body: { code: 'woocommerce_rest_cannot_create' } }
+        const body = JSON.parse(String(init.body))
+        created.push(body)
+        return { status: 201, body: { id: 900 + created.length, number: String(900 + created.length) } }
       }
-      return { body: { tipo_de_comprobante: 2, serie: body.serie, numero: body.numero, enlace: 'https://www.nubefact.com/cpe/abc', aceptada_por_sunat: true, sunat_description: 'La Boleta numero B001-2, ha sido aceptada' } }
+      if (url.pathname.endsWith('/orders')) return { body: created.map((c, i) => ({ id: 901 + i, number: String(901 + i), status: 'completed', total: '0', line_items: [], billing: {}, shipping: {} })), headers: { 'x-wp-totalpages': '1' } }
+      return woo(url, init)
     }
-    const conn = await connectIntegration(wsRow, 'nubefact', { route: 'https://api.nubefact.test/api/v1/xyz', token: 'tok', serie_boleta: 'B001', serie_factura: 'F001' }, ws.userId)
-    expect(conn.ok).toBe(true)
-    expect(calls[0].auth).toBe('tok')
+    const db = pg.tenantDb(ws.workspaceId)
+    const polo = await prisma.products.findFirstOrThrow({ where: { workspace_id: ws.workspaceId, external_source: 'woocommerce', external_id: '1' } })
+    const mk = (status: string, payment = 'unpaid') =>
+      db.orders.create({
+        data: { workspace_id: ws.workspaceId, status, payment_status: payment, source: 'ai', currency: 'PEN', customer_name: 'Luis Díaz', customer_phone: '+51911222333', subtotal: 79.8, delivery_fee: 10, total: 89.8, order_items: { create: [{ workspace_id: ws.workspaceId, name: 'Polo', quantity: 2, unit_price: 39.9, total: 79.8, product_id: polo.id }, { workspace_id: ws.workspaceId, name: 'Envoltura', quantity: 1, unit_price: 5, total: 5 }] } },
+        select: { id: true },
+      })
 
-    const order = await prisma.orders.findFirstOrThrow({ where: { workspace_id: ws.workspaceId, external_id: '500' } })
-    const r = await issueInvoice({ workspace: wsRow, orderId: order.id, userId: ws.userId, docType: 'boleta', customer: { docType: '1', docNumber: '41920371', name: 'Ana Pérez', address: null, email: null }, sendToCustomer: true })
-    expect(r).toMatchObject({ ok: true, invoice: { serie: 'B001', numero: 2, status: 'accepted', pdf_url: 'https://www.nubefact.com/cpe/abc.pdf' } })
-    const issued = calls.filter((c) => (c.body as { operacion?: string })?.operacion === 'generar_comprobante')
-    expect(issued.map((c) => (c.body as { numero: number }).numero)).toEqual([1, 2])
-    const last = issued[1].body as { total: number; items: { total: number }[] }
-    expect(last.total).toBe(89.8)
-    expect(last.items.map((i) => i.total)).toEqual([79.8, 10])
-    const cfg = (await prisma.business_integrations.findFirstOrThrow({ where: { workspace_id: ws.workspaceId, provider: 'nubefact' } })).config as Record<string, unknown>
-    expect(cfg.next_boleta).toBe(3)
-    expect(cfg.auth_style).toBe('raw')
+    // Read-only key: a clear error, and the order is marked so the cron doesn't retry it forever.
+    const first = await mk('pending')
+    expect(await pushOrderToStore(ws.workspaceId, first.id)).toMatchObject({ ok: false, error: 'auth' })
+    expect((await prisma.orders.findUniqueOrThrow({ where: { id: first.id } })).external_source).toBe('woocommerce:failed')
 
-    const bad = await issueInvoice({ workspace: wsRow, orderId: order.id, userId: ws.userId, docType: 'factura', customer: { docType: '1', docNumber: '41920371', name: 'Ana', address: null, email: null }, sendToCustomer: false })
-    expect(bad).toMatchObject({ ok: false, error: 'invalid' })
+    canWrite = true
+    expect(await pushOrderToStore(ws.workspaceId, first.id)).toMatchObject({ ok: true, externalId: '901' })
+    expect(created[0]).toMatchObject({ status: 'pending', set_paid: false, currency: 'PEN', billing: { first_name: 'Luis', last_name: 'Díaz', phone: '+51911222333' }, shipping_lines: [{ total: '10.00' }] })
+    expect(created[0].line_items).toEqual([
+      { product_id: 1, quantity: 2, subtotal: '79.80', total: '79.80' },
+      { name: 'Envoltura', quantity: 1, subtotal: '5.00', total: '5.00' },
+    ])
+    expect(await pushOrderToStore(ws.workspaceId, first.id)).toMatchObject({ ok: true, already: true })
+    expect(created).toHaveLength(1)
+
+    // Automatic on confirm: only orders made after it was turned on, confirmed or paid.
+    await connectIntegration(wsRow, 'woocommerce', { url: 'shop.test', push_orders: 'on_confirm' }, ws.userId)
+    const row = await prisma.business_integrations.findFirstOrThrow({ where: { workspace_id: ws.workspaceId, provider: 'woocommerce' } })
+    expect((row.config as Record<string, unknown>).push_since).toEqual(expect.any(String))
+    const pending = await mk('pending')
+    const paid = await mk('pending', 'paid')
+    expect(await pushPendingOrders(row.id)).toEqual({ sent: 1, failed: 0 })
+    expect(created[1]).toMatchObject({ status: 'processing', set_paid: true })
+    expect((await prisma.orders.findUniqueOrThrow({ where: { id: paid.id } })).external_id).toBe('902')
+    expect((await prisma.orders.findUniqueOrThrow({ where: { id: pending.id } })).external_id).toBeNull()
+
+    // The store's progress comes back with the order import.
+    await syncOrders(row.id)
+    expect((await prisma.orders.findUniqueOrThrow({ where: { id: paid.id } })).status).toBe('delivered')
+    expect((await prisma.orders.findUniqueOrThrow({ where: { id: paid.id } })).source).toBe('ai')
   })
 })

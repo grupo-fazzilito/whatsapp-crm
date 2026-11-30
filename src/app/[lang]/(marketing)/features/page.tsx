@@ -23,6 +23,7 @@ import {
   PlugZap,
 } from "lucide-react";
 import { useI18n, useLocalePath } from "@/i18n/client";
+import { INTEGRATION_PAGES } from "@/lib/marketing/integration-pages";
 
 export default function FeaturesPage() {
   const { t } = useI18n();
@@ -170,6 +171,27 @@ export default function FeaturesPage() {
             </SpotlightCard>
           ))}
         </div>
+      </section>
+
+      {/* Integrations: one page each */}
+      <section aria-labelledby="features-integrations" className="px-4 md:px-6 max-w-6xl mx-auto pb-24 space-y-6">
+        <div className="space-y-2 text-center">
+          <h2 id="features-integrations" className="text-3xl font-bold text-[var(--m-text-heading)]">{t("mktIntPages.ui.sectionTitle")}</h2>
+          <p className="text-sm text-[var(--m-text-tertiary)]">{t("mktIntPages.ui.sectionSubtitle")}</p>
+        </div>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {INTEGRATION_PAGES.map((p) => (
+            <li key={p.slug}>
+              <Link
+                href={lp(`/integrations/${p.slug}`)}
+                className="flex h-full flex-col gap-1 rounded-xl border border-[var(--m-border-primary)] bg-[var(--m-bg-card)] p-4 transition-colors hover:border-emerald-500/40"
+              >
+                <span className="text-sm font-semibold text-[var(--m-text-heading)]">{t(`mktIntPages.${p.key}.name`)}</span>
+                <span className="text-xs text-emerald-500">{t("mktIntPages.ui.more")} →</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* How It Works Section */}

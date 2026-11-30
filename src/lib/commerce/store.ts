@@ -7,7 +7,6 @@ import { IntegrationError, normalizeBaseUrl } from './net'
 import { openSecrets, sealSecrets } from './secrets'
 import { storeAdapter } from './sync'
 import { odooClient } from './adapters/odoo'
-import { nubefactConfig, testNubefact } from './nubefact'
 import { PROVIDER_FIELDS, STORE_PROVIDERS, type BusinessProvider, type StoreProvider } from './types'
 
 // Connecting / disconnecting a business integration, and its public view
@@ -29,7 +28,7 @@ export interface IntegrationView {
 
 /** Config fields kept in clear (not secret) plus the provider's own settings. */
 const EXTRA_CONFIG: Partial<Record<BusinessProvider, string[]>> = {
-  nubefact: ['next_boleta', 'next_factura', 'igv', 'igv_percent', 'auth_style'],
+  woocommerce: ['push_orders'],
 }
 
 function view(row: Awaited<ReturnType<typeof prisma.business_integrations.findFirstOrThrow>>): IntegrationView {
@@ -88,23 +87,18 @@ export async function connectIntegration(ws: Workspace, provider: BusinessProvid
     }
   }
   for (const k of EXTRA_CONFIG[provider] ?? []) if (k in values) config[k] = values[k]
-
-  if (provider === 'nubefact') {
-    const c = nubefactConfig(config)
-    if (!/^B[A-Z0-9]{3}$/.test(c.serie_boleta)) return { ok: false, error: 'bad_serie', field: 'serie_boleta' }
-    if (!/^F[A-Z0-9]{3}$/.test(c.serie_factura)) return { ok: false, error: 'bad_serie', field: 'serie_factura' }
-    Object.assign(config, { serie_boleta: c.serie_boleta, serie_factura: c.serie_factura, next_boleta: c.next_boleta, next_factura: c.next_factura, igv: c.igv, igv_percent: c.igv_percent })
+  if (provider === 'woocommerce') {
+    const mode = config.push_orders === 'on_confirm' || config.push_orders === 'on_create' ? config.push_orders : 'off'
+    const before = (current?.config as Record<string, unknown> | undefined)?.push_orders
+    // Only orders made from now on go to the store, never the old ones.
+    if (mode !== 'off' && (before !== 'on_confirm' && before !== 'on_create')) config.push_since = new Date().toISOString()
+    config.push_orders = mode
   }
 
   let name: string | null = null
   try {
     if ((STORE_PROVIDERS as readonly string[]).includes(provider)) name = (await storeAdapter(provider as StoreProvider, config, secrets).test()).name
     else if (provider === 'odoo') name = (await odooClient(config, secrets).test()).name
-    else if (provider === 'nubefact') {
-      // Moving off the saved route/token clears the learned header form.
-      if (oldSecrets.route !== secrets.route || oldSecrets.token !== secrets.token) delete config.auth_style
-      await testNubefact(current?.id ?? '00000000-0000-0000-0000-000000000000', secrets.route, secrets.token)
-    }
   } catch (err) {
     if (err instanceof IntegrationError) return { ok: false, error: err.code, message: err.message }
     console.error(`[commerce] ${provider} test failed:`, err)

@@ -1,9 +1,9 @@
-// Business integrations (online stores, Odoo, Nubefact): shared types and
+// Business integrations (online stores, Odoo): shared types and
 // the providers' public metadata. Pure — safe on the client.
 
 export const STORE_PROVIDERS = ['woocommerce', 'vtex', 'prestashop'] as const
 export type StoreProvider = (typeof STORE_PROVIDERS)[number]
-export const BUSINESS_PROVIDERS = [...STORE_PROVIDERS, 'odoo', 'nubefact'] as const
+export const BUSINESS_PROVIDERS = [...STORE_PROVIDERS, 'odoo'] as const
 export type BusinessProvider = (typeof BUSINESS_PROVIDERS)[number]
 
 export function isBusinessProvider(v: unknown): v is BusinessProvider {
@@ -25,21 +25,14 @@ export const PROVIDER_FIELDS: Record<BusinessProvider, ProviderField[]> = {
   vtex: [{ key: 'account' }, { key: 'environment', optional: true }, { key: 'store_url', url: true, optional: true }, { key: 'app_key', secret: true }, { key: 'app_token', secret: true }],
   prestashop: [{ key: 'url', url: true }, { key: 'api_key', secret: true }],
   odoo: [{ key: 'url', url: true }, { key: 'database' }, { key: 'username' }, { key: 'api_key', secret: true }],
-  nubefact: [
-    { key: 'route', url: true, secret: true },
-    { key: 'token', secret: true },
-    { key: 'serie_boleta' },
-    { key: 'serie_factura' },
-  ],
 }
 
 /** What each provider does in Whasalia. */
-export const PROVIDER_CAPS: Record<BusinessProvider, { products: boolean; orders: boolean; exportOrders?: boolean; invoices?: boolean }> = {
-  woocommerce: { products: true, orders: true },
+export const PROVIDER_CAPS: Record<BusinessProvider, { products: boolean; orders: boolean; exportOrders?: boolean; pushOrders?: boolean }> = {
+  woocommerce: { products: true, orders: true, pushOrders: true },
   vtex: { products: true, orders: true },
   prestashop: { products: true, orders: true },
   odoo: { products: true, orders: false, exportOrders: true },
-  nubefact: { products: false, orders: false, invoices: true },
 }
 
 export interface ExternalVariant {

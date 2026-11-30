@@ -5,7 +5,7 @@
       "description": "Activa solo las que usas: cada una agrega su configuración debajo.",
       "groups": {
         "stores": "Tiendas online",
-        "erp": "Facturación y ERP",
+        "erp": "ERP",
         "calendar": "Agenda",
         "developers": "Desarrolladores"
       },
@@ -18,23 +18,29 @@
         "vtex": "VTEX",
         "prestashop": "PrestaShop",
         "odoo": "Odoo",
-        "nubefact": "Nubefact (SUNAT)",
         "google_calendar": "Google Calendar",
         "calendly": "Calendly",
         "api_keys": "Claves de API",
         "webhooks": "Webhooks"
       },
       "descs": {
-        "woocommerce": "Sincroniza productos, precios y stock de tu tienda WordPress e importa sus pedidos.",
+        "woocommerce": "Sincroniza productos, precios y stock de tu tienda WordPress, importa sus pedidos y envía allí los pedidos de Whasalia.",
         "vtex": "Para tiendas grandes en VTEX: catálogo con precio y stock, y pedidos.",
         "prestashop": "Productos, stock y pedidos de tu tienda PrestaShop.",
         "odoo": "Trae tus productos de Odoo y envía los pedidos de Whasalia como cotizaciones.",
-        "nubefact": "Emite boletas y facturas electrónicas desde el pedido y envíalas por WhatsApp.",
         "google_calendar": "Sincroniza las citas con Google Calendar.",
         "calendly": "Agenda con tu cuenta de Calendly.",
         "api_keys": "Conecta tus sistemas con la API REST.",
         "webhooks": "Avisa a tus sistemas cuando pasa algo en Whasalia."
-      }
+      },
+      "add": "Nueva integración",
+      "modalTitle": "Nueva integración",
+      "modalDescription": "Activa las que usas: cada una agrega su configuración en esta página. Desactivarla solo la oculta, no borra la conexión.",
+      "emptyTitle": "Aún no tienes integraciones activas",
+      "emptyBody": "Conecta tu tienda, tu ERP, tu agenda o tus sistemas con Whasalia.",
+      "activeTitle": "Integraciones",
+      "activeDescription": "Las integraciones activas de tu negocio.",
+      "done": "Listo"
     },
     "card": {
       "connected": "Conectado",
@@ -71,7 +77,6 @@
         "unreachable": "No se pudo llegar a la dirección. ¿Está bien escrita?",
         "not_found": "No se encontró la API en esa dirección.",
         "bad_response": "La dirección no responde como se esperaba.",
-        "bad_serie": "La serie no es válida (boleta: B + 3, ej. B001; factura: F + 3, ej. F001).",
         "provider": "El sistema respondió con un error.",
         "generic": "No se pudo conectar."
       }
@@ -87,82 +92,39 @@
       "app_token": "AppToken",
       "api_key": "Clave de API",
       "database": "Base de datos",
-      "username": "Usuario (correo)",
-      "route": "Ruta (URL de la API)",
-      "token": "Token",
-      "serie_boleta": "Serie de boletas",
-      "serie_factura": "Serie de facturas",
-      "next_boleta": "Siguiente número de boleta",
-      "next_factura": "Siguiente número de factura",
-      "igv": "Tus ventas son",
-      "igv_percent": "IGV %"
+      "username": "Usuario (correo)"
     },
     "help": {
-      "woocommerce": "En WordPress: WooCommerce → Ajustes → Avanzado → API REST → Añadir clave. Permisos: Lectura. Copia la Consumer key y la Consumer secret. La dirección es la de tu tienda, por ejemplo https://mitienda.pe.",
+      "woocommerce": "En WordPress: WooCommerce → Ajustes → Avanzado → API REST → Añadir clave. Permisos: Lectura (o Lectura/Escritura si enviarás pedidos a la tienda). Copia la Consumer key y la Consumer secret. La dirección es la de tu tienda, por ejemplo https://mitienda.pe.",
       "vtex": "En el admin de VTEX: Configuración de la cuenta → Claves de aplicación → Generar clave, con un rol que pueda leer catálogo y pedidos (OMS). El nombre de la cuenta es el de https://NOMBRE.myvtex.com.",
       "prestashop": "En PrestaShop: Parámetros avanzados → Webservice → activa el webservice y agrega una clave con permiso de ver (GET) en products, stock_availables, orders, customers y addresses. Necesita PrestaShop 1.7 o más reciente.",
-      "odoo": "En Odoo: tu perfil → Seguridad de la cuenta → Nueva clave de API. El usuario es tu correo de acceso y la base de datos aparece en la dirección o en Ajustes. En Odoo Online la API externa solo está en el plan Personalizado.",
-      "nubefact": "En Nubefact: menú API (Integración) → copia la RUTA y el TOKEN. Si no ves esa opción, pide a Nubefact que active «API (Integración)». Las series deben estar creadas en tu cuenta (ej. B001 y F001)."
-    },
-    "nubefact": {
-      "igvModes": {
-        "gravado": "Gravadas con IGV",
-        "exonerado": "Exoneradas (ej. Amazonía)",
-        "inafecto": "Inafectas"
-      },
-      "numbering": "Los números siguen la serie: si un número ya existe en Nubefact, se usa el siguiente.",
-      "about": "Las boletas y facturas se emiten desde el detalle de cada pedido."
+      "odoo": "En Odoo: tu perfil → Seguridad de la cuenta → Nueva clave de API. El usuario es tu correo de acceso y la base de datos aparece en la dirección o en Ajustes. En Odoo Online la API externa solo está en el plan Personalizado."
     },
     "order": {
-      "title": "Comprobante y sistemas",
-      "issue": "Emitir boleta o factura",
-      "issueTitle": "Emitir comprobante electrónico",
-      "boleta": "Boleta",
-      "factura": "Factura",
-      "docType": "Documento del cliente",
-      "docTypes": {
-        "1": "DNI",
-        "6": "RUC",
-        "4": "Carné de extranjería",
-        "7": "Pasaporte",
-        "-": "Sin documento"
-      },
-      "docNumber": "Número de documento",
-      "name": "Nombre o razón social",
-      "address": "Dirección",
-      "email": "Correo (opcional)",
-      "send": "Enviar el PDF al cliente por el chat",
-      "emit": "Emitir",
-      "emitting": "Enviando a SUNAT…",
-      "issued": "{doc} {serie}-{numero} emitida",
-      "sent": "PDF enviado al cliente.",
-      "windowClosed": "No se envió el PDF: pasaron más de 24 h desde el último mensaje del cliente. Puedes compartir el enlace.",
-      "noConversation": "El pedido no tiene chat: comparte el enlace del PDF.",
-      "sendFailed": "No se pudo enviar el PDF por el chat.",
-      "status": {
-        "accepted": "Aceptada por SUNAT",
-        "pending": "Pendiente en SUNAT",
-        "rejected": "Rechazada por SUNAT"
-      },
-      "pdf": "Ver PDF",
-      "resend": "Reenviar al cliente",
-      "refresh": "Consultar SUNAT",
-      "issues": {
-        "no_lines": "El pedido no tiene productos.",
-        "ruc_required": "La factura necesita un RUC válido (11 dígitos).",
-        "business_name_required": "Escribe la razón social.",
-        "address_required": "La factura necesita la dirección fiscal.",
-        "document_required": "Desde S/ 700 la boleta necesita el documento del cliente.",
-        "bad_document": "El número de documento no es válido.",
-        "bad_serie": "Revisa las series en Configuración → Integraciones → Nubefact.",
-        "bad_currency": "Solo se emite en soles o dólares.",
-        "zero_total": "El total es cero."
-      },
+      "title": "Tienda y sistemas",
       "odoo": "Enviar a Odoo",
       "odooSent": "Cotización creada en Odoo",
       "odooOpen": "Abrir en Odoo",
       "storeOrder": "Ver en la tienda",
-      "error": "No se pudo completar: {message}"
+      "error": "No se pudo completar: {message}",
+      "push": "Enviar a {store}",
+      "pushed": "Enviado a {store}",
+      "pushedAs": "En {store}: pedido #{ref}",
+      "pushHint": "Se crea el pedido en tu tienda: descuenta su stock y dispara lo que tengas allí (correos, facturación)."
+    },
+    "push": {
+      "label": "Enviar a la tienda los pedidos hechos en Whasalia",
+      "options": {
+        "off": "No, solo con el botón del pedido",
+        "on_confirm": "Sí, al confirmarse o pagarse",
+        "on_create": "Sí, apenas se crean"
+      },
+      "modes": {
+        "off": "Los pedidos de Whasalia se envían a la tienda con el botón del pedido.",
+        "on_confirm": "Los pedidos de Whasalia se envían solos a la tienda al confirmarse o pagarse (revisa cada 5 minutos).",
+        "on_create": "Los pedidos de Whasalia se envían solos a la tienda apenas se crean (revisa cada 5 minutos)."
+      },
+      "help": "Para enviar pedidos, la clave REST debe tener permiso de Lectura/Escritura. Solo se envían los pedidos creados desde que lo actives."
     }
   }
 }

@@ -1,7 +1,7 @@
 import 'server-only'
 import { fetchJson, IntegrationError, normalizeBaseUrl, num, plainText, str } from '../net'
 import type { ExternalOrder, ExternalOrderStatus, ExternalProduct } from '../types'
-import { THIRTY_DAYS_MS, type StoreAdapter } from './types'
+import { THIRTY_DAYS_MS, type OutgoingOrder, type StoreAdapter } from './types'
 
 // WooCommerce REST API v3 with the store's own REST keys
 // (WooCommerce → Settings → Advanced → REST API, read access).
@@ -86,6 +86,29 @@ export function wooOrder(o: Row, base: string): ExternalOrder {
   }
 }
 
+/** WooCommerce order body for a Whasalia order (prices as in Whasalia). */
+export function wooOrderPayload(order: OutgoingOrder, lines: Row[]): Row {
+  const money = (n: number) => (Math.round(n * 100) / 100).toFixed(2)
+  const [first, ...rest] = (order.customer.name ?? '').trim().split(/\s+/)
+  const person = { first_name: first ?? '', last_name: rest.join(' '), phone: order.customer.phone ?? '', email: order.customer.email ?? '', address_1: order.address ?? '' }
+  const fees: Row[] = []
+  if (order.fees > 0) fees.push({ name: 'Cargos adicionales', total: money(order.fees) })
+  if (order.discount > 0) fees.push({ name: 'Descuento', total: money(-order.discount) })
+  return {
+    status: order.paid ? 'processing' : 'pending',
+    set_paid: order.paid,
+    currency: order.currency,
+    created_via: 'whasalia',
+    customer_note: order.notes ?? '',
+    billing: person,
+    shipping: { first_name: person.first_name, last_name: person.last_name, address_1: person.address_1 },
+    line_items: lines,
+    shipping_lines: order.delivery > 0 ? [{ method_id: 'flat_rate', method_title: 'Delivery', total: money(order.delivery) }] : [],
+    fee_lines: fees,
+    meta_data: [{ key: '_whasalia_order', value: String(order.number) }],
+  }
+}
+
 export function wooAdapter(config: Row, secrets: Record<string, string>): StoreAdapter {
   const base = normalizeBaseUrl(config.url)
   const api = `${base}/wp-json/wc/v3`
@@ -115,7 +138,38 @@ export function wooAdapter(config: Row, secrets: Record<string, string>): StoreA
     }
   }
 
+  async function post<T>(path: string, body: unknown) {
+    const u = new URL(`${api}${path}`)
+    const headers: Record<string, string> = { 'content-type': 'application/json' }
+    if (queryAuth) {
+      u.searchParams.set('consumer_key', ck)
+      u.searchParams.set('consumer_secret', cs)
+    } else headers.authorization = `Basic ${Buffer.from(`${ck}:${cs}`).toString('base64')}`
+    return (await fetchJson<T>(u.toString(), { method: 'POST', headers, body: JSON.stringify(body) })).data
+  }
+
   return {
+    async pushOrder(order) {
+      const variationCache = new Map<string, Row[]>()
+      const lines: Row[] = []
+      for (const it of order.items) {
+        const total = (Math.round(it.unitPrice * it.quantity * 100) / 100).toFixed(2)
+        if (!it.storeProductId) {
+          lines.push({ name: it.variantName ? `${it.name} (${it.variantName})` : it.name, quantity: it.quantity, subtotal: total, total })
+          continue
+        }
+        const line: Row = { product_id: Number(it.storeProductId), quantity: it.quantity, subtotal: total, total }
+        if (it.variantName || it.sku) {
+          if (!variationCache.has(it.storeProductId)) variationCache.set(it.storeProductId, (await get<Row[]>(`/products/${it.storeProductId}/variations`, { per_page: 100 }).catch(() => ({ data: [] as Row[] }))).data ?? [])
+          const vars = variationCache.get(it.storeProductId)!
+          const match = vars.find((v) => it.sku && str(v.sku) === it.sku) ?? vars.find((v) => wooProduct({ id: 0 }, [v]).variants[0]?.name === it.variantName)
+          if (match) line.variation_id = Number(match.id)
+        }
+        lines.push(line)
+      }
+      const created = await post<Row>('/orders', wooOrderPayload(order, lines))
+      return { externalId: String(created.id), reference: String(created.number ?? created.id), url: `${base}/wp-admin/post.php?post=${created.id}&action=edit` }
+    },
     async test() {
       await get('/products', { per_page: 1 })
       const site = await fetchJson<Row>(`${base}/wp-json/`).catch(() => null)

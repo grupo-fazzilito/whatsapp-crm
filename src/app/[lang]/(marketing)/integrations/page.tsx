@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Boxes, CalendarCheck, CalendarClock, Check, Code2, Camera, FileText, Globe, MessageCircle, MessagesSquare, PlugZap, Send, ShieldCheck, ShoppingCart, Sparkles } from "lucide-react";
+import { ArrowRight, Boxes, CalendarCheck, CalendarClock, Check, Code2, Camera, Globe, MessageCircle, MessagesSquare, PlugZap, Send, ShieldCheck, ShoppingCart, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/marketing/spotlight-card";
 import { useI18n, useLocalePath } from "@/i18n/client";
 
@@ -16,7 +16,6 @@ const ITEMS = [
   { key: "telegram", icon: Send, category: "channels" },
   { key: "webchat", icon: Globe, category: "channels" },
   { key: "calendly", icon: CalendarClock, category: "schedule" },
-  { key: "nubefact", icon: FileText, category: "erp" },
   { key: "odoo", icon: Boxes, category: "erp" },
   { key: "woocommerce", icon: ShoppingCart, category: "stores" },
   { key: "vtex", icon: ShoppingCart, category: "stores" },
@@ -24,6 +23,9 @@ const ITEMS = [
   { key: "mcp", icon: PlugZap, category: "dev" },
   { key: "api", icon: Code2, category: "dev" },
 ] as const;
+
+/** Item key → its page under /integrations/<slug>. */
+const SLUG: Record<string, string> = { webchat: 'web-chat' };
 
 export default function IntegrationsPage() {
   const { t } = useI18n();
@@ -70,6 +72,9 @@ export default function IntegrationsPage() {
               <Link href="/signup" className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-400">
                 {g("cta")} <ArrowRight className="size-4" aria-hidden />
               </Link>
+              <Link href={lp("/integrations/google-calendar")} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--m-border-primary)] px-4 py-2 text-sm font-semibold text-[var(--m-text-secondary)] hover:text-[var(--m-text-heading)]">
+                {t("mktIntPages.ui.more")}
+              </Link>
               <a href={`${lp("/privacy-policy")}#google-user-data`} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--m-border-primary)] px-4 py-2 text-sm font-semibold text-[var(--m-text-secondary)] hover:text-[var(--m-text-heading)]">
                 {g("privacy")}
               </a>
@@ -110,11 +115,9 @@ export default function IntegrationsPage() {
                   </div>
                   <h3 className="text-sm font-bold text-[var(--m-text-secondary)]">{t(`mktIntegrations.items.${item.key}.name`)}</h3>
                   <p className="text-xs leading-relaxed text-[var(--m-text-tertiary)]">{t(`mktIntegrations.items.${item.key}.desc`)}</p>
-                  {item.key === "mcp" && (
-                    <a href={`${lp("/api-docs")}#mcp`} className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300">
-                      {t("mktIntegrations.items.mcp.docs")} <ArrowRight className="size-3.5" aria-hidden />
-                    </a>
-                  )}
+                  <Link href={lp(`/integrations/${SLUG[item.key] ?? item.key}`)} className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300">
+                    {t("mktIntPages.ui.more")} <ArrowRight className="size-3.5" aria-hidden />
+                  </Link>
                 </div>
               </SpotlightCard>
               </div>

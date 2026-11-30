@@ -299,9 +299,7 @@
     "import": {
       "button": "Importar con IA",
       "title": "Importar {items}",
-      "servicesHint": "Pega tu lista de precios o menú (de Excel, Word, PDF…). La IA la convierte en registros que puedes revisar antes de guardar.",
       "faqsHint": "Pega preguntas y respuestas o sube un documento. Revisa el resultado antes de guardar.",
-      "servicesPlaceholder": "Corte clásico — $150 — 30 min\nCorte + barba — desde $250 — 45 min",
       "faqsPlaceholder": "¿Aceptan tarjeta? Sí, aceptamos todas las tarjetas.\n¿Tienen estacionamiento? …",
       "pasteLabel": "Texto a importar",
       "uploadFile": "Subir archivo",
