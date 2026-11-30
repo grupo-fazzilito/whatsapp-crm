@@ -2,10 +2,6 @@
   "catalogImport": {
     "title": "Import {items}",
     "description": "Upload a CSV or Excel file, or paste a list and let the AI tidy it up. You'll review everything before saving.",
-    "tabs": {
-      "file": "File",
-      "ai": "Paste text / AI"
-    },
     "steps": {
       "source": "Source",
       "mapping": "Columns",
@@ -24,15 +20,6 @@
       "unsupported": "Unsupported format. Use CSV, XLSX or XLS.",
       "tooBig": "The file is too large (max 10 MB).",
       "failed": "Could not read the file."
-    },
-    "ai": {
-      "label": "Free-form list",
-      "placeholder": "Paste your WhatsApp menu, price list or {items} sheets here…\n\nE.g.:\nSTARTERS\nClassic ceviche - $12\nCausa - $8",
-      "hint": "The AI detects name, description, price, category and your business's fields. Nothing is saved until you confirm.",
-      "analyze": "Analyze with AI",
-      "analyzing": "Analyzing…",
-      "nothingFound": "The AI found no {items} in the text.",
-      "failed": "Could not analyze the text."
     },
     "mapping": {
       "intro": "{file} · {count} rows. Choose which field each column goes to.",

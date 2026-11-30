@@ -296,21 +296,6 @@
         "agentsHint": "No selection = every agent can use it."
       }
     },
-    "import": {
-      "button": "Import with AI",
-      "title": "Import {items}",
-      "faqsHint": "Paste questions and answers or upload a document. Review the result before saving.",
-      "faqsPlaceholder": "Do you take cards? Yes, all major cards.\nIs there parking? …",
-      "pasteLabel": "Text to import",
-      "uploadFile": "Upload file",
-      "fileTypes": "Word, Excel, TXT or CSV · max 8 MB",
-      "analyze": "Analyze",
-      "review": "Found {count}. Untick the ones you don't want to save.",
-      "saveSelected": "Save {count}",
-      "saved": "{count} records imported",
-      "nothingFound": "Nothing to import was found.",
-      "failed": "Import failed."
-    },
     "dashboard": {
       "title": "Business overview",
       "description": "Bookings and AI agent activity.",
