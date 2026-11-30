@@ -41,6 +41,10 @@
         "name": "Catalog, orders and bookings",
         "desc": "Add your products and services one by one or from a CSV or Excel file, take orders by chat and let customers book your team's free slots."
       },
+      "mcp": {
+        "name": "MCP connector for Claude, ChatGPT and Cursor",
+        "desc": "Connect your AI assistant to Whasalia: it reads the inbox, replies to your customers and creates rules, automations and flows with each person's permissions. Each message sent uses 1 credit; reading and configuring are free."
+      },
       "integrations": {
         "name": "Integrations and API",
         "desc": "Google Calendar and Calendly for appointments, and a REST API with webhooks to connect n8n, Make, Zapier or your own system."
@@ -176,7 +180,10 @@
       "vectorTitle": "Semantic Vector Sync",
       "vectorDesc": "Sync your FAQs, product catalogs, and help center articles to vector stores so the agent always stays on-brand.",
       "handoffTitle": "Hybrid Human Hand-off",
-      "handoffDesc": "Agent seamlessly stops auto-replies when a human rep intervenes. Set triggers for instant human assistance alerts."
+      "handoffDesc": "Agent seamlessly stops auto-replies when a human rep intervenes. Set triggers for instant human assistance alerts.",
+      "mcpTitle": "Your AI assistant, connected (MCP)",
+      "mcpDesc": "Add Whasalia as a connector in Claude, ChatGPT or Cursor. Ask what happened in the inbox today, have it reply or build an automation: it works with your permissions and everything is logged so you can undo it.",
+      "mcpLink": "How to connect it"
     }
   },
   "mktPlans": {

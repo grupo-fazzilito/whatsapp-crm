@@ -10,7 +10,8 @@
     "integrations": {
       "title": "Connected to your channels and calendar",
       "gcal": "Sync your bookings with Google Calendar →",
-      "api": "API and webhooks"
+      "api": "API and webhooks",
+      "mcp": "MCP connector (Claude, ChatGPT)"
     },
     "how": {
       "title": "How it works",

@@ -155,7 +155,7 @@ export function HomeView({ pricing }: { pricing: PublicPricing }) {
           </span>
           {/* Whasalia's real integrations (no third-party logos it doesn't connect to). */}
           <ul className="flex flex-wrap items-center justify-center gap-2 px-4">
-            {["WhatsApp Business", "Instagram", "Messenger", "Telegram", "Google Calendar", "Calendly", t("mktHome.integrations.api")].map((name) => (
+            {["WhatsApp Business", "Instagram", "Messenger", "Telegram", "Google Calendar", "Calendly", t("mktHome.integrations.mcp"), t("mktHome.integrations.api")].map((name) => (
               <li key={name} className="rounded-full border border-[var(--m-border-primary)] bg-[var(--m-bg-card)] px-3 py-1 text-xs font-medium text-[var(--m-text-secondary)]">
                 {name}
               </li>

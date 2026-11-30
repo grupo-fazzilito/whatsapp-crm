@@ -71,6 +71,9 @@ export const VARIABLE_PRESETS: { key: string; label: { es: string; en: string };
   { key: 'monto', label: { es: 'Monto', en: 'Amount' }, example: { es: 'S/ 120.00', en: '$120.00' }, source: 'manual' },
   { key: 'enlace', label: { es: 'Enlace', en: 'Link' }, example: { es: 'https://tu-sitio.com/p/123', en: 'https://your-site.com/p/123' }, source: 'manual' },
   { key: 'empresa_cliente', label: { es: 'Empresa del cliente', en: 'Customer company' }, example: { es: 'Acme SAC', en: 'Acme Inc' }, source: 'contact.company' },
+  { key: 'servicio', label: { es: 'Servicio', en: 'Service' }, example: { es: 'Limpieza dental', en: 'Dental cleaning' }, source: 'manual' },
+  { key: 'producto', label: { es: 'Producto', en: 'Product' }, example: { es: 'Zapatillas Runner', en: 'Runner sneakers' }, source: 'manual' },
+  { key: 'direccion', label: { es: 'Dirección', en: 'Address' }, example: { es: 'Av. Larco 123, Miraflores', en: '123 Main St' }, source: 'manual' },
 ]
 
 export const LIMITS = { name: 512, headerText: 60, body: 1024, footer: 60, buttonText: 25, buttons: 10, url: 2000 }
@@ -291,6 +294,42 @@ export const TEMPLATE_SUGGESTIONS: TemplateSuggestion[] = [
     variables: ['nombre_cliente', 'fecha', 'hora', 'nombre_negocio'],
   },
   {
+    id: 'appointment_confirmation',
+    category: 'Utility',
+    title: { es: 'Confirmación de cita', en: 'Appointment confirmation' },
+    body: {
+      es: 'Hola {{nombre_cliente}}, tu cita de {{servicio}} en {{nombre_negocio}} quedó confirmada para el {{fecha}} a las {{hora}}. Te esperamos en {{direccion}}.',
+      en: 'Hi {{nombre_cliente}}, your {{servicio}} appointment at {{nombre_negocio}} is confirmed for {{fecha}} at {{hora}}. We will see you at {{direccion}}.',
+    },
+    buttons: [
+      { type: 'quick_reply', text: { es: 'Reprogramar', en: 'Reschedule' } },
+      { type: 'quick_reply', text: { es: 'Cancelar cita', en: 'Cancel appointment' } },
+    ],
+    variables: ['nombre_cliente', 'servicio', 'nombre_negocio', 'fecha', 'hora', 'direccion'],
+  },
+  {
+    id: 'appointment_rescheduled',
+    category: 'Utility',
+    title: { es: 'Cita reprogramada', en: 'Appointment rescheduled' },
+    body: {
+      es: 'Hola {{nombre_cliente}}, tu cita en {{nombre_negocio}} se cambió al {{fecha}} a las {{hora}}. Si este horario no te funciona, respóndenos por aquí.',
+      en: 'Hi {{nombre_cliente}}, your appointment at {{nombre_negocio}} was moved to {{fecha}} at {{hora}}. If this time does not work for you, reply here.',
+    },
+    buttons: [{ type: 'quick_reply', text: { es: 'Está bien', en: 'That works' } }],
+    variables: ['nombre_cliente', 'nombre_negocio', 'fecha', 'hora'],
+  },
+  {
+    id: 'appointment_cancelled',
+    category: 'Utility',
+    title: { es: 'Cita cancelada', en: 'Appointment cancelled' },
+    body: {
+      es: 'Hola {{nombre_cliente}}, tu cita del {{fecha}} a las {{hora}} en {{nombre_negocio}} fue cancelada. Si quieres agendar otra fecha, escríbenos.',
+      en: 'Hi {{nombre_cliente}}, your appointment on {{fecha}} at {{hora}} at {{nombre_negocio}} was cancelled. Message us if you want to book another date.',
+    },
+    buttons: [{ type: 'quick_reply', text: { es: 'Agendar otra fecha', en: 'Book another date' } }],
+    variables: ['nombre_cliente', 'fecha', 'hora', 'nombre_negocio'],
+  },
+  {
     id: 'order_confirmation',
     category: 'Utility',
     title: { es: 'Confirmación de pedido', en: 'Order confirmation' },
@@ -309,6 +348,64 @@ export const TEMPLATE_SUGGESTIONS: TemplateSuggestion[] = [
       en: 'Hi {{nombre_cliente}}, your order {{numero_pedido}} is on its way. Track it here: {{enlace}} Thank you for your purchase!',
     },
     variables: ['nombre_cliente', 'numero_pedido', 'enlace'],
+  },
+  {
+    id: 'order_ready',
+    category: 'Utility',
+    title: { es: 'Pedido listo para recoger', en: 'Order ready for pickup' },
+    body: {
+      es: 'Hola {{nombre_cliente}}, tu pedido {{numero_pedido}} ya está listo. Puedes recogerlo en {{direccion}}. ¡Te esperamos!',
+      en: 'Hi {{nombre_cliente}}, your order {{numero_pedido}} is ready. You can pick it up at {{direccion}}. See you soon!',
+    },
+    variables: ['nombre_cliente', 'numero_pedido', 'direccion'],
+  },
+  {
+    id: 'order_delivered',
+    category: 'Utility',
+    title: { es: 'Pedido entregado', en: 'Order delivered' },
+    body: {
+      es: 'Hola {{nombre_cliente}}, tu pedido {{numero_pedido}} fue entregado. ¿Llegó todo bien?',
+      en: 'Hi {{nombre_cliente}}, your order {{numero_pedido}} was delivered. Did everything arrive OK?',
+    },
+    buttons: [
+      { type: 'quick_reply', text: { es: 'Todo bien', en: 'All good' } },
+      { type: 'quick_reply', text: { es: 'Tuve un problema', en: 'I had a problem' } },
+    ],
+    variables: ['nombre_cliente', 'numero_pedido'],
+  },
+  {
+    id: 'payment_received',
+    category: 'Utility',
+    title: { es: 'Pago recibido', en: 'Payment received' },
+    body: {
+      es: 'Hola {{nombre_cliente}}, recibimos tu pago de {{monto}} por el pedido {{numero_pedido}}. ¡Gracias! Te avisaremos cuando esté listo.',
+      en: 'Hi {{nombre_cliente}}, we received your payment of {{monto}} for order {{numero_pedido}}. Thank you! We will let you know when it is ready.',
+    },
+    variables: ['nombre_cliente', 'monto', 'numero_pedido'],
+  },
+  {
+    id: 'payment_reminder',
+    category: 'Utility',
+    title: { es: 'Recordatorio de pago', en: 'Payment reminder' },
+    body: {
+      es: 'Hola {{nombre_cliente}}, tu pedido {{numero_pedido}} por {{monto}} está pendiente de pago. Puedes pagar aquí: {{enlace}} y avísanos si tienes alguna duda.',
+      en: 'Hi {{nombre_cliente}}, your order {{numero_pedido}} for {{monto}} is waiting for payment. You can pay here: {{enlace}} and let us know if you have any questions.',
+    },
+    variables: ['nombre_cliente', 'numero_pedido', 'monto', 'enlace'],
+  },
+  {
+    id: 'quote_followup',
+    category: 'Utility',
+    title: { es: 'Seguimiento de cotización', en: 'Quote follow-up' },
+    body: {
+      es: 'Hola {{nombre_cliente}}, te enviamos la cotización de {{producto}} por {{monto}}. ¿Tienes alguna duda o quieres que avancemos?',
+      en: 'Hi {{nombre_cliente}}, we sent you the quote for {{producto}} for {{monto}}. Any questions, or shall we go ahead?',
+    },
+    buttons: [
+      { type: 'quick_reply', text: { es: 'Sí, avancemos', en: 'Yes, go ahead' } },
+      { type: 'quick_reply', text: { es: 'Tengo una duda', en: 'I have a question' } },
+    ],
+    variables: ['nombre_cliente', 'producto', 'monto'],
   },
   {
     id: 'welcome',
@@ -331,6 +428,40 @@ export const TEMPLATE_SUGGESTIONS: TemplateSuggestion[] = [
     },
     footer: { es: 'Responde STOP para no recibir más mensajes', en: 'Reply STOP to unsubscribe' },
     buttons: [{ type: 'quick_reply', text: { es: 'Quiero la oferta', en: 'I want the offer' } }],
+    variables: ['nombre_cliente', 'nombre_negocio'],
+  },
+  {
+    id: 'abandoned_cart',
+    category: 'Marketing',
+    title: { es: 'Carrito abandonado', en: 'Abandoned cart' },
+    body: {
+      es: 'Hola {{nombre_cliente}}, dejaste {{producto}} en tu carrito de {{nombre_negocio}}. Lo guardamos para ti: termina tu compra aquí: {{enlace}} ¡Te esperamos!',
+      en: 'Hi {{nombre_cliente}}, you left {{producto}} in your cart at {{nombre_negocio}}. We saved it for you: finish your order here: {{enlace}} See you soon!',
+    },
+    footer: { es: 'Responde STOP para no recibir más mensajes', en: 'Reply STOP to unsubscribe' },
+    variables: ['nombre_cliente', 'producto', 'nombre_negocio', 'enlace'],
+  },
+  {
+    id: 'back_in_stock',
+    category: 'Marketing',
+    title: { es: 'Producto disponible otra vez', en: 'Back in stock' },
+    body: {
+      es: 'Hola {{nombre_cliente}}, ¡buenas noticias! {{producto}} ya está disponible otra vez en {{nombre_negocio}}. Escríbenos para separarlo.',
+      en: 'Hi {{nombre_cliente}}, good news! {{producto}} is back in stock at {{nombre_negocio}}. Message us to reserve it.',
+    },
+    footer: { es: 'Responde STOP para no recibir más mensajes', en: 'Reply STOP to unsubscribe' },
+    buttons: [{ type: 'quick_reply', text: { es: 'Lo quiero', en: 'I want it' } }],
+    variables: ['nombre_cliente', 'producto', 'nombre_negocio'],
+  },
+  {
+    id: 'birthday',
+    category: 'Marketing',
+    title: { es: 'Saludo de cumpleaños', en: 'Birthday greeting' },
+    body: {
+      es: '¡Feliz cumpleaños, {{nombre_cliente}}! En {{nombre_negocio}} queremos celebrarlo contigo: este mes tienes un regalo especial. Escríbenos para reclamarlo.',
+      en: 'Happy birthday, {{nombre_cliente}}! At {{nombre_negocio}} we want to celebrate with you: you have a special gift this month. Message us to claim it.',
+    },
+    footer: { es: 'Responde STOP para no recibir más mensajes', en: 'Reply STOP to unsubscribe' },
     variables: ['nombre_cliente', 'nombre_negocio'],
   },
   {

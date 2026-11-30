@@ -10,7 +10,8 @@
     "integrations": {
       "title": "Conectado con tus canales y tu calendario",
       "gcal": "Sincroniza tus citas con Google Calendar →",
-      "api": "API y webhooks"
+      "api": "API y webhooks",
+      "mcp": "Conector MCP (Claude, ChatGPT)"
     },
     "how": {
       "title": "Cómo funciona",
