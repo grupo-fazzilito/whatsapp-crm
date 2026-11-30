@@ -1,28 +1,29 @@
 {
   "mcp": {
+    "tab": "MCP connector",
     "consent": {
       "title": "Connect {app} to Whasalia",
       "signedAs": "Signed in as {email}",
       "business": "Business",
-      "canTitle": "{app} will be able to, as you:",
+      "canTitle": "{app} will have your same permissions in this business (your role and the active modules):",
       "can": {
-        "read": "Read the inbox, contacts, catalog, bookings, orders and reports.",
-        "configure": "Create and change AI agents, FAQs, quick replies, rules, automations and flows.",
+        "read": "Read what you see: inbox, contacts, catalog, bookings, orders and reports.",
+        "configure": "Create and change what your role allows: contacts, tasks and deals; and, if you are an admin, AI agents, FAQs, rules, automations and flows.",
         "reply": "Reply to your customers: each message uses 1 credit.",
         "credits": "Whatever already uses credits in Whasalia (AI, follow-ups, reminders) keeps using them."
       },
       "cannot": "It can't see or change your billing, members or channels, or send broadcasts.",
-      "log": "Everything it does is listed in Settings → Integrations → MCP connector, where you can undo changes or disconnect it.",
+      "log": "Everything it does is listed in Settings → MCP connector, where you can undo changes or disconnect it.",
       "approve": "Allow access",
       "deny": "Cancel",
       "redirectNote": "You'll go back to {host}",
-      "noAdmin": "Only a business's owner or an admin can connect apps.",
+      "noAdmin": "Your account doesn't belong to any active business.",
       "errorTitle": "Can't connect",
       "failed": "It didn't work. Try again."
     },
     "card": {
       "title": "MCP connector (Claude, ChatGPT, Cursor…)",
-      "description": "Connect your AI assistant to Whasalia: it reads the inbox, replies, creates rules, automations and flows, as you.",
+      "description": "Connect your AI assistant to Whasalia. It works with your permissions: what your role and the active modules let you do in the panel.",
       "howTo": "How to connect",
       "urlLabel": "Connector address",
       "copy": "Copy address",
@@ -46,7 +47,7 @@
     },
     "help": {
       "title": "How to connect your AI assistant",
-      "intro": "Copy the connector address and add it in your app. It will ask you to sign in to Whasalia and pick the business; only owners and admins can approve it.",
+      "intro": "Copy the connector address and add it in your app. It will ask you to sign in to Whasalia and pick the business. Each team member can connect their own, with the permissions of their role.",
       "claude": {
         "title": "Claude (web or desktop)",
         "steps": "Settings → Connectors → Add custom connector. Paste the address, save and press Connect."
@@ -64,7 +65,7 @@
         "steps": "Add an HTTP MCP server with the address. If the app can't sign in, create an API key with the \"MCP connector\" permission and send it as Authorization: Bearer."
       },
       "safetyTitle": "Safety",
-      "safety": "The connected AI acts as the person who approved access. Everything is logged below, and changes to agents, FAQs, rules, automations and flows can be undone. Disconnect it any time."
+      "safety": "The connected AI acts as the person who approved access, with their role: an agent can't change AI agents, automations or flows. Everything is logged below and changes can be undone. Admins see and can disconnect the whole team's apps."
     }
   }
 }

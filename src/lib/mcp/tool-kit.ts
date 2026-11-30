@@ -5,6 +5,8 @@ import { ApiError } from '@/lib/public-api/errors'
 import type { ApiContext } from '@/lib/public-api/auth'
 import { siteOrigin } from './urls'
 import type { McpPrincipal } from './auth'
+import { hasRole, type WorkspaceRole } from '@/lib/workspace/constants'
+import { resolveIndustry, type ModuleKey } from '@/lib/industries'
 
 // Helpers shared by the MCP tools: registration, results, errors.
 
@@ -32,9 +34,27 @@ export interface ToolDef<S extends z.ZodObject> {
   write?: boolean
   /** Sends something to customers. */
   external?: boolean
+  /** Lowest role that may use it: the same the panel asks for (default agent). */
+  role?: WorkspaceRole
+  /** Business module that must be on (bookings, orders, products...). */
+  module?: ModuleKey
 }
 
-export function defineTool<S extends z.ZodObject>(server: McpServer, name: string, def: ToolDef<S>, run: (args: z.infer<S>) => Promise<unknown>) {
+/**
+ * Whether the person may use a tool: their role in the business and its
+ * active modules, as in the panel. Tools they can't use are not listed.
+ */
+export function toolAllowed(p: McpPrincipal, def: Pick<ToolDef<z.ZodObject>, 'role' | 'module'>): boolean {
+  if (!hasRole(p.actor.role, def.role ?? 'agent')) return false
+  if (def.module) {
+    const { modules } = resolveIndustry(p.actor.workspace.industry, p.actor.workspace.settings)
+    if (!modules[def.module]) return false
+  }
+  return true
+}
+
+export function defineTool<S extends z.ZodObject>(server: McpServer, p: McpPrincipal, name: string, def: ToolDef<S>, run: (args: z.infer<S>) => Promise<unknown>) {
+  if (!toolAllowed(p, def)) return
   server.registerTool(
     name,
     {

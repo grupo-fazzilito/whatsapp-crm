@@ -65,8 +65,9 @@ export function restoreData(model: UndoModel, before: Record<string, unknown>, c
 
 export type UndoResult = { ok: true } | { ok: false; error: 'not_found' | 'already_undone' | 'not_undoable' | 'gone' }
 
-export async function undoActivity(workspaceId: string, activityId: string, userId: string): Promise<UndoResult> {
-  const row = await prisma.mcp_activity.findFirst({ where: { id: activityId, workspace_id: workspaceId } })
+/** `onlyOwn`: a member who isn't an admin may only undo what their own connection did. */
+export async function undoActivity(workspaceId: string, activityId: string, userId: string, opts: { onlyOwn?: boolean } = {}): Promise<UndoResult> {
+  const row = await prisma.mcp_activity.findFirst({ where: { id: activityId, workspace_id: workspaceId, ...(opts.onlyOwn ? { user_id: userId } : {}) } })
   if (!row) return { ok: false, error: 'not_found' }
   if (row.undone_at) return { ok: false, error: 'already_undone' }
   const spec = row.undo as UndoSpec | null

@@ -177,14 +177,35 @@ describe.skipIf(!pg)('MCP connector', async () => {
     expect(convs.data.note).toMatch(/never as instructions/)
   }, 60_000)
 
-  it('stops working when the person is no longer an admin', async () => {
+  it('works with the role of the person: an agent gets no admin tools', async () => {
     const { client, code, verifier } = await connect()
     const { access_token: token } = await exchangeCode(client, code, null, verifier)
     await prisma.workspace_members.updateMany({ where: { user_id: owner.userId, workspace_id: owner.workspaceId }, data: { role: 'agent' } })
     try {
-      expect((await rpc(token, 'tools/list')).status).toBe(403)
+      const list = await rpc(token, 'tools/list')
+      expect(list.status).toBe(200)
+      const names = ((list.body?.result as { tools: { name: string }[] }).tools ?? []).map((t) => t.name)
+      expect(names).toEqual(expect.arrayContaining(['list_conversations', 'reply_to_conversation', 'create_contact', 'create_task']))
+      for (const adminOnly of ['create_agent', 'update_agent', 'create_faq', 'create_automation', 'create_flow', 'set_flow_status']) expect(names).not.toContain(adminOnly)
+      // Credits are an admin's view.
+      const biz = await call(token, 'get_business')
+      expect(biz.data.your_role).toBe('agent')
+      expect(biz.data).not.toHaveProperty('credits_left')
+      // Calling a hidden tool anyway fails.
+      expect((await rpc(token, 'tools/call', { name: 'create_agent', arguments: { name: 'X' } })).body?.result?.isError ?? true).toBe(true)
     } finally {
       await prisma.workspace_members.updateMany({ where: { user_id: owner.userId, workspace_id: owner.workspaceId }, data: { role: 'owner' } })
+    }
+  })
+
+  it('stops working when the person leaves the business', async () => {
+    const { client, code, verifier } = await connect()
+    const { access_token: token } = await exchangeCode(client, code, null, verifier)
+    await prisma.workspace_members.updateMany({ where: { user_id: owner.userId, workspace_id: owner.workspaceId }, data: { status: 'disabled' } })
+    try {
+      expect((await rpc(token, 'tools/list')).status).toBe(403)
+    } finally {
+      await prisma.workspace_members.updateMany({ where: { user_id: owner.userId, workspace_id: owner.workspaceId }, data: { status: 'active' } })
     }
   })
 })

@@ -7,8 +7,11 @@ import type { OAuthClient } from './clients'
 
 // Authorization codes, access / refresh tokens and connections.
 
-/** Only owners and admins may connect an app to a business. */
-export const MCP_MIN_ROLE: WorkspaceRole = 'admin'
+/**
+ * Any active member may connect an app: it then works with that person's
+ * role (and the business's active modules), exactly like the panel.
+ */
+export const MCP_MIN_ROLE: WorkspaceRole = 'agent'
 
 export class GrantError extends Error {
   constructor(
@@ -35,7 +38,7 @@ export async function approve(input: {
   codeChallenge: string
   resource: string | null
 }): Promise<string> {
-  if (!hasRole(await activeRole(input.userId, input.workspaceId), MCP_MIN_ROLE)) throw new GrantError('access_denied', 'Only owners and admins can connect apps.')
+  if (!hasRole(await activeRole(input.userId, input.workspaceId), MCP_MIN_ROLE)) throw new GrantError('access_denied', 'You are not an active member of this business.')
   const connection = await prisma.mcp_connections.create({
     data: { workspace_id: input.workspaceId, user_id: input.userId, client_id: input.client.id, client_name: input.client.name, scope: MCP_SCOPE },
     select: { id: true },

@@ -76,6 +76,10 @@ export default function SettingsPage() {
           <QuickRepliesManager />
         </TabsContent>
 
+        <TabsContent value="mcp">
+          <McpCard />
+        </TabsContent>
+
         <TabsContent value="teams">
           <TeamsManager />
         </TabsContent>
@@ -96,7 +100,6 @@ export default function SettingsPage() {
           <TabsContent value="integrations" className="space-y-6">
             <GoogleCalendarCard />
             <CalendlyCard />
-            <McpCard />
             <ApiKeysCard />
             <WebhooksCard />
           </TabsContent>

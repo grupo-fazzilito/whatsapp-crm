@@ -9,8 +9,8 @@ import { MCP_MIN_ROLE, verifyAccessToken } from './oauth'
 
 // Who is calling /api/mcp: an OAuth connection (Claude, ChatGPT...) or an
 // API key with the `mcp` scope (Claude Code, n8n...). Either way the call
-// runs as a person of the business, who must still be an active owner or
-// admin there right now.
+// runs as a person of the business, who must still be an active member
+// there right now, with their current role.
 
 export interface McpPrincipal {
   actor: McpActor

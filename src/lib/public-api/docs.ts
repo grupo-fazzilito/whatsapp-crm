@@ -184,8 +184,8 @@ export const API_RESOURCES: DocResource[] = [
         path: '/conversations/{id}/messages',
         scope: 'messages:send',
         summary: {
-          es: 'Envía un mensaje al cliente por el canal de la conversación. Fuera de la ventana de respuesta (24 h en WhatsApp) solo sale una plantilla aprobada; si no, responde 422 `window_closed`.',
-          en: 'Sends a message to the customer on the conversation’s channel. Outside the reply window (24 h on WhatsApp) only an approved template goes out; otherwise it answers 422 `window_closed`.',
+          es: 'Envía un mensaje al cliente por el canal de la conversación. Fuera de la ventana de respuesta (24 h en WhatsApp) solo sale una plantilla aprobada; si no, responde 422 `window_closed`. Cada mensaje enviado descuenta 1 crédito; sin créditos responde 402 `out_of_credits`.',
+          en: 'Sends a message to the customer on the conversation’s channel. Outside the reply window (24 h on WhatsApp) only an approved template goes out; otherwise it answers 422 `window_closed`. Each message sent uses 1 credit; without credits it answers 402 `out_of_credits`.',
         },
         body: [
           { name: 'type', type: 'text | media | template', required: true, desc: { es: 'Tipo de mensaje.', en: 'Message type.' } },
@@ -454,8 +454,8 @@ export const API_SCOPE_DOCS: DocScope[] = [
   {
     scope: 'mcp',
     desc: {
-      es: 'Usar el conector MCP (/api/mcp) como la persona que creó la clave; debe ser propietaria o administradora. No lo incluye `write`.',
-      en: 'Use the MCP connector (/api/mcp) as the person who created the key, who must be an owner or admin. Not included in `write`.',
+      es: 'Usar el conector MCP (/api/mcp) como la persona que creó la clave, con los permisos de su rol. No lo incluye `write`.',
+      en: 'Use the MCP connector (/api/mcp) as the person who created the key, with the permissions of their role. Not included in `write`.',
     },
   },
 ]
@@ -471,6 +471,7 @@ export const API_ERROR_DOCS: DocError[] = [
   { status: 401, codes: 'unauthorized, key_revoked, key_expired', desc: { es: 'Clave ausente, inválida, revocada o vencida.', en: 'Missing, invalid, revoked or expired key.' } },
   { status: 403, codes: 'insufficient_scope', desc: { es: 'La clave no tiene el permiso necesario.', en: 'The key lacks the required scope.' } },
   { status: 404, codes: 'not_found', desc: { es: 'No existe en tu negocio.', en: 'It doesn’t exist in your business.' } },
+  { status: 402, codes: 'out_of_credits', desc: { es: 'No quedan créditos para enviar mensajes.', en: 'No credits left to send messages.' } },
   { status: 409, codes: 'contact_exists, closed…', desc: { es: 'Choca con el estado actual.', en: 'Conflicts with the current state.' } },
   { status: 422, codes: 'invalid_reference, slot_unavailable, window_closed…', desc: { es: 'Los datos son válidos pero no se pueden aplicar.', en: 'The data is valid but can’t be applied.' } },
   { status: 429, codes: 'rate_limited', desc: { es: 'Demasiadas peticiones; respeta `Retry-After`.', en: 'Too many requests; honor `Retry-After`.' } },

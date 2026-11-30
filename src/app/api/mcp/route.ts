@@ -20,7 +20,7 @@ function unauthorized(reason: 'missing' | 'invalid' | 'forbidden') {
   const meta = mcpUrls().resourceMetadata
   if (reason === 'forbidden') {
     return json(
-      { error: 'insufficient_scope', error_description: 'Only active owners and admins of the business can use the connector (API keys need the "mcp" scope).' },
+      { error: 'insufficient_scope', error_description: 'Only active members of the business can use the connector (API keys need the "mcp" scope).' },
       { status: 403, headers: { 'WWW-Authenticate': `Bearer error="insufficient_scope", scope="mcp", resource_metadata="${meta}"` } },
     )
   }

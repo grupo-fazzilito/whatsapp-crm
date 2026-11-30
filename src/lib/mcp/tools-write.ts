@@ -2,7 +2,6 @@ import 'server-only'
 import type { McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { tenantDb } from '@/lib/db/tenant'
-import { canSpend, spend } from '@/lib/billing/credits'
 import { sendConversationMessage } from '@/lib/public-api/conversations'
 import { addTag, createContact, removeTag, updateContact } from '@/lib/public-api/contacts'
 import { createDeal, createTask, updateDeal } from '@/lib/public-api/crm'
@@ -72,8 +71,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
 
   // ---------------- Inbox ----------------
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'reply_to_conversation',
     {
       title: 'Reply to a conversation',
@@ -95,16 +93,14 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
       }),
     },
     async ({ conversation_id, ...body }) => {
-      if (!(await canSpend(ws.id, 'mcp_reply'))) throw new ToolError('out_of_credits: the business has no credits left. Ask the owner to subscribe or raise the extra usage limit in Settings > Tokens.')
+      // Charges 1 credit (mcp_reply) and refuses without credits.
       const sent = await sendConversationMessage(apiContextOf(p), conversation_id, body, { source: 'mcp', senderUserId: p.actor.user.id })
-      const left = await spend(ws.id, 'mcp_reply', { conversationId: conversation_id, note: p.clientName })
       await logActivity(p, { tool: 'reply_to_conversation', summary: `Mensaje enviado: ${(body.text ?? body.template_name ?? body.caption ?? body.type).slice(0, 160)}`, targetType: 'conversation', targetId: conversation_id })
-      return { ...sent, credits_left: left }
+      return sent
     },
   )
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'update_conversation',
     {
       title: 'Update a conversation',
@@ -129,8 +125,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
 
   // ---------------- Contacts ----------------
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'create_contact',
     { title: 'Create a contact', description: 'New contact (phone in international format).', write: true, input: z.object({ name: z.string().max(200).optional(), phone: z.string().max(40).optional(), email: z.string().max(200).optional(), company: z.string().max(200).optional(), tags: z.array(z.string().max(50)).max(20).optional() }) },
     async (a) => {
@@ -140,8 +135,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'update_contact',
     { title: 'Update a contact', description: 'Change name, phone, email or company.', write: true, input: z.object({ contact_id: id, name: z.string().max(200).optional(), phone: z.string().max(40).optional(), email: z.string().max(200).optional(), company: z.string().max(200).optional() }) },
     async ({ contact_id, ...body }) => {
@@ -151,8 +145,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'tag_contact',
     { title: 'Tag a contact', description: 'Adds a tag (by id, or by name: created if missing) to a contact.', write: true, input: z.object({ contact_id: id, tag_id: id.optional(), name: z.string().max(50).optional(), color: z.string().max(20).optional() }) },
     async ({ contact_id, ...tag }) => {
@@ -163,7 +156,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(server, 'untag_contact', { title: 'Remove a tag', description: 'Removes a tag from a contact.', write: true, input: z.object({ contact_id: id, tag_id: id }) }, async (a) => {
+  defineTool(server, p, 'untag_contact', { title: 'Remove a tag', description: 'Removes a tag from a contact.', write: true, input: z.object({ contact_id: id, tag_id: id }) }, async (a) => {
     await removeTag(ws.id, a.contact_id, a.tag_id)
     await logActivity(p, { tool: 'untag_contact', summary: 'Etiqueta quitada', targetType: 'contact', targetId: a.contact_id })
     return { ok: true }
@@ -171,10 +164,9 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
 
   // ---------------- AI agents & knowledge ----------------
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'create_agent',
-    { title: 'Create an AI agent', description: 'New AI agent. Assign it to a channel from the panel (Channels).', write: true, input: z.object({ name: z.string().min(1).max(120), ...agentFields }) },
+    { title: 'Create an AI agent', description: 'New AI agent. Assign it to a channel from the panel (Channels).', write: true, role: 'admin', input: z.object({ name: z.string().min(1).max(120), ...agentFields }) },
     async (a) => {
       const { agent } = must(await callRoute<{ agent: { id: string } }>(agentsPOST, { method: 'POST', path: '/api/agents', body: a }))
       await logActivity(p, { tool: 'create_agent', summary: `Agente creado: ${a.name}`, targetType: 'agent', targetId: agent.id, undo: { kind: 'delete', model: 'ai_agents', id: agent.id } })
@@ -182,10 +174,9 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'update_agent',
-    { title: 'Update an AI agent', description: "Change an agent's rules, tone, messages or knowledge. Applies at once; the team can undo it.", write: true, input: z.object({ agent_id: id, name: z.string().min(1).max(120).optional(), ...agentFields }) },
+    { title: 'Update an AI agent', description: "Change an agent's rules, tone, messages or knowledge. Applies at once; the team can undo it.", write: true, role: 'admin', input: z.object({ agent_id: id, name: z.string().min(1).max(120).optional(), ...agentFields }) },
     async ({ agent_id, ...body }) => {
       const changed = Object.keys(body)
       if (changed.length === 0) throw new ToolError('Nothing to update.')
@@ -196,10 +187,9 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'create_faq',
-    { title: 'Create a FAQ', description: 'Question and answer the AI agents use. ai_agent_ids limits it to some agents (empty = all).', write: true, input: z.object({ question: z.string().min(1).max(1000), answer: z.string().min(1).max(5000), keywords: z.string().max(500).optional(), ai_agent_ids: z.array(id).optional() }) },
+    { title: 'Create a FAQ', description: 'Question and answer the AI agents use. ai_agent_ids limits it to some agents (empty = all).', write: true, role: 'admin', input: z.object({ question: z.string().min(1).max(1000), answer: z.string().min(1).max(5000), keywords: z.string().max(500).optional(), ai_agent_ids: z.array(id).optional() }) },
     async (a) => {
       const { faq } = must(await callRoute<{ faq: { id: string } }>(faqsPOST, { method: 'POST', path: '/api/business/faqs', body: a }))
       await logActivity(p, { tool: 'create_faq', summary: `Pregunta frecuente creada: ${a.question.slice(0, 120)}`, targetType: 'faq', targetId: faq.id, undo: { kind: 'delete', model: 'faqs', id: faq.id } })
@@ -207,10 +197,9 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'update_faq',
-    { title: 'Update a FAQ', description: 'Change a FAQ.', write: true, input: z.object({ faq_id: id, question: z.string().min(1).max(1000).optional(), answer: z.string().min(1).max(5000).optional(), keywords: z.string().max(500).optional(), ai_agent_ids: z.array(id).optional() }) },
+    { title: 'Update a FAQ', description: 'Change a FAQ.', write: true, role: 'admin', input: z.object({ faq_id: id, question: z.string().min(1).max(1000).optional(), answer: z.string().min(1).max(5000).optional(), keywords: z.string().max(500).optional(), ai_agent_ids: z.array(id).optional() }) },
     async ({ faq_id, ...body }) => {
       const changed = Object.keys(body)
       if (changed.length === 0) throw new ToolError('Nothing to update.')
@@ -221,13 +210,12 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'set_template_button_rules',
     {
       title: 'AI rules for template buttons',
       description: 'What the AI agent does when a customer presses each quick-reply button of a WhatsApp template. Keys = exact button text. Replaces the current rules.',
-      write: true,
+      write: true, role: 'admin',
       input: z.object({ template_id: id, rules: z.record(z.string(), z.string().max(2000)) }),
     },
     async (a) => {
@@ -238,8 +226,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'create_quick_reply',
     { title: 'Create a quick reply', description: 'Saved reply the team types with /shortcut.', write: true, input: z.object({ shortcut: z.string().min(1).max(32), title: z.string().min(1).max(100), body: z.string().min(1).max(4096), is_shared: z.boolean().optional() }) },
     async (a) => {
@@ -249,13 +236,12 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'create_comment_rule',
     {
       title: 'Create a comment rule',
       description: 'Automatic reply to Instagram / Facebook comments (public reply and/or private message). Each automatic reply costs 1 credit, as in the app.',
-      write: true,
+      write: true, role: 'admin',
       input: z.object({ name: z.string().min(1).max(80), channel_id: id.optional(), post_id: z.string().max(128).optional(), keywords: z.array(z.string().max(60)).max(30).optional(), public_replies: z.array(z.string().max(2200)).max(10).optional(), private_message: z.string().max(2000).optional(), enabled: z.boolean().optional() }),
     },
     async (a) => {
@@ -267,13 +253,12 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
 
   // ---------------- Automations & flows ----------------
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'create_automation',
     {
       title: 'Create an automation',
       description: 'Trigger + steps (see how_to_build). is_active=true turns it on at once (validated). Steps that send messages or use AI cost credits when they run, as in the app.',
-      write: true,
+      write: true, role: 'admin',
       input: z.object({
         name: z.string().min(1).max(120),
         description: z.string().max(500).optional(),
@@ -290,20 +275,19 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(server, 'set_automation_active', { title: 'Turn an automation on/off', description: 'Activates (validated) or pauses an automation.', write: true, input: z.object({ automation_id: id, is_active: z.boolean() }) }, async (a) => {
+  defineTool(server, p, 'set_automation_active', { title: 'Turn an automation on/off', description: 'Activates (validated) or pauses an automation.', write: true, role: 'admin', input: z.object({ automation_id: id, is_active: z.boolean() }) }, async (a) => {
     const before = await snapshot('automations', a.automation_id, ['is_active'])
     const res = must(await callRoute(automationPATCH, { method: 'PATCH', path: `/api/automations/${a.automation_id}`, params: { id: a.automation_id }, body: { is_active: a.is_active } }))
     await logActivity(p, { tool: 'set_automation_active', summary: a.is_active ? 'Automatización activada' : 'Automatización pausada', targetType: 'automation', targetId: a.automation_id, undo: { kind: 'restore', model: 'automations', id: a.automation_id, data: before } })
     return res
   })
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'create_flow',
     {
       title: 'Create a flow',
       description: 'Guided conversation with nodes (see how_to_build). activate=true publishes it (validated; the issues are returned if it cannot).',
-      write: true,
+      write: true, role: 'admin',
       input: z.object({
         name: z.string().min(1).max(120),
         description: z.string().max(500).optional(),
@@ -331,7 +315,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(server, 'set_flow_status', { title: 'Publish / pause a flow', description: 'active (validated), draft or archived.', write: true, input: z.object({ flow_id: id, status: z.enum(['draft', 'active', 'archived']) }) }, async (a) => {
+  defineTool(server, p, 'set_flow_status', { title: 'Publish / pause a flow', description: 'active (validated), draft or archived.', write: true, role: 'admin', input: z.object({ flow_id: id, status: z.enum(['draft', 'active', 'archived']) }) }, async (a) => {
     const before = await snapshot('flows', a.flow_id, ['status'])
     const res = must(await callRoute(flowActivatePOST, { method: 'POST', path: `/api/flows/${a.flow_id}/activate`, params: { id: a.flow_id }, body: { status: a.status } }))
     await logActivity(p, { tool: 'set_flow_status', summary: `Flujo: ${a.status}`, targetType: 'flow', targetId: a.flow_id, undo: { kind: 'restore', model: 'flows', id: a.flow_id, data: before } })
@@ -340,8 +324,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
 
   // ---------------- CRM ----------------
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'create_task',
     { title: 'Create a task', description: 'Task for the team.', write: true, input: z.object({ title: z.string().min(1).max(300), description: z.string().max(5000).optional(), due_at: z.string().optional().describe('ISO 8601'), priority: z.enum(TASK_PRIORITIES).optional(), assignee_user_id: id.optional(), contact_id: id.optional(), conversation_id: id.optional(), deal_id: id.optional() }) },
     async (a) => {
@@ -351,8 +334,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'create_deal',
     { title: 'Create a deal', description: 'Sales opportunity in a pipeline.', write: true, input: z.object({ pipeline_id: id, stage_id: id.optional(), title: z.string().min(1).max(200), value: z.number().min(0).optional(), contact_id: id.optional(), conversation_id: id.optional(), assigned_to: id.optional(), notes: z.string().max(5000).optional(), expected_close_date: z.string().optional().describe('YYYY-MM-DD') }) },
     async (a) => {
@@ -362,8 +344,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     },
   )
 
-  defineTool(
-    server,
+  defineTool(server, p,
     'update_deal',
     { title: 'Update a deal', description: 'Move stage, change value, mark won/lost.', write: true, input: z.object({ deal_id: id, title: z.string().max(200).optional(), value: z.number().min(0).optional(), stage_id: id.optional(), status: z.enum(['open', 'won', 'lost']).optional(), lost_reason: z.string().max(200).optional(), notes: z.string().max(5000).optional(), assigned_to: id.optional(), expected_close_date: z.string().optional() }) },
     async ({ deal_id, ...body }) => {
