@@ -40,6 +40,8 @@
       "social_caption": "Texto de publicación escrito con IA",
       "crm_action": "Acción de la IA en el CRM (dato guardado, negocio, etiqueta, tarea o nota)",
       "call_minute": "Minuto de llamada atendida por la IA",
+      "mcp_reply": "Mensaje enviado desde el conector MCP (Claude, ChatGPT…)",
+      "api_reply": "Mensaje enviado por la API",
       "usedThisMonth": "{n} usados este mes"
     },
     "account": {

@@ -21,6 +21,7 @@ import { InvoicingPanel } from '@/components/billing/invoicing-panel';
 import { CalendlyCard } from '@/components/integrations/calendly/calendly-card';
 import { GoogleCalendarCard } from '@/components/integrations/google/google-calendar-card';
 import { ApiKeysCard } from '@/components/integrations/api/api-keys-card';
+import { McpCard } from '@/components/integrations/api/mcp-card';
 import { WebhooksCard } from '@/components/integrations/api/webhooks-card';
 import { BackupCard } from '@/components/settings/backup-card';
 
@@ -73,6 +74,10 @@ export default function SettingsPage() {
 
         <TabsContent value="quick-replies">
           <QuickRepliesManager />
+        </TabsContent>
+
+        <TabsContent value="mcp">
+          <McpCard />
         </TabsContent>
 
         <TabsContent value="teams">

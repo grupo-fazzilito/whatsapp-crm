@@ -1,6 +1,7 @@
 import 'server-only'
 import { tenantDb } from '@/lib/db/tenant'
 import { sendMessage } from '@/lib/messaging/send'
+import { canSpend, spend } from '@/lib/billing/credits'
 import { CHANNEL_TYPES, type OutboundContent } from '@/lib/channels'
 import { supportsTemplates, windowState } from '@/lib/automations/followup-rules'
 import type { ApiContext } from './auth'
@@ -117,8 +118,10 @@ export async function listMessages(workspaceId: string, conversationId: string, 
  *   { type: 'media', media_type: image|video|audio|document, url, caption?, filename? }
  *   { type: 'template', template_name, language?, params?: string[] }   (WhatsApp)
  * Outside the channel's reply window (24 h on WhatsApp) only templates go out.
+ * Each message sent costs 1 credit (api_reply, or mcp_reply from the MCP
+ * connector); without credits → 402 out_of_credits. A failed send is free.
  */
-export async function sendConversationMessage(ctx: ApiContext, conversationId: string, body: Record<string, unknown>) {
+export async function sendConversationMessage(ctx: ApiContext, conversationId: string, body: Record<string, unknown>, opts: { source?: 'api' | 'mcp'; senderUserId?: string | null } = {}) {
   const ws = ctx.workspace.id
   const conv = await conversationRow(ws, conversationId)
   const channelType = (conv.channel?.type ?? 'whatsapp') as (typeof CHANNEL_TYPES)[number]
@@ -157,12 +160,17 @@ export async function sendConversationMessage(ctx: ApiContext, conversationId: s
     }
   }
 
+  const action = opts.source === 'mcp' ? 'mcp_reply' : 'api_reply'
+  if (!(await canSpend(ws, action))) {
+    throw new ApiError(402, 'out_of_credits', 'The business has no credits left. Subscribe or raise the extra usage limit in Settings > Tokens.')
+  }
+
   const result = await sendMessage({
     workspaceId: ws,
     conversationId,
     content,
-    sender: { type: 'agent', userId: null },
-    metadata: { source: 'api', api_key_id: ctx.keyId, api_key_name: ctx.keyName },
+    sender: { type: 'agent', userId: opts.senderUserId ?? null },
+    metadata: opts.source === 'mcp' ? { source: 'mcp', mcp_client: ctx.keyName } : { source: 'api', api_key_id: ctx.keyId, api_key_name: ctx.keyName },
   })
 
   const row = await tenantDb(ws)
@@ -172,5 +180,6 @@ export async function sendConversationMessage(ctx: ApiContext, conversationId: s
   if (result.status === 'failed') {
     throw new ApiError(502, 'send_failed', result.error ?? 'The channel rejected the message.', { message_id: result.messageId })
   }
-  return { data: message }
+  const creditsLeft = await spend(ws, action, { conversationId, note: ctx.keyName })
+  return { data: message, credits_left: creditsLeft }
 }

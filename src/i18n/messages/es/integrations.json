@@ -50,7 +50,8 @@
         "catalog": "Catálogo",
         "orders": "Pedidos",
         "bookings": "Reservas / citas",
-        "crm": "CRM: oportunidades, tareas, equipo"
+        "crm": "CRM: oportunidades, tareas, equipo",
+        "mcp": "Conector MCP (Claude, ChatGPT, Cursor…)"
       },
       "errors": {
         "name_required": "Escribe un nombre.",

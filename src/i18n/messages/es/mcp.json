@@ -1,0 +1,71 @@
+{
+  "mcp": {
+    "tab": "Conector MCP",
+    "consent": {
+      "title": "Conectar {app} con Whasalia",
+      "signedAs": "Has iniciado sesión como {email}",
+      "business": "Negocio",
+      "canTitle": "{app} tendrá los mismos permisos que tú en este negocio (según tu rol y los módulos activos):",
+      "can": {
+        "read": "Leer lo que tú ves: bandeja, contactos, catálogo, citas, pedidos y reportes.",
+        "configure": "Crear y cambiar lo que tu rol permite: contactos, tareas y oportunidades; y si eres administrador, agentes de IA, preguntas frecuentes, reglas, automatizaciones y flujos.",
+        "reply": "Responder mensajes a tus clientes: cada mensaje descuenta 1 crédito.",
+        "credits": "Lo que ya consume créditos en Whasalia (IA, seguimientos, recordatorios) los seguirá consumiendo."
+      },
+      "cannot": "No podrá ver ni cambiar tu facturación, miembros ni canales, ni lanzar difusiones.",
+      "log": "Todo lo que haga queda en Configuración → Conector MCP, donde puedes deshacer cambios o desconectarlo.",
+      "approve": "Permitir acceso",
+      "deny": "Cancelar",
+      "redirectNote": "Después volverás a {host}",
+      "noAdmin": "Tu cuenta no pertenece a ningún negocio activo.",
+      "errorTitle": "No se puede conectar",
+      "failed": "No se pudo completar. Inténtalo de nuevo."
+    },
+    "card": {
+      "title": "Conector MCP (Claude, ChatGPT, Cursor…)",
+      "description": "Conecta tu asistente de IA a Whasalia. Trabaja con tus mismos permisos: lo que tu rol y los módulos activos te dejan hacer en el panel.",
+      "howTo": "¿Cómo se conecta?",
+      "urlLabel": "Dirección del conector",
+      "copy": "Copiar dirección",
+      "copied": "Dirección copiada",
+      "costs": "Leer y configurar es gratis. Cada mensaje que responda desde el conector descuenta 1 crédito, y lo que ya consume créditos en Whasalia los sigue consumiendo.",
+      "connected": "Apps conectadas",
+      "noConnections": "Aún no hay apps conectadas.",
+      "connectedBy": "Conectada por {who} el {date}",
+      "lastUsed": "último uso: {date}",
+      "revoke": "Desconectar",
+      "cancel": "Cancelar",
+      "revokeTitle": "¿Desconectar {app}?",
+      "revokeBody": "La app pierde el acceso al instante. Para volver a usarla habrá que conectarla de nuevo.",
+      "revoked": "{app} desconectada",
+      "activity": "Cambios hechos por el conector",
+      "noActivity": "Todavía no hay cambios.",
+      "undo": "Deshacer",
+      "undone": "Cambio deshecho",
+      "undoneBadge": "Deshecho",
+      "undoGone": "Ya no existe: se borró o cambió desde el panel."
+    },
+    "help": {
+      "title": "Cómo conectar tu asistente de IA",
+      "intro": "Copia la dirección del conector y agrégala en tu app. Te pedirá iniciar sesión en Whasalia y elegir el negocio. Cada persona del equipo puede conectar el suyo y tendrá los permisos de su rol.",
+      "claude": {
+        "title": "Claude (web o escritorio)",
+        "steps": "Configuración → Conectores → Agregar conector personalizado. Pega la dirección, guarda y pulsa Conectar."
+      },
+      "chatgpt": {
+        "title": "ChatGPT",
+        "steps": "Configuración → Apps y conectores → Crear (con el modo desarrollador activo). Pega la dirección y elige OAuth como autenticación."
+      },
+      "code": {
+        "title": "Claude Code",
+        "steps": "En la terminal, ejecuta este comando y luego /mcp para iniciar sesión:"
+      },
+      "other": {
+        "title": "Cursor, n8n y otros",
+        "steps": "Agrega un servidor MCP de tipo HTTP con la dirección. Si la app no admite inicio de sesión, crea una clave de API con el permiso «Conector MCP» y envíala como Authorization: Bearer."
+      },
+      "safetyTitle": "Seguridad",
+      "safety": "La IA conectada actúa como la persona que aprobó el acceso, con su rol: un agente no puede cambiar agentes de IA, automatizaciones ni flujos. Todo queda registrado abajo y los cambios se pueden deshacer. Los administradores ven y pueden desconectar las apps de todo el equipo."
+    }
+  }
+}

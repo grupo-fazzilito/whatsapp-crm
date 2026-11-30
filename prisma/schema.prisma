@@ -101,19 +101,20 @@ model ai_usage {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model api_keys {
-  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  workspace_id String     @db.Uuid
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id String         @db.Uuid
   name         String
   prefix       String
-  key_hash     String     @unique
-  scopes       String[]   @default([])
-  created_by   String?    @db.Uuid
-  last_used_at DateTime?  @db.Timestamptz(6)
-  expires_at   DateTime?  @db.Timestamptz(6)
-  revoked_at   DateTime?  @db.Timestamptz(6)
-  created_at   DateTime   @default(now()) @db.Timestamptz(6)
-  users        users?     @relation(fields: [created_by], references: [id], onUpdate: NoAction)
-  workspaces   workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  key_hash     String         @unique
+  scopes       String[]       @default([])
+  created_by   String?        @db.Uuid
+  last_used_at DateTime?      @db.Timestamptz(6)
+  expires_at   DateTime?      @db.Timestamptz(6)
+  revoked_at   DateTime?      @db.Timestamptz(6)
+  created_at   DateTime       @default(now()) @db.Timestamptz(6)
+  users        users?         @relation(fields: [created_by], references: [id], onUpdate: NoAction)
+  workspaces   workspaces     @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mcp_activity mcp_activity[]
 
   @@index([prefix], map: "idx_api_keys_prefix")
   @@index([workspace_id, created_at(sort: Desc)], map: "idx_api_keys_ws")
@@ -2153,6 +2154,9 @@ model users {
   impersonations_received                                     admin_impersonations[]          @relation("admin_impersonations_target")
   impersonation_sessions                                      auth_sessions[]                 @relation("auth_sessions_impersonated_by")
   report_exports                                              report_exports[]
+  mcp_connections                                             mcp_connections[]
+  mcp_activity                                                mcp_activity[]                  @relation("mcp_activity_user")
+  mcp_activity_undone                                         mcp_activity[]                  @relation("mcp_activity_undone_by")
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -2450,7 +2454,9 @@ model workspaces {
   platform_notifications   platform_notifications[]
   workspace_slug_redirects workspace_slug_redirects[]
 
-  report_exports report_exports[]
+  report_exports  report_exports[]
+  mcp_connections mcp_connections[]
+  mcp_activity    mcp_activity[]
 
   @@index([plan_id], map: "idx_workspaces_plan_id")
 }
@@ -2761,4 +2767,83 @@ model report_exports {
   users        users      @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([workspace_id, user_id, created_at(sort: Desc)], map: "report_exports_user")
+}
+
+model oauth_clients {
+  id              String            @id
+  name            String
+  redirect_uris   String[]
+  secret_hash     String?
+  source          String            @default("dcr")
+  metadata        Json              @default("{}")
+  created_at      DateTime          @default(now()) @db.Timestamptz(6)
+  fetched_at      DateTime?         @db.Timestamptz(6)
+  mcp_connections mcp_connections[]
+}
+
+model mcp_connections {
+  id            String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id  String         @db.Uuid
+  user_id       String         @db.Uuid
+  client_id     String
+  client_name   String
+  scope         String         @default("mcp")
+  created_at    DateTime       @default(now()) @db.Timestamptz(6)
+  last_used_at  DateTime?      @db.Timestamptz(6)
+  revoked_at    DateTime?      @db.Timestamptz(6)
+  workspaces    workspaces     @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users         users          @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  oauth_clients oauth_clients  @relation(fields: [client_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  oauth_codes   oauth_codes[]
+  oauth_tokens  oauth_tokens[]
+  mcp_activity  mcp_activity[]
+
+  @@index([workspace_id, created_at(sort: Desc)], map: "mcp_connections_ws")
+}
+
+model oauth_codes {
+  code_hash       String          @id
+  connection_id   String          @db.Uuid
+  redirect_uri    String
+  code_challenge  String
+  resource        String?
+  expires_at      DateTime        @db.Timestamptz(6)
+  used_at         DateTime?       @db.Timestamptz(6)
+  mcp_connections mcp_connections @relation(fields: [connection_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model oauth_tokens {
+  token_hash      String          @id
+  connection_id   String          @db.Uuid
+  kind            String
+  expires_at      DateTime        @db.Timestamptz(6)
+  revoked_at      DateTime?       @db.Timestamptz(6)
+  created_at      DateTime        @default(now()) @db.Timestamptz(6)
+  mcp_connections mcp_connections @relation(fields: [connection_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([connection_id], map: "oauth_tokens_connection")
+}
+
+model mcp_activity {
+  id              String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id    String           @db.Uuid
+  connection_id   String?          @db.Uuid
+  api_key_id      String?          @db.Uuid
+  user_id         String?          @db.Uuid
+  client_name     String
+  tool            String
+  summary         String
+  target_type     String?
+  target_id       String?
+  undo            Json?
+  undone_at       DateTime?        @db.Timestamptz(6)
+  undone_by       String?          @db.Uuid
+  created_at      DateTime         @default(now()) @db.Timestamptz(6)
+  workspaces      workspaces       @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  mcp_connections mcp_connections? @relation(fields: [connection_id], references: [id], onUpdate: NoAction)
+  api_keys        api_keys?        @relation(fields: [api_key_id], references: [id], onUpdate: NoAction)
+  users           users?           @relation("mcp_activity_user", fields: [user_id], references: [id], onUpdate: NoAction)
+  undone_by_user  users?           @relation("mcp_activity_undone_by", fields: [undone_by], references: [id], onUpdate: NoAction)
+
+  @@index([workspace_id, created_at(sort: Desc)], map: "mcp_activity_ws")
 }

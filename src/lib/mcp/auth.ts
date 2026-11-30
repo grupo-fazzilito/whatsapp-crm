@@ -1,0 +1,66 @@
+import 'server-only'
+import { prisma } from '@/lib/db/prisma'
+import { hasRole, type WorkspaceRole } from '@/lib/workspace/constants'
+import type { Workspace } from '@/lib/workspace/types'
+import { authenticateApiKey } from '@/lib/public-api/auth'
+import { bearerToken, parseApiKey } from '@/lib/public-api/keys'
+import type { McpActor } from './actor'
+import { MCP_MIN_ROLE, verifyAccessToken } from './oauth'
+
+// Who is calling /api/mcp: an OAuth connection (Claude, ChatGPT...) or an
+// API key with the `mcp` scope (Claude Code, n8n...). Either way the call
+// runs as a person of the business, who must still be an active member
+// there right now, with their current role.
+
+export interface McpPrincipal {
+  actor: McpActor
+  connectionId: string | null
+  apiKeyId: string | null
+  clientName: string
+  /** For the SDK's authInfo. */
+  token: string
+  clientId: string
+  expiresAt?: number
+}
+
+export type McpAuthResult = { ok: true; principal: McpPrincipal } | { ok: false; reason: 'missing' | 'invalid' | 'forbidden' }
+
+async function actorFor(userId: string, workspaceId: string): Promise<McpActor | null> {
+  const [user, member, workspace] = await Promise.all([
+    prisma.users.findUnique({ where: { id: userId }, select: { id: true, email: true, name: true, email_verified: true, banned: true } }).catch(() => null),
+    prisma.workspace_members.findFirst({ where: { user_id: userId, workspace_id: workspaceId, status: 'active' }, select: { role: true } }).catch(() => null),
+    prisma.workspaces.findFirst({ where: { id: workspaceId } }).catch(() => null),
+  ])
+  if (!user || user.banned || !member || !workspace) return null
+  const role = member.role as WorkspaceRole
+  if (!hasRole(role, MCP_MIN_ROLE)) return null
+  return {
+    user: { id: user.id, email: user.email, name: user.name ?? '', emailVerified: !!user.email_verified, impersonatedBy: null },
+    workspace: workspace as unknown as Workspace,
+    role,
+  }
+}
+
+export async function authenticateMcp(request: Request): Promise<McpAuthResult> {
+  const token = bearerToken(request.headers.get('authorization'))
+  if (!token) return { ok: false, reason: 'missing' }
+
+  if (parseApiKey(token)) {
+    const res = await authenticateApiKey(request)
+    if (!res.ok) return { ok: false, reason: 'invalid' }
+    if (!res.ctx.scopes.includes('mcp')) return { ok: false, reason: 'forbidden' }
+    if (!res.ctx.createdBy) return { ok: false, reason: 'forbidden' }
+    const actor = await actorFor(res.ctx.createdBy, res.ctx.workspace.id)
+    if (!actor) return { ok: false, reason: 'forbidden' }
+    return { ok: true, principal: { actor, connectionId: null, apiKeyId: res.ctx.keyId, clientName: `API: ${res.ctx.keyName}`, token, clientId: `api_key:${res.ctx.keyId}` } }
+  }
+
+  const access = await verifyAccessToken(token)
+  if (!access) return { ok: false, reason: 'invalid' }
+  const actor = await actorFor(access.userId, access.workspaceId)
+  if (!actor) return { ok: false, reason: 'forbidden' }
+  return {
+    ok: true,
+    principal: { actor, connectionId: access.connectionId, apiKeyId: null, clientName: access.clientName, token, clientId: access.clientId, expiresAt: access.expiresAt },
+  }
+}

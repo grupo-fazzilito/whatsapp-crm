@@ -573,6 +573,9 @@ export function MessageBubble({
       {isAgent && meta.source === "whatsapp_business_app" && (
         <span className="mb-0.5 px-1 text-[10px] text-slate-400">{t("metawa.bubble.fromPhone")}</span>
       )}
+      {isAgent && meta.source === "mcp" && (
+        <span className="mb-0.5 px-1 text-[10px] text-slate-400">{t("metawa.bubble.fromMcp", { app: typeof meta.mcp_client === "string" ? meta.mcp_client : "MCP" })}</span>
+      )}
       {isAgent && meta.source === "tiktok_app" && (
         <span className="mb-0.5 px-1 text-[10px] text-slate-400">{t("metawa.bubble.fromTiktok")}</span>
       )}

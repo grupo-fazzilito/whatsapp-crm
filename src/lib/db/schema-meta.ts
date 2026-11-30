@@ -87,6 +87,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     },
     "workspaces": {
       "rel": "workspaces"
+    },
+    "mcp_activity": {
+      "rel": "mcp_activity"
     }
   },
   "auth_accounts": {
@@ -1809,6 +1812,15 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     },
     "report_exports": {
       "rel": "report_exports"
+    },
+    "mcp_connections": {
+      "rel": "mcp_connections"
+    },
+    "mcp_activity": {
+      "rel": "mcp_activity"
+    },
+    "mcp_activity_undone": {
+      "rel": "mcp_activity"
     }
   },
   "webhook_deliveries": {
@@ -2201,6 +2213,12 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     },
     "report_exports": {
       "rel": "report_exports"
+    },
+    "mcp_connections": {
+      "rel": "mcp_connections"
+    },
+    "mcp_activity": {
+      "rel": "mcp_activity"
     }
   },
   "platform_webhook_endpoints": {
@@ -2387,6 +2405,70 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
       "rel": "workspaces"
     },
     "users": {
+      "rel": "users"
+    }
+  },
+  "oauth_clients": {
+    "created_at": "timestamp",
+    "fetched_at": "timestamp",
+    "mcp_connections": {
+      "rel": "mcp_connections"
+    }
+  },
+  "mcp_connections": {
+    "created_at": "timestamp",
+    "last_used_at": "timestamp",
+    "revoked_at": "timestamp",
+    "workspaces": {
+      "rel": "workspaces"
+    },
+    "users": {
+      "rel": "users"
+    },
+    "oauth_clients": {
+      "rel": "oauth_clients"
+    },
+    "oauth_codes": {
+      "rel": "oauth_codes"
+    },
+    "oauth_tokens": {
+      "rel": "oauth_tokens"
+    },
+    "mcp_activity": {
+      "rel": "mcp_activity"
+    }
+  },
+  "oauth_codes": {
+    "expires_at": "timestamp",
+    "used_at": "timestamp",
+    "mcp_connections": {
+      "rel": "mcp_connections"
+    }
+  },
+  "oauth_tokens": {
+    "expires_at": "timestamp",
+    "revoked_at": "timestamp",
+    "created_at": "timestamp",
+    "mcp_connections": {
+      "rel": "mcp_connections"
+    }
+  },
+  "mcp_activity": {
+    "undone_at": "timestamp",
+    "created_at": "timestamp",
+    "workspaces": {
+      "rel": "workspaces"
+    },
+    "mcp_connections": {
+      "rel": "mcp_connections"
+    },
+    "api_keys": {
+      "rel": "api_keys"
+    },
+    "users": {
+      "rel": "users"
+    },
+    "undone_by_user": {
       "rel": "users"
     }
   }

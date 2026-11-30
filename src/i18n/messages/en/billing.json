@@ -40,6 +40,8 @@
       "social_caption": "Post caption written by AI",
       "crm_action": "AI action in the CRM (saved data, deal, tag, task or note)",
       "call_minute": "Minute of a call answered by the AI",
+      "mcp_reply": "Message sent from the MCP connector (Claude, ChatGPT…)",
+      "api_reply": "Message sent through the API",
       "usedThisMonth": "{n} used this month"
     },
     "account": {

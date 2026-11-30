@@ -539,5 +539,27 @@ export const resultCompat = Prisma.defineExtension({
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
       finished_at: { needs: { finished_at: true }, compute: (r) => r.finished_at === null ? null : r.finished_at.toISOString() },
     },
+    oauth_clients: {
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+      fetched_at: { needs: { fetched_at: true }, compute: (r) => r.fetched_at === null ? null : r.fetched_at.toISOString() },
+    },
+    mcp_connections: {
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+      last_used_at: { needs: { last_used_at: true }, compute: (r) => r.last_used_at === null ? null : r.last_used_at.toISOString() },
+      revoked_at: { needs: { revoked_at: true }, compute: (r) => r.revoked_at === null ? null : r.revoked_at.toISOString() },
+    },
+    oauth_codes: {
+      expires_at: { needs: { expires_at: true }, compute: (r) => r.expires_at.toISOString() },
+      used_at: { needs: { used_at: true }, compute: (r) => r.used_at === null ? null : r.used_at.toISOString() },
+    },
+    oauth_tokens: {
+      expires_at: { needs: { expires_at: true }, compute: (r) => r.expires_at.toISOString() },
+      revoked_at: { needs: { revoked_at: true }, compute: (r) => r.revoked_at === null ? null : r.revoked_at.toISOString() },
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+    },
+    mcp_activity: {
+      undone_at: { needs: { undone_at: true }, compute: (r) => r.undone_at === null ? null : r.undone_at.toISOString() },
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+    },
   },
 })
