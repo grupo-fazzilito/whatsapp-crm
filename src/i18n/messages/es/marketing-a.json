@@ -47,7 +47,7 @@
       },
       "integrations": {
         "name": "Integraciones y API",
-        "desc": "Google Calendar y Calendly para tus citas, y una API REST con webhooks para conectar n8n, Make, Zapier o tu propio sistema."
+        "desc": "Google Calendar y Calendly para tus citas; WooCommerce, VTEX, PrestaShop y Odoo para tu catálogo y pedidos; conector MCP para Claude y ChatGPT; y una API REST con webhooks para n8n, Make, Zapier o tu propio sistema."
       },
       "reports": {
         "name": "Reportes",
