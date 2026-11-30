@@ -36,7 +36,7 @@ const SECURITY_HEADERS = [
       // Next.js needs 'unsafe-inline' for its inline hydration script
       // and 'unsafe-eval' in dev + some production optimisations.
       // Nonce-based CSP is a later project.
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.culqi.com https://checkout.culqi.com https://3ds.culqi.com",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.culqi.com https://checkout.culqi.com https://3ds.culqi.com https://www.googletagmanager.com",
       // Tailwind + inline style attributes on lots of components.
       "style-src 'self' 'unsafe-inline'",
       // Avatars and catalog images (/api/files), contact avatars (arbitrary
@@ -47,7 +47,8 @@ const SECURITY_HEADERS = [
       // Same-origin API, realtime (SSE) and files. All Meta API calls
       // happen server-side, so graph.facebook.com does not belong here.
       // Culqi Checkout talks to Culqi from the browser (card → token).
-      "connect-src 'self' https://*.culqi.com",
+      // Google Analytics (public site) sends its hits from the browser.
+      "connect-src 'self' https://*.culqi.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
       // Culqi Checkout (cards → token) opens its own frames.
       "frame-src 'self' https://*.culqi.com",
       "frame-ancestors 'none'",
