@@ -38,6 +38,14 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
                 <span className="text-4xl font-extrabold text-[var(--m-text-heading)]">{formatMoney(plan.price, pricing.currency)}</span>
                 <span className="text-xs text-[var(--m-text-muted)]">{t("mktPlans.plan.period")}</span>
               </div>
+              {credits.welcome > 0 && (
+                <p className="flex items-center gap-3 rounded-xl border border-emerald-500/50 bg-emerald-500/10 px-4 py-3 text-sm font-bold text-emerald-400 shadow-[0_0_16px_rgba(16,185,129,0.15)]">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-slate-950">
+                    <Gift className="size-4" aria-hidden />
+                  </span>
+                  {t("mktPlans.tokens.welcome", { n: credits.welcome.toLocaleString("en-US") })}
+                </p>
+              )}
               <ul className="space-y-2.5 text-xs text-[var(--m-text-tertiary)]">
                 <li className="flex items-start gap-2">
                   <Check className="size-3.5 text-emerald-400 shrink-0 mt-0.5" />
@@ -98,11 +106,6 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
                 </li>
               ))}
             </ul>
-            {credits.welcome > 0 && (
-              <p className="flex items-center gap-2 text-xs font-semibold text-emerald-400">
-                <Gift className="size-3.5 shrink-0" /> {t("mktPlans.tokens.welcome", { n: credits.welcome.toLocaleString("en-US") })}
-              </p>
-            )}
           </div>
           <div className="space-y-1 text-[10px] text-[var(--m-text-muted)] leading-relaxed">
             <p>{t("mktPlans.sub.renews")}</p>
