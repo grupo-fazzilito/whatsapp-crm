@@ -263,7 +263,8 @@
       "integrations": "Todas las integraciones:",
       "description": "Suscripción mensual para negocios que quieren crecer: incluye {n} créditos de IA cada mes para tus agentes y respuestas automáticas, cuentas ilimitadas de cada servicio, difusiones ilimitadas y catálogo en PDF sin marca de agua.",
       "breakdown": "{base} + IGV {igv}",
-      "cta": "Suscribirme · {price}/mes"
+      "cta": "Suscribirme · {price}/mes",
+      "playground": "Prueba tus agentes de IA gratis y sin límite, sin gastar créditos"
     }
   }
 }

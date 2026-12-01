@@ -8,6 +8,8 @@ import { canSpend, creditBalance, spend } from '@/lib/billing/credits'
 import { actionCost } from '@/lib/billing/pricing'
 import { getBillingSettings } from '@/lib/billing/settings'
 import { previewOutbound } from '@/lib/agents/preview'
+import { hasActiveSubscription } from '@/lib/billing/subscriptions'
+import { checkRateLimit, rateLimitResponse } from '@/lib/rate-limit'
 
 /**
  * POST /api/agents/[id]/playground — admin.
@@ -15,11 +17,12 @@ import { previewOutbound } from '@/lib/agents/preview'
  *         channel?: 'whatsapp'|'instagram'|'messenger'|'webchat' }
  * One model turn of the saved agent with the real prompt and business
  * data, without side effects (nothing is sent, booked or stored).
- * Each answer spends the 'playground' credit cost (free or paid credits).
+ * Each answer spends the 'playground' credit cost (free or paid credits);
+ * with the paid plan it is free (rate-limited only).
  * Returns { reply, intent, handover, transferTo, bookingAction, draft, draftLabels,
  *   catalogSearch, showProductIds, shownProducts: [{ id, name, image }],
  *   messages: OutboundContent[] (what the channel would receive, in order),
- *   credits: { cost, balance } }.
+ *   credits: { cost, balance, free } }.
  * 402 { code: 'no_credits' } without credits; 503 { code: 'llm_unavailable' } without an AI provider.
  */
 
@@ -90,8 +93,13 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
   const agent = await db.ai_agents.findFirst({ where: { id, workspace_id: wsId } })
   if (!agent) return bad('Not found', 404)
 
-  // Testing an agent uses the AI like a real answer: it spends credits.
-  if (!(await canSpend(wsId, 'playground'))) {
+  // Paid plan: testing is free, as many times as needed (a per-person rate limit keeps it sane).
+  // Free plan: it uses the AI like a real answer and spends credits.
+  const free = await hasActiveSubscription(wsId)
+  if (free) {
+    const limit = checkRateLimit(`playground:${guard.ctx.user.id}`, { limit: 30, windowMs: 60_000 })
+    if (!limit.success) return rateLimitResponse(limit)
+  } else if (!(await canSpend(wsId, 'playground'))) {
     return NextResponse.json({ error: 'No credits left', code: 'no_credits' }, { status: 402 })
   }
 
@@ -101,7 +109,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
       previewOutbound({ workspace: guard.ctx.workspace, skills: agent.skills, reply: result.reply, showProductIds: result.showProductIds, catalogPdf: result.sendCatalogPdf }),
       getBillingSettings(),
     ])
-    const balanceAfter = await spend(wsId, 'playground')
+    const balanceAfter = free ? null : await spend(wsId, 'playground')
 
     // Human-readable names for the ids in the draft.
     const [service, staff, shown] = await Promise.all([
@@ -130,7 +138,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
         .map((p) => ({ id: p!.id, name: p!.name, image: p!.images?.[0] ?? null })),
       channel,
       messages,
-      credits: { cost: actionCost('playground', settings), balance: balanceAfter ?? (await creditBalance(wsId).catch(() => null)) },
+      credits: { cost: free ? 0 : actionCost('playground', settings), balance: balanceAfter ?? (await creditBalance(wsId).catch(() => null)), free },
     })
   } catch (err) {
     if (err instanceof LlmUnavailableError) {

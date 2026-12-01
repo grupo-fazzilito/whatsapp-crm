@@ -27,6 +27,8 @@ type Turn =
 interface Credits {
   cost: number;
   balance: number | null;
+  /** Paid plan: testing costs nothing. */
+  free?: boolean;
 }
 
 export function AgentTestChat({ agent }: { agent: AiAgent }) {
@@ -46,10 +48,10 @@ export function AgentTestChat({ agent }: { agent: AiAgent }) {
     let alive = true;
     fetch('/api/billing/status', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { balance?: number; playground_cost?: number; enforce?: boolean } | null) => {
+      .then((d: { balance?: number; playground_cost?: number; playground_free?: boolean; enforce?: boolean } | null) => {
         if (!alive || !d) return;
-        setCredits({ cost: d.playground_cost ?? 1, balance: d.balance ?? null });
-        if (d.enforce !== false && typeof d.balance === 'number' && d.balance < (d.playground_cost ?? 1)) setNoCredits(true);
+        setCredits({ cost: d.playground_cost ?? 1, balance: d.balance ?? null, free: !!d.playground_free });
+        if (!d.playground_free && d.enforce !== false && typeof d.balance === 'number' && d.balance < (d.playground_cost ?? 1)) setNoCredits(true);
       })
       .catch(() => {});
     return () => {
@@ -230,7 +232,7 @@ export function AgentTestChat({ agent }: { agent: AiAgent }) {
         {credits && (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <Coins className="size-4 shrink-0 text-primary" aria-hidden />
-            {t('agents.test.cost', { cost: credits.cost, balance: credits.balance === null ? '—' : nf.format(credits.balance) })}
+            {credits.free ? t('agents.test.free') : t('agents.test.cost', { cost: credits.cost, balance: credits.balance === null ? '—' : nf.format(credits.balance) })}
           </p>
         )}
         {noCredits && (

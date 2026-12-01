@@ -263,7 +263,8 @@
       "integrations": "All integrations:",
       "description": "Monthly subscription for growing businesses: includes {n} AI credits every month for your agents and automatic replies, unlimited accounts of every service, unlimited broadcasts and a PDF catalog with no watermark.",
       "breakdown": "{base} + VAT (IGV) {igv}",
-      "cta": "Subscribe · {price}/mo"
+      "cta": "Subscribe · {price}/mo",
+      "playground": "Test your AI agents for free and without limit, no credits used"
     }
   }
 }

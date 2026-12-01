@@ -151,7 +151,8 @@
       "noteMessenger": "Messenger shows no bold text; photos arrive without text, so name and price go in a separate message.",
       "noteWebchat": "This is how it looks in your website chat.",
       "online": "online",
-      "viewOptions": "View options"
+      "viewOptions": "View options",
+      "free": "Testing the agent is free and unlimited with your monthly plan."
     }
   }
 }
