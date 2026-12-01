@@ -66,6 +66,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] Avisos con Whasalia cerrado (web push con service worker) o por correo — 🤖 (si se pide)
 - [x] **Super admin**: solo entra por `/admin-panel/login` (el login normal la rechaza) y nunca ve el CRM de un cliente; «Entrar como cliente» en Panel de admin → Clientes (sesión de 1 h, sin rastro para el cliente) con registro interno en Panel de admin → Access log — 🤖 (2026-10-22, rama `feat/admin-impersonation`)
 - [x] **Notificaciones del super admin** (campanita del panel con sonido y aviso del escritorio; interruptores por evento en Ajustes → General): usuario/negocio nuevo, tickets, reclamos, pagos, tokens agotados/bajos, canal conectado — 🤖 (2026-10-22, rama `feat/admin-notifications`)
+- [x] **Suscripciones en el panel de admin** (Panel de admin → Subscriptions): suscritos y gratis, ingreso mensual recurrente, pagos vencidos, ingresos por renovaciones (hoy, mañana, 7 días, resto del mes, mes siguiente), calendario de renovaciones, cancelaciones del mes (pidieron cancelar / terminaron, con motivo), tabla con filtros y CSV; en Clientes, filtro y columna de plan — 🤖 (2026-12-01)
 - [ ] Notificaciones del super admin **por correo** a support@whasalia.com (pago fallido, reclamo, ticket…), cuando MailerSend esté configurado — 🤖
 - [ ] Borrar la tabla `portfolio_items` (el «Showcase Portfolio» de plantilla se eliminó el 2026-10-22) tras comprobar en producción que no tiene datos que guardar — 🤖
 
@@ -240,6 +241,11 @@ Cada cuenta tiene una región (`pe`, `ve`, `us`) con su moneda, precios y pasare
 ## 9. Mantenimiento
 
 - [x] Quitada la importación desde Mercado Libre y portales inmobiliarios; queda solo Catálogo → Importar (CSV / Excel) — 🤖 (2026-10-14, rama `feat/remove-portal-imports`)
+- [x] **Catálogo en PDF**: el administrador arma el diseño en Catálogo → Diseño del PDF (modal con vista previa en vivo, 3 diseños, 1/2/3/4/6/9 por hoja o lista, qué se ve, foto principal y extras por producto, texto y campos propios, logo, color, fondo, portada, encabezado, pie, textos, formas de pago con QR) o sube su propio PDF (hasta 20 MB). El equipo solo descarga (Descargar PDF). El PDF se guarda ya generado y se regenera solo cuando cambian productos, diseño o datos del negocio, así la descarga es inmediata. A4 — 🤖 (2026-12-01)
+- [x] **Catálogo en la tienda y en el agente**: la tienda pública tiene «Descargar PDF» y «Compartir» (enlace de la tienda o el PDF) en /tienda/<slug>/catalogo.pdf. Cuando piden el catálogo, el agente IA comparte el enlace de la tienda si está publicada; sin tienda envía el PDF por el chat si el administrador lo activa (pestaña Archivo y agente) — 🤖 (2026-12-01)
+- [x] **Marca de Whasalia en el catálogo PDF (plan gratuito)**: el PDF generado lleva al pie de cada página y en la portada «Generado por Whasalia.com · CRM Free Forever para WhatsApp, Instagram, Messenger y más» con enlace; con suscripción activa sale sin marca (al suscribirse o cancelar, el PDF se regenera solo). Planes: «Tienda en línea y catálogo en PDF» en el gratuito (con marca) y en el pago (sin marca de agua) — 🤖 (2026-12-01)
+- [ ] Decidir si el PDF propio que sube un negocio del plan gratuito también lleva la marca de Whasalia (hoy no la lleva) — 🧑
+- [ ] Probar el catálogo PDF con un catálogo real grande (cientos de productos con fotos): tiempo de generación y peso del archivo — 🧑
 - [ ] Borrar las tablas sin uso `portal_connections`, `portal_feeds`, `portal_import_runs` y el ajuste `mercadolibre` (se dejaron por si tenían datos; revisar en producción antes) — 🤖
 
 - [ ] Revisar las 5 actualizaciones de dependabot pendientes — 🤖

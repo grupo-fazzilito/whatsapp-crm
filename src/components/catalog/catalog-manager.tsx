@@ -3,23 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { toast } from 'sonner';
 import Link from 'next/link';
-import {
-  BellRing,
-  ChevronLeft,
-  ChevronRight,
-  FolderTree,
-  ImageOff,
-  LayoutGrid,
-  List,
-  Package,
-  Pencil,
-  Plus,
-  Search,
-  Star,
-  Trash2,
-  Upload,
-  X,
-} from 'lucide-react';
+import { BellRing, ChevronLeft, ChevronRight, FileDown, FolderTree, ImageOff, LayoutGrid, List, Package, Palette, Pencil, Plus, Search, Star, Trash2, Upload, X } from 'lucide-react';
 import { useI18n, useT } from '@/i18n/client';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { apiJson, qs } from '@/lib/crm/api-client';
@@ -36,6 +20,7 @@ import { EmptyState, LoadingBlock, Notice, PageHeader, invalidateAi, moneyLocale
 import { ProductEditor } from './product-editor';
 import { CategoriesDialog } from './categories-dialog';
 import { CatalogImportDialog } from './import/catalog-import-dialog';
+import { CatalogPdfDialog } from './pdf/catalog-pdf-dialog';
 import { ListingStatusBadge } from './listing-extras';
 import { ListingPublicSettings } from './listing-public-settings';
 import { listingStatusOf } from '@/lib/real-estate/listing/status';
@@ -100,6 +85,7 @@ export function CatalogManager() {
   const [editing, setEditing] = useState<Product | null | undefined>(undefined);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [pdfOpen, setPdfOpen] = useState(false);
   const [deleting, setDeleting] = useState<Product[] | null>(null);
   const [bulkCategory, setBulkCategory] = useState('');
 
@@ -376,8 +362,17 @@ export function CatalogManager() {
         title={plural}
         description={t('catalog.description', { products: plural.toLowerCase() })}
         actions={
-          isAdmin && (
+          <>
+            <Button variant="outline" render={<a href="/api/catalog/pdf/file" download title={t('catalogPdf.downloadHint')} />}>
+              <FileDown className="size-4" />
+              {t('catalogPdf.button')}
+            </Button>
+            {isAdmin && (
             <>
+              <Button variant="outline" onClick={() => setPdfOpen(true)}>
+                <Palette className="size-4" />
+                {t('catalogPdf.designButton')}
+              </Button>
               <Button variant="outline" onClick={() => setImportOpen(true)}>
                 <Upload className="size-4" />
                 {t('catalog.import')}
@@ -389,9 +384,11 @@ export function CatalogManager() {
               </Button>
               {newButton}
             </>
-          )
+            )}
+          </>
         }
       />
+      {isAdmin && <CatalogPdfDialog open={pdfOpen} onOpenChange={setPdfOpen} />}
       {!isAdmin && <Notice>{t('catalog.readOnly')}</Notice>}
       {!!waiting?.readyPeople && (
         <div role="status" className="flex flex-wrap items-center gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-900 dark:text-amber-100">

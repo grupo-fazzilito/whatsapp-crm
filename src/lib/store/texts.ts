@@ -3,6 +3,18 @@
 
 const es = {
   search: 'Buscar productos',
+  catalogPdf: {
+    title: 'Catálogo completo en PDF',
+    hint: 'Descárgalo o compártelo con quien quieras.',
+    download: 'Descargar PDF',
+    share: 'Compartir',
+    shareLink: 'Compartir enlace de la tienda',
+    sharePdf: 'Compartir el PDF',
+    preparing: 'Preparando el PDF…',
+    copied: 'Enlace copiado',
+    shareText: 'Mira el catálogo de {name}',
+    failed: 'No se pudo compartir. Prueba con Descargar PDF.',
+  },
   searchServices: 'Buscar servicios',
   all: 'Todo',
   featured: 'Destacado',
@@ -183,6 +195,18 @@ const es = {
 export type StoreTexts = typeof es
 
 const en: StoreTexts = {
+  catalogPdf: {
+    title: 'Full catalog as PDF',
+    hint: 'Download it or share it with anyone.',
+    download: 'Download PDF',
+    share: 'Share',
+    shareLink: 'Share the store link',
+    sharePdf: 'Share the PDF',
+    preparing: 'Preparing the PDF…',
+    copied: 'Link copied',
+    shareText: 'Check out the {name} catalog',
+    failed: 'Could not share. Try Download PDF.',
+  },
   search: 'Search products',
   searchServices: 'Search services',
   all: 'All',

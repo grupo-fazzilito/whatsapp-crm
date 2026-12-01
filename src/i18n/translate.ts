@@ -38,9 +38,13 @@ import esGcal from './messages/es/gcal.json'
 import enGcal from './messages/en/gcal.json'
 import esMcp from './messages/es/mcp.json'
 import esCommerce from './messages/es/commerce.json'
+import esAdminSubs from './messages/es/admin-subs.json'
+import esCatalogPdf from './messages/es/catalog-pdf.json'
 import esMktInt from './messages/es/marketing-int.json'
 import enMktInt from './messages/en/marketing-int.json'
 import enCommerce from './messages/en/commerce.json'
+import enAdminSubs from './messages/en/admin-subs.json'
+import enCatalogPdf from './messages/en/catalog-pdf.json'
 import enMcp from './messages/en/mcp.json'
 import esAiAssist from './messages/es/aiassist.json'
 import enAiAssist from './messages/en/aiassist.json'
@@ -98,8 +102,8 @@ import type { AppLocale } from './config'
 type Tree = { [key: string]: string | Tree }
 
 const DICTS: Record<AppLocale, Tree> = {
-  es: { ...esCore, ...esChannels, ...esAgents, ...esWebchat, ...esInbox, ...esBusiness, ...esRouting, ...esAdmin, ...esBookings, ...esCatalogImport, ...esCatalog, ...esFollowups, ...esOrders, ...esCrm, ...esReports, ...esInboxPro, ...esLeads, ...esRealEstate, ...esGcal, ...esAiAssist, ...esMetaWa, ...esIntegrations, ...esBilling, ...esSupport, ...esDash, ...esMktShell, ...esAuth, ...esMktHome, ...esMktA, ...esMktB, ...esMktC, ...esMktLegal, ...esTemplates, ...esPlatformHooks, ...esComplaints, ...esCalendly, ...esComments, ...esCalls, ...esPosts, ...esMm, ...esBc, ...esAutomations, ...esFlows, ...esMcp, ...esCommerce, ...esMktInt },
-  en: { ...enCore, ...enChannels, ...enAgents, ...enWebchat, ...enInbox, ...enBusiness, ...enRouting, ...enAdmin, ...enBookings, ...enCatalogImport, ...enCatalog, ...enFollowups, ...enOrders, ...enCrm, ...enReports, ...enInboxPro, ...enLeads, ...enRealEstate, ...enGcal, ...enAiAssist, ...enMetaWa, ...enIntegrations, ...enBilling, ...enSupport, ...enDash, ...enMktShell, ...enAuth, ...enMktHome, ...enMktA, ...enMktB, ...enMktC, ...enMktLegal, ...enTemplates, ...enPlatformHooks, ...enComplaints, ...enCalendly, ...enComments, ...enCalls, ...enPosts, ...enMm, ...enBc, ...enAutomations, ...enFlows, ...enMcp, ...enCommerce, ...enMktInt },
+  es: { ...esCore, ...esChannels, ...esAgents, ...esWebchat, ...esInbox, ...esBusiness, ...esRouting, ...esAdmin, ...esBookings, ...esCatalogImport, ...esCatalog, ...esFollowups, ...esOrders, ...esCrm, ...esReports, ...esInboxPro, ...esLeads, ...esRealEstate, ...esGcal, ...esAiAssist, ...esMetaWa, ...esIntegrations, ...esBilling, ...esSupport, ...esDash, ...esMktShell, ...esAuth, ...esMktHome, ...esMktA, ...esMktB, ...esMktC, ...esMktLegal, ...esTemplates, ...esPlatformHooks, ...esComplaints, ...esCalendly, ...esComments, ...esCalls, ...esPosts, ...esMm, ...esBc, ...esAutomations, ...esFlows, ...esMcp, ...esCommerce, ...esMktInt, ...esAdminSubs, ...esCatalogPdf },
+  en: { ...enCore, ...enChannels, ...enAgents, ...enWebchat, ...enInbox, ...enBusiness, ...enRouting, ...enAdmin, ...enBookings, ...enCatalogImport, ...enCatalog, ...enFollowups, ...enOrders, ...enCrm, ...enReports, ...enInboxPro, ...enLeads, ...enRealEstate, ...enGcal, ...enAiAssist, ...enMetaWa, ...enIntegrations, ...enBilling, ...enSupport, ...enDash, ...enMktShell, ...enAuth, ...enMktHome, ...enMktA, ...enMktB, ...enMktC, ...enMktLegal, ...enTemplates, ...enPlatformHooks, ...enComplaints, ...enCalendly, ...enComments, ...enCalls, ...enPosts, ...enMm, ...enBc, ...enAutomations, ...enFlows, ...enMcp, ...enCommerce, ...enMktInt, ...enAdminSubs, ...enCatalogPdf },
 }
 
 /** Dotted-path key into the message tree, e.g. "nav.inbox". */

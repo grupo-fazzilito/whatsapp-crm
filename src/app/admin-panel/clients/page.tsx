@@ -16,6 +16,7 @@ import { ChannelIcon } from "@/components/inbox/channel-badge";
 import { CHANNEL_TYPE_LABELS } from "@/lib/channels/capabilities";
 import type { ChannelType } from "@/lib/channels/types";
 import { REGIONS, REGION_INFO, type Region } from "@/lib/regions";
+import type { PlanState } from "@/lib/billing/subscription-status";
 
 interface Client {
   id: string;
@@ -42,6 +43,9 @@ interface Client {
   billing_region: Region | null;
   /** Courtesy: unlimited accounts without the plan. */
   unlimited_accounts?: boolean;
+  /** Paid plan: subscribed, canceling at month end, past due, or free. */
+  plan?: PlanState;
+  plan_renews_at?: string | null;
   clinic_name: string | null;
   clinic_type: string | null;
   clinic_city: string | null;
@@ -79,6 +83,13 @@ const connectedTypes = (c: Client) =>
 
 type SortKey = "name" | "email" | "contacts" | "conversations" | "joined_at" | "last_sign_in";
 type FilterStatus = "all" | "active" | "inactive" | "banned";
+type PlanFilter = "all" | "paid" | PlanState;
+const PLAN_CLS: Record<PlanState, string> = {
+  subscribed: "bg-emerald-500/10 border-emerald-500/30 text-emerald-300",
+  canceling: "bg-amber-500/10 border-amber-500/30 text-amber-300",
+  past_due: "bg-red-500/10 border-red-500/30 text-red-300",
+  free: "bg-slate-500/10 border-slate-500/20 text-slate-400",
+};
 
 function fmt(d: string | null) {
   if (!d) return "Never";
@@ -100,6 +111,7 @@ export default function AdminClientsPage() {
   const [search,   setSearch]   = useState("");
   const [statusF,  setStatusF]  = useState<FilterStatus>("all");
   const [channelF, setChannelF] = useState<ChannelFilter>("all");
+  const [planF, setPlanF] = useState<PlanFilter>("all");
   const [sortKey,  setSortKey]  = useState<SortKey>("joined_at");
   const [sortDir,  setSortDir]  = useState<"asc"|"desc">("desc");
   const [detail,   setDetail]   = useState<Client|null>(null);
@@ -156,7 +168,9 @@ export default function AdminClientsPage() {
         statusF === "banned"   ? c.is_banned : true;
       const live = connectedTypes(c);
       const matchC = channelF === "all" ? true : channelF === "none" ? live.length === 0 : live.includes(channelF);
-      return matchQ && matchS && matchC;
+      const plan = c.plan ?? "free";
+      const matchP = planF === "all" ? true : planF === "paid" ? plan !== "free" : plan === planF;
+      return matchQ && matchS && matchC && matchP;
     });
     return [...r].sort((a, b) => {
       const av = a[sortKey] ?? "", bv = b[sortKey] ?? "";
@@ -164,7 +178,7 @@ export default function AdminClientsPage() {
         ? av - bv : String(av).localeCompare(String(bv));
       return sortDir === "asc" ? cmp : -cmp;
     });
-  }, [clients, search, statusF, channelF, sortKey, sortDir]);
+  }, [clients, search, statusF, channelF, planF, sortKey, sortDir]);
 
   const toggleSort = (k: SortKey) => {
     if (sortKey === k) setSortDir(d => d === "asc" ? "desc" : "asc");
@@ -290,6 +304,12 @@ export default function AdminClientsPage() {
             {CHANNEL_ORDER.map((type) => <option key={type} value={type}>{CHANNEL_TYPE_LABELS[type]}</option>)}
             <option value="none">{t("admin.clients.noChannels")}</option>
           </select>
+          <select value={planF} onChange={e=>setPlanF(e.target.value as PlanFilter)} aria-label={t("adminSubs.planBadge")}
+            className="px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
+            <option value="all">{t("adminSubs.planBadge")}: {t("adminSubs.filters.all")}</option>
+            <option value="paid">{t("adminSubs.planFilter.paid")}</option>
+            {(["subscribed","canceling","past_due","free"] as const).map((p) => <option key={p} value={p}>{t(`adminSubs.state.${p}`)}</option>)}
+          </select>
         </div>
 
         {/* Table */}
@@ -305,7 +325,7 @@ export default function AdminClientsPage() {
                   <tr className="border-b border-slate-800 bg-slate-900/60">
                     {([
                       ["name","Client",true],["email","Email",true],
-                      ["status","Status",false],["channels",t("admin.clients.channels"),false],
+                      ["status","Status",false],["plan",t("adminSubs.planBadge"),false],["channels",t("admin.clients.channels"),false],
                       ["contacts","Contacts",true],["conversations","Convos",true],
                       ["joined_at","Joined",true],["last_sign_in","Last Login",true],
                     ] as [SortKey|string,string,boolean][]).map(([k,label,sortable])=>(
@@ -321,7 +341,7 @@ export default function AdminClientsPage() {
                 <tbody>
                   <AnimatePresence initial={false}>
                     {filtered.length === 0 ? (
-                      <tr><td colSpan={9} className="px-4 py-12 text-center text-sm text-slate-500">No clients found.</td></tr>
+                      <tr><td colSpan={10} className="px-4 py-12 text-center text-sm text-slate-500">No clients found.</td></tr>
                     ) : filtered.map((c, i) => {
                       const sb = statusBadge(c);
                       return (
@@ -343,6 +363,10 @@ export default function AdminClientsPage() {
                           <td className="px-4 py-3 text-slate-300 max-w-[160px] truncate">{c.email}</td>
                           <td className="px-4 py-3">
                             <span className={cn("text-[10px] font-bold px-2 py-0.5 rounded-full border", sb.cls)}>{sb.label}</span>
+                          </td>
+                          <td className="px-4 py-3">
+                            <span className={cn("whitespace-nowrap text-[10px] font-bold px-2 py-0.5 rounded-full border", PLAN_CLS[c.plan ?? "free"])}>{t(`adminSubs.state.${c.plan ?? "free"}`)}</span>
+                            {c.plan_renews_at && <p className="mt-1 whitespace-nowrap text-[10px] text-slate-500">{t("adminSubs.planFilter.renews", { date: new Intl.DateTimeFormat("es-PE", { dateStyle: "medium", timeZone: "America/Lima" }).format(new Date(c.plan_renews_at)) })}</p>}
                           </td>
                           <td className="px-4 py-3">
                             {c.channels.length === 0 ? (

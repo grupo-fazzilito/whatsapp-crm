@@ -34,7 +34,7 @@ export function normalizeBaseUrl(raw: unknown): string {
   return `${u.origin}${u.pathname.replace(/\/+$/, '')}`
 }
 
-async function assertPublicHost(url: URL) {
+export async function assertPublicHost(url: URL) {
   if (process.env.NODE_ENV !== 'production' && process.env.COMMERCE_ALLOW_PRIVATE === '1') return
   const addrs = await lookup(url.hostname, { all: true }).catch(() => [])
   if (addrs.length === 0) throw new IntegrationError('unreachable', `Can't find ${url.hostname}`)

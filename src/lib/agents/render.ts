@@ -34,7 +34,7 @@ function whatsappLike(channel: 'whatsapp' | 'webchat', c: OutboundContent): Bubb
       return channelText(channel, c.text).map((text) => ({ kind: 'text', text, markup: true }))
     case 'media':
       if (c.mediaType === 'image') return [{ kind: 'image', url: c.url, caption: c.caption, markup: true }]
-      return [{ kind: 'text', text: `📎 ${c.caption || c.mediaType}`, markup: true }]
+      return [{ kind: 'text', text: `📎 ${c.caption || (c.mediaType === 'document' && c.filename) || c.mediaType}`, markup: true }]
     case 'buttons':
       if (!limitButtons || c.options.length <= WA_BUTTON_MAX) {
         return [{ kind: 'buttons', text: c.text.slice(0, 1024), markup: true, buttons: c.options.map((o) => (limitButtons ? o.title.slice(0, 20) : o.title)) }]

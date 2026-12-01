@@ -6,6 +6,7 @@ import { getSessionUser } from "@/lib/auth/session";
 import { verifyPassword } from "@/lib/auth/password";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { isRegion } from "@/lib/regions";
+import { planState } from "@/lib/billing/subscription-status";
 
 // Accounts (list, ban, delete) via src/lib/auth/users; data via the platform Prisma client.
 
@@ -58,7 +59,7 @@ export async function GET() {
   });
 
   // Fetch all related data in parallel
-  const [owners, profiles, contacts, conversations, waConfigs, broadcasts, automations, clinics] =
+  const [owners, profiles, contacts, conversations, waConfigs, broadcasts, automations, clinics, subs] =
     await Promise.all([
       safe(prisma.workspace_members.findMany({ select: { workspace_id: true, user_id: true, created_at: true }, where: { role: "owner", workspace_id: { in: wsIds } }, orderBy: { created_at: "asc" } })),
       safe(prisma.profiles.findMany({ select: { user_id: true, full_name: true, email: true, avatar_url: true, role: true, created_at: true } })),
@@ -69,7 +70,9 @@ export async function GET() {
       safe(prisma.automations.groupBy({ by: ["workspace_id"], where: { workspace_id: { in: wsIds } }, _count: { _all: true } })),
       // Business profile now lives on the workspace row itself.
       Promise.resolve({ data: workspaces.map((w: { id: string; name: string; business_type_detail?: string | null; industry: string; city?: string | null; phone?: string | null }) => ({ workspace_id: w.id, clinic_name: w.name, clinic_type: w.business_type_detail ?? w.industry, city: w.city ?? null, phone: w.phone ?? null })) }),
+      safe(prisma.token_subscriptions.findMany({ select: { workspace_id: true, status: true, cancel_at_period_end: true, current_period_end: true }, where: { workspace_id: { in: wsIds } } })),
     ]);
+  const subMap = new Map((subs.data ?? []).map((s) => [s.workspace_id, s]));
 
   // Build lookup maps (first owner wins — rows are ordered oldest first)
   const ownerMap = new Map<string, string>();
@@ -140,6 +143,8 @@ export async function GET() {
       // Sales region (prices and payment gateway); null until the account first opens billing.
       billing_region:  w.billing_region ?? null,
       unlimited_accounts: w.unlimited_accounts,
+      plan: planState(subMap.get(w.id)),
+      plan_renews_at: planState(subMap.get(w.id)) === "free" ? null : (subMap.get(w.id)?.current_period_end ?? null),
       owner_id:        ownerId,
       name:            profile?.full_name ?? u?.user_metadata?.full_name ?? w.name ?? "",
       email:           u?.email ?? profile?.email ?? "",

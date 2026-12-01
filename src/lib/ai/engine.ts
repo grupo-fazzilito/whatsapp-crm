@@ -26,6 +26,11 @@ import { qualifiesLeads } from '@/lib/real-estate/leads/prompt-section'
 import { applyAiCapture, applyAiLeadProfile, leadForPrompt } from '@/lib/real-estate/leads/ai'
 import { onViewingConfirmed } from '@/lib/real-estate/leads/visits'
 import { applyAiCrm, loadCrmContext } from './crm'
+import { catalogShare } from '@/lib/catalog/share'
+import { catalogFileName } from '@/lib/catalog/pdf/file-state'
+import { currentCatalogPdf } from '@/lib/catalog/pdf/server'
+import { publicUrl } from '@/lib/storage'
+import { siteUrl } from '@/lib/real-estate/listing/url'
 
 export const HANDOVER_PAUSE_MS = 12 * 60 * 60 * 1000
 const HISTORY_TURNS = 14
@@ -563,6 +568,7 @@ export async function runAgent(input: RunAgentInput): Promise<boolean> {
   } else {
     await sendProductCards(input, agent, ctx, out.show_product_ids)
   }
+  if (out.send_catalog_pdf) await sendCatalogPdf(input, agent, ctx)
   if (sells && out.order_action === 'checkout') await startCheckout(commerce)
   else if (sells && (out.order_action === 'show_cart' || out.cart_ops?.length)) {
     await sendCartSummary(commerce, await getOpenCart(input.workspaceId, input.conversationId, input.contactId, false))
@@ -749,6 +755,24 @@ async function sendProductCards(input: RunAgentInput, agent: AiAgentRow, ctx: Bu
   }
 }
 
+/** The whole catalog as a PDF document (only when the business turned it on and has no published store). */
+async function sendCatalogPdf(input: RunAgentInput, agent: AiAgentRow, ctx: BusinessContext) {
+  if (catalogShare(ctx.workspace, siteUrl(), ctx.catalog.total > 0)?.kind !== 'pdf') return
+  try {
+    const file = await currentCatalogPdf(input.workspaceId)
+    if (!file) return
+    await sendMessage({
+      workspaceId: input.workspaceId,
+      conversationId: input.conversationId,
+      content: { type: 'media', mediaType: 'document', url: publicUrl('catalog', file.path), filename: catalogFileName(ctx.workspace.slug, ctx.workspace.locale) },
+      sender: { type: 'bot', aiAgentId: agent.id },
+      metadata: { catalog_pdf: true },
+    })
+  } catch (err) {
+    console.error('[ai] catalog PDF not sent:', err instanceof Error ? err.message : err)
+  }
+}
+
 export interface PreviewTurnInput {
   workspaceId: string
   agent: AiAgentRow
@@ -767,6 +791,8 @@ export interface PreviewTurnResult {
   /** Catalog search the agent ran before answering, if any. */
   catalogSearch: string | null
   showProductIds: string[]
+  /** The agent would send the catalog PDF after the reply. */
+  sendCatalogPdf: boolean
 }
 
 /**
@@ -816,5 +842,6 @@ export async function previewAgentTurn(input: PreviewTurnInput): Promise<Preview
     draft: mergeDraft(input.draft ?? undefined, out.booking),
     catalogSearch: searched,
     showProductIds: (out.show_product_ids ?? []).slice(0, 3),
+    sendCatalogPdf: !!out.send_catalog_pdf,
   }
 }

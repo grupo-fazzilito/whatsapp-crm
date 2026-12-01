@@ -1,0 +1,169 @@
+{
+  "catalogPdf": {
+    "button": "Descargar PDF",
+    "title": "Diseño del catálogo en PDF",
+    "description": "Lo que armes aquí es el PDF que descargan tu equipo y tus clientes. La vista previa se actualiza sola.",
+    "close": "Cerrar",
+    "loading": "Cargando…",
+    "preview": "Vista previa del catálogo",
+    "previewNote": "Vista previa: primeras páginas",
+    "showPreview": "Vista previa",
+    "showBuilder": "Editar",
+    "total": "{n} productos en el catálogo",
+    "download": "Descargar prueba",
+    "generating": "Generando…",
+    "save": "Guardar diseño",
+    "saved": "Diseño guardado. El PDF del catálogo se actualiza en unos segundos.",
+    "remove": "Quitar",
+    "changeImage": "Cambiar",
+    "errors": {
+      "render": "No se pudo generar el PDF. Inténtalo de nuevo.",
+      "save": "No se pudo guardar la configuración.",
+      "image": "Usa una imagen PNG, JPG o WebP de hasta 8 MB.",
+      "upload": "No se pudo subir la imagen.",
+      "pdfOnly": "Sube un archivo PDF.",
+      "pdfSize": "El PDF pesa más de 20 MB.",
+      "file": "No se pudo guardar. Intenta de nuevo."
+    },
+    "tabs": {
+      "design": "Diseño",
+      "products": "Productos",
+      "content": "Qué se ve",
+      "texts": "Textos",
+      "payments": "Pagos",
+      "file": "Archivo y agente"
+    },
+    "modes": {
+      "auto": "Del sistema",
+      "custom": "Personalizado",
+      "none": "Sin"
+    },
+    "design": {
+      "title": "Diseño",
+      "names": {
+        "classic": "Clásico",
+        "showcase": "Vitrina",
+        "boutique": "Boutique"
+      },
+      "descs": {
+        "classic": "Limpio, para cualquier negocio",
+        "showcase": "Fotos grandes y color de marca",
+        "boutique": "Elegante, con mucho aire"
+      }
+    },
+    "layout": {
+      "title": "Productos por hoja",
+      "hint": "Con 1 o 2 por hoja puedes agregar texto y campos propios a cada producto.",
+      "list": "Lista"
+    },
+    "color": {
+      "title": "Color principal"
+    },
+    "logo": {
+      "title": "Logo",
+      "upload": "Subir logo",
+      "noLogo": "Tu negocio no tiene logo cargado: súbelo en Configuración o elige «Personalizado»."
+    },
+    "background": {
+      "title": "Fondo",
+      "design": "El del diseño",
+      "color": "Color",
+      "image": "Imagen",
+      "upload": "Subir fondo",
+      "imageHint": "Se usa en todas las hojas. Elige una imagen suave para que los productos se lean bien."
+    },
+    "products": {
+      "which": "Qué productos",
+      "scope": {
+        "all": "Todos los activos",
+        "categories": "Por categorías",
+        "selected": "Elegir uno por uno"
+      },
+      "noCategories": "No tienes categorías.",
+      "onlyInStock": "Solo con stock",
+      "group": "Agrupar por categoría (cada una en hoja nueva)",
+      "customize": "Personalizar productos",
+      "customizeHint": "Elige la foto principal, fotos extra, texto y campos de cada producto.",
+      "selectedHint": "Marca los productos que van en el catálogo; salen en el orden en que los marcas.",
+      "search": "Buscar producto…",
+      "none": "No hay productos.",
+      "customized": "personalizado",
+      "edit": "Personalizar",
+      "done": "Listo",
+      "more": "Y {n} más: usa el buscador."
+    },
+    "item": {
+      "mainImage": "Foto principal",
+      "gallery": "Fotos extra (hasta {n})",
+      "galleryHint": "Las fotos extra se ven con 1 producto por hoja.",
+      "extrasHint": "El texto y los campos se ven con 1 o 2 productos por hoja.",
+      "note": "Texto adicional",
+      "notePlaceholder": "Ej.: Envío gratis en Lima, hecho a mano, garantía de 6 meses…",
+      "fields": "Campos personalizados",
+      "fieldLabel": "Nombre (ej. Garantía)",
+      "fieldValue": "Valor (ej. 6 meses)",
+      "addField": "Agregar campo"
+    },
+    "content": {
+      "title": "Qué se ve de cada producto",
+      "hint": "Activa o desactiva cada dato.",
+      "fields": {
+        "image": "Foto",
+        "price": "Precio",
+        "compare_at": "Precio anterior (tachado)",
+        "sku": "Código (SKU)",
+        "stock": "Stock disponible",
+        "description": "Descripción",
+        "category": "Categoría",
+        "variants": "Variantes (tallas, colores…)",
+        "attributes": "Atributos del producto",
+        "tags": "Etiquetas"
+      }
+    },
+    "texts": {
+      "cover": "Portada",
+      "coverHint": "Del sistema: logo, nombre del negocio y fecha.",
+      "coverTitle": "Título (ej. Catálogo de verano)",
+      "coverSubtitle": "Subtítulo",
+      "header": "Encabezado",
+      "headerHint": "Del sistema: el nombre del negocio.",
+      "footer": "Pie de página",
+      "footerHint": "Del sistema: teléfono, web y dirección del negocio.",
+      "pageNumbers": "Números de página",
+      "intro": "Texto al inicio",
+      "introHint": "Aparece en la portada (o en la primera hoja si no hay portada).",
+      "outro": "Texto al final",
+      "outroHint": "Condiciones, horarios, delivery, cómo pedir…"
+    },
+    "payments": {
+      "title": "Formas de pago",
+      "autoHint": "Se muestran tus {n} formas de pago activas.",
+      "noneConfigured": "No tienes formas de pago activas: agrégalas en la configuración de tu negocio (Pedidos y pagos) o elige «Personalizado».",
+      "qr": "Mostrar códigos QR",
+      "placeholder": "Ej.: Yape y Plin al 987 654 321. Transferencia BCP 191-…"
+    },
+    "designButton": "Diseño del PDF",
+    "downloadHint": "Descarga el catálogo con el diseño guardado.",
+    "file": {
+      "source": "¿Qué PDF es tu catálogo?",
+      "sourceHint": "Es el que se descarga desde el panel y desde tu tienda en línea.",
+      "design": "El armado con este diseño",
+      "upload": "Mi propio PDF",
+      "uploadTitle": "Tu propio PDF",
+      "uploadHint": "Si ya tienes un catálogo hecho (en Canva, por ejemplo), súbelo aquí. Hasta 20 MB.",
+      "uploadButton": "Subir PDF",
+      "replace": "Reemplazar",
+      "view": "Ver",
+      "delete": "Quitar PDF",
+      "deleted": "PDF quitado. Se usa el armado con el diseño.",
+      "uploaded": "PDF subido. Ahora es tu catálogo.",
+      "usingUpload": "Ahora tu catálogo es el PDF que subiste. Este diseño se guarda, pero no se usa mientras esté elegido tu PDF.",
+      "agentTitle": "Agente IA",
+      "agentStore": "Tu tienda en línea está publicada: cuando un cliente pide el catálogo, el agente comparte el enlace de la tienda ({url}). Ahí se puede descargar o compartir este PDF.",
+      "agentSwitch": "Enviar el PDF cuando un cliente pide el catálogo",
+      "agentHint": "Tu tienda en línea no está publicada, así que el agente envía este PDF por el chat. Si publicas la tienda, compartirá su enlace."
+    },
+    "branded": "Plan gratuito: el PDF lleva al pie «Generado por Whasalia.com».",
+    "brandedLink": "Quítala con el plan pago"
+  }
+}

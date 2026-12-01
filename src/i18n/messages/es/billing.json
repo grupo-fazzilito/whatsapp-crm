@@ -261,7 +261,7 @@
     "title": "Plan de créditos",
     "description": "Whasalia es gratis para siempre con 1 cuenta por servicio. Con el plan tienes créditos cada mes, cuentas ilimitadas y créditos adicionales si se acaban, para que la IA nunca se detenga.",
     "plan": "{n} créditos al mes",
-    "planIncludes": "Cuentas ilimitadas de cada servicio · créditos adicionales si se acaban",
+    "planIncludes": "Cuentas ilimitadas de cada servicio · catálogo en PDF sin marca de agua · créditos adicionales si se acaban",
     "perMonth": "/ mes · incluye IGV",
     "current": "Tu plan: {n} créditos al mes · {price} / mes",
     "status": {

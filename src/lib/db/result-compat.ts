@@ -521,6 +521,9 @@ export const resultCompat = Prisma.defineExtension({
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
       renewing_at: { needs: { renewing_at: true }, compute: (r) => r.renewing_at === null ? null : r.renewing_at.toISOString() },
+      started_at: { needs: { started_at: true }, compute: (r) => r.started_at === null ? null : r.started_at.toISOString() },
+      cancel_requested_at: { needs: { cancel_requested_at: true }, compute: (r) => r.cancel_requested_at === null ? null : r.cancel_requested_at.toISOString() },
+      ended_at: { needs: { ended_at: true }, compute: (r) => r.ended_at === null ? null : r.ended_at.toISOString() },
     },
     subscription_overage_grants: {
       period_end: { needs: { period_end: true }, compute: (r) => r.period_end.toISOString() },
