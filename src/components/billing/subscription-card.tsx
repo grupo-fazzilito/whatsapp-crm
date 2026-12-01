@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { CreditCard, ExternalLink, Loader2, Repeat, Save, XCircle } from 'lucide-react';
+import { CreditCard, ExternalLink, Loader2, PartyPopper, Repeat, Save, Settings2, XCircle } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,6 +13,10 @@ import { culqi3DS, culqiCardToken, culqiDeviceId, type Culqi3DSResult } from './
 import { OverageLimit } from './overage-limit';
 import { AccountForm, accountComplete, type BillingAccount } from './top-up';
 import { trackPurchase } from '@/components/analytics/events';
+import { useWorkspace } from '@/hooks/use-workspace';
+import { useAuth } from '@/hooks/use-auth';
+import { wizardDue } from '@/lib/workspace/onboarding';
+import { endCheckout, startCheckout } from '@/lib/billing/checkout-mode';
 
 export interface SubscriptionView {
   tokens: number;
@@ -75,6 +79,13 @@ export function SubscriptionCard({
   // Details saved in the dialog, used until the parent reloads its own copy.
   const [savedAccount, setSavedAccount] = useState<BillingAccount | null>(null);
   const [askDetails, setAskDetails] = useState<'subscribe' | 'card' | null>(null);
+  /** "Your plan is active" notice after the first payment; closing it lets the setup wizard open. */
+  const [paidNotice, setPaidNotice] = useState(false);
+  const { workspace, role } = useWorkspace();
+  const { user, profile } = useAuth();
+  const setupPending = !!workspace && wizardDue(workspace.settings, role);
+  // New payer: the details already given when the account was created.
+  const prefill: BillingAccount | null = payerPrefill(workspace, user?.email ?? null, profile?.full_name ?? user?.user_metadata?.full_name ?? null);
   const payer = savedAccount ?? account;
   const accountReady = accountComplete(payer);
   const culqi = provider === 'culqi';
@@ -152,7 +163,8 @@ export function SubscriptionCard({
     // A charge went through: the first payment of the plan, or a pending one paid with a new card.
     if (action === 'subscribe' || (action === 'card' && subscription?.status === 'past_due'))
       trackPurchase({ value: planCents(pricing) / 100, currency: pricing.currency, item: 'whasalia_monthly' });
-    toast.success(t(`subscription.culqi.done.${action === 'card' && subscription?.status === 'past_due' ? 'paid' : action}`));
+    if (action === 'subscribe') setPaidNotice(true);
+    else toast.success(t(`subscription.culqi.done.${action === 'card' && subscription?.status === 'past_due' ? 'paid' : action}`));
     onChanged();
   };
 
@@ -178,13 +190,19 @@ export function SubscriptionCard({
     const url = new URL(window.location.href);
     if (url.searchParams.get('subscribe') !== '1') return;
     autoStarted.current = true;
+    // Paying first: the setup wizard and the tips wait until this is done.
+    startCheckout();
     url.searchParams.delete('subscribe');
     window.history.replaceState(null, '', url);
     if (active && !subscription?.cancel_at_period_end) {
       toast.info(t('subscription.alreadyActive'));
+      endCheckout();
       return;
     }
-    if (!ready || !isAdmin) return;
+    if (!ready || !isAdmin) {
+      endCheckout();
+      return;
+    }
     // After this render (go() updates state); not cleared, so a remount in dev still opens it once.
     setTimeout(() => void go(), 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once, on arrival
@@ -323,11 +341,11 @@ export function SubscriptionCard({
       <Dialog open={!!askDetails} onOpenChange={(open) => !open && setAskDetails(null)}>
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>{t('subscription.culqi.detailsTitle')}</DialogTitle>
+            <DialogTitle>{askDetails === 'subscribe' ? t('subscription.culqi.step1') : t('subscription.culqi.detailsTitle')}</DialogTitle>
             <DialogDescription>{t('subscription.culqi.detailsBody')}</DialogDescription>
           </DialogHeader>
           <AccountForm
-            initial={payer}
+            initial={payer ?? prefill}
             idPrefix="subscribe-billing"
             submitLabel={t('subscription.culqi.detailsContinue')}
             onSaved={(saved) => {
@@ -336,11 +354,49 @@ export function SubscriptionCard({
               setAskDetails(null);
               onAccountSaved?.();
               // Straight on to Culqi's card window with the details just saved.
-              if (next && accountComplete(saved)) void culqiAction(next, saved);
+              if (next && accountComplete(saved)) {
+                if (next === 'subscribe') toast.info(t('subscription.culqi.step2'));
+                void culqiAction(next, saved);
+              }
             }}
           />
         </DialogContent>
       </Dialog>
+      <Dialog
+        open={paidNotice}
+        onOpenChange={(open) => {
+          if (open) return;
+          setPaidNotice(false);
+          endCheckout();
+        }}
+      >
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <PartyPopper className="size-5 text-primary" aria-hidden /> {t('subscription.paidTitle')}
+            </DialogTitle>
+            <DialogDescription>{t('subscription.paidBody', { price })}</DialogDescription>
+          </DialogHeader>
+          {setupPending && <p className="text-sm text-muted-foreground">{t('subscription.paidSetupHint')}</p>}
+          <Button
+            onClick={() => {
+              setPaidNotice(false);
+              // Ending the payment mode opens the setup wizard by itself (when it is pending).
+              endCheckout();
+            }}
+          >
+            {setupPending ? <Settings2 className="size-4" /> : null}
+            {setupPending ? t('subscription.paidSetup') : t('subscription.paidOk')}
+          </Button>
+        </DialogContent>
+      </Dialog>
     </Card>
   );
+}
+
+/** Billing details guessed from the business (the person checks and completes them). */
+function payerPrefill(ws: { name?: string | null; phone?: string | null; address?: string | null; city?: string | null } | null, email: string | null, person: string | null): BillingAccount | null {
+  if (!ws) return null;
+  // DNI by default: the receipt goes to the person (with RUC they change it to the company).
+  return { doc_type: 1, doc_number: null, legal_name: person?.trim() || ws.name || null, email, address: ws.address ?? null, city: ws.city ?? null, phone: ws.phone ?? null };
 }

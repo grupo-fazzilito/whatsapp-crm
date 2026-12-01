@@ -443,7 +443,17 @@
         "whereProducts": "Catalog",
         "none": "Your business type doesn't use services or products. You can turn them on later in My business → Business type.",
         "servicePlaceholder": "e.g. Classic haircut",
-        "productPlaceholder": "e.g. Beard oil 30 ml"
+        "productPlaceholder": "e.g. Beard oil 30 ml",
+        "kind": "What do you sell?",
+        "kinds": {
+          "products": "Products",
+          "services": "Services"
+        },
+        "kindHints": {
+          "products": "Things with a price and stock: clothes, food, gear…",
+          "services": "Appointments or jobs with a duration: haircuts, consultations, classes…"
+        },
+        "switchNote": "Sell both? Add some, switch to the other option and add the rest."
       },
       "faqs": {
         "question": "Question",
