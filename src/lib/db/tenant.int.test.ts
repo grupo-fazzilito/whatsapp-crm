@@ -54,11 +54,13 @@ describe.skipIf(!url)('tenantDb on PostgreSQL', async () => {
     expect(lot?.expires_at).toMatch(/^\d{4}-\d{2}-\d{2}T/)
     expect(typeof lot?.credit_ledger[0].id).toBe('number')
     expect(typeof lot?.credit_ledger[0].created_at).toBe('string')
-    const pay = await tenantDb(wsA).billing_payments.create({ data: { workspace_id: wsA, amount: 50, credits: 1000, unit_price: 0.05, expires_on: '2026-10-11' } })
-    expect(pay.amount).toBe(50)
-    expect(pay.expires_on).toBe('2026-10-11')
-    const found = await tenantDb(wsA).billing_payments.findMany({ where: { expires_on: { gte: '2026-10-01' } } })
-    expect(found.map((p) => p.id)).toEqual([pay.id])
+    const pipeline = await tenantDb(wsA).pipelines.create({ data: { workspace_id: wsA, name: 'Ventas' } })
+    const stage = await tenantDb(wsA).pipeline_stages.create({ data: { workspace_id: wsA, pipeline_id: pipeline.id, name: 'Nuevo', position: 0 } })
+    const deal = await tenantDb(wsA).deals.create({ data: { workspace_id: wsA, pipeline_id: pipeline.id, stage_id: stage.id, title: 'Deal', value: 50, expected_close_date: '2026-10-11' } })
+    expect(deal.value).toBe(50)
+    expect(deal.expected_close_date).toBe('2026-10-11')
+    const found = await tenantDb(wsA).deals.findMany({ where: { expected_close_date: { gte: '2026-10-01' } } })
+    expect(found.map((d) => d.id)).toEqual([deal.id])
   })
 
   it('credit functions work through raw SQL', async () => {

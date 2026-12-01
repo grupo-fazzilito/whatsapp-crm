@@ -5,15 +5,15 @@ import { normalizeArgs, normalizeRaw, normalizeResult } from './compat'
 describe('compat', () => {
   it('results look like PostgREST rows', () => {
     const row = {
-      id: 'p1',
-      amount: new Prisma.Decimal('50.00'),
-      credits: 1000,
-      expires_on: new Date('2026-10-11T00:00:00Z'),
+      id: 'd1',
+      value: new Prisma.Decimal('50.00'),
+      title: 'Deal',
+      expected_close_date: new Date('2026-10-11T00:00:00Z'),
       created_at: new Date('2026-10-09T14:02:47.725Z'),
-      raw: { nested: 1 },
+      notes: 'n',
     }
-    expect(normalizeResult('billing_payments', row)).toEqual({
-      id: 'p1', amount: 50, credits: 1000, expires_on: '2026-10-11', created_at: '2026-10-09T14:02:47.725Z', raw: { nested: 1 },
+    expect(normalizeResult('deals', row)).toEqual({
+      id: 'd1', value: 50, title: 'Deal', expected_close_date: '2026-10-11', created_at: '2026-10-09T14:02:47.725Z', notes: 'n',
     })
   })
   it('follows relations and BigInt ids', () => {

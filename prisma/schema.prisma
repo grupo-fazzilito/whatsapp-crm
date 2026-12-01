@@ -282,36 +282,6 @@ model billing_accounts {
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
-model billing_payments {
-  id                String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  workspace_id      String          @db.Uuid
-  provider          String          @default("payment_latam")
-  amount            Decimal         @db.Decimal(12, 2)
-  currency          String          @default("PEN")
-  credits           Int
-  unit_price        Decimal         @db.Decimal(10, 4)
-  status            String          @default("creating")
-  provider_order_id String?         @unique
-  reference         String?
-  checkout_url      String?
-  expires_on        DateTime?       @db.Date
-  paid_at           DateTime?       @db.Timestamptz(6)
-  error             String?
-  payer             Json            @default("{}")
-  raw               Json            @default("{}")
-  created_by        String?         @db.Uuid
-  created_at        DateTime        @default(now()) @db.Timestamptz(6)
-  updated_at        DateTime        @default(now()) @db.Timestamptz(6)
-  users             users?          @relation(fields: [created_by], references: [id], onUpdate: NoAction)
-  workspaces        workspaces      @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  credit_ledger     credit_ledger[]
-  credit_lots       credit_lots?
-
-  @@index([created_at], map: "idx_billing_payments_pending", where: raw("(status = 'pending'::text)"))
-  @@index([workspace_id, created_at(sort: Desc)], map: "idx_billing_payments_ws")
-}
-
-/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model bookings {
   id                            String                @id(map: "appointments_pkey") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   contact_id                    String                @db.Uuid
@@ -981,14 +951,12 @@ model credit_ledger {
   action           String?
   conversation_id  String?           @db.Uuid
   lot_id           String?           @db.Uuid
-  payment_id       String?           @db.Uuid
   note             String?
   created_by       String?           @db.Uuid
   created_at       DateTime          @default(now()) @db.Timestamptz(6)
   conversations    conversations?    @relation(fields: [conversation_id], references: [id], onUpdate: NoAction)
   users            users?            @relation(fields: [created_by], references: [id], onUpdate: NoAction)
   credit_lots      credit_lots?      @relation(fields: [lot_id], references: [id], onUpdate: NoAction)
-  billing_payments billing_payments? @relation(fields: [payment_id], references: [id], onUpdate: NoAction)
   workspaces       workspaces        @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([workspace_id, created_at(sort: Desc)], map: "idx_credit_ledger_ws")
@@ -1002,13 +970,11 @@ model credit_lots {
   credits_total               Int
   credits_remaining           Int
   expires_at                  DateTime                      @db.Timestamptz(6)
-  payment_id                  String?                       @unique @db.Uuid
   note                        String?
   created_by                  String?                       @db.Uuid
   created_at                  DateTime                      @default(now()) @db.Timestamptz(6)
   credit_ledger               credit_ledger[]
   users                       users?                        @relation(fields: [created_by], references: [id], onUpdate: NoAction)
-  billing_payments            billing_payments?             @relation(fields: [payment_id], references: [id], onUpdate: NoAction)
   workspaces                  workspaces                    @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
   subscription_overage_grants subscription_overage_grants[]
 
@@ -2100,7 +2066,6 @@ model users {
   automation_logs                                             automation_logs[]
   automation_pending_executions                               automation_pending_executions[]
   automations                                                 automations[]
-  billing_payments                                            billing_payments[]
   broadcasts                                                  broadcasts[]
   calendar_connections                                        calendar_connections[]
   channels                                                    channels[]
@@ -2342,8 +2307,6 @@ model workspaces {
   industry                      String                          @default("generic")
   country                       String?
   currency                      String                          @default("USD")
-  /// Sales region (pe | ve | us): billing currency and payment gateway.
-  billing_region                String?
   timezone                      String                          @default("UTC")
   locale                        String                          @default("es")
   description                   String?
@@ -2376,7 +2339,6 @@ model workspaces {
   automation_steps              automation_steps[]
   automations                   automations[]
   billing_accounts              billing_accounts?
-  billing_payments              billing_payments[]
   bookings                      bookings[]
   broadcast_recipients          broadcast_recipients[]
   broadcasts                    broadcasts[]
@@ -2688,15 +2650,15 @@ model messenger_subscribers {
   @@index([workspace_id, status], map: "idx_messenger_subscribers_ws")
 }
 
-/// Monthly AI-token subscription of a business (Stripe). One per workspace.
+/// Monthly plan of a business (Culqi, soles). One per workspace.
 model token_subscriptions {
   workspace_id         String     @id @db.Uuid
-  provider             String     @default("stripe")
+  provider             String     @default("culqi")
   customer_id          String
   subscription_id      String     @unique
   tokens               Int
   price_cents          Int
-  currency             String     @default("USD")
+  currency             String     @default("PEN")
   status               String
   current_period_end   DateTime?  @db.Timestamptz(6)
   cancel_at_period_end Boolean    @default(false)
@@ -2733,14 +2695,13 @@ model subscription_overage_grants {
   @@index([workspace_id, period_end], map: "subscription_overage_grants_period")
 }
 
-/// A closed billing period: extra credits used and the Stripe invoice item that bills them.
+/// A closed billing period: extra credits used and the Culqi charge that billed them (invoice_id).
 model subscription_overage_periods {
   workspace_id    String     @db.Uuid
   period_end      DateTime   @db.Timestamptz(6)
   credits_used    Int        @default(0)
   amount_cents    Int        @default(0)
   invoice_id      String?
-  invoice_item_id String?
   closed_at       DateTime   @default(now()) @db.Timestamptz(6)
   workspaces      workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
@@ -2754,7 +2715,7 @@ model subscription_invoices {
   reason       String?
   tokens       Int        @default(0)
   amount_cents Int        @default(0)
-  currency     String     @default("USD")
+  currency     String     @default("PEN")
   created_at   DateTime   @default(now()) @db.Timestamptz(6)
   period_start DateTime?  @db.Timestamptz(6)
   period_end   DateTime?  @db.Timestamptz(6)

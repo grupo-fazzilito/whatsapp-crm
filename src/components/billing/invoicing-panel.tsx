@@ -9,19 +9,11 @@ import { formatSoles } from '@/lib/billing/plans';
 import { formatPlanCents, planCents } from '@/lib/billing/subscription-pricing';
 import { SubscriptionCard } from './subscription-card';
 import { DOC_TYPES } from '@/lib/billing/account';
-import { AccountForm } from './top-up';
-import { useBillingData, type Payment } from './billing-data';
+import { AccountForm } from './account-form';
+import { useBillingData } from './billing-data';
 
 const ACTIVE = new Set(['active', 'trialing', 'past_due']);
 
-const PAYMENT_CLS: Record<Payment['status'], string> = {
-  creating: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-  pending: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300',
-  paid: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300',
-  expired: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
-  reversed: 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300',
-  failed: 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300',
-};
 
 /**
  * Settings → Billing: the plan with every date and amount, the billing
@@ -48,7 +40,7 @@ export function InvoicingPanel() {
   const sub = data.subscription;
   const active = !!sub && ACTIVE.has(sub.status);
   const pricing = data.subscription_pricing;
-  const money = (cents: number, currency = pricing.currency) => formatPlanCents(cents, currency);
+  const money = (cents: number) => formatPlanCents(cents);
   const status = !sub
     ? t('invoicing.status.none')
     : sub.status === 'past_due'
@@ -145,7 +137,6 @@ export function InvoicingPanel() {
           overage={data.overage}
           ready={data.subscription_ready}
           onChanged={() => void load()}
-          provider={data.subscription_provider}
           culqiPublicKey={data.culqi_public_key ?? null}
           account={account}
           onAccountSaved={() => void load()}
@@ -231,40 +222,6 @@ export function InvoicingPanel() {
         </CardContent>
       </Card>
 
-      {/* One-time top-ups of the old prepaid model, while an account has any */}
-      {data.payments.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('billing.payments.title')}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                    <th scope="col" className="py-2 pr-4 font-medium">{t('billing.payments.date')}</th>
-                    <th scope="col" className="py-2 pr-4 font-medium">{t('billing.payments.amount')}</th>
-                    <th scope="col" className="py-2 pr-4 font-medium">{t('billing.payments.credits')}</th>
-                    <th scope="col" className="py-2 pr-4 font-medium">{t('billing.payments.status')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.payments.map((p) => (
-                    <tr key={p.id} className="border-b border-slate-100 last:border-0 dark:border-slate-800/60">
-                      <td className="py-2.5 pr-4 whitespace-nowrap">{date(p.created_at, true)}</td>
-                      <td className="py-2.5 pr-4 tabular-nums">{formatSoles(Number(p.amount))}</td>
-                      <td className="py-2.5 pr-4 tabular-nums">{nf.format(p.credits)}</td>
-                      <td className="py-2.5 pr-4">
-                        <Badge variant="secondary" className={PAYMENT_CLS[p.status]}>{t(`billing.status.${p.status}`)}</Badge>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </CardContent>
-        </Card>
-      )}
     </div>
   );
 }

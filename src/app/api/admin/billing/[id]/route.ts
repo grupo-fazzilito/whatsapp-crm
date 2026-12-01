@@ -8,7 +8,7 @@ type Ctx = { params: Promise<{ id: string }> }
 /**
  * GET /api/admin/billing/:workspaceId[?usage=0] → the business's token
  * history (who added or removed tokens and why) and its live lots.
- * usage=0 leaves out the AI consumption, so gifts and purchases aren't buried.
+ * usage=0 leaves out the AI consumption, so gifts and plan credits aren't buried.
  */
 export async function GET(request: Request, { params }: Ctx) {
   if (!(await isPlatformAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -26,7 +26,6 @@ export async function GET(request: Request, { params }: Ctx) {
       select: {
         id: true, kind: true, credits: true, action: true, note: true, created_at: true,
         users: { select: { name: true, email: true } },
-        billing_payments: { select: { amount: true, provider_order_id: true } },
       },
       orderBy: { created_at: 'desc' },
       take: 300,
@@ -40,11 +39,10 @@ export async function GET(request: Request, { params }: Ctx) {
 
   return NextResponse.json({
     workspace: ws,
-    ledger: ledger.map(({ id, users, billing_payments, ...l }) => ({
+    ledger: ledger.map(({ id, users, ...l }) => ({
       ...l,
       id: id.toString(),
       by: users ? users.name || users.email : null,
-      payment: billing_payments ? { amount: Number(billing_payments.amount), order: billing_payments.provider_order_id } : null,
     })),
     lots,
   })

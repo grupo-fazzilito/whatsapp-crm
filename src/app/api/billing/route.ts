@@ -10,7 +10,7 @@ import { culqiConfig } from '@/lib/billing/culqi'
 
 /**
  * GET /api/billing (admins) → plan, balance, next expiry, prices, payer data,
- * recent payments, recent movements and this month's usage by action.
+ * recent movements and this month's usage by action.
  */
 export async function GET() {
   const guard = await requireWorkspace('admin')
@@ -26,7 +26,7 @@ export async function GET() {
   monthStart.setUTCDate(1)
   monthStart.setUTCHours(0, 0, 0, 0)
 
-  const [subscription, overage, invoices, plan, balance, settings, account, lots, payments, ledger, usage] = await Promise.all([
+  const [subscription, overage, invoices, plan, balance, settings, account, lots, ledger, usage] = await Promise.all([
     getTokenSubscription(ws).catch(() => null),
     overageUsage(ws).catch(() => null),
     subscriptionInvoices(ws).catch(() => []),
@@ -35,7 +35,6 @@ export async function GET() {
     getBillingSettings(),
     safe(db.billing_accounts.findFirst({ where: { workspace_id: ws }, select: { doc_type: true, doc_number: true, legal_name: true, email: true, address: true, city: true, phone: true } })),
     safe(db.credit_lots.findMany({ where: { credits_remaining: { gt: 0 }, expires_at: { gt: new Date() } }, select: { credits_remaining: true, expires_at: true, source: true }, orderBy: { expires_at: 'asc' }, take: 20 })),
-    safe(db.billing_payments.findMany({ select: { id: true, amount: true, currency: true, credits: true, status: true, checkout_url: true, expires_on: true, paid_at: true, error: true, created_at: true }, orderBy: { created_at: 'desc' }, take: 20 })),
     safe(db.credit_ledger.findMany({ select: { id: true, kind: true, credits: true, action: true, conversation_id: true, note: true, created_at: true }, orderBy: { created_at: 'desc' }, take: 50 })),
     safe(db.credit_ledger.findMany({ where: { kind: 'usage', created_at: { gte: monthStart } }, select: { action: true, credits: true }, take: 20000 })),
   ])
@@ -62,14 +61,11 @@ export async function GET() {
     overage,
     /** Paid subscription invoices, newest first, with the extra credits each one carried. */
     invoices,
-    subscription_provider: 'culqi',
     subscription_pricing: settings.subscription,
     subscription_ready: !!culqiConfig(),
     /** Culqi Checkout runs in the browser with the public key (never the secret one). */
     culqi_public_key: culqiConfig()?.publicKey ?? null,
     account: account.data ?? null,
-    /** Old one-off credit purchases (no longer sold), shown as history. */
-    payments: payments.data ?? [],
     ledger: ledger.data ?? [],
     usage_month: byAction,
   })

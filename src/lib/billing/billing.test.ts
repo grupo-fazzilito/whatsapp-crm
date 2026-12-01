@@ -7,8 +7,8 @@ describe('pricing', () => {
     expect(normalizeBilling(null)).toEqual(DEFAULT_BILLING)
     expect(DEFAULT_BILLING.subscription).toMatchObject({ currency: 'PEN', base_price: 39.9, plan_tokens: 2000 })
   })
-  it('drops out-of-range values and fields no longer used (packs, top-ups, regions)', () => {
-    const s = normalizeBilling({ credit_price: -1, min_topup: 50, packs: [20, 100], regions: { us: {} }, expiry_months: 0, action_costs: { reply: 3 } as never } as never)
+  it('drops out-of-range values and unknown fields', () => {
+    const s = normalizeBilling({ other: 1, expiry_months: 0, action_costs: { reply: 3 } as never } as never)
     expect(s.expiry_months).toBe(6)
     expect(s.action_costs.reply).toBe(3)
     expect(s.action_costs.vision).toBe(2)

@@ -60,7 +60,7 @@ export async function topUpOverage(workspaceId: string, needed: number, now = ne
     let added = 0
     while (balance < needed && room > 0) {
       const credits = Math.min(lot, room)
-      const [g] = await tx.$queryRaw<{ id: string }[]>`SELECT public.grant_credits(${workspaceId}::uuid, ${credits}::int, 'overage', ${expires}::timestamptz, NULL::uuid, 'extra credits'::text, NULL::uuid)::text AS id`
+      const [g] = await tx.$queryRaw<{ id: string }[]>`SELECT public.grant_credits(${workspaceId}::uuid, ${credits}::int, 'overage', ${expires}::timestamptz, 'extra credits'::text)::text AS id`
       await tx.subscription_overage_grants.create({ data: { workspace_id: workspaceId, period_end: cur.periodEnd, lot_id: g.id, credits } })
       balance += credits
       room -= credits

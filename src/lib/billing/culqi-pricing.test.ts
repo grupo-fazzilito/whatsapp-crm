@@ -9,7 +9,7 @@ describe('the plan in soles (Peru, Culqi)', () => {
   it('S/ 39.90 a month; extra credits S/ 14.90 per 1,000, prorated', () => {
     expect(pen.currency).toBe('PEN')
     expect(planCents(pen)).toBe(3990)
-    expect(formatPlanCents(3990, 'PEN')).toBe('S/ 39.90')
+    expect(formatPlanCents(3990)).toBe('S/ 39.90')
     expect(overageCentsFor(1000, pen)).toBe(1490)
     expect(overageCentsFor(100, pen)).toBe(149)
     expect(overageCentsFor(9000, pen)).toBe(13410)

@@ -17,7 +17,7 @@ interface Status {
   next_expiry: { at: string; credits: number; renews?: boolean } | null;
 }
 
-/** Dashboard card (admins): AI credits left with a "Top up" button right under the amount. */
+/** Dashboard card (admins): AI credits left with a "See plan" button right under the amount. */
 export function CreditsCard({ className }: { className?: string }) {
   const { workspace } = useWorkspace();
   const { t, locale } = useI18n();
@@ -79,7 +79,7 @@ export function CreditsCard({ className }: { className?: string }) {
       )}
       <Link href="/settings?tab=billing" className={cn(buttonVariants({ size: 'sm', variant: warn ? 'default' : 'outline' }), 'mt-4 w-full')}>
         <Plus className="size-4" aria-hidden />
-        {t('billing.dashboard.topup')}
+        {t('billing.dashboard.seePlan')}
       </Link>
     </div>
   );

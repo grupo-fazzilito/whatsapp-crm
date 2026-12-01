@@ -84,7 +84,6 @@ export function BillingPanel() {
         overage={data.overage}
         ready={data.subscription_ready}
         onChanged={() => void load()}
-        provider={data.subscription_provider}
         culqiPublicKey={data.culqi_public_key ?? null}
         account={data.account}
         onAccountSaved={() => void load()}

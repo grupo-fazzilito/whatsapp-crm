@@ -4,21 +4,10 @@ import { useCallback, useEffect, useState } from 'react';
 import type { BillableAction } from '@/lib/billing/pricing';
 import type { SubscriptionPricing } from '@/lib/billing/subscription-pricing';
 import type { OverageView, SubscriptionView } from './subscription-card';
-import type { BillingAccount } from './top-up';
+import type { BillingAccount } from './account-form';
 
 // What GET /api/billing returns, shared by Settings → Tokens and Settings → Billing.
 
-export interface Payment {
-  id: string;
-  amount: number;
-  currency: string;
-  credits: number;
-  status: 'creating' | 'pending' | 'paid' | 'expired' | 'reversed' | 'failed';
-  checkout_url: string | null;
-  expires_on: string | null;
-  paid_at: string | null;
-  created_at: string;
-}
 
 export interface LedgerRow {
   id: number;
@@ -60,10 +49,8 @@ export interface BillingData {
   invoices: InvoiceRow[];
   subscription_pricing: SubscriptionPricing;
   subscription_ready: boolean;
-  subscription_provider?: string;
   culqi_public_key?: string | null;
   account: BillingAccount | null;
-  payments: Payment[];
   ledger: LedgerRow[];
   usage_month: Record<string, number>;
 }

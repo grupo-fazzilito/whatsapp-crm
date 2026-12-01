@@ -96,7 +96,7 @@ async function applyPaidMonth(input: {
   await prisma.$queryRaw`SELECT public.expire_credit_lots()::text AS n`
   const expires = new Date(input.periodEnd.getTime() + GRACE_MS)
   const why = `${input.reason} ${input.chargeId}`
-  normalizeRaw(await prisma.$queryRaw`SELECT public.grant_credits(${workspaceId}::uuid, ${input.tokens}::int, 'subscription', ${expires}::timestamptz, NULL::uuid, ${why}::text, NULL::uuid)::text AS lot`)
+  normalizeRaw(await prisma.$queryRaw`SELECT public.grant_credits(${workspaceId}::uuid, ${input.tokens}::int, 'subscription', ${expires}::timestamptz, ${why}::text)::text AS lot`)
   await notifyBilling(workspaceId, 'paid', input.tokens).catch(() => {})
 }
 

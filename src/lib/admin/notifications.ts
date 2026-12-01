@@ -8,8 +8,6 @@ export const ADMIN_NOTIFICATION_TYPES = [
   'ticket.created',
   'ticket.replied',
   'complaint.created',
-  'payment.paid',
-  'payment.failed',
   'tokens.depleted',
   'tokens.low',
   'channel.connected',
@@ -32,7 +30,7 @@ export function disabledTypes(value: unknown): AdminNotificationType[] {
 export function notificationLink(type: string): string {
   if (type.startsWith('ticket.')) return '/admin-panel/support'
   if (type === 'complaint.created') return '/admin-panel/complaints'
-  if (type.startsWith('payment.') || type.startsWith('tokens.')) return '/admin-panel/billing'
+  if (type.startsWith('tokens.')) return '/admin-panel/billing'
   return '/admin-panel/clients'
 }
 
@@ -41,16 +39,13 @@ const str = (v: unknown) => (typeof v === 'string' && v ? v : '')
 /** Values for the notification's text (business, person, amount…). */
 export function notificationVars(type: string, data: Record<string, unknown>, workspaceName: string | null): Record<string, string> {
   const get = (path: string[]) => path.reduce<unknown>((o, k) => (o && typeof o === 'object' ? (o as Record<string, unknown>)[k] : undefined), data)
-  const business = workspaceName || str(get(['payment', 'workspace_name'])) || str(get(['ticket', 'workspace_name'])) || str(get(['workspace', 'name']))
-  const amount = get(['payment', 'amount'])
+  const business = workspaceName || str(get(['ticket', 'workspace_name'])) || str(get(['workspace', 'name']))
   return {
     business: business || '—',
     name: str(get(['user', 'name'])) || str(get(['user', 'email'])) || str(get(['complaint', 'consumer_name'])),
     email: str(get(['user', 'email'])) || str(get(['ticket', 'user_email'])) || str(get(['complaint', 'email'])),
     subject: str(get(['ticket', 'subject'])),
     number: String(get(['ticket', 'number']) ?? get(['complaint', 'number']) ?? ''),
-    amount: amount === undefined || amount === null ? '' : `${amount} ${str(get(['payment', 'currency']))}`.trim(),
-    tokens: String(get(['payment', 'credits']) ?? ''),
     channel: str(get(['channel', 'type'])),
     balance: String(get(['balance']) ?? ''),
   }

@@ -30,18 +30,15 @@ const num = (v: unknown, min: number, max: number, fallback: number) => {
 
 const cents2 = (n: number) => Math.round(n * 100) / 100
 
-/**
- * Stored settings → valid prices. Settings saved before Peru-only kept the
- * soles in pen_base_price / pen_step_price (base_price was dollars): those win.
- */
-export function normalizeSubscription(s: (Partial<SubscriptionPricing> & { pen_base_price?: unknown; pen_step_price?: unknown }) | null | undefined): SubscriptionPricing {
+/** Stored settings → valid prices. */
+export function normalizeSubscription(s: Partial<SubscriptionPricing> | null | undefined): SubscriptionPricing {
   const v = s ?? {}
   return {
     currency: 'PEN',
     plan_tokens: Math.round(num(v.plan_tokens, 100, 10_000_000, DEFAULT_SUBSCRIPTION.plan_tokens)),
     step_tokens: Math.round(num(v.step_tokens, 100, 100_000, DEFAULT_SUBSCRIPTION.step_tokens)),
-    base_price: cents2(num(v.pen_base_price ?? v.base_price, 0.5, 1_000_000, DEFAULT_SUBSCRIPTION.base_price)),
-    step_price: cents2(num(v.pen_step_price ?? v.step_price, 0, 1_000_000, DEFAULT_SUBSCRIPTION.step_price)),
+    base_price: cents2(num(v.base_price, 0.5, 1_000_000, DEFAULT_SUBSCRIPTION.base_price)),
+    step_price: cents2(num(v.step_price, 0, 1_000_000, DEFAULT_SUBSCRIPTION.step_price)),
   }
 }
 
@@ -78,9 +75,8 @@ export function overageCentsFor(credits: number, p: SubscriptionPricing): number
   return Math.round((credits * Math.round(p.step_price * 100)) / p.step_tokens)
 }
 
-/** "S/ 39.90" (the currency argument is kept for callers; it is always soles). */
-export function formatPlanCents(cents: number, _currency: string = 'PEN'): string {
-  void _currency
+/** "S/ 39.90" */
+export function formatPlanCents(cents: number): string {
   return `S/ ${(cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 

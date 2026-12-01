@@ -43,21 +43,6 @@
       "city": "Ciudad",
       "phone": "Teléfono"
     },
-    "payments": {
-      "title": "Pagos",
-      "date": "Fecha",
-      "amount": "Monto",
-      "credits": "Tokens",
-      "status": "Estado"
-    },
-    "status": {
-      "creating": "Creando",
-      "pending": "Pendiente",
-      "paid": "Pagado",
-      "expired": "Vencido",
-      "reversed": "Revertido",
-      "failed": "Falló"
-    },
     "usage": {
       "title": "Movimientos",
       "month": "Consumo de este mes",
@@ -75,13 +60,9 @@
       }
     },
     "errors": {
-      "below_minimum": "El monto mínimo es {min}.",
-      "invalid_amount": "Ingresa un monto entero.",
-      "too_large": "El monto es demasiado alto.",
       "billing_profile_incomplete": "Completa los datos de facturación.",
       "gateway_not_configured": "Los pagos en línea no están configurados.",
       "gateway_error": "La pasarela de pago no pudo procesarlo. Intenta de nuevo.",
-      "too_many_checkouts": "Generaste muchos links de pago. Espera un momento.",
       "invalid_doc_type": "Elige el tipo de documento.",
       "invalid_doc_number": "El número de documento no es válido para ese tipo.",
       "invalid_legal_name": "Escribe el nombre o razón social.",
@@ -94,16 +75,16 @@
     "banner": {
       "depleted": "Sin tokens de IA: tus agentes están en pausa.",
       "low": "Te quedan {n} tokens de IA.",
-      "action": "Comprar tokens"
+      "action": "Ver plan"
     },
     "dashboard": {
       "title": "Tokens de IA",
       "replies": "≈ {n} respuestas de IA",
       "expires": "{credits} vencen el {date}",
-      "topup": "Ver plan",
       "depleted": "Sin tokens: la IA está en pausa",
       "low": "Quedan pocos tokens",
-      "renews": "{credits} se renuevan el {date}"
+      "renews": "{credits} se renuevan el {date}",
+      "seePlan": "Ver plan"
     },
     "plan": {
       "label": "Tu plan:",
@@ -154,8 +135,6 @@
     "adjustCredits": "Tokens (+ para regalar, − para descontar)",
     "adjustNote": "Motivo",
     "adjustSave": "Aplicar",
-    "latestPayments": "Últimos pagos",
-    "noPayments": "Sin pagos todavía.",
     "exchange": "Tipo de cambio para el margen (S/ por US$)",
     "history": "Historial",
     "historyTitle": "Historial de tokens de {name}",
@@ -223,7 +202,6 @@
       "active": "Activa.",
       "renewsOn": "Se renueva el {date}. Ese día vuelves a tener tus créditos del mes.",
       "endsOn": "Cancelada: sigue activa hasta el {date}.",
-      "pastDue": "No pudimos cobrar la renovación. Actualiza tu tarjeta en «Administrar pago».",
       "canceled": "Suscripción cancelada."
     },
     "overage": {

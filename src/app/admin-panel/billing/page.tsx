@@ -17,17 +17,6 @@ interface Row {
   ai_cost_usd_month: number;
 }
 
-interface Payment {
-  id: string;
-  amount: number;
-  credits: number;
-  status: string;
-  provider_order_id: string | null;
-  paid_at: string | null;
-  error: string | null;
-  created_at: string;
-  workspace: { name: string } | null;
-}
 
 interface HistoryEntry {
   id: string;
@@ -37,7 +26,6 @@ interface HistoryEntry {
   note: string | null;
   created_at: string;
   by: string | null;
-  payment: { amount: number; order: string | null } | null;
 }
 
 interface History {
@@ -51,7 +39,6 @@ const COST_ACTIONS = ["reply", "followup", "summary", "suggest", "transcription"
 interface Overview {
   totals: { sales_month: number; credits_used_month: number; ai_cost_usd_month: number; credits_outstanding: number };
   workspaces: Row[];
-  payments: Payment[];
 }
 
 const inputCls =
@@ -201,30 +188,6 @@ export default function AdminBillingPage() {
               </table>
             </div>
 
-            <section aria-labelledby="latest-payments" className="space-y-3">
-              <h2 id="latest-payments" className="text-sm font-bold text-white">{t("billingAdmin.latestPayments")}</h2>
-              {data.payments.length === 0 ? (
-                <p className="text-sm text-slate-400">{t("billingAdmin.noPayments")}</p>
-              ) : (
-                <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900">
-                  <table className="w-full text-sm">
-                    <tbody>
-                      {data.payments.map((p) => (
-                        <tr key={p.id} className="border-b border-slate-800/60 last:border-0">
-                          <td className="px-4 py-2.5 whitespace-nowrap text-slate-300">{new Date(p.created_at).toLocaleString(locale === "en" ? "en-US" : "es-PE")}</td>
-                          <td className="px-4 py-2.5 text-white">{p.workspace?.name ?? "—"}</td>
-                          <td className="px-4 py-2.5 tabular-nums text-slate-200">{pen(Number(p.amount))}</td>
-                          <td className="px-4 py-2.5 tabular-nums text-slate-200">{nf.format(p.credits)}</td>
-                          <td className="px-4 py-2.5 text-slate-200">{t(`billing.status.${p.status}`)}</td>
-                          <td className="px-4 py-2.5 font-mono text-xs text-slate-400">{p.provider_order_id ?? ""}</td>
-                          <td className="px-4 py-2.5 text-xs text-red-300">{p.error ?? ""}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </section>
           </>
         )}
 
@@ -292,7 +255,6 @@ export default function AdminBillingPage() {
                               </td>
                               <td className="px-3 py-2 text-slate-300">
                                 {l.note ?? ""}
-                                {l.payment && <span className="text-slate-400">{l.note ? " · " : ""}{pen(l.payment.amount)}{l.payment.order ? ` · ${l.payment.order}` : ""}</span>}
                               </td>
                               <td className="px-3 py-2 text-slate-300">{l.by ?? t("billingAdmin.bySystem")}</td>
                             </tr>

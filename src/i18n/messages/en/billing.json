@@ -43,21 +43,6 @@
       "city": "City",
       "phone": "Phone"
     },
-    "payments": {
-      "title": "Payments",
-      "date": "Date",
-      "amount": "Amount",
-      "credits": "Tokens",
-      "status": "Status"
-    },
-    "status": {
-      "creating": "Creating",
-      "pending": "Pending",
-      "paid": "Paid",
-      "expired": "Expired",
-      "reversed": "Reversed",
-      "failed": "Failed"
-    },
     "usage": {
       "title": "Activity",
       "month": "This month's usage",
@@ -75,13 +60,9 @@
       }
     },
     "errors": {
-      "below_minimum": "The minimum amount is {min}.",
-      "invalid_amount": "Enter a whole amount.",
-      "too_large": "The amount is too high.",
       "billing_profile_incomplete": "Fill in your billing details.",
       "gateway_not_configured": "Online payments are not configured.",
       "gateway_error": "The payment gateway could not process it. Try again.",
-      "too_many_checkouts": "Too many payment links. Wait a moment.",
       "invalid_doc_type": "Choose the document type.",
       "invalid_doc_number": "The document number is not valid for that type.",
       "invalid_legal_name": "Enter the name or company name.",
@@ -94,16 +75,16 @@
     "banner": {
       "depleted": "Out of AI tokens: your agents are paused.",
       "low": "{n} AI tokens left.",
-      "action": "Buy tokens"
+      "action": "See plan"
     },
     "dashboard": {
       "title": "AI tokens",
       "replies": "≈ {n} AI replies",
       "expires": "{credits} expire on {date}",
-      "topup": "See plan",
       "depleted": "Out of tokens: AI is paused",
       "low": "Running low",
-      "renews": "{credits} renew on {date}"
+      "renews": "{credits} renew on {date}",
+      "seePlan": "See plan"
     },
     "plan": {
       "label": "Your plan:",
@@ -154,8 +135,6 @@
     "adjustCredits": "Tokens (+ to gift, − to deduct)",
     "adjustNote": "Reason",
     "adjustSave": "Apply",
-    "latestPayments": "Latest payments",
-    "noPayments": "No payments yet.",
     "exchange": "Exchange rate for the margin (S/ per US$)",
     "history": "History",
     "historyTitle": "Token history for {name}",
@@ -223,7 +202,6 @@
       "active": "Active.",
       "renewsOn": "Renews on {date}. That's when you get your month's credits again.",
       "endsOn": "Canceled: stays active until {date}.",
-      "pastDue": "We couldn't charge the renewal. Update your card in “Manage payment”.",
       "canceled": "Subscription canceled."
     },
     "overage": {

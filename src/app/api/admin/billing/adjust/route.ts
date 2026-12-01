@@ -28,7 +28,7 @@ export async function POST(req: Request) {
       const settings = await getBillingSettings()
       const expires = new Date()
       expires.setMonth(expires.getMonth() + settings.expiry_months)
-      await grantCredits({ workspaceId: ws.id, amount: credits, source: 'grant', expiresAt: expires.toISOString(), paymentId: null, note, actorId: user?.id ?? null })
+      await grantCredits({ workspaceId: ws.id, amount: credits, source: 'grant', expiresAt: expires.toISOString(), note, actorId: user?.id ?? null })
     } else {
       await spendCredits({ workspaceId: ws.id, amount: -credits, action: 'adjustment', conversationId: null, partial: true, note, actorId: user?.id ?? null })
     }

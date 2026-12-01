@@ -6,7 +6,7 @@ import { AlertTriangle, Coins } from "lucide-react";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
-import { TopUpDialog } from "./top-up-dialog";
+import { PlanDialog } from "./plan-dialog";
 
 interface Status {
   balance: number;
@@ -72,7 +72,7 @@ export function CreditsBanner() {
         <Coins className="size-3.5" aria-hidden />
         {t("billing.banner.action")}
       </button>
-      <TopUpDialog open={buying} onOpenChange={setBuying} onPaid={() => setReload((n) => n + 1)} />
+      <PlanDialog open={buying} onOpenChange={setBuying} onPaid={() => setReload((n) => n + 1)} />
     </div>
   );
 }

@@ -136,7 +136,6 @@
       "reset": "New conversation",
       "cost": "Each test message uses {cost} token(s) · Balance: {balance}",
       "noCredits": "You have no tokens left to test the agent.",
-      "topup": "See plan",
       "thinking": "Typing…",
       "empty": "Ask something a customer would ask to see how it answers.",
       "handover": "The agent would hand the conversation to a team member.",
@@ -152,7 +151,8 @@
       "noteWebchat": "This is how it looks in your website chat.",
       "online": "online",
       "viewOptions": "View options",
-      "free": "Testing the agent is free and unlimited with your monthly plan."
+      "free": "Testing the agent is free and unlimited with your monthly plan.",
+      "seePlan": "See plan"
     }
   }
 }

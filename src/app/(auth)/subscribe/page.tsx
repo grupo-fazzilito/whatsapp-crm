@@ -28,7 +28,7 @@ export default async function SubscribePage() {
   const [t, locale, pricing] = await Promise.all([getT(), getLocale(), getPublicPricing()]);
   const plan = pricing.subscription;
   const cents = planCents(plan);
-  const money = (c: number) => formatPlanCents(c, plan.currency);
+  const money = (c: number) => formatPlanCents(c);
   const { base, igv } = igvBreakdown(cents);
   const price = money(cents);
   const image = pricing.images.paid;

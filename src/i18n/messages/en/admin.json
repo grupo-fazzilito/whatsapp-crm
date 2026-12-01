@@ -96,16 +96,6 @@
           "body": "{name} · {email}",
           "label": "Complaint in the complaints book"
         },
-        "payment_paid": {
-          "title": "Payment received",
-          "body": "{business} · {amount} · {tokens} tokens",
-          "label": "Payment received (token purchase)"
-        },
-        "payment_failed": {
-          "title": "Payment failed",
-          "body": "{business} · {amount}",
-          "label": "Failed or declined payment"
-        },
         "tokens_depleted": {
           "title": "Business out of tokens",
           "body": "{business}",
@@ -146,11 +136,6 @@
         "password_required": "Type your password.",
         "wrong_password": "The password is not correct.",
         "too_many_attempts": "Too many attempts. Wait 15 minutes."
-      },
-      "region": {
-        "label": "Billing country",
-        "unset": "Not set (assigned when Tokens is opened)",
-        "hint": "Sets this account’s currency, prices and payment gateway."
       },
       "unlimited": {
         "label": "Unlimited accounts without the plan (courtesy)",

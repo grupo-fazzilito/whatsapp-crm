@@ -207,26 +207,6 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
       "rel": "workspaces"
     }
   },
-  "billing_payments": {
-    "amount": "decimal",
-    "unit_price": "decimal",
-    "expires_on": "date",
-    "paid_at": "timestamp",
-    "created_at": "timestamp",
-    "updated_at": "timestamp",
-    "users": {
-      "rel": "users"
-    },
-    "workspaces": {
-      "rel": "workspaces"
-    },
-    "credit_ledger": {
-      "rel": "credit_ledger"
-    },
-    "credit_lots": {
-      "rel": "credit_lots"
-    }
-  },
   "bookings": {
     "booking_date": "date",
     "created_at": "timestamp",
@@ -828,9 +808,6 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "credit_lots": {
       "rel": "credit_lots"
     },
-    "billing_payments": {
-      "rel": "billing_payments"
-    },
     "workspaces": {
       "rel": "workspaces"
     }
@@ -843,9 +820,6 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     },
     "users": {
       "rel": "users"
-    },
-    "billing_payments": {
-      "rel": "billing_payments"
     },
     "workspaces": {
       "rel": "workspaces"
@@ -1639,9 +1613,6 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "automations": {
       "rel": "automations"
     },
-    "billing_payments": {
-      "rel": "billing_payments"
-    },
     "broadcasts": {
       "rel": "broadcasts"
     },
@@ -1976,9 +1947,6 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     },
     "billing_accounts": {
       "rel": "billing_accounts"
-    },
-    "billing_payments": {
-      "rel": "billing_payments"
     },
     "bookings": {
       "rel": "bookings"
