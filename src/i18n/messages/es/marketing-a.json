@@ -215,7 +215,8 @@
       "accounts": "1 cuenta por servicio: 1 WhatsApp, 1 Instagram, 1 Facebook, 1 TikTok, 1 Telegram y 1 chat web",
       "broadcasts": "Hasta 1.000 envíos de difusión al mes",
       "mcp": "Conector MCP para Claude, ChatGPT y Cursor, con los permisos de cada persona: leer y configurar es gratis; cada mensaje enviado desde el conector usa 1 crédito",
-      "store": "Tienda en línea y catálogo en PDF para descargar y compartir. El PDF lleva la marca «Generado por Whasalia.com»"
+      "store": "Tienda en línea y catálogo en PDF para descargar y compartir. El PDF lleva la marca «Generado por Whasalia.com»",
+      "integrations": "Integraciones incluidas:"
     },
     "features": {
       "channels": "Bandeja compartida para WhatsApp, Instagram, Messenger, Telegram y chat web",
@@ -257,7 +258,8 @@
       "payment": "Pago con tarjeta a través de Culqi, en soles. Todos los precios incluyen IGV.",
       "broadcasts": "Difusiones ilimitadas (Meta cobra cada mensaje de WhatsApp aparte)",
       "mcp": "Conector MCP para Claude, ChatGPT y Cursor para todo el equipo: cada mensaje enviado desde el conector o la API usa 1 crédito",
-      "store": "Tienda en línea y catálogo en PDF sin marca de agua"
+      "store": "Tienda en línea y catálogo en PDF sin marca de agua",
+      "integrations": "Todas las integraciones:"
     }
   }
 }

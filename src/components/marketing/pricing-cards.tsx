@@ -3,10 +3,42 @@
 import Link from "next/link";
 import { Check, Gift, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/marketing/spotlight-card";
-import { useI18n } from "@/i18n/client";
+import { useI18n, useLocalePath } from "@/i18n/client";
 import type { PublicPricing } from "@/lib/billing/plans";
 import { formatMoney } from "@/lib/regions";
 import { formatPlanCents, planCents, pricingForProvider } from "@/lib/billing/subscription-pricing";
+
+/** Integrations included in every plan (each links to its page). */
+const INTEGRATIONS: { name: string; slug: string }[] = [
+  { name: "Google Calendar", slug: "google-calendar" },
+  { name: "Calendly", slug: "calendly" },
+  { name: "WooCommerce", slug: "woocommerce" },
+  { name: "VTEX", slug: "vtex" },
+  { name: "PrestaShop", slug: "prestashop" },
+  { name: "Odoo", slug: "odoo" },
+  { name: "API", slug: "api" },
+  { name: "MCP", slug: "mcp" },
+];
+
+function Integrations({ label }: { label: string }) {
+  const lp = useLocalePath();
+  return (
+    <li className="flex items-start gap-2">
+      <Check className="size-3.5 text-emerald-400 shrink-0 mt-0.5" />
+      <span>
+        {label}{" "}
+        {INTEGRATIONS.map((i, n) => (
+          <span key={i.slug}>
+            <Link href={lp(`/integrations/${i.slug}`)} className="font-semibold text-[var(--m-text-secondary)] underline decoration-dotted underline-offset-2 hover:text-emerald-400">
+              {i.name}
+            </Link>
+            {n < INTEGRATIONS.length - 1 ? ", " : ""}
+          </span>
+        ))}
+      </span>
+    </li>
+  );
+}
 
 /** The plan(s) plus the AI tokens card. Used on the home page and on /pricing. */
 export function PricingCards({ pricing }: { pricing: PublicPricing }) {
@@ -63,6 +95,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
                   <Check className="size-3.5 text-emerald-400 shrink-0 mt-0.5" />
                   <span>{t("mktPlans.plan.store")}</span>
                 </li>
+                <Integrations label={t("mktPlans.plan.integrations")} />
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-2">
                     <Check className="size-3.5 text-emerald-400 shrink-0 mt-0.5" />
@@ -110,6 +143,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
                   <span>{line}</span>
                 </li>
               ))}
+              <Integrations label={t("mktPlans.sub.integrations")} />
             </ul>
           </div>
           <div className="space-y-1 text-[10px] text-[var(--m-text-muted)] leading-relaxed">
