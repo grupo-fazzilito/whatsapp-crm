@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Check, Gift, Sparkles } from "lucide-react";
+import { Check, CreditCard, Gift, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/marketing/spotlight-card";
 import { useI18n, useLocalePath } from "@/i18n/client";
 import type { PublicPricing } from "@/lib/billing/plans";
 import { formatMoney } from "@/lib/regions";
-import { formatPlanCents, planCents, pricingForProvider } from "@/lib/billing/subscription-pricing";
+import { formatPlanCents, igvBreakdown, planCents, pricingForProvider } from "@/lib/billing/subscription-pricing";
 
 /** Integrations included in every plan (each links to its page). */
 const INTEGRATIONS: { name: string; slug: string }[] = [
@@ -19,6 +19,15 @@ const INTEGRATIONS: { name: string; slug: string }[] = [
   { name: "API", slug: "api" },
   { name: "MCP", slug: "mcp" },
 ];
+
+/** Picture of a plan (set in the admin panel). */
+function PlanImage({ src, alt }: { src: string | null; alt: string }) {
+  if (!src) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- plan picture from storage
+    <img src={src} alt={alt} loading="lazy" className="-mx-1 mb-1 aspect-[16/9] w-[calc(100%+0.5rem)] rounded-xl border border-[var(--m-border-primary)]/60 object-cover" />
+  );
+}
 
 function Integrations({ label }: { label: string }) {
   const lp = useLocalePath();
@@ -59,6 +68,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
         >
           <div className="space-y-6 flex flex-col justify-between h-full">
             <div className="space-y-4">
+              <PlanImage src={pricing.images.free} alt={plan.name} />
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-[var(--m-text-tertiary)] uppercase tracking-widest">{plan.name}</span>
                 <span className="bg-emerald-500 text-slate-950 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full tracking-wider">
@@ -66,6 +76,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
                 </span>
               </div>
               <h3 className="text-sm text-[var(--m-text-secondary)] font-semibold">{t("mktPlans.plan.tagline")}</h3>
+              <p className="text-xs leading-relaxed text-[var(--m-text-tertiary)]">{t("mktPlans.plan.description")}</p>
               <div className="flex items-baseline gap-1.5 py-2 border-y border-[var(--m-border-primary)]/50">
                 <span className="text-4xl font-extrabold text-[var(--m-text-heading)]">{formatMoney(plan.price, pricing.currency)}</span>
                 <span className="text-xs text-[var(--m-text-muted)]">{t("mktPlans.plan.period")}</span>
@@ -120,14 +131,19 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
       <SpotlightCard interactive={true} className="border-[var(--m-border-primary)]/85" glowColor="rgba(148, 163, 184, 0.08)">
         <div className="space-y-6 flex flex-col justify-between h-full">
           <div className="space-y-4">
+            <PlanImage src={pricing.images.paid} alt={t("mktPlans.tokens.name")} />
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--m-text-tertiary)] uppercase tracking-widest">
               <Sparkles className="size-3.5 text-emerald-400" /> {t("mktPlans.tokens.name")}
             </span>
             <h3 className="text-sm text-[var(--m-text-secondary)] font-semibold">{t("mktPlans.tokens.tagline")}</h3>
+            <p className="text-xs leading-relaxed text-[var(--m-text-tertiary)]">{t("mktPlans.sub.description", { n: pricing.subscription.plan_tokens.toLocaleString("en-US") })}</p>
             <div className="flex items-baseline gap-1.5 py-2 border-y border-[var(--m-border-primary)]/50">
               <span className="text-4xl font-extrabold text-[var(--m-text-heading)]">{formatPlanCents(planCents(plan), plan.currency)}</span>
               <span className="text-xs text-[var(--m-text-muted)]">{t("mktPlans.sub.perMonth", { n: pricing.subscription.plan_tokens.toLocaleString("en-US") })}</span>
             </div>
+            <p className="-mt-2 text-[10px] text-[var(--m-text-muted)]">
+              {t("mktPlans.sub.breakdown", { base: formatPlanCents(igvBreakdown(planCents(plan)).base, plan.currency), igv: formatPlanCents(igvBreakdown(planCents(plan)).igv, plan.currency) })}
+            </p>
             <ul className="space-y-2.5 text-xs text-[var(--m-text-tertiary)]">
               {[
                 t("mktPlans.sub.credits", { n: pricing.subscription.plan_tokens.toLocaleString("en-US") }),
@@ -146,9 +162,18 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
               <Integrations label={t("mktPlans.sub.integrations")} />
             </ul>
           </div>
-          <div className="space-y-1 text-[10px] text-[var(--m-text-muted)] leading-relaxed">
-            <p>{t("mktPlans.sub.renews")}</p>
-            <p>{t("mktPlans.sub.payment")}</p>
+          <div className="space-y-3 pt-2">
+            <Link
+              href="/subscribe"
+              className="w-full py-3 rounded-xl text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
+            >
+              <CreditCard className="size-3.5" aria-hidden />
+              {t("mktPlans.sub.cta", { price: formatPlanCents(planCents(plan), plan.currency) })}
+            </Link>
+            <div className="space-y-1 text-[10px] text-[var(--m-text-muted)] leading-relaxed">
+              <p>{t("mktPlans.sub.renews")}</p>
+              <p>{t("mktPlans.sub.payment")}</p>
+            </div>
           </div>
         </div>
       </SpotlightCard>

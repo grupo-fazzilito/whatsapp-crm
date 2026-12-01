@@ -79,5 +79,19 @@
       "paid": "Plan: todos los pagados",
       "renews": "Renueva: {date}"
     }
+  },
+  "adminPlanImages": {
+    "title": "Imágenes de los planes",
+    "hint": "Se muestran arriba de cada plan en la página de precios y en la portada. Usa una imagen horizontal (16:9, por ejemplo 1200×675). Se convierte a WebP sola.",
+    "plans": {
+      "free": "Plan Free Forever",
+      "paid": "Plan mensual (pago)"
+    },
+    "none": "Sin imagen",
+    "upload": "Subir imagen",
+    "change": "Cambiar",
+    "remove": "Quitar",
+    "imagesOnly": "Sube una imagen JPG, PNG o WebP.",
+    "tooLarge": "La imagen pesa más de 8 MB."
   }
 }

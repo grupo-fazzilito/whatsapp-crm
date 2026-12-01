@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { CreditCard, ExternalLink, Loader2, Repeat, Save, XCircle } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
@@ -170,6 +170,25 @@ export function SubscriptionCard({
     toast.success(t('subscription.resumed'));
     onChanged();
   };
+
+  // Came from "Suscribirme" on the pricing page (?subscribe=1): open the payment right away, once.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (autoStarted.current) return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('subscribe') !== '1') return;
+    autoStarted.current = true;
+    url.searchParams.delete('subscribe');
+    window.history.replaceState(null, '', url);
+    if (active && !subscription?.cancel_at_period_end) {
+      toast.info(t('subscription.alreadyActive'));
+      return;
+    }
+    if (!ready || !isAdmin) return;
+    // After this render (go() updates state); not cleared, so a remount in dev still opens it once.
+    setTimeout(() => void go(), 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once, on arrival
+  }, []);
 
   const saveLimit = async () => {
     setBusy('limit');

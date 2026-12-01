@@ -326,7 +326,8 @@
       "detailsTitle": "Tus datos de facturación",
       "detailsBody": "Los necesitamos una sola vez para cobrar con tarjeta y emitir tu comprobante. Luego se abre el pago.",
       "detailsContinue": "Guardar y continuar al pago"
-    }
+    },
+    "alreadyActive": "Tu plan mensual ya está activo."
   },
   "invoicing": {
     "tab": "Facturación",

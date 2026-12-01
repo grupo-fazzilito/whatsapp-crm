@@ -59,7 +59,7 @@ const stepsList = [
 const businessTypeOptions = (locale: "es" | "en") =>
   PRESETS.map((p) => ({ value: p.id, label: p.name[locale] }));
 
-export function SignupForm({ providers, socialError }: { providers: SocialProvider[]; socialError: boolean }) {
+export function SignupForm({ providers, socialError, next = null }: { providers: SocialProvider[]; socialError: boolean; next?: string | null }) {
   const { mode } = useTheme();
   const isLight = mode === "light";
   const router = useRouter();
@@ -303,6 +303,11 @@ export function SignupForm({ providers, socialError }: { providers: SocialProvid
         return;
       }
 
+      // Came to pay (or another page): go straight there.
+      if (next) {
+        router.push(next);
+        return;
+      }
       setLoading(false);
       setStep("success");
     } catch (err: any) {
@@ -389,7 +394,7 @@ export function SignupForm({ providers, socialError }: { providers: SocialProvid
               </div>
               <CardContent className="px-6 pb-6 pt-2">
                 {/* An invitation joins a workspace by email: keep it on the email form. */}
-                {!inviteToken && <SocialButtons providers={providers} mode="signup" />}
+                {!inviteToken && <SocialButtons providers={providers} next={next} mode="signup" />}
                 <form onSubmit={handleRequestOtp} className="flex flex-col gap-4">
                   {error && (
                     <div className="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-2.5 text-xs text-red-400">
@@ -787,7 +792,7 @@ export function SignupForm({ providers, socialError }: { providers: SocialProvid
               <div className="w-full px-2">
                 <motion.div whileHover={{ scale: 1.015 }} whileTap={{ scale: 0.985 }} className="w-full">
                   <Button
-                    onClick={() => router.push("/dashboard")}
+                    onClick={() => router.push(next ?? "/dashboard")}
                     className="w-full h-10 bg-emerald-500 text-slate-950 hover:bg-emerald-400 font-bold rounded-xl shadow-lg transition-all duration-300 border-none text-xs"
                   >
                     {t("authPages.signup.goDashboard")}
