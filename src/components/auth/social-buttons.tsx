@@ -40,7 +40,8 @@ export function SocialButtons({ providers, next, mode }: { providers: SocialProv
     const { error } = await authClient.signIn.social({
       provider,
       callbackURL: safeNext,
-      newUserCallbackURL: "/welcome",
+      // New accounts create their business first, then continue to `next`.
+      newUserCallbackURL: safeNext === "/dashboard" ? "/welcome" : `/welcome?next=${encodeURIComponent(safeNext)}`,
       errorCallbackURL: `/${mode}?social_error=1`,
     });
     if (error) setBusy(null);

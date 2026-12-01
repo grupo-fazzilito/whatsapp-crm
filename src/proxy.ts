@@ -69,6 +69,8 @@ async function route(request: NextRequest): Promise<NextResponse> {
   if (!signedIn && protectedPaths.some((p) => path.startsWith(p))) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
+    // Back to the page asked for once signed in (e.g. Billing from "Suscribirme").
+    url.search = `?next=${encodeURIComponent(path + request.nextUrl.search)}`
     return NextResponse.redirect(url)
   }
 

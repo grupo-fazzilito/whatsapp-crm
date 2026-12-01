@@ -126,3 +126,9 @@ export function formatPlanCents(cents: number, currency: string): string {
   const n = (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
   return currency === 'PEN' ? `S/ ${n}` : `US$ ${n}`
 }
+
+/** Peru's IGV (18 %) inside a price that already includes it: base + igv = total. */
+export function igvBreakdown(totalCents: number): { base: number; igv: number } {
+  const base = Math.round(totalCents / 1.18)
+  return { base, igv: totalCents - base }
+}

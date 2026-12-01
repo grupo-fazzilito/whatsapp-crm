@@ -4,6 +4,7 @@ import { getPlatformSetting, setPlatformSetting } from '@/lib/platform/settings'
 import { normalizeBilling, type BillingSettings } from './pricing'
 import { publicPricing, type PublicPricing } from './plans'
 import { listPublicPlans } from './plan-store'
+import { getPlanImages } from './plan-images'
 import type { Region } from '@/lib/regions'
 import { DEFAULT_PL_BASE_URL, type AmountFormat, type PaymentLatamConfig } from './payment-latam'
 
@@ -18,8 +19,8 @@ export async function getBillingSettings(): Promise<BillingSettings> {
 
 /** Plans and token prices for the public pricing pages, in the visitor's region. */
 export async function getPublicPricing(region: Region): Promise<PublicPricing> {
-  const [settings, plans] = await Promise.all([getBillingSettings(), listPublicPlans()])
-  return publicPricing(settings, plans, region)
+  const [settings, plans, images] = await Promise.all([getBillingSettings(), listPublicPlans(), getPlanImages()])
+  return { ...publicPricing(settings, plans, region), images }
 }
 
 export async function saveBillingSettings(value: BillingSettings, userId: string | null) {

@@ -326,7 +326,8 @@
       "detailsTitle": "Your billing details",
       "detailsBody": "We need them once to charge your card and issue your receipt. The payment opens next.",
       "detailsContinue": "Save and continue to payment"
-    }
+    },
+    "alreadyActive": "Your monthly plan is already active."
   },
   "invoicing": {
     "tab": "Billing",

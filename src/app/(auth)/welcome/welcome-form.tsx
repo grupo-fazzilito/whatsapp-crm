@@ -19,7 +19,7 @@ const fieldCls =
   "h-9.5 w-full border border-[var(--m-input-border)] bg-[var(--m-input-bg)] text-xs text-[var(--m-text-primary)] rounded-lg px-3 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20";
 
 /** Business details for an account created with Google / Facebook. */
-export function WelcomeForm() {
+export function WelcomeForm({ next = null }: { next?: string | null }) {
   const { locale, t } = useI18n();
   const router = useRouter();
   const [name, setName] = useState("");
@@ -56,7 +56,7 @@ export function WelcomeForm() {
     }
     // Signed up with Google/Facebook: the account is complete once the business exists.
     trackSignUp("social");
-    router.replace("/dashboard");
+    router.replace(next ?? "/dashboard");
     router.refresh();
   };
 

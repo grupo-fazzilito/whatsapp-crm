@@ -37,6 +37,8 @@ export interface PublicPricing {
   currency: string
   /** Monthly token subscription (US$, every region). */
   subscription: SubscriptionPricing
+  /** Picture of each plan (set in the admin panel), or null. */
+  images: { free: string | null; paid: string | null }
   credits: {
     price: number
     minTopup: number
@@ -54,6 +56,7 @@ export function publicPricing(settings: BillingSettings, plans: Plan[], region: 
     region,
     currency: p.currency,
     subscription: settings.subscription,
+    images: { free: null, paid: null },
     credits: {
       price: p.credit_price,
       minTopup: p.min_topup,

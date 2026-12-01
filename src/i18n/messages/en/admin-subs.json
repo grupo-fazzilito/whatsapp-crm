@@ -79,5 +79,19 @@
       "paid": "Plan: all paid",
       "renews": "Renews: {date}"
     }
+  },
+  "adminPlanImages": {
+    "title": "Plan pictures",
+    "hint": "Shown at the top of each plan on the pricing page and the home page. Use a landscape picture (16:9, e.g. 1200×675). It is converted to WebP.",
+    "plans": {
+      "free": "Free Forever plan",
+      "paid": "Monthly plan (paid)"
+    },
+    "none": "No picture",
+    "upload": "Upload picture",
+    "change": "Change",
+    "remove": "Remove",
+    "imagesOnly": "Upload a JPG, PNG or WebP image.",
+    "tooLarge": "The image is larger than 8 MB."
   }
 }

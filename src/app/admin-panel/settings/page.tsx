@@ -11,6 +11,7 @@ import { CalendlyCard } from "./calendly-card";
 import { MetaWhatsAppCard } from "./meta-whatsapp-card";
 import { MetaPublishingCard } from "./meta-publishing-card";
 import { BillingCard } from "./billing-card";
+import { PlanImagesCard } from "./plan-images-card";
 import { SupportCard } from "./support-card";
 import { AdminNotificationsCard } from "./notifications-card";
 import { useI18n } from "@/i18n/client";
@@ -106,7 +107,12 @@ export default function AdminSettingsPage() {
 
         <div role="tabpanel" id={`settings-panel-${tab}`} aria-labelledby={`settings-tab-${tab}`} className="space-y-6">
           {tab === "ai" && <AiProvidersCard />}
-          {tab === "billing" && <BillingCard />}
+          {tab === "billing" && (
+            <>
+              <PlanImagesCard />
+              <BillingCard />
+            </>
+          )}
           {tab === "meta" && (
             <>
               <MetaWhatsAppCard />

@@ -216,7 +216,8 @@
       "broadcasts": "Hasta 1.000 envíos de difusión al mes",
       "mcp": "Conector MCP para Claude, ChatGPT y Cursor, con los permisos de cada persona: leer y configurar es gratis; cada mensaje enviado desde el conector usa 1 crédito",
       "store": "Tienda en línea y catálogo en PDF para descargar y compartir. El PDF lleva la marca «Generado por Whasalia.com»",
-      "integrations": "Integraciones incluidas:"
+      "integrations": "Integraciones incluidas:",
+      "description": "Para empezar a atender y vender por WhatsApp, Instagram, Messenger, TikTok, Telegram y chat web desde una sola bandeja, con CRM, tienda en línea y catálogo. Sin tarjeta y sin vencimiento."
     },
     "features": {
       "channels": "Bandeja compartida para WhatsApp, Instagram, Messenger, Telegram y chat web",
@@ -259,7 +260,10 @@
       "broadcasts": "Difusiones ilimitadas (Meta cobra cada mensaje de WhatsApp aparte)",
       "mcp": "Conector MCP para Claude, ChatGPT y Cursor para todo el equipo: cada mensaje enviado desde el conector o la API usa 1 crédito",
       "store": "Tienda en línea y catálogo en PDF sin marca de agua",
-      "integrations": "Todas las integraciones:"
+      "integrations": "Todas las integraciones:",
+      "description": "Suscripción mensual para negocios que quieren crecer: incluye {n} créditos de IA cada mes para tus agentes y respuestas automáticas, cuentas ilimitadas de cada servicio, difusiones ilimitadas y catálogo en PDF sin marca de agua.",
+      "breakdown": "{base} + IGV {igv}",
+      "cta": "Suscribirme · {price}/mes"
     }
   }
 }
