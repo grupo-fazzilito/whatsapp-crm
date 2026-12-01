@@ -9,6 +9,8 @@ import type { BusinessContext } from './context'
 import type { AiAgentRow, BookingDraft } from './types'
 import { CAPTURE_SCHEMA, LEAD_PROFILE_SCHEMA, qualifiesLeads, realEstateLeadSections, type CaptureOutput } from '@/lib/real-estate/leads/prompt-section'
 import type { LeadFields } from '@/lib/real-estate/leads/types'
+import { catalogShare } from '@/lib/catalog/share'
+import { siteUrl } from '@/lib/real-estate/listing/url'
 import { CRM_OUTPUT_SCHEMA, crmPromptSection, type CrmContext, type CrmOutput } from './crm-model'
 
 export const AGENT_INTENTS = [
@@ -61,6 +63,8 @@ export interface AgentOutput {
   }
   /** Products whose photo + price should be sent after the reply (max 3). */
   show_product_ids?: string[]
+  /** Send the catalog PDF after the reply (only when the prompt offers it). */
+  send_catalog_pdf?: boolean
   /** Cart changes requested in this turn (orders skill). */
   cart_ops?: { op: 'add' | 'set' | 'remove'; product_id: string; variant_name?: string; quantity?: number }[]
   /** What to show after the reply: the cart summary or the checkout. */
@@ -116,6 +120,7 @@ export const AGENT_OUTPUT_SCHEMA = {
       },
     },
     show_product_ids: { type: 'ARRAY', items: { type: 'STRING' }, description: 'Product ids to show with photo (carousel)' },
+    send_catalog_pdf: { type: 'BOOLEAN', description: 'true to send the whole catalog as a PDF (only when the CATALOG section says so)' },
     cart_ops: {
       type: 'ARRAY',
       items: {
@@ -441,6 +446,16 @@ export function buildSystemPrompt(input: PromptInput): string {
           ? `- To show ${L('productPlural').toLowerCase()}, put their ids in show_product_ids (up to 10, only "has photo"): they are sent as a swipeable carousel with photo, price and "Book a viewing" / "See details" buttons. Prefer this when the customer is browsing, and then keep your reply to ONE or TWO short lines (do not list the ${L('productPlural').toLowerCase()}, prices or features again; you may mention a mismatch with what they asked for).`
           : '- To show photos, put up to 3 product ids in show_product_ids (only products that "has photo").',
     ]
+    const share = catalogShare(ws, siteUrl(), cat.total > 0)
+    if (share?.kind === 'store') {
+      lines.push(
+        `- WHOLE CATALOG: when the customer asks for the catalog, the price list, a PDF or everything you sell, share this link to the online store: ${share.url} (there they can browse, order, and download or share the full catalog as a PDF). Paste the link exactly as written. For questions about specific products keep answering normally.`,
+      )
+    } else if (share?.kind === 'pdf') {
+      lines.push(
+        '- WHOLE CATALOG: when the customer asks for the catalog, the price list, a PDF or everything you sell, set send_catalog_pdf=true and write ONE short line (the system sends the PDF right after your reply; do not paste any link). For questions about specific products keep answering normally.',
+      )
+    }
     if (input.catalogResults) {
       lines.push(
         `SEARCH RESULTS for "${input.catalogResults.query}":`,

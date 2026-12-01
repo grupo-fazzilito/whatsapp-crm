@@ -5,7 +5,11 @@ import { loadStore, loadStoreCatalog } from '@/lib/store/server';
 import { siteUrl } from '@/lib/real-estate/listing/url';
 import { storePath } from '@/lib/store/settings';
 import { loadStoreServices } from '@/lib/store/services';
+import { storeTexts } from '@/lib/store/texts';
+import { catalogFileName, catalogFileState, storeCatalogPdfPath } from '@/lib/catalog/pdf/file-state';
+import { warmCatalogPdf } from '@/lib/catalog/pdf/server';
 import { StoreCatalog } from './catalog';
+import { StoreCatalogPdf } from './catalog-pdf';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,6 +36,10 @@ export default async function StorePage({ params }: Props) {
   followSlug(slug, s.workspace.slug, '');
   const [{ products, categories }, services] = await Promise.all([loadStoreCatalog(s.workspace), loadStoreServices(s.workspace)]);
   const intro = s.store.tagline ?? s.workspace.description;
+  // The catalog PDF is kept ready so "Descargar PDF" is immediate.
+  const pdfFile = catalogFileState((s.workspace.settings as Record<string, unknown>).catalog_file, s.workspace.id);
+  const hasPdf = (pdfFile.source === 'upload' && !!pdfFile.upload) || products.length > 0;
+  if (hasPdf && pdfFile.source === 'design') warmCatalogPdf(s.workspace.id);
   return (
     <>
       {(s.store.banner_url || intro) && (
@@ -49,6 +57,16 @@ export default async function StorePage({ params }: Props) {
         </section>
       )}
       {!s.store.banner_url && !intro && <h1 className="mb-4 text-2xl font-bold">{s.workspace.name}</h1>}
+      {hasPdf && (
+        <StoreCatalogPdf
+          pdfPath={storeCatalogPdfPath(s.workspace.slug)}
+          storeUrl={siteUrl() + storePath(s.workspace.slug)}
+          fileName={catalogFileName(s.workspace.slug, s.workspace.locale)}
+          business={s.workspace.name}
+          accent={s.store.accent}
+          t={storeTexts(s.workspace.locale).catalogPdf}
+        />
+      )}
       <StoreCatalog products={products} categories={categories} services={services} />
     </>
   );

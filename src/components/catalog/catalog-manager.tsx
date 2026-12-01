@@ -3,24 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { toast } from 'sonner';
 import Link from 'next/link';
-import {
-  BellRing,
-  FileDown,
-  ChevronLeft,
-  ChevronRight,
-  FolderTree,
-  ImageOff,
-  LayoutGrid,
-  List,
-  Package,
-  Pencil,
-  Plus,
-  Search,
-  Star,
-  Trash2,
-  Upload,
-  X,
-} from 'lucide-react';
+import { BellRing, ChevronLeft, ChevronRight, FileDown, FolderTree, ImageOff, LayoutGrid, List, Package, Palette, Pencil, Plus, Search, Star, Trash2, Upload, X } from 'lucide-react';
 import { useI18n, useT } from '@/i18n/client';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { apiJson, qs } from '@/lib/crm/api-client';
@@ -380,12 +363,16 @@ export function CatalogManager() {
         description={t('catalog.description', { products: plural.toLowerCase() })}
         actions={
           <>
-            <Button variant="outline" onClick={() => setPdfOpen(true)}>
+            <Button variant="outline" render={<a href="/api/catalog/pdf/file" download title={t('catalogPdf.downloadHint')} />}>
               <FileDown className="size-4" />
               {t('catalogPdf.button')}
             </Button>
             {isAdmin && (
             <>
+              <Button variant="outline" onClick={() => setPdfOpen(true)}>
+                <Palette className="size-4" />
+                {t('catalogPdf.designButton')}
+              </Button>
               <Button variant="outline" onClick={() => setImportOpen(true)}>
                 <Upload className="size-4" />
                 {t('catalog.import')}
@@ -401,7 +388,7 @@ export function CatalogManager() {
           </>
         }
       />
-      <CatalogPdfDialog open={pdfOpen} onOpenChange={setPdfOpen} isAdmin={isAdmin} />
+      {isAdmin && <CatalogPdfDialog open={pdfOpen} onOpenChange={setPdfOpen} />}
       {!isAdmin && <Notice>{t('catalog.readOnly')}</Notice>}
       {!!waiting?.readyPeople && (
         <div role="status" className="flex flex-wrap items-center gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-900 dark:text-amber-100">

@@ -1,8 +1,8 @@
 {
   "catalogPdf": {
     "button": "Download PDF",
-    "title": "Catalog PDF",
-    "description": "Pick the design and what shows. The preview updates by itself.",
+    "title": "Catalog PDF design",
+    "description": "What you build here is the PDF your team and your customers download. The preview updates by itself.",
     "close": "Close",
     "loading": "Loading…",
     "preview": "Catalog preview",
@@ -10,27 +10,28 @@
     "showPreview": "Preview",
     "showBuilder": "Edit",
     "total": "{n} products in the catalog",
-    "download": "Download PDF",
+    "download": "Download a test",
     "generating": "Generating…",
-    "share": "Share",
-    "shareTitle": "Catalog",
-    "save": "Save as default",
-    "saved": "Setup saved. It opens like this next time.",
+    "save": "Save design",
+    "saved": "Design saved. The catalog PDF updates in a few seconds.",
     "remove": "Remove",
     "changeImage": "Change",
     "errors": {
       "render": "The PDF couldn't be generated. Try again.",
-      "share": "The PDF couldn't be shared.",
       "save": "The setup couldn't be saved.",
       "image": "Use a PNG, JPG or WebP image up to 8 MB.",
-      "upload": "The image couldn't be uploaded."
+      "upload": "The image couldn't be uploaded.",
+      "pdfOnly": "Upload a PDF file.",
+      "pdfSize": "The PDF is larger than 20 MB.",
+      "file": "Could not save. Try again."
     },
     "tabs": {
       "design": "Design",
       "products": "Products",
       "content": "What shows",
       "texts": "Texts",
-      "payments": "Payments"
+      "payments": "Payments",
+      "file": "File and agent"
     },
     "modes": {
       "auto": "From the system",
@@ -140,6 +141,27 @@
       "noneConfigured": "You have no active payment methods: add them in your business setup (Orders and payments) or choose «Custom».",
       "qr": "Show QR codes",
       "placeholder": "E.g.: Yape and Plin to 987 654 321. BCP transfer 191-…"
+    },
+    "designButton": "PDF design",
+    "downloadHint": "Downloads the catalog with the saved design.",
+    "file": {
+      "source": "Which PDF is your catalog?",
+      "sourceHint": "It is the one downloaded from the panel and from your online store.",
+      "design": "The one built with this design",
+      "upload": "My own PDF",
+      "uploadTitle": "Your own PDF",
+      "uploadHint": "If you already have a catalog (made in Canva, for example), upload it here. Up to 20 MB.",
+      "uploadButton": "Upload PDF",
+      "replace": "Replace",
+      "view": "View",
+      "delete": "Remove PDF",
+      "deleted": "PDF removed. The one built with the design is used.",
+      "uploaded": "PDF uploaded. It is now your catalog.",
+      "usingUpload": "Your catalog is now the PDF you uploaded. This design is saved but not used while your PDF is chosen.",
+      "agentTitle": "AI agent",
+      "agentStore": "Your online store is published: when a customer asks for the catalog, the agent shares the store link ({url}). The PDF can be downloaded or shared there.",
+      "agentSwitch": "Send the PDF when a customer asks for the catalog",
+      "agentHint": "Your online store is not published, so the agent sends this PDF in the chat. If you publish the store, it will share its link instead."
     }
   }
 }

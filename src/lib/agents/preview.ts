@@ -4,6 +4,7 @@ import { buildProductCards, carouselIntro, ordersEnabled, productAction } from '
 import { formatProductPrice } from '@/lib/catalog/currency'
 import type { OutboundContent } from '@/lib/channels'
 import type { Workspace } from '@/lib/workspace/types'
+import { catalogFileName } from '@/lib/catalog/pdf/file-state'
 
 /**
  * What the agent would send for one answer, in order — the same sequence as
@@ -15,7 +16,17 @@ export async function previewOutbound(input: {
   skills: string[]
   reply: string
   showProductIds: string[]
+  /** The agent would send the catalog PDF (shown last, like runAgent). */
+  catalogPdf?: boolean
 }): Promise<OutboundContent[]> {
+  const out = await productsOutbound(input)
+  if (input.catalogPdf) {
+    out.push({ type: 'media', mediaType: 'document', url: '/api/catalog/pdf/file?inline=1', filename: catalogFileName(input.workspace.slug, input.workspace.locale) })
+  }
+  return out
+}
+
+async function productsOutbound(input: { workspace: Workspace; skills: string[]; reply: string; showProductIds: string[] }): Promise<OutboundContent[]> {
   const out: OutboundContent[] = []
   if (input.reply.trim()) out.push({ type: 'text', text: input.reply })
   const ids = input.showProductIds.slice(0, 10)

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { Check, Download, ImagePlus, Loader2, Plus, Save, Share2, Trash2, X } from 'lucide-react';
+import { Check, Download, ExternalLink, FileUp, ImagePlus, Info, Loader2, Plus, Save, Trash2, X } from 'lucide-react';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { useI18n } from '@/i18n/client';
 import { Button } from '@/components/ui/button';
@@ -35,6 +35,12 @@ interface PickProduct {
   price: number | null;
 }
 
+interface FileInfo {
+  source: 'design' | 'upload';
+  agent: boolean;
+  upload: { name: string; size: number; at: string; url: string } | null;
+}
+
 interface Setup {
   config: CatalogPdfConfig;
   saved: boolean;
@@ -42,10 +48,13 @@ interface Setup {
   payment_methods: number;
   categories: { id: string; name: string }[];
   products: PickProduct[];
+  file: FileInfo;
+  store: { enabled: boolean; url: string };
 }
 
-type Tab = 'design' | 'products' | 'content' | 'texts' | 'payments';
-const TABS: Tab[] = ['design', 'products', 'content', 'texts', 'payments'];
+type Tab = 'design' | 'products' | 'content' | 'texts' | 'payments' | 'file';
+const TABS: Tab[] = ['design', 'products', 'content', 'texts', 'payments', 'file'];
+const MAX_PDF_MB = 20;
 
 /** Mini drawing of each design for the picker. */
 const DESIGN_SWATCH: Record<PdfDesign, { page: string; card: string; accent: string; serif: boolean }> = {
@@ -60,8 +69,12 @@ async function postPdf(config: CatalogPdfConfig, preview: boolean, signal?: Abor
   return { blob: await res.blob(), total: Number(res.headers.get('X-Catalog-Total') ?? 0) };
 }
 
-/** Catalog → "Download PDF": build the PDF with a live preview, then download or share it. */
-export function CatalogPdfDialog({ open, onOpenChange, isAdmin }: { open: boolean; onOpenChange: (v: boolean) => void; isAdmin: boolean }) {
+/**
+ * Catalog → "PDF design" (admins): the catalog PDF everyone downloads (team
+ * and store customers), built with a live preview — or the business's own
+ * PDF — and whether the AI agent sends it.
+ */
+export function CatalogPdfDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
   const { t } = useI18n();
   const [setup, setSetup] = useState<Setup | null>(null);
   const [cfg, setCfg] = useState<CatalogPdfConfig>(DEFAULT_PDF_CONFIG);
@@ -72,7 +85,7 @@ export function CatalogPdfDialog({ open, onOpenChange, isAdmin }: { open: boolea
   const [previewing, setPreviewing] = useState(false);
   const [previewError, setPreviewError] = useState(false);
   const [total, setTotal] = useState<number | null>(null);
-  const [busy, setBusy] = useState<'download' | 'share' | 'save' | null>(null);
+  const [busy, setBusy] = useState<'download' | 'save' | null>(null);
   const urlRef = useRef<string | null>(null);
 
   // Open: load the saved setup and the products.
@@ -91,9 +104,18 @@ export function CatalogPdfDialog({ open, onOpenChange, isAdmin }: { open: boolea
     };
   }, [open]);
 
+  /** After a file change: only the file part is reloaded (the design being edited stays). */
+  const reloadFile = useCallback(async () => {
+    const r = await fetch('/api/catalog/pdf/settings', { cache: 'no-store' });
+    if (!r.ok) return;
+    const s = (await r.json()) as Setup;
+    setSetup((cur) => (cur ? { ...cur, file: s.file, store: s.store } : s));
+  }, []);
+
+  const ready = !!setup;
   // Live preview: the first pages, re-rendered a moment after each change.
   useEffect(() => {
-    if (!open || !setup) return;
+    if (!open || !ready) return;
     const ctrl = new AbortController();
     const timer = setTimeout(async () => {
       setPreviewing(true);
@@ -115,7 +137,7 @@ export function CatalogPdfDialog({ open, onOpenChange, isAdmin }: { open: boolea
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [cfg, open, setup]);
+  }, [cfg, open, ready]);
 
   useEffect(
     () => () => {
@@ -136,14 +158,10 @@ export function CatalogPdfDialog({ open, onOpenChange, isAdmin }: { open: boolea
   );
 
   const fileName = 'catalogo.pdf';
-  async function full() {
-    const { blob } = await postPdf(cfg, false);
-    return blob;
-  }
   async function download() {
     setBusy('download');
     try {
-      const blob = await full();
+      const { blob } = await postPdf(cfg, false);
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = fileName;
@@ -151,18 +169,6 @@ export function CatalogPdfDialog({ open, onOpenChange, isAdmin }: { open: boolea
       setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
     } catch {
       toast.error(t('catalogPdf.errors.render'));
-    } finally {
-      setBusy(null);
-    }
-  }
-  const canShare = typeof navigator !== 'undefined' && typeof navigator.canShare === 'function' && navigator.canShare({ files: [new File([], 'x.pdf', { type: 'application/pdf' })] });
-  async function share() {
-    setBusy('share');
-    try {
-      const file = new File([await full()], fileName, { type: 'application/pdf' });
-      await navigator.share({ files: [file], title: t('catalogPdf.shareTitle') });
-    } catch (err) {
-      if ((err as Error).name !== 'AbortError') toast.error(t('catalogPdf.errors.share'));
     } finally {
       setBusy(null);
     }
@@ -213,6 +219,13 @@ export function CatalogPdfDialog({ open, onOpenChange, isAdmin }: { open: boolea
                     ))}
                   </div>
                   <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5">
+                    {setup.file.source === 'upload' && tab !== 'file' && (
+                      <p className="flex gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-100">
+                        <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+                        {t('catalogPdf.file.usingUpload')}
+                      </p>
+                    )}
+                    {tab === 'file' && <FileTab setup={setup} onChanged={reloadFile} />}
                     {tab === 'design' && <DesignTab cfg={cfg} set={set} patch={patch} hasLogo={setup.has_logo} />}
                     {tab === 'products' && <ProductsTab cfg={cfg} setup={setup} patch={patch} setItem={setItem} />}
                     {tab === 'content' && <ContentTab cfg={cfg} patch={patch} />}
@@ -246,18 +259,11 @@ export function CatalogPdfDialog({ open, onOpenChange, isAdmin }: { open: boolea
                 <Button variant="outline" className="lg:hidden" onClick={() => setMobilePreview((v) => !v)} disabled={!setup}>
                   {mobilePreview ? t('catalogPdf.showBuilder') : t('catalogPdf.showPreview')}
                 </Button>
-                {isAdmin && (
-                  <Button variant="ghost" onClick={save} disabled={!setup || !!busy}>
-                    {busy === 'save' ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} {t('catalogPdf.save')}
-                  </Button>
-                )}
-                {canShare && (
-                  <Button variant="outline" onClick={share} disabled={!setup || !!busy}>
-                    {busy === 'share' ? <Loader2 className="size-4 animate-spin" /> : <Share2 className="size-4" />} {t('catalogPdf.share')}
-                  </Button>
-                )}
-                <Button onClick={download} disabled={!setup || !!busy}>
+                <Button variant="outline" onClick={download} disabled={!setup || !!busy}>
                   {busy === 'download' ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />} {busy === 'download' ? t('catalogPdf.generating') : t('catalogPdf.download')}
+                </Button>
+                <Button onClick={save} disabled={!setup || !!busy}>
+                  {busy === 'save' ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} {t('catalogPdf.save')}
                 </Button>
               </div>
             </div>
@@ -613,6 +619,97 @@ function TextsTab({ cfg, set, patch }: { cfg: CatalogPdfConfig; set: SetFn; patc
       </Section>
       <Section title={t('catalogPdf.texts.outro')} hint={t('catalogPdf.texts.outroHint')}>
         <Textarea rows={4} maxLength={2000} value={cfg.outro} onChange={(e) => set('outro', e.target.value)} aria-label={t('catalogPdf.texts.outro')} />
+      </Section>
+    </>
+  );
+}
+
+/** Which PDF is the catalog (built or uploaded) and whether the AI agent sends it. */
+function FileTab({ setup, onChanged }: { setup: Setup; onChanged: () => Promise<void> }) {
+  const { t } = useI18n();
+  const [busy, setBusy] = useState<string | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const f = setup.file;
+
+  async function call(kind: string, init: RequestInit, ok?: string) {
+    setBusy(kind);
+    try {
+      const res = await fetch('/api/catalog/pdf/file', init);
+      if (!res.ok) {
+        const code = ((await res.json().catch(() => ({}))) as { error?: string }).error;
+        toast.error(t(code === 'pdf_only' ? 'catalogPdf.errors.pdfOnly' : code === 'file_too_large' ? 'catalogPdf.errors.pdfSize' : 'catalogPdf.errors.file'));
+        return;
+      }
+      await onChanged();
+      if (ok) toast.success(ok);
+    } catch {
+      toast.error(t('catalogPdf.errors.file'));
+    } finally {
+      setBusy(null);
+    }
+  }
+  const patchFile = (body: Partial<Pick<FileInfo, 'source' | 'agent'>>) => call('patch', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  function pick(file: File | undefined) {
+    if (input.current) input.current.value = '';
+    if (!file) return;
+    if (file.type && file.type !== 'application/pdf') return toast.error(t('catalogPdf.errors.pdfOnly'));
+    if (file.size > MAX_PDF_MB * 1024 * 1024) return toast.error(t('catalogPdf.errors.pdfSize'));
+    const form = new FormData();
+    form.set('file', file);
+    void call('upload', { method: 'POST', body: form }, t('catalogPdf.file.uploaded'));
+  }
+
+  return (
+    <>
+      <Section title={t('catalogPdf.file.source')} hint={t('catalogPdf.file.sourceHint')}>
+        <Choice
+          label={t('catalogPdf.file.source')}
+          value={f.source}
+          onChange={(source) => {
+            if (source === 'upload' && !f.upload) return input.current?.click();
+            void patchFile({ source });
+          }}
+          options={(['design', 'upload'] as const).map((v) => ({ value: v, label: t(`catalogPdf.file.${v}`) }))}
+        />
+      </Section>
+
+      <Section title={t('catalogPdf.file.uploadTitle')} hint={t('catalogPdf.file.uploadHint')}>
+        <input ref={input} type="file" accept="application/pdf,.pdf" className="hidden" aria-label={t('catalogPdf.file.uploadButton')} onChange={(e) => pick(e.target.files?.[0])} />
+        {f.upload ? (
+          <div className="border-border flex flex-wrap items-center gap-2 rounded-lg border p-3">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium">{f.upload.name}</p>
+              <p className="text-muted-foreground text-xs">{(f.upload.size / 1024 / 1024).toFixed(1)} MB</p>
+            </div>
+            <Button variant="ghost" size="sm" render={<a href={f.upload.url} target="_blank" rel="noopener noreferrer" />}>
+              <ExternalLink className="size-4" /> {t('catalogPdf.file.view')}
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => input.current?.click()} disabled={!!busy}>
+              {busy === 'upload' ? <Loader2 className="size-4 animate-spin" /> : <FileUp className="size-4" />} {t('catalogPdf.file.replace')}
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => void call('delete', { method: 'DELETE' }, t('catalogPdf.file.deleted'))} disabled={!!busy} aria-label={t('catalogPdf.file.delete')}>
+              {busy === 'delete' ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
+            </Button>
+          </div>
+        ) : (
+          <Button variant="outline" onClick={() => input.current?.click()} disabled={!!busy}>
+            {busy === 'upload' ? <Loader2 className="size-4 animate-spin" /> : <FileUp className="size-4" />} {t('catalogPdf.file.uploadButton')}
+          </Button>
+        )}
+      </Section>
+
+      <Section title={t('catalogPdf.file.agentTitle')}>
+        {setup.store.enabled ? (
+          <p className="text-muted-foreground text-sm">{t('catalogPdf.file.agentStore', { url: setup.store.url })}</p>
+        ) : (
+          <>
+            <label className="flex items-center justify-between gap-3 text-sm">
+              {t('catalogPdf.file.agentSwitch')}
+              <Switch checked={f.agent} disabled={!!busy} onCheckedChange={(v) => void patchFile({ agent: !!v })} />
+            </label>
+            <p className="text-muted-foreground text-xs">{t('catalogPdf.file.agentHint')}</p>
+          </>
+        )}
       </Section>
     </>
   );

@@ -98,7 +98,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
   try {
     const result = await previewAgentTurn({ workspaceId: wsId, agent: agent as unknown as AiAgentRow, turns, draft, channelType: channel })
     const [messages, settings] = await Promise.all([
-      previewOutbound({ workspace: guard.ctx.workspace, skills: agent.skills, reply: result.reply, showProductIds: result.showProductIds }),
+      previewOutbound({ workspace: guard.ctx.workspace, skills: agent.skills, reply: result.reply, showProductIds: result.showProductIds, catalogPdf: result.sendCatalogPdf }),
       getBillingSettings(),
     ])
     const balanceAfter = await spend(wsId, 'playground')

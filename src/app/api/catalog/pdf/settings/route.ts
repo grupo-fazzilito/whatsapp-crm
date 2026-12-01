@@ -2,13 +2,17 @@ import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { prisma } from '@/lib/db/prisma'
 import { normalizePdfConfig } from '@/lib/catalog/pdf/config'
+import { buildCatalogPdf, fileStateOf } from '@/lib/catalog/pdf/server'
+import { publicUrl } from '@/lib/storage'
+import { storePath, storeSettings } from '@/lib/store/settings'
+import { siteUrl } from '@/lib/real-estate/listing/url'
 
 /**
- * GET /api/catalog/pdf/settings → { config, saved, has_logo, categories, products }:
- * the saved catalog PDF setup (or the defaults) and the active products to pick from.
+ * GET /api/catalog/pdf/settings (admins) → the saved catalog PDF design (or
+ * the defaults), the uploaded file, the store, and the products to pick from.
  */
 export async function GET() {
-  const guard = await requireWorkspace('agent')
+  const guard = await requireWorkspace('admin')
   if (!guard.ok) return guard.response
   const { db, workspace } = guard.ctx
   const settings = (workspace.settings ?? {}) as Record<string, unknown>
@@ -22,6 +26,8 @@ export async function GET() {
     }),
     db.payment_methods.count({ where: { is_active: true } }),
   ])
+  const file = fileStateOf(workspace)
+  const store = storeSettings(settings.store)
   return NextResponse.json({
     config: normalizePdfConfig(settings.catalog_pdf),
     saved: !!settings.catalog_pdf,
@@ -29,10 +35,16 @@ export async function GET() {
     payment_methods: payments,
     categories,
     products: products.map((p) => ({ ...p, price: p.price === null ? null : Number(p.price), images: Array.isArray(p.images) ? p.images.filter((u) => typeof u === 'string') : [] })),
+    file: {
+      source: file.source,
+      agent: file.agent,
+      upload: file.upload ? { name: file.upload.name, size: file.upload.size, at: file.upload.at, url: publicUrl('catalog', file.upload.path) } : null,
+    },
+    store: { enabled: store.enabled, url: siteUrl() + storePath(workspace.slug) },
   })
 }
 
-/** PUT /api/catalog/pdf/settings { config } (admins) → { config }: saved as the default for next time. */
+/** PUT /api/catalog/pdf/settings { config } (admins) → { config }: the design everyone downloads. */
 export async function PUT(request: Request) {
   const guard = await requireWorkspace('admin')
   if (!guard.ok) return guard.response
@@ -44,5 +56,7 @@ export async function PUT(request: Request) {
   await prisma.$executeRaw`UPDATE public.workspaces
     SET settings = jsonb_set(COALESCE(settings, '{}'::jsonb), '{catalog_pdf}', ${json}::jsonb)
     WHERE id = ${guard.ctx.workspace.id}::uuid`
+  // Build the new PDF now so the next download is immediate.
+  void buildCatalogPdf(guard.ctx.workspace.id)
   return NextResponse.json({ config })
 }
