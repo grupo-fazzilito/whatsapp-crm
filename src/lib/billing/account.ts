@@ -1,6 +1,6 @@
 // Payer data for Peru: Culqi asks for it to save the card (and SUNAT for the receipt). Pure.
 
-/** Payment Latam catalogue: id → label and document length rule. */
+/** Document types (Peru): id → label and document length rule. */
 export const DOC_TYPES = {
   1: { label: 'DNI', re: /^\d{8}$/ },
   2: { label: 'RUC', re: /^\d{11}$/ },

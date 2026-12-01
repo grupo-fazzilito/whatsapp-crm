@@ -74,31 +74,8 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 
 - [x] Tabla `plans` ligada a cada negocio (`workspaces.plan_id`); un solo plan, **Free Forever** (`free`, S/ 0); la IA se paga aparte con tokens. Portada, Precios, preguntas frecuentes, términos y política de pagos y reembolsos; el plan se ve en Ajustes → Tokens — 🤖 (2026-10-14, rama `feat/free-forever`, falta fusionar)
 - [ ] Cuando haya un plan pago: agregarlo a la tabla `plans`, permitir cambiar el plan de un negocio desde Superadmin y cobrar la mensualidad — 🤖
-- [ ] Confirmar en Superadmin → Facturación el precio del token, packs, tokens de bienvenida y vencimiento (el sitio los muestra tal cual) — 🧑
-- [ ] Pasarela de pago para los tokens (Payment Latam: tarjeta, Yape, Plin, transferencia). Configurar credenciales en Superadmin — 🧑→🤖
-- [ ] **Cobro en Venezuela** (las tarjetas venezolanas casi no pasan por Payment Latam). Elegir una vía — 🧑 decide / 🤖 construye:
-  - **Pago Móvil**: requiere una cuenta bancaria venezolana (socio o representante con RIF). Primero pago manual con comprobante y aprobación en Superadmin; luego verificación automática si el banco tiene API.
-  - **Registrarnos en mispidi.com (SPIDI, Banco Sofitasa)** — encaja con la recarga de tokens: el cliente paga con Pago Móvil, débito inmediato o cripto; el monto se fija en USD y SPIDI liquida en **bolívares a una cuenta bancaria venezolana**. API (docs.mispidi.com): login → token; `POST /api/v1/ext/agreements`; `POST /api/v1/ext/payment-sessions/buttons` (monto, `success_url`, `webhook_url`) → `payment_url`; webhook `payment_session.paid` firmado (HMAC-SHA256, `spidi-signature`); confirmar con `GET /payment-sessions/status/{id}`. Sandbox: `sandbox.api.spidipagos.com` y simulador `sim.mispidi.com`; producción tras una reunión de certificación — 🤖 se integra como Payment Latam
-  - Preguntar a `hola@mispidi.com`: ¿acepta una empresa peruana o hace falta RIF? ¿la cuenta de liquidación debe ser venezolana (propia o de un socio)? comisiones; credenciales de sandbox — 🧑
-  - Mostrar precios en USD a los negocios de Venezuela. Consultar con el contador cómo facturar y declarar estos cobros en SUNAT.
-
-## 5b. Países: Perú, Venezuela y Estados Unidos
-
-Cada cuenta tiene una región (`pe`, `ve`, `us`) con su moneda, precios y pasarela. La visita entra por su país (Cloudflare); fuera de Perú y Venezuela, EE. UU.
-
-- [x] Regiones con moneda y pasarela: Perú en soles con Payment Latam, Venezuela en USD con Mispidi, EE. UU. y resto del mundo en USD con Stripe — 🤖 2026-11-23, rama `feat/regions`
-- [x] Detección por país (encabezado `CF-IPCountry` de Cloudflare) en el proxy, guardada en la cookie `region`; selector de país sobre los precios de la web; portada y precios sin caché compartida — 🤖
-- [x] Precios por país en Superadmin → Facturación (Venezuela y EE. UU. en USD); la cuenta guarda su región al crearse o al abrir Tokens por primera vez (las cuentas existentes quedaron en Perú) y solo el superadmin la cambia (Superadmin → Clientes) — 🤖
-- [x] Mientras el sitio no esté detrás de Cloudflare (sin encabezado de país), la web y las cuentas nuevas se tratan como Perú — 🤖 2026-11-23
-- [ ] **Poner Cloudflare delante de whasalia.com**: crear la cuenta, agregar el dominio, cambiar los nameservers en Namecheap a los de Cloudflare, proxy (nube naranja) activo en `@` y `www`, SSL "Full (strict)". Sin esto todos los visitantes ven precios de EE. UU. — 🧑
-- [ ] Revisar los precios en USD de Venezuela y EE. UU. en Superadmin → Facturación (por defecto US$ 0.015 por token, mínimo US$ 15) — 🧑
-- [ ] **Stripe (EE. UU. y resto del mundo)**: Stripe **no acepta empresas con sede en Perú**; hace falta una empresa en un país soportado, p. ej. una LLC en EE. UU. con Stripe Atlas (~US$ 500) y su cuenta bancaria. Abrir la cuenta, activar el modo de prueba y crear las claves (`STRIPE_SECRET_KEY`) y el webhook (`STRIPE_WEBHOOK_SECRET`) apuntando a `https://whasalia.com/api/billing/stripe/webhook`. Impuestos de venta en EE. UU.: activar Stripe Tax o ver con un contador — 🧑
-- [x] Integración de Stripe para recargas de EE. UU. y resto del mundo: Checkout Session de pago único en USD, `client_reference_id` = pago, webhook `/api/billing/stripe/webhook` firmado (checkout.session.completed / async_payment_succeeded / expired y charge.refunded, que descuenta los tokens), confirmación leyendo la sesión en la API antes de dar los tokens, y confirmación automática al volver del pago — 🤖 2026-11-23, rama `feat/regions` (sin probar con claves reales)
-- [ ] Probar Stripe en modo de prueba: poner `STRIPE_SECRET_KEY` (sk_test_…) y `STRIPE_WEBHOOK_SECRET` en Railway, crear el webhook en Stripe con los eventos `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired` y `charge.refunded`, y pagar con la tarjeta 4242 4242 4242 4242 desde una cuenta con región EE. UU. — 🧑🤖
-- [ ] **Mispidi / SPIDI (Venezuela)**: pedir el alta (piden RIF, cuenta bancaria venezolana en bolívares y datos de Pago Móvil); confirmar si aceptan una empresa peruana o si hace falta entidad en Venezuela; usar el simulador sim.mispidi.com para desarrollar. Cobra en VES al tipo BCV con el monto en USD — 🧑
-- [ ] Integrar Mispidi: login con token, botón de pago `POST /api/v1/ext/payment-sessions/buttons` (USD), webhook firmado (`spidi-signature`, evento `paid`) y verificación con `GET …/payment-sessions/status/{id}`; mostrar "Desarrollado por SPIDI" como piden para producción — 🤖 (cuando haya credenciales del simulador)
-- [ ] Mientras no haya pasarela, en Venezuela y EE. UU. la recarga muestra "escríbenos y te ayudamos a recargar"; el superadmin puede sumar tokens a mano — 🧑
-- [ ] Datos de facturación por país (hoy el formulario pide DNI/RUC de Perú) y comprobantes: SUNAT en Perú; Stripe emite el recibo; la factura y los impuestos de EE. UU. van por la LLC; Venezuela según el contador — 🧑🤖
+- [x] **Solo Perú, solo Culqi** (2026-12-01): se borraron Payment Latam (recargas, webhook, credenciales en Superadmin), Stripe (suscripción, portal, webhook), los paquetes de tokens y recargas, y los precios por país y regiones (selector de país, cookie `region`, región de cada cliente). Superadmin → Ajustes → Tokens y pagos ahora muestra solo el plan mensual en soles, las reglas de créditos y si Culqi está en prueba o producción. El historial de pagos antiguos sigue visible en Facturación, solo lectura. La columna `workspaces.billing_region`, la tabla `billing_payments` y la configuración `payment_latam` guardada en la plataforma quedan en la base de datos sin uso — 🤖
+- [ ] Borrar en Railway las variables que ya no se usan: `PAYMENT_LATAM_BASE_URL`, `PAYMENT_LATAM_MERCHANT`, `PAYMENT_LATAM_USER`, `PAYMENT_LATAM_PASS`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` (si existen) — 🧑
 
 ## 5c. Plan de créditos
 
@@ -118,9 +95,7 @@ Cada cuenta tiene una región (`pe`, `ve`, `us`) con su moneda, precios y pasare
 - [ ] Probar 3D Secure en el navegador con las tarjetas de prueba de Culqi (Visa 4456 5300 0000 1096, 07/30, CVV 111, correo de facturación `review@culqi.com`: pide código; 4456 5300 0000 1013: falla la verificación). En modo de prueba Culqi acepta cualquier resultado; en vivo lo valida el banco — 🧑🤖
 - [ ] Preguntar a Culqi cómo marcar los cobros recurrentes a tarjeta guardada para que el banco no pida 3D Secure cada mes (en pruebas, la tarjeta 3DS pide verificación también al cobrar la tarjeta guardada) — 🧑
 - [ ] Pasar a producción: cambiar en Railway `CULQI_PUBLIC_KEY` y `CULQI_SECRET_KEY` por las llaves live (`pk_live_…`, `sk_live_…`) cuando Culqi active la cuenta — 🧑
-- [ ] ~~En Stripe: agregar al webhook~~ (no hace falta mientras Whasalia sea solo Perú; Stripe queda en el código para otra marca) En Stripe: agregar al webhook los eventos `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.created`, `invoice.paid` e `invoice.payment_failed` (**`invoice.created` es obligatorio** para que los créditos adicionales vayan en la factura de renovación); guardar una vez la configuración del **Customer portal** (Settings → Billing → Customer portal: permitir cancelar y actualizar tarjeta) — 🧑
 - [ ] **Facturación electrónica (SUNAT)** para Perú: emitir boleta/factura por cada cobro mensual con el detalle (plan + créditos adicionales), con un proveedor OSE/PSE (p. ej. Nubefact) y los datos DNI/RUC del cliente que ya pedimos en Configuración → Tokens — 🧑🤖
-- [ ] ~~Perú con Payment Latam~~: su API (Payin) no tiene cobro automático a una tarjeta guardada; reemplazado por Culqi — 🧑
 
 ## 6. Sitio y seguridad
 

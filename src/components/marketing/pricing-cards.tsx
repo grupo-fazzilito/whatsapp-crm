@@ -5,8 +5,8 @@ import { Check, CreditCard, Gift, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/marketing/spotlight-card";
 import { useI18n, useLocalePath } from "@/i18n/client";
 import type { PublicPricing } from "@/lib/billing/plans";
-import { formatMoney } from "@/lib/regions";
-import { formatPlanCents, igvBreakdown, planCents, pricingForProvider } from "@/lib/billing/subscription-pricing";
+import { formatSoles } from "@/lib/billing/plans";
+import { formatPlanCents, igvBreakdown, planCents } from "@/lib/billing/subscription-pricing";
 
 /** Integrations included in every plan (each links to its page). */
 const INTEGRATIONS: { name: string; slug: string }[] = [
@@ -54,7 +54,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
   const { t } = useI18n();
   const { credits } = pricing;
   // Whasalia sells in Peru: the plan in soles (Culqi).
-  const plan = pricingForProvider(pricing.subscription, "culqi");
+  const plan = pricing.subscription;
 
   return (
     <div className="space-y-6">
@@ -78,7 +78,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
               <h3 className="text-sm text-[var(--m-text-secondary)] font-semibold">{t("mktPlans.plan.tagline")}</h3>
               <p className="text-xs leading-relaxed text-[var(--m-text-tertiary)]">{t("mktPlans.plan.description")}</p>
               <div className="flex items-baseline gap-1.5 py-2 border-y border-[var(--m-border-primary)]/50">
-                <span className="text-4xl font-extrabold text-[var(--m-text-heading)]">{formatMoney(plan.price, pricing.currency)}</span>
+                <span className="text-4xl font-extrabold text-[var(--m-text-heading)]">{formatSoles(plan.price)}</span>
                 <span className="text-xs text-[var(--m-text-muted)]">{t("mktPlans.plan.period")}</span>
               </div>
               {credits.welcome > 0 && (

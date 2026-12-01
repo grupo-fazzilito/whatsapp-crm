@@ -11,12 +11,13 @@ describe('plans', () => {
   })
 
   it('builds the public pricing from the billing settings', () => {
-    const settings = normalizeBilling({ credit_price: 0.05, min_topup: 50, packs: [100, 50], welcome_credits: 100, expiry_months: 6 })
+    const settings = normalizeBilling({ welcome_credits: 100, expiry_months: 6 })
     const free = planFromRow({ id: 'free', name: 'Free Forever', price_monthly: 0, currency: 'PEN', features: [] })
     const p = publicPricing(settings, [free])
     expect(p.plans).toEqual([free])
-    expect(p.credits.packs).toEqual([{ amount: 50, credits: 1000 }, { amount: 100, credits: 2000 }])
-    expect(p.credits).toMatchObject({ price: 0.05, minTopup: 50, welcome: 100, expiryMonths: 6 })
+    expect(p.currency).toBe('PEN')
+    expect(p.subscription.currency).toBe('PEN')
+    expect(p.credits).toMatchObject({ welcome: 100, expiryMonths: 6 })
     // The agent playground is internal, not a customer-facing cost.
     expect(p.credits.costs.map((c) => c.action)).not.toContain('playground')
     expect(p.credits.costs.find((c) => c.action === 'transcription')?.credits).toBe(2)

@@ -8,7 +8,7 @@ import { hasRole } from "@/lib/workspace/constants";
 import { getLocale, getT } from "@/i18n/server";
 import { localizedPath } from "@/i18n/marketing-routes";
 import { getPublicPricing } from "@/lib/billing/settings";
-import { formatPlanCents, igvBreakdown, planCents, pricingForProvider } from "@/lib/billing/subscription-pricing";
+import { formatPlanCents, igvBreakdown, planCents } from "@/lib/billing/subscription-pricing";
 import { SUBSCRIBE_PATH, withNext } from "@/lib/billing/checkout-path";
 import { AuthLogo } from "@/components/auth/auth-logo";
 
@@ -25,8 +25,8 @@ export default async function SubscribePage() {
   if (user && !ctx) redirect(withNext("/welcome", SUBSCRIBE_PATH));
   if (ctx && hasRole(ctx.role, "admin")) redirect(SUBSCRIBE_PATH);
 
-  const [t, locale, pricing] = await Promise.all([getT(), getLocale(), getPublicPricing("pe")]);
-  const plan = pricingForProvider(pricing.subscription, "culqi");
+  const [t, locale, pricing] = await Promise.all([getT(), getLocale(), getPublicPricing()]);
+  const plan = pricing.subscription;
   const cents = planCents(plan);
   const money = (c: number) => formatPlanCents(c, plan.currency);
   const { base, igv } = igvBreakdown(cents);

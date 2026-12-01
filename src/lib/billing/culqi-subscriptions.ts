@@ -5,7 +5,7 @@ import { getBillingSettings } from './settings'
 import { BILLING_LINK, notifyBilling } from './credits'
 import { closeOverage } from './overage'
 import { cardLabel, chargeCard, createCard, createCustomer, culqiConfig, CulqiError, needs3DS, type CulqiCard, type CulqiConfig, type Culqi3DSResult } from './culqi'
-import { defaultOverageLimit, planCents, pricingForProvider, validOverageLimit, type SubscriptionPricing } from './subscription-pricing'
+import { defaultOverageLimit, planCents, validOverageLimit, type SubscriptionPricing } from './subscription-pricing'
 
 // The credit plan charged with Culqi (Peru, soles). Culqi Checkout turns the
 // card into a token in the browser; we charge the token (the first month,
@@ -45,7 +45,7 @@ export interface CardPresent {
 }
 
 async function planPricing(): Promise<SubscriptionPricing> {
-  return pricingForProvider((await getBillingSettings()).subscription, PROVIDER)
+  return (await getBillingSettings()).subscription
 }
 
 /** The same calendar day next month (the 31st becomes the last day of a shorter month). */

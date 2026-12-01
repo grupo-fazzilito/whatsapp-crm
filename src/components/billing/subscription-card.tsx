@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { CreditCard, ExternalLink, Loader2, PartyPopper, Repeat, Save, Settings2, XCircle } from 'lucide-react';
+import { CreditCard, Loader2, PartyPopper, Repeat, Save, Settings2, XCircle } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -43,7 +43,7 @@ const ACTIVE = new Set(['active', 'trialing', 'past_due']);
 /**
  * Settings → Billing: the plan (S/ 39.90 for 2,000 credits a month, unlimited
  * accounts), the extra-credit limit, and the card / cancellation. Peru: Culqi
- * (card saved through Culqi Checkout, charged by us); Stripe kept for later.
+ * (card saved through Culqi Checkout, charged by us).
  */
 export function SubscriptionCard({
   pricing,
@@ -52,7 +52,7 @@ export function SubscriptionCard({
   ready,
   isAdmin = true,
   onChanged,
-  provider = 'stripe',
+  provider = 'culqi',
   culqiPublicKey = null,
   account = null,
   onAccountSaved,
@@ -63,7 +63,7 @@ export function SubscriptionCard({
   ready: boolean;
   isAdmin?: boolean;
   onChanged: () => void;
-  /** Who charges: 'culqi' (Peru, soles) or 'stripe'. */
+  /** Who charges: always 'culqi' (Peru, soles). */
   provider?: string;
   culqiPublicKey?: string | null;
   /** Culqi needs the billing details (document, address, city, phone): asked in a dialog on «Subscribe» when missing. */
@@ -74,7 +74,7 @@ export function SubscriptionCard({
   const active = !!subscription && ACTIVE.has(subscription.status);
   const savedLimit = active ? subscription!.overage_limit : defaultOverageLimit(pricing);
   const [limit, setLimit] = useState<number>(savedLimit);
-  const [busy, setBusy] = useState<'subscribe' | 'portal' | 'limit' | 'card' | 'cancel' | null>(null);
+  const [busy, setBusy] = useState<'subscribe' | 'limit' | 'card' | 'cancel' | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
   // Details saved in the dialog, used until the parent reloads its own copy.
   const [savedAccount, setSavedAccount] = useState<BillingAccount | null>(null);
@@ -88,7 +88,7 @@ export function SubscriptionCard({
   const prefill: BillingAccount | null = payerPrefill(workspace, user?.email ?? null, profile?.full_name ?? user?.user_metadata?.full_name ?? null);
   const payer = savedAccount ?? account;
   const accountReady = accountComplete(payer);
-  const culqi = provider === 'culqi';
+  const culqi = provider === 'culqi'; // always, since Peru-only
   const money = (cents: number) => formatPlanCents(cents, pricing.currency);
   const nf = new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-PE');
   // Date and time: the charge happens at that exact moment.
@@ -168,20 +168,7 @@ export function SubscriptionCard({
     onChanged();
   };
 
-  const go = async () => {
-    if (culqi) return culqiAction(subscription?.cancel_at_period_end ? 'resume' : 'subscribe');
-    setBusy('subscribe');
-    const res = await fetch('/api/billing/subscription', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ overage_limit: limit }) });
-    setBusy(null);
-    if (!res.ok) return fail(res);
-    const body = (await res.json().catch(() => ({}))) as { url?: string | null };
-    if (body.url) {
-      window.location.assign(body.url);
-      return;
-    }
-    toast.success(t('subscription.resumed'));
-    onChanged();
-  };
+  const go = () => culqiAction(subscription?.cancel_at_period_end ? 'resume' : 'subscribe');
 
   // Came from "Suscribirme" on the pricing page (?subscribe=1): open the payment right away, once.
   const autoStarted = useRef(false);
@@ -215,15 +202,6 @@ export function SubscriptionCard({
     if (!res.ok) return fail(res);
     toast.success(t('subscription.overage.saved'));
     onChanged();
-  };
-
-  const portal = async () => {
-    setBusy('portal');
-    const res = await fetch('/api/billing/subscription/portal', { method: 'POST' });
-    const body = (await res.json().catch(() => ({}))) as { url?: string };
-    setBusy(null);
-    if (body.url) window.location.assign(body.url);
-    else toast.error(t('subscription.errors.generic'));
   };
 
   return (
@@ -312,16 +290,10 @@ export function SubscriptionCard({
                     {t('subscription.culqi.cancel')}
                   </Button>
                 )}
-                {!culqi && subscription && (
-                  <Button variant="outline" onClick={() => void portal()} disabled={!!busy}>
-                    {busy === 'portal' ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <ExternalLink className="size-4" aria-hidden />}
-                    {t('subscription.manage')}
-                  </Button>
-                )}
               </div>
             )}
             {culqi && !accountReady && !active && <p className="text-xs text-amber-700 dark:text-amber-300">{t('subscription.culqi.needDetails')}</p>}
-            <p className="text-xs text-muted-foreground">{culqi ? t('subscription.culqi.terms') : t('subscription.terms')}</p>
+            <p className="text-xs text-muted-foreground">{t('subscription.culqi.terms')}</p>
           </>
         )}
       </CardContent>

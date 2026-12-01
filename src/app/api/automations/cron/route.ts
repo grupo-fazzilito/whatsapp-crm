@@ -11,7 +11,7 @@ import { runGoogleCalendarCron } from '@/lib/integrations/google/sync'
 import { runCalendlyCron } from '@/lib/integrations/calendly/sync'
 import { processWebhookDeliveries } from '@/lib/webhooks/deliver'
 import { processPlatformWebhookDeliveries } from '@/lib/webhooks/platform'
-import { runBillingCron } from '@/lib/billing/payments'
+import { runBillingCron } from '@/lib/billing/cron'
 import { syncAllCatalogs } from '@/lib/meta-catalog/sync'
 import { runSocialCron } from '@/lib/social/server'
 import { runMessengerBroadcasts } from '@/lib/messenger-marketing/server'
@@ -131,7 +131,7 @@ export async function GET(request: Request) {
     platformWebhooks = { error: err instanceof Error ? err.message : String(err) }
   }
 
-  // Billing: missed Payment Latam webhooks + expired credits.
+  // Billing: Culqi renewals, extra-credit months, account limits and expired credits.
   let billing: Awaited<ReturnType<typeof runBillingCron>> | { error: string }
   try {
     billing = await runBillingCron()

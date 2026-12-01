@@ -2,25 +2,16 @@
 
 import { useCallback, useState } from 'react';
 import { toast } from 'sonner';
-import { ExternalLink, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { cn } from '@/lib/utils';
 import { DOC_TYPES } from '@/lib/billing/account';
-import { formatMoney } from '@/lib/regions';
 
-// Buying tokens, shared by Settings → Tokens and the low-balance dialog.
-
-export interface TopUpSettings {
-  /** Currency of every amount below (the account's sales region). */
-  currency: string;
-  credit_price: number;
-  min_topup: number;
-  packs: number[];
-}
+// The payer's billing details (document, name, address…), shared by Billing
+// and the subscribe dialog.
 
 export interface BillingAccount {
   doc_type: number | null;
@@ -47,104 +38,7 @@ export function useBillingError() {
   );
 }
 
-/** Packs + custom amount + "Pay": opens Payment Latam's checkout in a new tab. */
-export function BuyForm({
-  settings: s,
-  profileComplete,
-  onCreated,
-}: {
-  settings: TopUpSettings;
-  profileComplete: boolean;
-  /** The payment was created and its checkout opened (null when it failed). */
-  onCreated: (payment: { id: string; credits: number } | null) => void;
-}) {
-  const { t, locale } = useI18n();
-  const errorText = useBillingError();
-  const [amount, setAmount] = useState<number>(s.packs[0] ?? s.min_topup);
-  const [custom, setCustom] = useState('');
-  const [paying, setPaying] = useState(false);
-  const nf = new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-PE');
-  const chosen = custom ? Number(custom) : amount;
-  const chosenCredits = chosen && Number.isInteger(chosen) ? Math.floor((chosen + 1e-9) / s.credit_price) : 0;
-
-  const pay = async () => {
-    if (!chosen) return;
-    // Open the tab synchronously so popup blockers allow it; fill it once the link exists.
-    const tab = window.open('about:blank', '_blank');
-    setPaying(true);
-    const res = await fetch('/api/billing/checkout', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ amount: chosen }),
-    });
-    setPaying(false);
-    const body = await res.json().catch(() => ({}));
-    if (!res.ok || !body.payment?.checkout_url) {
-      tab?.close();
-      toast.error(errorText(body.error, formatMoney(s.min_topup, s.currency)));
-      onCreated(null);
-      return;
-    }
-    if (tab) tab.location.href = body.payment.checkout_url;
-    else window.location.href = body.payment.checkout_url;
-    setCustom('');
-    onCreated({ id: body.payment.id, credits: body.payment.credits });
-  };
-
-  return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t('billing.buy.title')}>
-        {s.packs.map((p) => {
-          const active = !custom && amount === p;
-          return (
-            <button
-              key={p}
-              type="button"
-              role="radio"
-              aria-checked={active}
-              onClick={() => {
-                setAmount(p);
-                setCustom('');
-              }}
-              className={cn(
-                'rounded-xl border px-3 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
-                active
-                  ? 'border-primary bg-primary/5 dark:bg-primary/10'
-                  : 'border-slate-200 hover:border-slate-300 dark:border-slate-800 dark:hover:border-slate-700',
-              )}
-            >
-              <span className="block text-lg font-semibold text-slate-900 dark:text-white">{formatMoney(p, s.currency)}</span>
-              <span className="block text-xs text-slate-500 dark:text-slate-400">
-                {t('billing.buy.credits', { n: nf.format(Math.floor((p + 1e-9) / s.credit_price)) })}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="billing-custom">{t('billing.buy.custom', { currency: s.currency === 'PEN' ? 'S/' : 'US$' })}</Label>
-        <Input
-          id="billing-custom"
-          inputMode="numeric"
-          placeholder={String(s.min_topup)}
-          value={custom}
-          onChange={(e) => setCustom(e.target.value.replace(/[^\d]/g, '').slice(0, 5))}
-        />
-        <p className="text-xs text-slate-500 dark:text-slate-400">
-          {t('billing.buy.unitPrice', { price: formatMoney(Number(s.credit_price.toFixed(s.credit_price < 0.1 ? 3 : 2)), s.currency) })}
-          {chosenCredits > 0 && ` · ${t('billing.buy.credits', { n: nf.format(chosenCredits) })}`}
-        </p>
-      </div>
-      {!profileComplete && <p className="text-sm text-amber-700 dark:text-amber-300">{t('billing.buy.profileFirst')}</p>}
-      <Button onClick={pay} disabled={paying || !profileComplete || !chosen || chosen < s.min_topup} className="w-full">
-        {paying ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <ExternalLink className="size-4" aria-hidden />}
-        {paying ? t('billing.buy.creating') : t('billing.buy.pay', { amount: formatMoney(chosen || 0, s.currency) })}
-      </Button>
-    </div>
-  );
-}
-
-/** Document, legal name and email Payment Latam asks for on every payment. */
+/** Document, legal name, email, address and phone Culqi asks for (the receipt goes to them). */
 export function AccountForm({
   initial,
   onSaved,

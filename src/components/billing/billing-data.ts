@@ -49,18 +49,12 @@ export interface BillingData {
   balance: number;
   next_expiry: { at: string; credits: number; renews?: boolean } | null;
   settings: {
-    region: string;
-    gateway: string;
     currency: string;
-    credit_price: number;
-    min_topup: number;
-    packs: number[];
     expiry_months: number;
     action_costs: Record<BillableAction, number>;
     low_credit_threshold: number;
     enforce: boolean;
   };
-  gateway_ready: boolean;
   subscription: SubscriptionView | null;
   overage: OverageView | null;
   invoices: InvoiceRow[];

@@ -1,19 +1,14 @@
 import { describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
-import { DEFAULT_SUBSCRIPTION, formatPlanCents, monthlyCents, overageCentsFor, pricingForProvider, subscriptionProvider } from './subscription-pricing'
+import { DEFAULT_SUBSCRIPTION, formatPlanCents, overageCentsFor, planCents } from './subscription-pricing'
 import { customerPayload } from './culqi'
 
 describe('the plan in soles (Peru, Culqi)', () => {
-  const pen = pricingForProvider(DEFAULT_SUBSCRIPTION, subscriptionProvider('us'))
-
-  it('every business is charged with Culqi, in soles', () => {
-    expect(subscriptionProvider('pe')).toBe('culqi')
-    expect(subscriptionProvider(null)).toBe('culqi')
-    expect(pen.currency).toBe('PEN')
-  })
+  const pen = DEFAULT_SUBSCRIPTION
 
   it('S/ 39.90 a month; extra credits S/ 14.90 per 1,000, prorated', () => {
-    expect(monthlyCents(pen.step_tokens, pen)).toBe(3990)
+    expect(pen.currency).toBe('PEN')
+    expect(planCents(pen)).toBe(3990)
     expect(formatPlanCents(3990, 'PEN')).toBe('S/ 39.90')
     expect(overageCentsFor(1000, pen)).toBe(1490)
     expect(overageCentsFor(100, pen)).toBe(149)

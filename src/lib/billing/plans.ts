@@ -1,8 +1,7 @@
 // Plans (table `plans`, one per workspace via workspaces.plan_id). Today there is
-// one, 'free' (Free Forever); AI usage is paid apart with prepaid tokens
-// (see ./pricing). Pure — safe on the client.
-import { BILLABLE_ACTIONS, pricingFor, type BillableAction, type BillingSettings } from './pricing'
-import { formatMoney, type Region } from '@/lib/regions'
+// one, 'free' (Free Forever); AI credits come with the monthly plan
+// (see ./pricing and ./subscription-pricing). Pure — safe on the client.
+import { BILLABLE_ACTIONS, type BillableAction, type BillingSettings } from './pricing'
 import type { SubscriptionPricing } from './subscription-pricing'
 
 export const FREE_PLAN_ID = 'free'
@@ -29,38 +28,28 @@ export function planFromRow(row: { id: string; name: string; price_monthly: unkn
   }
 }
 
-/** What the public pricing needs from the billing settings (no secrets). */
+/** What the public pricing needs from the billing settings (no secrets). Peru only: soles. */
 export interface PublicPricing {
   plans: Plan[]
-  /** The visitor's sales region and its currency (every price below is in it). */
-  region: Region
-  currency: string
-  /** Monthly token subscription (US$, every region). */
+  currency: 'PEN'
+  /** The monthly plan (soles, Culqi). */
   subscription: SubscriptionPricing
   /** Picture of each plan (set in the admin panel), or null. */
   images: { free: string | null; paid: string | null }
   credits: {
-    price: number
-    minTopup: number
-    packs: { amount: number; credits: number }[]
     welcome: number
     expiryMonths: number
     costs: { action: BillableAction; credits: number }[]
   }
 }
 
-export function publicPricing(settings: BillingSettings, plans: Plan[], region: Region = 'pe'): PublicPricing {
-  const p = pricingFor(settings, region)
+export function publicPricing(settings: BillingSettings, plans: Plan[]): PublicPricing {
   return {
     plans,
-    region,
-    currency: p.currency,
+    currency: 'PEN',
     subscription: settings.subscription,
     images: { free: null, paid: null },
     credits: {
-      price: p.credit_price,
-      minTopup: p.min_topup,
-      packs: p.packs.map((amount) => ({ amount, credits: Math.floor((amount + 1e-9) / p.credit_price) })),
       welcome: settings.welcome_credits,
       expiryMonths: settings.expiry_months,
       costs: BILLABLE_ACTIONS.filter((a) => a !== 'playground').map((action) => ({ action, credits: settings.action_costs[action] })),
@@ -70,5 +59,6 @@ export function publicPricing(settings: BillingSettings, plans: Plan[], region: 
 
 /** "S/ 0.05", "S/ 50" — soles, as the payment page shows them. */
 export function formatSoles(amount: number): string {
-  return formatMoney(amount, 'PEN')
+  const decimals = Number.isInteger(amount) ? 0 : Math.max(2, Math.min(4, (String(amount).split('.')[1] ?? '').length))
+  return `S/ ${amount.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`
 }
