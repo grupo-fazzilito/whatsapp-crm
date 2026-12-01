@@ -1,30 +1,19 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
-import { toast } from 'sonner';
-import { ExternalLink, Loader2, Receipt, RefreshCw } from 'lucide-react';
+import { ExternalLink, Loader2, Receipt } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { formatMoney } from '@/lib/regions';
+import { formatSoles } from '@/lib/billing/plans';
 import { formatPlanCents, planCents } from '@/lib/billing/subscription-pricing';
 import { SubscriptionCard } from './subscription-card';
 import { DOC_TYPES } from '@/lib/billing/account';
-import { AccountForm, useBillingError } from './top-up';
-import { useBillingData, type Payment } from './billing-data';
+import { AccountForm } from './account-form';
+import { useBillingData } from './billing-data';
 
 const ACTIVE = new Set(['active', 'trialing', 'past_due']);
 
-const PAYMENT_CLS: Record<Payment['status'], string> = {
-  creating: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-  pending: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300',
-  paid: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300',
-  expired: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
-  reversed: 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300',
-  failed: 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300',
-};
 
 /**
  * Settings → Billing: the plan with every date and amount, the billing
@@ -34,8 +23,6 @@ const PAYMENT_CLS: Record<Payment['status'], string> = {
 export function InvoicingPanel() {
   const { t, locale } = useI18n();
   const { data, loading, load } = useBillingData();
-  const errorText = useBillingError();
-  const [checking, setChecking] = useState<string | null>(null);
   const tag = locale === 'en' ? 'en-US' : 'es-PE';
   const nf = new Intl.NumberFormat(tag);
   const date = (iso: string, withTime = false) =>
@@ -53,7 +40,7 @@ export function InvoicingPanel() {
   const sub = data.subscription;
   const active = !!sub && ACTIVE.has(sub.status);
   const pricing = data.subscription_pricing;
-  const money = (cents: number, currency = pricing.currency) => formatPlanCents(cents, currency);
+  const money = (cents: number) => formatPlanCents(cents);
   const status = !sub
     ? t('invoicing.status.none')
     : sub.status === 'past_due'
@@ -120,17 +107,6 @@ export function InvoicingPanel() {
   if (sub?.card_label) rows.push({ label: t('invoicing.fields.card'), value: sub.card_label });
   if (sub?.status === 'past_due' && sub.last_error) rows.push({ label: t('invoicing.fields.lastError'), value: <span className="text-red-600 dark:text-red-400">{sub.last_error}</span> });
 
-  const check = async (p: Payment) => {
-    setChecking(p.id);
-    const res = await fetch(`/api/billing/payments/${p.id}/sync`, { method: 'POST' });
-    setChecking(null);
-    const body = await res.json().catch(() => ({}));
-    if (res.ok && body.payment?.status === 'paid') toast.success(t('billing.payments.credited', { n: nf.format(p.credits) }));
-    else if (res.ok) toast.info(t('billing.payments.stillPending'));
-    else toast.error(errorText(body.error));
-    await load();
-  };
-
   return (
     <div className="space-y-6">
       {/* Plan summary: every date and amount */}
@@ -161,7 +137,6 @@ export function InvoicingPanel() {
           overage={data.overage}
           ready={data.subscription_ready}
           onChanged={() => void load()}
-          provider={data.subscription_provider}
           culqiPublicKey={data.culqi_public_key ?? null}
           account={account}
           onAccountSaved={() => void load()}
@@ -204,7 +179,6 @@ export function InvoicingPanel() {
                     <th scope="col" className="py-2 pr-4 text-right font-medium">{t('invoicing.plan')}</th>
                     <th scope="col" className="py-2 pr-4 text-right font-medium">{t('invoicing.extra')}</th>
                     <th scope="col" className="py-2 pr-4 text-right font-medium">{t('billing.invoices.total')}</th>
-                    <th scope="col" className="py-2 font-medium"><span className="sr-only">{t('common.actions')}</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -223,9 +197,9 @@ export function InvoicingPanel() {
                         )}
                         <p className="font-mono text-[11px] text-slate-400 dark:text-slate-500">{inv.id}</p>
                       </td>
-                      <td className="py-2.5 pr-4 text-right tabular-nums">{formatMoney((inv.amount_cents - inv.overage_cents) / 100, inv.currency || 'PEN')}</td>
-                      <td className="py-2.5 pr-4 text-right tabular-nums">{inv.overage_cents > 0 ? formatMoney(inv.overage_cents / 100, inv.currency || 'PEN') : '—'}</td>
-                      <td className="py-2.5 pr-4 text-right font-medium tabular-nums">{formatMoney(inv.amount_cents / 100, inv.currency || 'PEN')}</td>
+                      <td className="py-2.5 pr-4 text-right tabular-nums">{formatSoles((inv.amount_cents - inv.overage_cents) / 100)}</td>
+                      <td className="py-2.5 pr-4 text-right tabular-nums">{inv.overage_cents > 0 ? formatSoles(inv.overage_cents / 100) : '—'}</td>
+                      <td className="py-2.5 pr-4 text-right font-medium tabular-nums">{formatSoles(inv.amount_cents / 100)}</td>
                       <td className="py-2.5 text-right whitespace-nowrap">
                         {inv.hosted_url && (
                           <a
@@ -248,61 +222,6 @@ export function InvoicingPanel() {
         </CardContent>
       </Card>
 
-      {/* One-time top-ups of the old prepaid model, while an account has any */}
-      {data.payments.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('billing.payments.title')}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                    <th scope="col" className="py-2 pr-4 font-medium">{t('billing.payments.date')}</th>
-                    <th scope="col" className="py-2 pr-4 font-medium">{t('billing.payments.amount')}</th>
-                    <th scope="col" className="py-2 pr-4 font-medium">{t('billing.payments.credits')}</th>
-                    <th scope="col" className="py-2 pr-4 font-medium">{t('billing.payments.status')}</th>
-                    <th scope="col" className="py-2 font-medium"><span className="sr-only">{t('common.actions')}</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.payments.map((p) => (
-                    <tr key={p.id} className="border-b border-slate-100 last:border-0 dark:border-slate-800/60">
-                      <td className="py-2.5 pr-4 whitespace-nowrap">{date(p.created_at, true)}</td>
-                      <td className="py-2.5 pr-4 tabular-nums">{formatMoney(Number(p.amount), p.currency || 'PEN')}</td>
-                      <td className="py-2.5 pr-4 tabular-nums">{nf.format(p.credits)}</td>
-                      <td className="py-2.5 pr-4">
-                        <Badge variant="secondary" className={PAYMENT_CLS[p.status]}>{t(`billing.status.${p.status}`)}</Badge>
-                      </td>
-                      <td className="py-2.5 text-right whitespace-nowrap">
-                        {p.status === 'pending' && (
-                          <div className="flex justify-end gap-2">
-                            {p.checkout_url && (
-                              <a
-                                href={p.checkout_url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-                              >
-                                {t('billing.payments.pay')} <ExternalLink className="size-3" aria-hidden />
-                              </a>
-                            )}
-                            <Button size="sm" variant="outline" onClick={() => check(p)} disabled={checking === p.id}>
-                              {checking === p.id ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : <RefreshCw className="size-3.5" aria-hidden />}
-                              {checking === p.id ? t('billing.payments.checking') : t('billing.payments.check')}
-                            </Button>
-                          </div>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </CardContent>
-        </Card>
-      )}
     </div>
   );
 }

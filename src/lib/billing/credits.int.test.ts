@@ -13,7 +13,7 @@ describe.skipIf(!pg)('billing credits on PostgreSQL', async () => {
   const { prisma, workspace, cleanup } = pg
   process.env.ENCRYPTION_KEY ||= 'test-encryption-key-for-int-tests'
   const credits = await import('./credits')
-  const payments = await import('./payments')
+  const cron = await import('./cron')
   const { listMemberships } = await import('@/lib/workspace/context')
   const invitations = await import('@/lib/workspace/invitations')
   let a: Awaited<ReturnType<typeof workspace>>
@@ -68,27 +68,8 @@ describe.skipIf(!pg)('billing credits on PostgreSQL', async () => {
     expect((await a.db.billing_accounts.findFirst({ where: { workspace_id: a.workspaceId } }))?.low_notified_at).toBeNull()
   })
 
-  it('applies and reverses a paid top-up (apply_billing_payment / EXTORNO webhook)', async () => {
-    const pay = await a.db.billing_payments.create({
-      data: { workspace_id: a.workspaceId, amount: 10, credits: 200, unit_price: 0.05, status: 'pending', provider_order_id: `T-${Date.now()}` },
-    })
-    const before = await credits.creditBalance(a.workspaceId)
-    const [{ v }] = await prisma.$queryRaw<{ v: boolean }[]>`SELECT public.apply_billing_payment(${pay.id}::uuid, 6) AS v`
-    expect(v).toBe(true)
-    expect(await credits.creditBalance(a.workspaceId)).toBe(before + 200)
-
-    expect(await payments.handlePayinWebhook(pay.id, 'wrong-token', {})).toBe('unauthorized')
-    const r = await payments.handlePayinWebhook(pay.id, payments.webhookToken(pay.id), { OrdenID: pay.provider_order_id, Estado: 'EXTORNO' })
-    expect(r).toBe('ok')
-    expect(await credits.creditBalance(a.workspaceId)).toBe(before)
-    expect((await a.db.billing_payments.findFirst({ where: { id: pay.id } }))?.status).toBe('reversed')
-    // syncPayment returns settled payments as they are.
-    expect((await payments.syncPayment(pay.id))?.status).toBe('reversed')
-  })
-
   it('billing cron runs expire_credit_lots', async () => {
-    const r = await payments.runBillingCron()
-    expect(typeof r.checked).toBe('number')
+    const r = await cron.runBillingCron()
     expect(typeof r.expiredLots).toBe('number')
   })
 

@@ -3,7 +3,7 @@ import { complaintCode, parseComplaint, peruHolidays, responseDueDate } from './
 
 const valid = {
   kind: 'reclamo', consumer_name: ' Ana  Pérez ', doc_type: 'dni', doc_number: '12345678', address: 'Av. Real 123, Huancayo', phone: '+51 999 888 777',
-  email: 'Ana@Mail.com ', item_type: 'servicio', item_description: 'Recarga de tokens', amount: '50,5', detail: 'Pagué y no recibí los tokens.', request: 'Que acrediten los tokens.', accepted: true,
+  email: 'Ana@Mail.com ', item_type: 'servicio', item_description: 'Plan mensual', amount: '50,5', detail: 'Pagué y no recibí los tokens.', request: 'Que acrediten los tokens.', accepted: true,
 }
 
 describe('parseComplaint', () => {

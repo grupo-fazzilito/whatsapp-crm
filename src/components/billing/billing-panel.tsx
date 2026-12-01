@@ -1,7 +1,5 @@
 'use client';
 
-import { useEffect } from 'react';
-import { toast } from 'sonner';
 import { AlertTriangle, Coins, Loader2 } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
 import { Badge } from '@/components/ui/badge';
@@ -19,32 +17,6 @@ export function BillingPanel() {
   const nf = new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-PE');
   const date = (iso: string, withTime = false) =>
     new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'es-PE', withTime ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' }).format(new Date(iso));
-
-  // Back from Stripe's subscription checkout: the webhook grants the tokens within seconds.
-  useEffect(() => {
-    const url = new URL(window.location.href);
-    if (url.searchParams.get('subscribed') !== '1') return;
-    url.searchParams.delete('subscribed');
-    window.history.replaceState(null, '', url);
-    toast.success(t('subscription.subscribed'));
-    const timer = setTimeout(() => void load(), 4000);
-    return () => clearTimeout(timer);
-  }, [load, t]);
-
-  // Back from Stripe's checkout (?paid=<payment id>): confirm that payment right away.
-  useEffect(() => {
-    const url = new URL(window.location.href);
-    const paid = url.searchParams.get('paid');
-    if (!paid || !/^[0-9a-f-]{36}$/i.test(paid)) return;
-    url.searchParams.delete('paid');
-    window.history.replaceState(null, '', url);
-    void fetch(`/api/billing/payments/${paid}/sync`, { method: 'POST' })
-      .then((res) => res.json().catch(() => ({})))
-      .then((body: { payment?: { status?: string } }) => {
-        if (body.payment?.status === 'paid') toast.success(t('billing.payments.paidToast'));
-        void load();
-      });
-  }, [load, t]);
 
   if (loading) {
     return (
@@ -112,7 +84,6 @@ export function BillingPanel() {
         overage={data.overage}
         ready={data.subscription_ready}
         onChanged={() => void load()}
-        provider={data.subscription_provider}
         culqiPublicKey={data.culqi_public_key ?? null}
         account={data.account}
         onAccountSaved={() => void load()}

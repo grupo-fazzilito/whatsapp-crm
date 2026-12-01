@@ -96,16 +96,6 @@
           "body": "{name} · {email}",
           "label": "Reclamo o queja en el libro de reclamaciones"
         },
-        "payment_paid": {
-          "title": "Pago recibido",
-          "body": "{business} · {amount} · {tokens} tokens",
-          "label": "Pago recibido (compra de tokens)"
-        },
-        "payment_failed": {
-          "title": "Pago fallido",
-          "body": "{business} · {amount}",
-          "label": "Pago fallido o rechazado"
-        },
         "tokens_depleted": {
           "title": "Negocio sin tokens",
           "body": "{business}",
@@ -146,11 +136,6 @@
         "password_required": "Escribe tu contraseña.",
         "wrong_password": "La contraseña no es correcta.",
         "too_many_attempts": "Demasiados intentos. Espera 15 minutos."
-      },
-      "region": {
-        "label": "País de facturación",
-        "unset": "Sin asignar (se asigna al abrir Tokens)",
-        "hint": "Define la moneda, los precios y la pasarela de pago de esta cuenta."
       },
       "unlimited": {
         "label": "Cuentas ilimitadas sin plan (cortesía)",

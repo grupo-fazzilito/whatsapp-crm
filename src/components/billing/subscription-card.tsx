@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { CreditCard, ExternalLink, Loader2, PartyPopper, Repeat, Save, Settings2, XCircle } from 'lucide-react';
+import { CreditCard, Loader2, PartyPopper, Repeat, Save, Settings2, XCircle } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,7 +11,7 @@ import { ConfirmationDialog } from '@/components/ui/confirmation-dialog';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { culqi3DS, culqiCardToken, culqiDeviceId, type Culqi3DSResult } from './culqi-checkout';
 import { OverageLimit } from './overage-limit';
-import { AccountForm, accountComplete, type BillingAccount } from './top-up';
+import { AccountForm, accountComplete, type BillingAccount } from './account-form';
 import { trackPurchase } from '@/components/analytics/events';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { useAuth } from '@/hooks/use-auth';
@@ -26,7 +26,6 @@ export interface SubscriptionView {
   current_period_end: string | null;
   cancel_at_period_end: boolean;
   overage_limit: number;
-  provider?: string;
   card_label?: string | null;
   last_error?: string | null;
   started_at?: string | null;
@@ -43,7 +42,7 @@ const ACTIVE = new Set(['active', 'trialing', 'past_due']);
 /**
  * Settings → Billing: the plan (S/ 39.90 for 2,000 credits a month, unlimited
  * accounts), the extra-credit limit, and the card / cancellation. Peru: Culqi
- * (card saved through Culqi Checkout, charged by us); Stripe kept for later.
+ * (card saved through Culqi Checkout, charged by us).
  */
 export function SubscriptionCard({
   pricing,
@@ -52,7 +51,6 @@ export function SubscriptionCard({
   ready,
   isAdmin = true,
   onChanged,
-  provider = 'stripe',
   culqiPublicKey = null,
   account = null,
   onAccountSaved,
@@ -63,8 +61,6 @@ export function SubscriptionCard({
   ready: boolean;
   isAdmin?: boolean;
   onChanged: () => void;
-  /** Who charges: 'culqi' (Peru, soles) or 'stripe'. */
-  provider?: string;
   culqiPublicKey?: string | null;
   /** Culqi needs the billing details (document, address, city, phone): asked in a dialog on «Subscribe» when missing. */
   account?: BillingAccount | null;
@@ -74,7 +70,7 @@ export function SubscriptionCard({
   const active = !!subscription && ACTIVE.has(subscription.status);
   const savedLimit = active ? subscription!.overage_limit : defaultOverageLimit(pricing);
   const [limit, setLimit] = useState<number>(savedLimit);
-  const [busy, setBusy] = useState<'subscribe' | 'portal' | 'limit' | 'card' | 'cancel' | null>(null);
+  const [busy, setBusy] = useState<'subscribe' | 'limit' | 'card' | 'cancel' | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
   // Details saved in the dialog, used until the parent reloads its own copy.
   const [savedAccount, setSavedAccount] = useState<BillingAccount | null>(null);
@@ -88,8 +84,7 @@ export function SubscriptionCard({
   const prefill: BillingAccount | null = payerPrefill(workspace, user?.email ?? null, profile?.full_name ?? user?.user_metadata?.full_name ?? null);
   const payer = savedAccount ?? account;
   const accountReady = accountComplete(payer);
-  const culqi = provider === 'culqi';
-  const money = (cents: number) => formatPlanCents(cents, pricing.currency);
+  const money = (cents: number) => formatPlanCents(cents);
   const nf = new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-PE');
   // Date and time: the charge happens at that exact moment.
   const date = (iso: string) => new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'es-PE', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
@@ -168,20 +163,7 @@ export function SubscriptionCard({
     onChanged();
   };
 
-  const go = async () => {
-    if (culqi) return culqiAction(subscription?.cancel_at_period_end ? 'resume' : 'subscribe');
-    setBusy('subscribe');
-    const res = await fetch('/api/billing/subscription', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ overage_limit: limit }) });
-    setBusy(null);
-    if (!res.ok) return fail(res);
-    const body = (await res.json().catch(() => ({}))) as { url?: string | null };
-    if (body.url) {
-      window.location.assign(body.url);
-      return;
-    }
-    toast.success(t('subscription.resumed'));
-    onChanged();
-  };
+  const go = () => culqiAction(subscription?.cancel_at_period_end ? 'resume' : 'subscribe');
 
   // Came from "Suscribirme" on the pricing page (?subscribe=1): open the payment right away, once.
   const autoStarted = useRef(false);
@@ -217,15 +199,6 @@ export function SubscriptionCard({
     onChanged();
   };
 
-  const portal = async () => {
-    setBusy('portal');
-    const res = await fetch('/api/billing/subscription/portal', { method: 'POST' });
-    const body = (await res.json().catch(() => ({}))) as { url?: string };
-    setBusy(null);
-    if (body.url) window.location.assign(body.url);
-    else toast.error(t('subscription.errors.generic'));
-  };
-
   return (
     <Card>
       <CardHeader>
@@ -250,12 +223,10 @@ export function SubscriptionCard({
             <p className="font-medium text-foreground">
               {t('subscription.current', { n: nf.format(subscription.tokens), price: money(subscription.price_cents) })}
             </p>
-            {culqi && active && subscription.card_label && <p className="text-muted-foreground">{t('subscription.culqi.card', { card: subscription.card_label })}</p>}
+            {active && subscription.card_label && <p className="text-muted-foreground">{t('subscription.culqi.card', { card: subscription.card_label })}</p>}
             <p className="text-muted-foreground">
               {subscription.status === 'past_due'
-                ? culqi
-                  ? `${t('subscription.culqi.pastDue')}${subscription.last_error ? ` (${subscription.last_error})` : ''}`
-                  : t('subscription.status.pastDue')
+                ? `${t('subscription.culqi.pastDue')}${subscription.last_error ? ` (${subscription.last_error})` : ''}`
                 : !active
                   ? t('subscription.status.canceled')
                   : subscription.cancel_at_period_end && subscription.current_period_end
@@ -300,28 +271,22 @@ export function SubscriptionCard({
                     {t('subscription.subscribe', { price })}
                   </Button>
                 )}
-                {culqi && active && (
+                {active && (
                   <Button variant={subscription!.status === 'past_due' ? 'default' : 'outline'} onClick={() => void culqiAction('card')} disabled={!!busy}>
                     {busy === 'card' ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <CreditCard className="size-4" aria-hidden />}
                     {t(subscription!.status === 'past_due' ? 'subscription.culqi.payNow' : 'subscription.culqi.changeCard')}
                   </Button>
                 )}
-                {culqi && active && !subscription!.cancel_at_period_end && (
+                {active && !subscription!.cancel_at_period_end && (
                   <Button variant="ghost" onClick={() => setConfirmCancel(true)} disabled={!!busy}>
                     {busy === 'cancel' ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <XCircle className="size-4" aria-hidden />}
                     {t('subscription.culqi.cancel')}
                   </Button>
                 )}
-                {!culqi && subscription && (
-                  <Button variant="outline" onClick={() => void portal()} disabled={!!busy}>
-                    {busy === 'portal' ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <ExternalLink className="size-4" aria-hidden />}
-                    {t('subscription.manage')}
-                  </Button>
-                )}
               </div>
             )}
-            {culqi && !accountReady && !active && <p className="text-xs text-amber-700 dark:text-amber-300">{t('subscription.culqi.needDetails')}</p>}
-            <p className="text-xs text-muted-foreground">{culqi ? t('subscription.culqi.terms') : t('subscription.terms')}</p>
+            {!accountReady && !active && <p className="text-xs text-amber-700 dark:text-amber-300">{t('subscription.culqi.needDetails')}</p>}
+            <p className="text-xs text-muted-foreground">{t('subscription.culqi.terms')}</p>
           </>
         )}
       </CardContent>

@@ -22,6 +22,8 @@ import {
 } from './service'
 import { fill, summaryText, texts, type Fulfillment, type Lang } from './texts'
 import { cartCurrencyConflict, formatProductPrice } from '@/lib/catalog/currency'
+import { isOtherRequest } from './checkout-intent'
+import { reviewHash } from './review-hash'
 
 // Button ids carried back by the channels when the customer taps:
 //   cart:add:<productId>[:<variantId>]  cart:more:<productId>
@@ -162,7 +164,15 @@ export async function sendCartSummary(ctx: CommerceCtx, cart: Cart | null, intro
 // ------------------------------------------------------------
 // Checkout steps
 // ------------------------------------------------------------
-async function nextCheckoutStep(ctx: CommerceCtx, cart: Cart) {
+/** Fingerprint of the review for the cart as it is now. */
+async function currentReviewHash(ctx: CommerceCtx, cart: Cart): Promise<string> {
+  const lines = await cartItems(cart.id, ctx.workspace.id)
+  const totals = computeTotals(lines, settingsFor(ctx.workspace), cart.checkout?.fulfillment)
+  const co = cart.checkout ?? {}
+  return reviewHash(lines, { fulfillment: co.fulfillment, address: co.address, customer_name: co.customer_name, total: totals.total })
+}
+
+async function nextCheckoutStep(ctx: CommerceCtx, cart: Cart, intro?: string) {
   const lang = langFor(ctx.workspace)
   const t = texts(lang)
   const settings = settingsFor(ctx.workspace)
@@ -206,16 +216,20 @@ async function nextCheckoutStep(ctx: CommerceCtx, cart: Cart) {
     }
   }
 
-  // Review
-  await saveCheckout(cart, { step: 'review' })
+  // Review (its fingerprint is kept: "Confirm" only goes through for what the customer saw)
   const money = moneyFor(ctx.workspace)
   const finalTotals = computeTotals(lines, settings, cart.checkout.fulfillment)
+  const co2 = cart.checkout
+  await saveCheckout(cart, {
+    step: 'review',
+    review_hash: reviewHash(lines, { fulfillment: co2.fulfillment, address: co2.address, customer_name: co2.customer_name, total: finalTotals.total }),
+  })
   const extra = [
     `${lang === 'en' ? 'Delivery method' : 'Entrega'}: ${t.fulfillment[cart.checkout.fulfillment!]}`,
     cart.checkout.address ? `${lang === 'en' ? 'Address' : 'Dirección'}: ${cart.checkout.address}` : '',
     cart.checkout.customer_name ? `${lang === 'en' ? 'Name' : 'Nombre'}: ${cart.checkout.customer_name}` : '',
   ].filter(Boolean)
-  const text = `${summaryText(lang, t.review, lines, finalTotals, money)}\n\n${extra.join('\n')}\n\n${t.confirmQuestion}`
+  const text = `${intro ? `${intro}\n\n` : ''}${summaryText(lang, t.review, lines, finalTotals, money)}\n\n${extra.join('\n')}\n\n${t.confirmQuestion}`
   await say(ctx, {
     type: 'buttons',
     text,
@@ -242,6 +256,13 @@ export async function handleCheckoutText(ctx: CommerceCtx, text: string): Promis
   const step = cart?.checkout?.step
   const value = text.trim()
   if (!cart || !value || (step !== 'address' && step !== 'name')) return false
+  // Not the answer but another request ("agrégame otra polera", a question):
+  // the AI agent takes it. The step is let go, so the next reply is not taken
+  // as the address; "Finalizar pedido" asks for it again.
+  if (isOtherRequest(value, step)) {
+    await saveCheckout(cart, { step: undefined })
+    return false
+  }
   if (step === 'address') {
     const [address, ...ref] = value.split(/\s+[—–-]\s+|\n/)
     await saveCheckout(cart, { address: address.trim().slice(0, 300), address_reference: ref.join(' ').trim().slice(0, 300) || undefined, step: undefined })
@@ -480,6 +501,13 @@ export async function handleCommerceAction(ctx: CommerceCtx, id: string): Promis
 
   if (kind === 'order') {
     if (action === 'confirm') {
+      // An older review: the cart changed since. Show the current one to confirm again.
+      const cart = await getOpenCart(ctx.workspace.id, ctx.conversationId, ctx.contactId, false)
+      if (cart && (cart.checkout?.step !== 'review' || !cart.checkout.review_hash || cart.checkout.review_hash !== (await currentReviewHash(ctx, cart)))) {
+        await saveCheckout(cart, { step: undefined, review_hash: undefined })
+        await nextCheckoutStep(ctx, cart, t.reviewChanged)
+        return true
+      }
       await confirmFromChat(ctx, ctx.channel.type === 'webchat' ? 'webchat' : 'chat_buttons')
       return true
     }

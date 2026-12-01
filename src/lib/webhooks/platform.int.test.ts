@@ -57,18 +57,16 @@ describe.skipIf(!pg)('platform webhooks on PostgreSQL', async () => {
   const types = async (id: string) =>
     (await prisma.platform_webhook_deliveries.findMany({ where: { endpoint_id: id }, orderBy: { created_at: 'asc' } })).map((d) => d.event_type)
 
-  it('queues platform events from triggers (sign-up, workspace, tickets, payments, tokens, channels)', async () => {
+  it('queues platform events from triggers (sign-up, workspace, tickets, tokens, channels)', async () => {
     const ticket = await prisma.support_tickets.create({ data: { workspace_id: ws.workspaceId, user_id: ws.userId, subject: 'No llegan mensajes', category: 'technical' } })
     await prisma.support_ticket_messages.create({ data: { ticket_id: ticket.id, workspace_id: ws.workspaceId, author_id: ws.userId, author_role: 'customer', body: 'Descripción' } })
     await prisma.support_ticket_messages.create({ data: { ticket_id: ticket.id, workspace_id: ws.workspaceId, author_id: ws.userId, author_role: 'support', body: 'Respuesta' } })
     await prisma.support_tickets.update({ where: { id: ticket.id }, data: { status: 'closed' } })
-    const pay = await prisma.billing_payments.create({ data: { workspace_id: ws.workspaceId, provider: 'payment_latam', amount: 50, currency: 'PEN', credits: 1000, unit_price: 0.05, status: 'pending' } })
-    await prisma.billing_payments.update({ where: { id: pay.id }, data: { status: 'paid', paid_at: new Date() } })
     const ch = await prisma.channels.create({ data: { workspace_id: ws.workspaceId, type: 'webchat', name: 'Web', external_id: `pk_test_${Date.now()}`, status: 'connected' } })
     await prisma.channels.update({ where: { id: ch.id }, data: { status: 'disconnected' } })
 
     const got = await types(endpointId)
-    for (const t of ['user.signed_up', 'workspace.created', 'member.added', 'ticket.created', 'ticket.replied', 'ticket.status_changed', 'payment.created', 'payment.paid', 'channel.connected', 'channel.disconnected']) {
+    for (const t of ['user.signed_up', 'workspace.created', 'member.added', 'ticket.created', 'ticket.replied', 'ticket.status_changed', 'channel.connected', 'channel.disconnected']) {
       expect(got, t).toContain(t)
     }
     // The ticket description is not a "reply": only one ticket.replied.

@@ -62,14 +62,6 @@ export const resultCompat = Prisma.defineExtension({
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
     },
-    billing_payments: {
-      amount: { needs: { amount: true }, compute: (r) => r.amount.toNumber() },
-      unit_price: { needs: { unit_price: true }, compute: (r) => r.unit_price.toNumber() },
-      expires_on: { needs: { expires_on: true }, compute: (r) => r.expires_on === null ? null : r.expires_on.toISOString().slice(0, 10) },
-      paid_at: { needs: { paid_at: true }, compute: (r) => r.paid_at === null ? null : r.paid_at.toISOString() },
-      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
-      updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
-    },
     bookings: {
       booking_date: { needs: { booking_date: true }, compute: (r) => r.booking_date.toISOString().slice(0, 10) },
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at === null ? null : r.created_at.toISOString() },

@@ -31,7 +31,7 @@ export function OverageLimit({
   const steps = Math.max(1, Math.round(value / step));
   const muted = tone === 'marketing' ? 'text-[var(--m-text-tertiary)]' : 'text-muted-foreground';
   const strong = tone === 'marketing' ? 'text-[var(--m-text-heading)]' : 'text-foreground';
-  const max = formatPlanCents(overageCentsFor(steps * step, pricing), pricing.currency);
+  const max = formatPlanCents(overageCentsFor(steps * step, pricing));
 
   return (
     <div className="space-y-3">
@@ -81,7 +81,7 @@ export function OverageLimit({
         />
       </div>
       <p className={cn('text-xs', muted)}>
-        {t('subscription.overage.help', { price: formatPlanCents(Math.round(pricing.step_price * 100), pricing.currency), n: nf.format(step) })}
+        {t('subscription.overage.help', { price: formatPlanCents(Math.round(pricing.step_price * 100)), n: nf.format(step) })}
       </p>
     </div>
   );

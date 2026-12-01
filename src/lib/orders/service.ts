@@ -52,6 +52,8 @@ export interface CartCheckout {
   address_reference?: string
   customer_name?: string
   notes?: string
+  /** Fingerprint of the review the customer was shown (see ./review-hash). */
+  review_hash?: string
 }
 
 export interface Cart {

@@ -5,8 +5,8 @@ import { Check, CreditCard, Gift, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/marketing/spotlight-card";
 import { useI18n, useLocalePath } from "@/i18n/client";
 import type { PublicPricing } from "@/lib/billing/plans";
-import { formatMoney } from "@/lib/regions";
-import { formatPlanCents, igvBreakdown, planCents, pricingForProvider } from "@/lib/billing/subscription-pricing";
+import { formatSoles } from "@/lib/billing/plans";
+import { formatPlanCents, igvBreakdown, planCents } from "@/lib/billing/subscription-pricing";
 
 /** Integrations included in every plan (each links to its page). */
 const INTEGRATIONS: { name: string; slug: string }[] = [
@@ -54,7 +54,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
   const { t } = useI18n();
   const { credits } = pricing;
   // Whasalia sells in Peru: the plan in soles (Culqi).
-  const plan = pricingForProvider(pricing.subscription, "culqi");
+  const plan = pricing.subscription;
 
   return (
     <div className="space-y-6">
@@ -78,7 +78,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
               <h3 className="text-sm text-[var(--m-text-secondary)] font-semibold">{t("mktPlans.plan.tagline")}</h3>
               <p className="text-xs leading-relaxed text-[var(--m-text-tertiary)]">{t("mktPlans.plan.description")}</p>
               <div className="flex items-baseline gap-1.5 py-2 border-y border-[var(--m-border-primary)]/50">
-                <span className="text-4xl font-extrabold text-[var(--m-text-heading)]">{formatMoney(plan.price, pricing.currency)}</span>
+                <span className="text-4xl font-extrabold text-[var(--m-text-heading)]">{formatSoles(plan.price)}</span>
                 <span className="text-xs text-[var(--m-text-muted)]">{t("mktPlans.plan.period")}</span>
               </div>
               {credits.welcome > 0 && (
@@ -138,11 +138,11 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
             <h3 className="text-sm text-[var(--m-text-secondary)] font-semibold">{t("mktPlans.tokens.tagline")}</h3>
             <p className="text-xs leading-relaxed text-[var(--m-text-tertiary)]">{t("mktPlans.sub.description", { n: pricing.subscription.plan_tokens.toLocaleString("en-US") })}</p>
             <div className="flex items-baseline gap-1.5 py-2 border-y border-[var(--m-border-primary)]/50">
-              <span className="text-4xl font-extrabold text-[var(--m-text-heading)]">{formatPlanCents(planCents(plan), plan.currency)}</span>
+              <span className="text-4xl font-extrabold text-[var(--m-text-heading)]">{formatPlanCents(planCents(plan))}</span>
               <span className="text-xs text-[var(--m-text-muted)]">{t("mktPlans.sub.perMonth", { n: pricing.subscription.plan_tokens.toLocaleString("en-US") })}</span>
             </div>
             <p className="-mt-2 text-[10px] text-[var(--m-text-muted)]">
-              {t("mktPlans.sub.breakdown", { base: formatPlanCents(igvBreakdown(planCents(plan)).base, plan.currency), igv: formatPlanCents(igvBreakdown(planCents(plan)).igv, plan.currency) })}
+              {t("mktPlans.sub.breakdown", { base: formatPlanCents(igvBreakdown(planCents(plan)).base), igv: formatPlanCents(igvBreakdown(planCents(plan)).igv) })}
             </p>
             <ul className="space-y-2.5 text-xs text-[var(--m-text-tertiary)]">
               {[
@@ -152,7 +152,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
                 t("mktPlans.sub.store"),
                 t("mktPlans.sub.playground"),
                 t("mktPlans.sub.mcp"),
-                t("mktPlans.sub.extra", { price: formatPlanCents(Math.round(plan.step_price * 100), plan.currency), n: plan.step_tokens.toLocaleString("en-US") }),
+                t("mktPlans.sub.extra", { price: formatPlanCents(Math.round(plan.step_price * 100)), n: plan.step_tokens.toLocaleString("en-US") }),
                 t("mktPlans.sub.limit"),
               ].map((line) => (
                 <li key={line} className="flex items-start gap-2">
@@ -169,7 +169,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
               className="w-full py-3 rounded-xl text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
             >
               <CreditCard className="size-3.5" aria-hidden />
-              {t("mktPlans.sub.cta", { price: formatPlanCents(planCents(plan), plan.currency) })}
+              {t("mktPlans.sub.cta", { price: formatPlanCents(planCents(plan)) })}
             </Link>
             <div className="space-y-1 text-[10px] text-[var(--m-text-muted)] leading-relaxed">
               <p>{t("mktPlans.sub.renews")}</p>

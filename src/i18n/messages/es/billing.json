@@ -10,21 +10,6 @@
     "paused": "Tus agentes de IA están en pausa por falta de tokens. Los mensajes llegan a la bandeja para tu equipo.",
     "low": "Te quedan pocos tokens.",
     "meteringOnly": "La plataforma aún no cobra tokens: tus agentes responden sin descontar.",
-    "buy": {
-      "title": "Recargar tokens",
-      "description": "Pago seguro con Payment Latam (tarjeta, Yape, Plin, transferencia). Mínimo {min}. Los tokens vencen {months} meses después de la compra.",
-      "credits": "{n} tokens",
-      "custom": "Otro monto ({currency})",
-      "pay": "Pagar {amount}",
-      "creating": "Generando link de pago…",
-      "opened": "Abrimos el pago en otra pestaña. Cuando termines, vuelve aquí y pulsa \"Ya pagué\".",
-      "unitPrice": "1 token = {price}",
-      "gatewayMissing": "Los pagos en línea todavía no están disponibles. Escríbenos para recargar.",
-      "profileFirst": "Completa los datos de facturación antes de pagar.",
-      "descriptionOther": "Mínimo {min}. Los tokens vencen {months} meses después de la compra.",
-      "gatewayRegion": "El pago en línea para tu país aún no está activo. Escríbenos y te ayudamos a recargar.",
-      "descriptionStripe": "Pago seguro con tarjeta a través de Stripe. Mínimo {min}. Los tokens vencen {months} meses después de la compra."
-    },
     "costs": {
       "title": "Cuánto cuesta cada acción",
       "reply": "Respuesta del agente de IA",
@@ -58,28 +43,6 @@
       "city": "Ciudad",
       "phone": "Teléfono"
     },
-    "payments": {
-      "title": "Pagos",
-      "empty": "Aún no hay pagos.",
-      "date": "Fecha",
-      "amount": "Monto",
-      "credits": "Tokens",
-      "status": "Estado",
-      "pay": "Pagar",
-      "check": "Ya pagué",
-      "checking": "Verificando…",
-      "stillPending": "Payment Latam aún no confirma el pago. Si ya pagaste, espera unos minutos.",
-      "credited": "¡Pago confirmado! Se sumaron {n} tokens.",
-      "paidToast": "Pago confirmado: tus tokens ya están disponibles."
-    },
-    "status": {
-      "creating": "Creando",
-      "pending": "Pendiente",
-      "paid": "Pagado",
-      "expired": "Vencido",
-      "reversed": "Revertido",
-      "failed": "Falló"
-    },
     "usage": {
       "title": "Movimientos",
       "month": "Consumo de este mes",
@@ -97,13 +60,9 @@
       }
     },
     "errors": {
-      "below_minimum": "El monto mínimo es {min}.",
-      "invalid_amount": "Ingresa un monto entero.",
-      "too_large": "El monto es demasiado alto.",
       "billing_profile_incomplete": "Completa los datos de facturación.",
       "gateway_not_configured": "Los pagos en línea no están configurados.",
-      "gateway_error": "Payment Latam no pudo generar el pago. Intenta de nuevo.",
-      "too_many_checkouts": "Generaste muchos links de pago. Espera un momento.",
+      "gateway_error": "La pasarela de pago no pudo procesarlo. Intenta de nuevo.",
       "invalid_doc_type": "Elige el tipo de documento.",
       "invalid_doc_number": "El número de documento no es válido para ese tipo.",
       "invalid_legal_name": "Escribe el nombre o razón social.",
@@ -116,16 +75,16 @@
     "banner": {
       "depleted": "Sin tokens de IA: tus agentes están en pausa.",
       "low": "Te quedan {n} tokens de IA.",
-      "action": "Comprar tokens"
+      "action": "Ver plan"
     },
     "dashboard": {
       "title": "Tokens de IA",
       "replies": "≈ {n} respuestas de IA",
       "expires": "{credits} vencen el {date}",
-      "topup": "Ver plan",
       "depleted": "Sin tokens: la IA está en pausa",
       "low": "Quedan pocos tokens",
-      "renews": "{credits} se renuevan el {date}"
+      "renews": "{credits} se renuevan el {date}",
+      "seePlan": "Ver plan"
     },
     "plan": {
       "label": "Tu plan:",
@@ -152,33 +111,13 @@
     "nextRenewal": "{credits} créditos se renuevan el {date}"
   },
   "billingAdmin": {
-    "title": "Tokens y Payment Latam",
-    "subtitle": "Precio de los tokens de IA que compran tus clientes y la pasarela que cobra las recargas.",
-    "ready": "Pagos activos",
-    "incomplete": "Pasarela sin configurar",
-    "prices": "Precios",
-    "creditPrice": "Precio por token (S/)",
-    "minTopup": "Recarga mínima (S/)",
-    "packs": "Paquetes sugeridos (S/, separados por coma)",
+    "title": "Plan y créditos",
+    "subtitle": "Precio del plan mensual (Perú, en soles, cobrado con Culqi) y las reglas de los créditos de IA.",
     "expiryMonths": "Vencimiento (meses)",
     "welcome": "Tokens de bienvenida",
     "lowThreshold": "Avisar cuando queden (tokens)",
     "costs": "Tokens por acción",
     "enforce": "Cobrar tokens (si lo apagas, la IA responde sin descontar)",
-    "gateway": "Payment Latam",
-    "baseUrl": "URL base",
-    "merchant": "Código de comercio",
-    "secretUser": "secretUser",
-    "secretPass": "secretPass",
-    "replaceSecret": "Reemplazar {name}",
-    "secretSaved": "Guardado: {hint}",
-    "amountFormat": "Formato del importe en el checksum",
-    "amountFormatHelp": "Cómo se escribe el monto en el checksum y en la orden. Si Payment Latam responde \"Checksum inválido\", prueba otro formato.",
-    "envFallback": "Usando credenciales de variables de entorno.",
-    "test": "Probar conexión",
-    "testOk": "Conexión correcta: Payment Latam entregó un token.",
-    "testFail": "No se pudo conectar: {error}",
-    "webhookInfo": "Las notificaciones de pago llegan solas a {url}/api/billing/payment-latam/webhook (cada orden lleva su propia URL firmada). Además, el cron revisa los pagos pendientes.",
     "save": "Guardar",
     "saved": "Guardado",
     "nav": "Tokens",
@@ -196,8 +135,6 @@
     "adjustCredits": "Tokens (+ para regalar, − para descontar)",
     "adjustNote": "Motivo",
     "adjustSave": "Aplicar",
-    "latestPayments": "Últimos pagos",
-    "noPayments": "Sin pagos todavía.",
     "exchange": "Tipo de cambio para el margen (S/ por US$)",
     "history": "Historial",
     "historyTitle": "Historial de tokens de {name}",
@@ -213,23 +150,19 @@
     "colReason": "Motivo",
     "colBy": "Hecho por",
     "bySystem": "Sistema",
-    "regions": {
-      "title": "Precios por país",
-      "hint": "Los precios de arriba son de Perú (en soles). Venezuela y Estados Unidos (y el resto del mundo) pagan en dólares con estos precios.",
-      "creditPrice": "Precio por token (US$)",
-      "minTopup": "Recarga mínima (US$)",
-      "packs": "Paquetes (US$)"
-    },
     "sub": {
-      "title": "Plan de créditos",
-      "hint": "Perú (Culqi, soles): precio del plan al mes y de cada 1,000 créditos adicionales (se cobran prorrateados). Los precios en US$ (Stripe) quedan para más adelante.",
-      "base_price": "Plan (US$, Stripe)",
-      "step_price": "Adicionales por 1,000 (US$, Stripe)",
+      "title": "Plan mensual",
+      "hint": "Precios con IGV. Los créditos adicionales se cobran prorrateados en la siguiente renovación.",
+      "base_price": "Precio del plan (S/ al mes)",
       "plan_tokens": "Créditos del plan al mes",
-      "step_tokens": "Créditos por bloque adicional",
-      "max_tokens": "Máximo (sin uso)",
-      "pen_base_price": "Plan en Perú (S/ al mes)",
-      "pen_step_price": "Adicionales en Perú (S/ por cada 1,000)"
+      "step_price": "Créditos adicionales (S/ por bloque)",
+      "step_tokens": "Créditos por bloque adicional"
+    },
+    "rules": "Reglas de los créditos",
+    "culqi": {
+      "live": "Culqi en producción",
+      "test": "Culqi en modo prueba",
+      "missing": "Culqi sin llaves"
     }
   },
   "metaUsage": {
@@ -269,7 +202,6 @@
       "active": "Activa.",
       "renewsOn": "Se renueva el {date}. Ese día vuelves a tener tus créditos del mes.",
       "endsOn": "Cancelada: sigue activa hasta el {date}.",
-      "pastDue": "No pudimos cobrar la renovación. Actualiza tu tarjeta en «Administrar pago».",
       "canceled": "Suscripción cancelada."
     },
     "overage": {
@@ -286,10 +218,6 @@
     },
     "subscribe": "Suscribirme por {price} / mes",
     "resume": "Reanudar suscripción",
-    "resumed": "Suscripción reanudada.",
-    "manage": "Administrar pago o cancelar",
-    "subscribed": "¡Suscripción activa! Tus créditos ya están disponibles.",
-    "terms": "Pago con tarjeta a través de Stripe, en dólares. Cada mes se renuevan tus créditos y los no usados vencen. Cancela cuando quieras.",
     "notReady": "Las suscripciones aún no están activas. Escríbenos y te ayudamos.",
     "errors": {
       "generic": "No pudimos completar la operación. Inténtalo de nuevo.",

@@ -23,7 +23,7 @@ describe.skipIf(!pg)('complaints book', async () => {
   const form = (n: number) => {
     const r = parseComplaint({
       kind: 'reclamo', consumer_name: `Test ${stamp} ${n}`, doc_type: 'dni', doc_number: '12345678', address: 'Av. Test 1, Huancayo',
-      email: `c${n}-${stamp}@test.local`, item_type: 'servicio', item_description: 'Recarga de tokens', amount: '50', detail: 'No recibí los tokens pagados.', request: 'Acreditar los tokens.', accepted: true,
+      email: `c${n}-${stamp}@test.local`, item_type: 'servicio', item_description: 'Plan mensual', amount: '50', detail: 'No recibí los tokens pagados.', request: 'Acreditar los tokens.', accepted: true,
     })
     if (!r.ok) throw new Error('bad fixture')
     return r.value

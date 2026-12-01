@@ -54,14 +54,13 @@ export async function grantCredits(input: {
   amount: number
   source: string
   expiresAt: string | Date
-  paymentId?: string | null
   note?: string | null
   actorId?: string | null
 }): Promise<string | null> {
   const expires = input.expiresAt instanceof Date ? input.expiresAt.toISOString() : input.expiresAt
   const [row] = await prisma.$queryRaw<{ v: string | null }[]>`SELECT public.grant_credits(
     ${input.workspaceId}::uuid, ${input.amount}::int, ${input.source}::text, ${expires}::timestamptz,
-    ${input.paymentId ?? null}::uuid, ${input.note ?? null}::text, ${input.actorId ?? null}::uuid) AS v`
+    ${input.note ?? null}::text, ${input.actorId ?? null}::uuid) AS v`
   return row?.v ?? null
 }
 
@@ -136,7 +135,7 @@ const TEXTS = {
 
 /**
  * Notifies the workspace's owners/admins. 'low' and 'depleted' fire once
- * until the next top-up (marks in billing_accounts, reset by grant_credits).
+ * until the next grant (marks in billing_accounts, reset by grant_credits).
  */
 export async function notifyBilling(workspaceId: string, kind: 'low' | 'depleted' | 'paid' | 'overage', credits = 0): Promise<void> {
   try {

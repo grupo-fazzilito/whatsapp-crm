@@ -10,21 +10,6 @@
     "paused": "Your AI agents are paused because you ran out of tokens. Messages go to your team inbox.",
     "low": "You are running low on tokens.",
     "meteringOnly": "The platform is not charging tokens yet: your agents reply without deductions.",
-    "buy": {
-      "title": "Top up tokens",
-      "description": "Secure payment with Payment Latam (card, Yape, Plin, bank transfer). Minimum {min}. Tokens expire {months} months after purchase.",
-      "credits": "{n} tokens",
-      "custom": "Other amount ({currency})",
-      "pay": "Pay {amount}",
-      "creating": "Creating payment link…",
-      "opened": "We opened the payment in a new tab. When you are done, come back and press \"I already paid\".",
-      "unitPrice": "1 token = {price}",
-      "gatewayMissing": "Online payments are not available yet. Contact us to top up.",
-      "profileFirst": "Fill in your billing details before paying.",
-      "descriptionOther": "Minimum {min}. Tokens expire {months} months after purchase.",
-      "gatewayRegion": "Online payment for your country isn't active yet. Message us and we'll help you top up.",
-      "descriptionStripe": "Secure card payment through Stripe. Minimum {min}. Tokens expire {months} months after purchase."
-    },
     "costs": {
       "title": "What each action costs",
       "reply": "AI agent reply",
@@ -58,28 +43,6 @@
       "city": "City",
       "phone": "Phone"
     },
-    "payments": {
-      "title": "Payments",
-      "empty": "No payments yet.",
-      "date": "Date",
-      "amount": "Amount",
-      "credits": "Tokens",
-      "status": "Status",
-      "pay": "Pay",
-      "check": "I already paid",
-      "checking": "Checking…",
-      "stillPending": "Payment Latam has not confirmed the payment yet. If you already paid, wait a few minutes.",
-      "credited": "Payment confirmed! {n} tokens were added.",
-      "paidToast": "Payment confirmed: your tokens are ready."
-    },
-    "status": {
-      "creating": "Creating",
-      "pending": "Pending",
-      "paid": "Paid",
-      "expired": "Expired",
-      "reversed": "Reversed",
-      "failed": "Failed"
-    },
     "usage": {
       "title": "Activity",
       "month": "This month's usage",
@@ -97,13 +60,9 @@
       }
     },
     "errors": {
-      "below_minimum": "The minimum amount is {min}.",
-      "invalid_amount": "Enter a whole amount.",
-      "too_large": "The amount is too high.",
       "billing_profile_incomplete": "Fill in your billing details.",
       "gateway_not_configured": "Online payments are not configured.",
-      "gateway_error": "Payment Latam could not create the payment. Try again.",
-      "too_many_checkouts": "Too many payment links. Wait a moment.",
+      "gateway_error": "The payment gateway could not process it. Try again.",
       "invalid_doc_type": "Choose the document type.",
       "invalid_doc_number": "The document number is not valid for that type.",
       "invalid_legal_name": "Enter the name or company name.",
@@ -116,16 +75,16 @@
     "banner": {
       "depleted": "Out of AI tokens: your agents are paused.",
       "low": "{n} AI tokens left.",
-      "action": "Buy tokens"
+      "action": "See plan"
     },
     "dashboard": {
       "title": "AI tokens",
       "replies": "≈ {n} AI replies",
       "expires": "{credits} expire on {date}",
-      "topup": "See plan",
       "depleted": "Out of tokens: AI is paused",
       "low": "Running low",
-      "renews": "{credits} renew on {date}"
+      "renews": "{credits} renew on {date}",
+      "seePlan": "See plan"
     },
     "plan": {
       "label": "Your plan:",
@@ -152,33 +111,13 @@
     "nextRenewal": "{credits} credits renew on {date}"
   },
   "billingAdmin": {
-    "title": "Tokens and Payment Latam",
-    "subtitle": "Price of the AI tokens your clients buy and the gateway that collects top-ups.",
-    "ready": "Payments active",
-    "incomplete": "Gateway not configured",
-    "prices": "Prices",
-    "creditPrice": "Price per token (S/)",
-    "minTopup": "Minimum top-up (S/)",
-    "packs": "Suggested packs (S/, comma separated)",
+    "title": "Plan and credits",
+    "subtitle": "Price of the monthly plan (Peru, in soles, charged with Culqi) and the AI credit rules.",
     "expiryMonths": "Expiry (months)",
     "welcome": "Welcome tokens",
     "lowThreshold": "Warn when this many tokens are left",
     "costs": "Tokens per action",
     "enforce": "Charge tokens (when off, AI replies without deductions)",
-    "gateway": "Payment Latam",
-    "baseUrl": "Base URL",
-    "merchant": "Merchant code",
-    "secretUser": "secretUser",
-    "secretPass": "secretPass",
-    "replaceSecret": "Replace {name}",
-    "secretSaved": "Saved: {hint}",
-    "amountFormat": "Amount format in the checksum",
-    "amountFormatHelp": "How the amount is written in the checksum and the order. If Payment Latam answers \"Checksum inválido\", try another format.",
-    "envFallback": "Using credentials from environment variables.",
-    "test": "Test connection",
-    "testOk": "Connected: Payment Latam issued a token.",
-    "testFail": "Could not connect: {error}",
-    "webhookInfo": "Payment notifications arrive automatically at {url}/api/billing/payment-latam/webhook (each order carries its own signed URL). The cron also re-checks pending payments.",
     "save": "Save",
     "saved": "Saved",
     "nav": "Tokens",
@@ -196,8 +135,6 @@
     "adjustCredits": "Tokens (+ to gift, − to deduct)",
     "adjustNote": "Reason",
     "adjustSave": "Apply",
-    "latestPayments": "Latest payments",
-    "noPayments": "No payments yet.",
     "exchange": "Exchange rate for the margin (S/ per US$)",
     "history": "History",
     "historyTitle": "Token history for {name}",
@@ -213,23 +150,19 @@
     "colReason": "Reason",
     "colBy": "Done by",
     "bySystem": "System",
-    "regions": {
-      "title": "Prices by country",
-      "hint": "The prices above are for Peru (in soles). Venezuela and the United States (and the rest of the world) pay in dollars with these prices.",
-      "creditPrice": "Price per token (US$)",
-      "minTopup": "Minimum top-up (US$)",
-      "packs": "Packs (US$)"
-    },
     "sub": {
-      "title": "Credit plan",
-      "hint": "Peru (Culqi, soles): monthly plan price and price per 1,000 extra credits (billed prorated). US$ prices (Stripe) are kept for later.",
-      "base_price": "Plan (US$, Stripe)",
-      "step_price": "Extra per 1,000 (US$, Stripe)",
+      "title": "Monthly plan",
+      "hint": "Prices include IGV. Extra credits are charged prorated with the next renewal.",
+      "base_price": "Plan price (S/ a month)",
       "plan_tokens": "Plan credits a month",
-      "step_tokens": "Credits per extra block",
-      "max_tokens": "Max (unused)",
-      "pen_base_price": "Plan in Peru (S/ a month)",
-      "pen_step_price": "Extra in Peru (S/ per 1,000)"
+      "step_price": "Extra credits (S/ per block)",
+      "step_tokens": "Credits per extra block"
+    },
+    "rules": "Credit rules",
+    "culqi": {
+      "live": "Culqi live",
+      "test": "Culqi test mode",
+      "missing": "Culqi keys missing"
     }
   },
   "metaUsage": {
@@ -269,7 +202,6 @@
       "active": "Active.",
       "renewsOn": "Renews on {date}. That's when you get your month's credits again.",
       "endsOn": "Canceled: stays active until {date}.",
-      "pastDue": "We couldn't charge the renewal. Update your card in “Manage payment”.",
       "canceled": "Subscription canceled."
     },
     "overage": {
@@ -286,10 +218,6 @@
     },
     "subscribe": "Subscribe for {price} / month",
     "resume": "Resume subscription",
-    "resumed": "Subscription resumed.",
-    "manage": "Manage payment or cancel",
-    "subscribed": "Subscription active! Your credits are ready.",
-    "terms": "Card payment through Stripe, in US dollars. Your credits renew every month and unused ones expire. Cancel anytime.",
     "notReady": "Subscriptions aren't available yet. Write to us and we'll help.",
     "errors": {
       "generic": "We couldn't complete that. Please try again.",

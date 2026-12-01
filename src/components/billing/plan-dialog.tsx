@@ -6,7 +6,7 @@ import { useI18n } from '@/i18n/client';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import type { SubscriptionPricing } from '@/lib/billing/subscription-pricing';
 import { SubscriptionCard, type OverageView, type SubscriptionView } from './subscription-card';
-import type { BillingAccount } from './top-up';
+import type { BillingAccount } from './account-form';
 
 interface Data {
   balance: number;
@@ -14,7 +14,6 @@ interface Data {
   overage: OverageView | null;
   subscription_pricing: SubscriptionPricing;
   subscription_ready: boolean;
-  subscription_provider?: string;
   culqi_public_key?: string | null;
   account?: BillingAccount | null;
 }
@@ -23,7 +22,7 @@ interface Data {
  * Getting more tokens without leaving the page (opened from the low-balance
  * banner): subscribe, or raise the extra-credit limit.
  */
-export function TopUpDialog({ open, onOpenChange, onPaid }: { open: boolean; onOpenChange: (open: boolean) => void; onPaid: () => void }) {
+export function PlanDialog({ open, onOpenChange, onPaid }: { open: boolean; onOpenChange: (open: boolean) => void; onPaid: () => void }) {
   const { t, locale } = useI18n();
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
@@ -59,7 +58,6 @@ export function TopUpDialog({ open, onOpenChange, onPaid }: { open: boolean; onO
             subscription={data.subscription}
             overage={data.overage}
             ready={data.subscription_ready}
-            provider={data.subscription_provider}
             culqiPublicKey={data.culqi_public_key ?? null}
             account={data.account ?? null}
             onAccountSaved={() => void load()}

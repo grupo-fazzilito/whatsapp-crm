@@ -15,7 +15,6 @@ import { AdminShell } from "../admin-shell";
 import { ChannelIcon } from "@/components/inbox/channel-badge";
 import { CHANNEL_TYPE_LABELS } from "@/lib/channels/capabilities";
 import type { ChannelType } from "@/lib/channels/types";
-import { REGIONS, REGION_INFO, type Region } from "@/lib/regions";
 import type { PlanState } from "@/lib/billing/subscription-status";
 
 interface Client {
@@ -40,7 +39,6 @@ interface Client {
   wa_connected_at: string | null;
   /** Every channel of the workspace (WhatsApp, Messenger, Instagram, web chat…). */
   channels: ClientChannel[];
-  billing_region: Region | null;
   /** Courtesy: unlimited accounts without the plan. */
   unlimited_accounts?: boolean;
   /** Paid plan: subscribed, canceling at month end, past due, or free. */
@@ -122,7 +120,7 @@ export default function AdminClientsPage() {
   const [openMenu, setOpenMenu] = useState<string|null>(null);
   const [menuPos,  setMenuPos]  = useState<{top:number;right:number}>({top:0,right:0});
   const [toggling, setToggling] = useState<string|null>(null);
-  const [savingRegion, setSavingRegion] = useState(false);
+  const [savingFlags, setSavingFlags] = useState(false);
   const [entering, setEntering] = useState<string|null>(null);
   const t = useT();
 
@@ -188,30 +186,18 @@ export default function AdminClientsPage() {
     sortKey === k ? (sortDir === "asc" ? <ChevronUp className="size-3"/> : <ChevronDown className="size-3"/>) : null;
 
   const setUnlimited = async (c: Client, value: boolean) => {
-    setSavingRegion(true);
+    setSavingFlags(true);
     const res = await fetch("/api/admin/clients", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: c.id, action: "set_unlimited_accounts", value }),
     });
-    setSavingRegion(false);
+    setSavingFlags(false);
     if (!res.ok) return;
     setClients(p => p.map(x => x.id === c.id ? { ...x, unlimited_accounts: value } : x));
     setDetail(prev => prev && prev.id === c.id ? { ...prev, unlimited_accounts: value } : prev);
   };
 
-  const setRegion = async (c: Client, region: Region) => {
-    setSavingRegion(true);
-    const res = await fetch("/api/admin/clients", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: c.id, action: "set_region", region }),
-    });
-    setSavingRegion(false);
-    if (!res.ok) return;
-    setClients(p => p.map(x => x.id === c.id ? { ...x, billing_region: region } : x));
-    setDetail(prev => prev && prev.id === c.id ? { ...prev, billing_region: region } : prev);
-  };
 
   const toggleActive = async (c: Client) => {
     setToggling(c.id);
@@ -562,31 +548,13 @@ export default function AdminClientsPage() {
                     )}
                   </div>
 
-                  {/* Sales region: currency and payment gateway of this account */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="client-region" className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{t("admin.clients.region.label")}</label>
-                    <select
-                      id="client-region"
-                      value={detail.billing_region ?? ""}
-                      disabled={savingRegion}
-                      onChange={(e) => void setRegion(detail, e.target.value as Region)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"
-                    >
-                      {!detail.billing_region && <option value="">{t("admin.clients.region.unset")}</option>}
-                      {REGIONS.map((r) => (
-                        <option key={r} value={r}>{REGION_INFO[r].flag} {REGION_INFO[r].country} · {REGION_INFO[r].currency}</option>
-                      ))}
-                    </select>
-                    <p className="text-[10px] text-slate-500">{t("admin.clients.region.hint")}</p>
-                  </div>
-
                   {/* Courtesy: unlimited accounts without the plan */}
                   <label className="flex items-start gap-2.5 text-sm text-slate-200">
                     <input
                       type="checkbox"
                       className="mt-0.5 size-4 accent-emerald-500"
                       checked={!!detail.unlimited_accounts}
-                      disabled={savingRegion}
+                      disabled={savingFlags}
                       onChange={(e) => void setUnlimited(detail, e.target.checked)}
                     />
                     <span>

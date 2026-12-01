@@ -1,0 +1,38 @@
+import 'server-only'
+import { prisma } from '@/lib/db/prisma'
+import { normalizeRaw } from '@/lib/db/compat'
+import { closeStaleOverage } from './overage'
+import { enforceAccountLimits } from './accounts'
+import { renewCulqiSubscriptions } from './culqi-subscriptions'
+
+/**
+ * Billing work of the platform cron: close extra-credit months nobody closed,
+ * renew the Culqi plans whose month ended (plan + extra credits in one
+ * charge), enforce the free plan's one account per service, and expire old
+ * credit lots. Each part fails on its own without stopping the rest.
+ */
+export async function runBillingCron(): Promise<{ expiredLots: number }> {
+  try {
+    await closeStaleOverage()
+  } catch (err) {
+    console.error('[billing] overage cron failed:', err instanceof Error ? err.message : err)
+  }
+  try {
+    await renewCulqiSubscriptions()
+  } catch (err) {
+    console.error('[billing] culqi renewals failed:', err instanceof Error ? err.message : err)
+  }
+  try {
+    await enforceAccountLimits()
+  } catch (err) {
+    console.error('[billing] account limits failed:', err instanceof Error ? err.message : err)
+  }
+  let expired: number | null = null
+  try {
+    const [row] = normalizeRaw(await prisma.$queryRaw<{ v: number | null }[]>`SELECT public.expire_credit_lots() AS v`)
+    expired = row?.v ?? null
+  } catch (err) {
+    console.error('[billing] expire_credit_lots failed:', err instanceof Error ? err.message : err)
+  }
+  return { expiredLots: Number(expired ?? 0) }
+}
