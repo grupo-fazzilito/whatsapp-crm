@@ -6,6 +6,7 @@ import { prisma } from '@/lib/db/prisma'
 import { tenantDb, type TenantDb } from '@/lib/db/tenant'
 import { downloadObject, removeObjects, uploadObject } from '@/lib/storage'
 import type { Workspace } from '@/lib/workspace/types'
+import { hasActiveSubscription } from '@/lib/billing/subscriptions'
 import { normalizePdfConfig, type CatalogPdfConfig } from './config'
 import { catalogPdfData } from './data'
 import { CatalogDocument } from './document'
@@ -18,9 +19,14 @@ import { catalogFileState, type CatalogFileState, type CatalogGenerated } from '
 
 const BUCKET = 'catalog' as const
 
+/** Free plan: the PDF carries the Whasalia line; the paid plan has no mark. */
+export async function catalogBranded(workspaceId: string): Promise<boolean> {
+  return !(await hasActiveSubscription(workspaceId))
+}
+
 /** Renders a catalog PDF (all pages, or the first ones with `preview`). */
 export async function renderCatalogPdf(db: TenantDb, ws: Workspace, cfg: CatalogPdfConfig, opts: { preview?: boolean } = {}) {
-  const data = await catalogPdfData(db, ws, cfg, opts)
+  const data = await catalogPdfData(db, ws, cfg, { ...opts, branded: await catalogBranded(ws.id) })
   const element = createElement(CatalogDocument, { data, design: cfg.design, layout: cfg.layout })
   const pdf = await renderToBuffer(element as unknown as Parameters<typeof renderToBuffer>[0])
   return { pdf: Buffer.from(pdf), total: data.total }
@@ -49,9 +55,11 @@ export async function catalogFingerprint(ws: Workspace, cfg: CatalogPdfConfig): 
   // The cover shows the month: a new month is a new catalog.
   const month = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', timeZone: 'America/Lima' }).format(new Date())
   const business = [ws.name, ws.logo_url, ws.phone, ws.website, ws.address, ws.city, ws.locale, ws.currency, ws.industry]
+  // Subscribing or leaving the paid plan adds or removes the Whasalia line.
+  const branded = await catalogBranded(ws.id)
   return crypto
     .createHash('sha256')
-    .update(JSON.stringify([2, rows[0]?.v ?? '', month, business, s.product_attributes ?? null, cfg]))
+    .update(JSON.stringify([3, rows[0]?.v ?? '', month, business, branded, s.product_attributes ?? null, cfg]))
     .digest('hex')
     .slice(0, 24)
 }

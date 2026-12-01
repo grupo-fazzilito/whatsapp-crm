@@ -48,6 +48,7 @@ async function sample(): Promise<PdfData> {
       { title: 'Accesorios', products: all.slice(6) },
     ],
     total: all.length,
+    branding: { text: 'Generado por Whasalia.com · CRM Free Forever para WhatsApp, Instagram, Messenger y más', url: 'https://whasalia.com/' },
   }
 }
 

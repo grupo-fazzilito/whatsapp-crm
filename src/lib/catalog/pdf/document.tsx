@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/alt-text -- react-pdf's <Image> has no alt */
-import { Document, Font, Image, Page, Text, View } from '@react-pdf/renderer'
+import { Document, Font, Image, Link, Page, Text, View } from '@react-pdf/renderer'
 import type { Style } from '@react-pdf/stylesheet'
 import type { PdfDesign, PdfLayout } from './config'
 import { perPage } from './config'
@@ -163,6 +163,7 @@ function Chrome({ data, th, design }: { data: PdfData; th: Theme; design: PdfDes
           )}
         </View>
       )}
+      {data.branding && <Branding branding={data.branding} color={th.muted} />}
       {(data.footer || data.pageNumbers) && (
         <View fixed style={{ position: 'absolute', bottom: 18, left: PAGE_PAD, right: PAGE_PAD, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTopWidth: 0.5, borderTopColor: th.line, paddingTop: 6 }}>
           <Text style={{ fontSize: 7.5, color: th.muted, maxWidth: 440 }}>{data.footer ?? ''}</Text>
@@ -170,6 +171,17 @@ function Chrome({ data, th, design }: { data: PdfData; th: Theme; design: PdfDes
         </View>
       )}
     </>
+  )
+}
+
+/** Free plan: one small line under the footer, linking to Whasalia. */
+function Branding({ branding, color }: { branding: NonNullable<PdfData['branding']>; color: string }) {
+  return (
+    <View fixed style={{ position: 'absolute', bottom: 6, left: PAGE_PAD, right: PAGE_PAD, alignItems: 'center' }}>
+      <Link src={branding.url} style={{ fontSize: 6.5, color, textDecoration: 'none' }}>
+        {branding.text}
+      </Link>
+    </View>
   )
 }
 
@@ -196,6 +208,7 @@ function Cover({ data, th, design }: { data: PdfData; th: Theme; design: PdfDesi
         <Text style={{ fontSize: 9, color: dark ? '#e2e8f0' : th.muted }}>{c.date.charAt(0).toUpperCase() + c.date.slice(1)}</Text>
         {data.footer && design === 'classic' && <Text style={{ fontSize: 9, color: th.muted }}>{data.footer}</Text>}
       </View>
+      {data.branding && <Branding branding={data.branding} color={dark ? '#e2e8f0' : th.muted} />}
     </Page>
   )
 }

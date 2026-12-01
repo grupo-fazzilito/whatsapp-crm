@@ -261,7 +261,7 @@
     "title": "Credit plan",
     "description": "Whasalia is free forever with 1 account per service. The plan gives you credits every month, unlimited accounts, and extra credits if they run out, so the AI never stops.",
     "plan": "{n} credits a month",
-    "planIncludes": "Unlimited accounts of every service · extra credits if they run out",
+    "planIncludes": "Unlimited accounts of every service · PDF catalog with no watermark · extra credits if they run out",
     "perMonth": "/ month · IGV included",
     "current": "Your plan: {n} credits a month · {price} / month",
     "status": {

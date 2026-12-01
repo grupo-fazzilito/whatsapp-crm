@@ -162,6 +162,8 @@
       "agentStore": "Tu tienda en línea está publicada: cuando un cliente pide el catálogo, el agente comparte el enlace de la tienda ({url}). Ahí se puede descargar o compartir este PDF.",
       "agentSwitch": "Enviar el PDF cuando un cliente pide el catálogo",
       "agentHint": "Tu tienda en línea no está publicada, así que el agente envía este PDF por el chat. Si publicas la tienda, compartirá su enlace."
-    }
+    },
+    "branded": "Plan gratuito: el PDF lleva al pie «Generado por Whasalia.com».",
+    "brandedLink": "Quítala con el plan pago"
   }
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { toast } from 'sonner';
 import { Check, Download, ExternalLink, FileUp, ImagePlus, Info, Loader2, Plus, Save, Trash2, X } from 'lucide-react';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
@@ -50,6 +51,8 @@ interface Setup {
   products: PickProduct[];
   file: FileInfo;
   store: { enabled: boolean; url: string };
+  /** Free plan: the built PDF carries the Whasalia line. */
+  branded: boolean;
 }
 
 type Tab = 'design' | 'products' | 'content' | 'texts' | 'payments' | 'file';
@@ -254,7 +257,17 @@ export function CatalogPdfDialog({ open, onOpenChange }: { open: boolean; onOpen
             )}
 
             <div className="border-border flex flex-wrap items-center justify-between gap-2 border-t px-5 py-3">
-              <p className="text-muted-foreground text-xs">{total !== null ? t('catalogPdf.total', { n: total }) : ''}</p>
+              <div className="text-muted-foreground space-y-0.5 text-xs">
+                <p>{total !== null ? t('catalogPdf.total', { n: total }) : ''}</p>
+                {setup?.branded && (
+                  <p>
+                    {t('catalogPdf.branded')}{' '}
+                    <Link href="/settings?tab=billing" className="text-primary font-medium underline underline-offset-2">
+                      {t('catalogPdf.brandedLink')}
+                    </Link>
+                  </p>
+                )}
+              </div>
               <div className="flex flex-wrap gap-2">
                 <Button variant="outline" className="lg:hidden" onClick={() => setMobilePreview((v) => !v)} disabled={!setup}>
                   {mobilePreview ? t('catalogPdf.showBuilder') : t('catalogPdf.showPreview')}

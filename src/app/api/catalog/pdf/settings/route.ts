@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { prisma } from '@/lib/db/prisma'
 import { normalizePdfConfig } from '@/lib/catalog/pdf/config'
-import { buildCatalogPdf, fileStateOf } from '@/lib/catalog/pdf/server'
+import { buildCatalogPdf, catalogBranded, fileStateOf } from '@/lib/catalog/pdf/server'
 import { publicUrl } from '@/lib/storage'
 import { storePath, storeSettings } from '@/lib/store/settings'
 import { siteUrl } from '@/lib/real-estate/listing/url'
@@ -16,7 +16,7 @@ export async function GET() {
   if (!guard.ok) return guard.response
   const { db, workspace } = guard.ctx
   const settings = (workspace.settings ?? {}) as Record<string, unknown>
-  const [categories, products, payments] = await Promise.all([
+  const [categories, products, payments, branded] = await Promise.all([
     db.product_categories.findMany({ select: { id: true, name: true }, orderBy: [{ sort_order: 'asc' }, { name: 'asc' }] }),
     db.products.findMany({
       where: { is_active: true },
@@ -25,6 +25,7 @@ export async function GET() {
       take: 2000,
     }),
     db.payment_methods.count({ where: { is_active: true } }),
+    catalogBranded(workspace.id),
   ])
   const file = fileStateOf(workspace)
   const store = storeSettings(settings.store)
@@ -41,6 +42,7 @@ export async function GET() {
       upload: file.upload ? { name: file.upload.name, size: file.upload.size, at: file.upload.at, url: publicUrl('catalog', file.upload.path) } : null,
     },
     store: { enabled: store.enabled, url: siteUrl() + storePath(workspace.slug) },
+    branded,
   })
 }
 
