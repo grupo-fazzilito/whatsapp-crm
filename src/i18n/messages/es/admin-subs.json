@@ -1,0 +1,83 @@
+{
+  "adminSubs": {
+    "nav": "Suscripciones",
+    "title": "Suscripciones",
+    "subtitle": "Quién paga el plan, cuándo renueva, cuánto entra y quién cancela.",
+    "refresh": "Actualizar",
+    "csv": "Descargar CSV",
+    "loading": "Cargando…",
+    "error": "No se pudo cargar.",
+    "estimate": "Montos estimados con IGV: plan + créditos extra usados hasta hoy. Si una tarjeta falla, ese cobro pasa a pago vencido.",
+    "kpi": {
+      "active": "Suscritos activos",
+      "activeHint": "{n} cancelan al terminar el mes",
+      "free": "Clientes gratis",
+      "mrr": "Ingreso mensual recurrente",
+      "mrrHint": "Planes que renuevan",
+      "pastDue": "Pago vencido",
+      "pastDueHint": "{amount} por cobrar"
+    },
+    "income": {
+      "title": "Ingresos por renovaciones",
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "week": "Próximos 7 días",
+      "month": "Resto del mes",
+      "next_month": "Mes siguiente",
+      "count": "{n} renovaciones"
+    },
+    "calendar": {
+      "title": "Calendario de renovaciones",
+      "empty": "Sin renovaciones este mes.",
+      "day": "{n} · {amount}",
+      "clear": "Ver todos"
+    },
+    "cancels": {
+      "title": "Cancelaciones",
+      "month": "Mes",
+      "requested": "Pidieron cancelar",
+      "requestedHint": "Siguen con el plan hasta su fecha de fin",
+      "ended": "Planes terminados",
+      "lost": "Ingreso mensual perdido: {amount}",
+      "none": "Nadie en este mes.",
+      "reason": {
+        "canceled": "Canceló",
+        "payment_failed": "Pago fallido"
+      },
+      "requestedOn": "Pidió el {date}",
+      "endsOn": "Termina el {date}",
+      "endedOn": "Terminó el {date}",
+      "months": "{n} meses suscrito"
+    },
+    "filters": {
+      "search": "Buscar negocio o correo…",
+      "state": "Estado",
+      "renewal": "Renovación",
+      "all": "Todos",
+      "anyDate": "Cualquier fecha"
+    },
+    "state": {
+      "subscribed": "Suscrito",
+      "canceling": "Cancela al terminar el mes",
+      "past_due": "Pago vencido",
+      "free": "Gratis"
+    },
+    "cols": {
+      "client": "Cliente",
+      "state": "Estado",
+      "since": "Suscrito desde",
+      "renewal": "Próxima renovación",
+      "amount": "Monto estimado",
+      "card": "Tarjeta",
+      "error": "Último error"
+    },
+    "count": "{n} clientes",
+    "noRows": "Ningún cliente con estos filtros.",
+    "ended": "Terminó: {date}",
+    "planBadge": "Plan",
+    "planFilter": {
+      "paid": "Plan: todos los pagados",
+      "renews": "Renueva: {date}"
+    }
+  }
+}

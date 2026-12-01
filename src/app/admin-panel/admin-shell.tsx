@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   Shield, Users, BarChart2, Settings, LogOut,
-  Menu, X, ChevronRight, Building2, Coins, LifeBuoy, Webhook, BookOpen, KeyRound, UserRound,
+  Menu, X, ChevronRight, Building2, Coins, LifeBuoy, Webhook, BookOpen, KeyRound, UserRound, CreditCard,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/client";
@@ -17,6 +17,7 @@ import { AdminNotificationBell } from "./notification-bell";
 const NAV = [
   { href: "/admin-panel",          label: "Overview",  icon: BarChart2  },
   { href: "/admin-panel/clients",  label: "Clients",   icon: Users      },
+  { href: "/admin-panel/subscriptions", label: "Subscriptions", icon: CreditCard },
   { href: "/admin-panel/billing",  label: "Tokens",    icon: Coins      },
   { href: "/admin-panel/support",  label: "Support",   icon: LifeBuoy   },
   { href: "/admin-panel/complaints", label: "Complaints", icon: BookOpen },

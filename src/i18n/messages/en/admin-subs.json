@@ -1,0 +1,83 @@
+{
+  "adminSubs": {
+    "nav": "Subscriptions",
+    "title": "Subscriptions",
+    "subtitle": "Who pays for the plan, when it renews, what comes in and who cancels.",
+    "refresh": "Refresh",
+    "csv": "Download CSV",
+    "loading": "Loading…",
+    "error": "Could not load.",
+    "estimate": "Estimated amounts incl. IGV: plan + extra credits used so far. If a card fails, that charge becomes past due.",
+    "kpi": {
+      "active": "Active subscribers",
+      "activeHint": "{n} cancel at the end of the month",
+      "free": "Free clients",
+      "mrr": "Monthly recurring revenue",
+      "mrrHint": "Plans that renew",
+      "pastDue": "Past due",
+      "pastDueHint": "{amount} to collect"
+    },
+    "income": {
+      "title": "Income from renewals",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "week": "Next 7 days",
+      "month": "Rest of the month",
+      "next_month": "Next month",
+      "count": "{n} renewals"
+    },
+    "calendar": {
+      "title": "Renewal calendar",
+      "empty": "No renewals this month.",
+      "day": "{n} · {amount}",
+      "clear": "Show all"
+    },
+    "cancels": {
+      "title": "Cancellations",
+      "month": "Month",
+      "requested": "Asked to cancel",
+      "requestedHint": "They keep the plan until its end date",
+      "ended": "Plans ended",
+      "lost": "Monthly revenue lost: {amount}",
+      "none": "Nobody this month.",
+      "reason": {
+        "canceled": "Canceled",
+        "payment_failed": "Payment failed"
+      },
+      "requestedOn": "Asked on {date}",
+      "endsOn": "Ends on {date}",
+      "endedOn": "Ended on {date}",
+      "months": "{n} months subscribed"
+    },
+    "filters": {
+      "search": "Search business or email…",
+      "state": "Status",
+      "renewal": "Renewal",
+      "all": "All",
+      "anyDate": "Any date"
+    },
+    "state": {
+      "subscribed": "Subscribed",
+      "canceling": "Cancels at month end",
+      "past_due": "Past due",
+      "free": "Free"
+    },
+    "cols": {
+      "client": "Client",
+      "state": "Status",
+      "since": "Subscribed since",
+      "renewal": "Next renewal",
+      "amount": "Estimated amount",
+      "card": "Card",
+      "error": "Last error"
+    },
+    "count": "{n} clients",
+    "noRows": "No clients with these filters.",
+    "ended": "Ended: {date}",
+    "planBadge": "Plan",
+    "planFilter": {
+      "paid": "Plan: all paid",
+      "renews": "Renews: {date}"
+    }
+  }
+}

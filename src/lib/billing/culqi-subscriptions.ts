@@ -194,6 +194,10 @@ export async function subscribeCulqi(input: { workspaceId: string; tokenId: unkn
     renewing_at: null,
     last_error: null,
     updated_at: now,
+    started_at: now,
+    cancel_requested_at: null,
+    ended_at: null,
+    end_reason: null,
   }
   await prisma.token_subscriptions.upsert({ where: { workspace_id: input.workspaceId }, create: { workspace_id: input.workspaceId, ...data }, update: data })
   await applyPaidMonth({ workspaceId: input.workspaceId, chargeId: charge.id, reason: 'subscription_create', tokens, amountCents: priceCents, periodStart: now, periodEnd })
@@ -233,7 +237,7 @@ export async function updateCulqiCard(workspaceId: string, tokenId: unknown, now
 export async function setCulqiCancel(workspaceId: string, cancel: boolean): Promise<Result> {
   const done = await prisma.token_subscriptions.updateMany({
     where: { workspace_id: workspaceId, provider: PROVIDER, status: { in: [...ACTIVE] } },
-    data: { cancel_at_period_end: cancel, updated_at: new Date() },
+    data: { cancel_at_period_end: cancel, cancel_requested_at: cancel ? new Date() : null, updated_at: new Date() },
   })
   return done.count ? { ok: true } : { ok: false, error: 'not_subscribed' }
 }
@@ -341,7 +345,12 @@ async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, presen
       const ends = over || row.cancel_at_period_end
       await prisma.token_subscriptions.updateMany({
         where: { workspace_id: workspaceId },
-        data: { status: ends ? 'canceled' : 'past_due', last_error: msg.slice(0, 300), updated_at: now, ...(ends ? { renewing_at: null } : {}) },
+        data: {
+          status: ends ? 'canceled' : 'past_due',
+          last_error: msg.slice(0, 300),
+          updated_at: now,
+          ...(ends ? { renewing_at: null, ended_at: now, end_reason: row.cancel_at_period_end ? 'canceled' : 'payment_failed' } : {}),
+        },
       })
       if (ends && !row.cancel_at_period_end) await notify(workspaceId, 'ended', graceEnd).catch(() => {})
       else if (row.status !== 'past_due' && !ends) await notify(workspaceId, 'failed', graceEnd).catch(() => {})
@@ -366,7 +375,7 @@ async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, presen
         data: { invoice_id: chargeId, workspace_id: workspaceId, reason: 'final', tokens: 0, amount_cents: total, currency: 'PEN', period_start: periodEnd, period_end: periodEnd },
       })
     }
-    await prisma.token_subscriptions.updateMany({ where: { workspace_id: workspaceId }, data: { status: 'canceled', renewing_at: null, last_error: null, updated_at: now } })
+    await prisma.token_subscriptions.updateMany({ where: { workspace_id: workspaceId }, data: { status: 'canceled', renewing_at: null, last_error: null, updated_at: now, ended_at: now, end_reason: 'canceled' } })
     return { outcome: 'ended' }
   }
 

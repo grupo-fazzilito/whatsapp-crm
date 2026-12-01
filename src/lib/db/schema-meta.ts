@@ -2375,6 +2375,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "created_at": "timestamp",
     "updated_at": "timestamp",
     "renewing_at": "timestamp",
+    "started_at": "timestamp",
+    "cancel_requested_at": "timestamp",
+    "ended_at": "timestamp",
     "workspaces": {
       "rel": "workspaces"
     }
