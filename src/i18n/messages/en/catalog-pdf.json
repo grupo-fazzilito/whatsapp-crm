@@ -1,0 +1,145 @@
+{
+  "catalogPdf": {
+    "button": "Download PDF",
+    "title": "Catalog PDF",
+    "description": "Pick the design and what shows. The preview updates by itself.",
+    "close": "Close",
+    "loading": "Loading…",
+    "preview": "Catalog preview",
+    "previewNote": "Preview: first pages",
+    "showPreview": "Preview",
+    "showBuilder": "Edit",
+    "total": "{n} products in the catalog",
+    "download": "Download PDF",
+    "generating": "Generating…",
+    "share": "Share",
+    "shareTitle": "Catalog",
+    "save": "Save as default",
+    "saved": "Setup saved. It opens like this next time.",
+    "remove": "Remove",
+    "changeImage": "Change",
+    "errors": {
+      "render": "The PDF couldn't be generated. Try again.",
+      "share": "The PDF couldn't be shared.",
+      "save": "The setup couldn't be saved.",
+      "image": "Use a PNG, JPG or WebP image up to 8 MB.",
+      "upload": "The image couldn't be uploaded."
+    },
+    "tabs": {
+      "design": "Design",
+      "products": "Products",
+      "content": "What shows",
+      "texts": "Texts",
+      "payments": "Payments"
+    },
+    "modes": {
+      "auto": "From the system",
+      "custom": "Custom",
+      "none": "None"
+    },
+    "design": {
+      "title": "Design",
+      "names": {
+        "classic": "Classic",
+        "showcase": "Showcase",
+        "boutique": "Boutique"
+      },
+      "descs": {
+        "classic": "Clean, for any business",
+        "showcase": "Big photos and brand color",
+        "boutique": "Elegant, airy"
+      }
+    },
+    "layout": {
+      "title": "Products per page",
+      "hint": "With 1 or 2 per page you can add your own text and fields to each product.",
+      "list": "List"
+    },
+    "color": {
+      "title": "Main color"
+    },
+    "logo": {
+      "title": "Logo",
+      "upload": "Upload logo",
+      "noLogo": "Your business has no logo: upload it in Settings or choose «Custom»."
+    },
+    "background": {
+      "title": "Background",
+      "design": "The design's",
+      "color": "Color",
+      "image": "Image",
+      "upload": "Upload background",
+      "imageHint": "Used on every page. Pick a soft image so products stay readable."
+    },
+    "products": {
+      "which": "Which products",
+      "scope": {
+        "all": "All active",
+        "categories": "By category",
+        "selected": "Pick one by one"
+      },
+      "noCategories": "You have no categories.",
+      "onlyInStock": "In stock only",
+      "group": "Group by category (each on a new page)",
+      "customize": "Customize products",
+      "customizeHint": "Pick each product's main photo, extra photos, text and fields.",
+      "selectedHint": "Tick the products for the catalog; they show in the order you tick them.",
+      "search": "Search product…",
+      "none": "No products.",
+      "customized": "customized",
+      "edit": "Customize",
+      "done": "Done",
+      "more": "And {n} more: use the search."
+    },
+    "item": {
+      "mainImage": "Main photo",
+      "gallery": "Extra photos (up to {n})",
+      "galleryHint": "Extra photos show with 1 product per page.",
+      "extrasHint": "Text and fields show with 1 or 2 products per page.",
+      "note": "Extra text",
+      "notePlaceholder": "E.g.: Free shipping in Lima, handmade, 6-month warranty…",
+      "fields": "Custom fields",
+      "fieldLabel": "Name (e.g. Warranty)",
+      "fieldValue": "Value (e.g. 6 months)",
+      "addField": "Add field"
+    },
+    "content": {
+      "title": "What shows of each product",
+      "hint": "Turn each detail on or off.",
+      "fields": {
+        "image": "Photo",
+        "price": "Price",
+        "compare_at": "Previous price (struck out)",
+        "sku": "Code (SKU)",
+        "stock": "Stock available",
+        "description": "Description",
+        "category": "Category",
+        "variants": "Variants (sizes, colors…)",
+        "attributes": "Product attributes",
+        "tags": "Tags"
+      }
+    },
+    "texts": {
+      "cover": "Cover",
+      "coverHint": "From the system: logo, business name and date.",
+      "coverTitle": "Title (e.g. Summer catalog)",
+      "coverSubtitle": "Subtitle",
+      "header": "Header",
+      "headerHint": "From the system: the business name.",
+      "footer": "Footer",
+      "footerHint": "From the system: the business phone, website and address.",
+      "pageNumbers": "Page numbers",
+      "intro": "Text at the start",
+      "introHint": "Shows on the cover (or the first page when there is no cover).",
+      "outro": "Text at the end",
+      "outroHint": "Terms, hours, delivery, how to order…"
+    },
+    "payments": {
+      "title": "Payment methods",
+      "autoHint": "Your {n} active payment methods are shown.",
+      "noneConfigured": "You have no active payment methods: add them in your business setup (Orders and payments) or choose «Custom».",
+      "qr": "Show QR codes",
+      "placeholder": "E.g.: Yape and Plin to 987 654 321. BCP transfer 191-…"
+    }
+  }
+}

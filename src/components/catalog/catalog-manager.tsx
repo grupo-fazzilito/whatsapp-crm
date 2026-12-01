@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import Link from 'next/link';
 import {
   BellRing,
+  FileDown,
   ChevronLeft,
   ChevronRight,
   FolderTree,
@@ -36,6 +37,7 @@ import { EmptyState, LoadingBlock, Notice, PageHeader, invalidateAi, moneyLocale
 import { ProductEditor } from './product-editor';
 import { CategoriesDialog } from './categories-dialog';
 import { CatalogImportDialog } from './import/catalog-import-dialog';
+import { CatalogPdfDialog } from './pdf/catalog-pdf-dialog';
 import { ListingStatusBadge } from './listing-extras';
 import { ListingPublicSettings } from './listing-public-settings';
 import { listingStatusOf } from '@/lib/real-estate/listing/status';
@@ -100,6 +102,7 @@ export function CatalogManager() {
   const [editing, setEditing] = useState<Product | null | undefined>(undefined);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [pdfOpen, setPdfOpen] = useState(false);
   const [deleting, setDeleting] = useState<Product[] | null>(null);
   const [bulkCategory, setBulkCategory] = useState('');
 
@@ -376,7 +379,12 @@ export function CatalogManager() {
         title={plural}
         description={t('catalog.description', { products: plural.toLowerCase() })}
         actions={
-          isAdmin && (
+          <>
+            <Button variant="outline" onClick={() => setPdfOpen(true)}>
+              <FileDown className="size-4" />
+              {t('catalogPdf.button')}
+            </Button>
+            {isAdmin && (
             <>
               <Button variant="outline" onClick={() => setImportOpen(true)}>
                 <Upload className="size-4" />
@@ -389,9 +397,11 @@ export function CatalogManager() {
               </Button>
               {newButton}
             </>
-          )
+            )}
+          </>
         }
       />
+      <CatalogPdfDialog open={pdfOpen} onOpenChange={setPdfOpen} isAdmin={isAdmin} />
       {!isAdmin && <Notice>{t('catalog.readOnly')}</Notice>}
       {!!waiting?.readyPeople && (
         <div role="status" className="flex flex-wrap items-center gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-900 dark:text-amber-100">

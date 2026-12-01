@@ -66,6 +66,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] Avisos con Whasalia cerrado (web push con service worker) o por correo — 🤖 (si se pide)
 - [x] **Super admin**: solo entra por `/admin-panel/login` (el login normal la rechaza) y nunca ve el CRM de un cliente; «Entrar como cliente» en Panel de admin → Clientes (sesión de 1 h, sin rastro para el cliente) con registro interno en Panel de admin → Access log — 🤖 (2026-10-22, rama `feat/admin-impersonation`)
 - [x] **Notificaciones del super admin** (campanita del panel con sonido y aviso del escritorio; interruptores por evento en Ajustes → General): usuario/negocio nuevo, tickets, reclamos, pagos, tokens agotados/bajos, canal conectado — 🤖 (2026-10-22, rama `feat/admin-notifications`)
+- [x] **Suscripciones en el panel de admin** (Panel de admin → Subscriptions): suscritos y gratis, ingreso mensual recurrente, pagos vencidos, ingresos por renovaciones (hoy, mañana, 7 días, resto del mes, mes siguiente), calendario de renovaciones, cancelaciones del mes (pidieron cancelar / terminaron, con motivo), tabla con filtros y CSV; en Clientes, filtro y columna de plan — 🤖 (2026-12-01)
 - [ ] Notificaciones del super admin **por correo** a support@whasalia.com (pago fallido, reclamo, ticket…), cuando MailerSend esté configurado — 🤖
 - [ ] Borrar la tabla `portfolio_items` (el «Showcase Portfolio» de plantilla se eliminó el 2026-10-22) tras comprobar en producción que no tiene datos que guardar — 🤖
 
@@ -240,6 +241,8 @@ Cada cuenta tiene una región (`pe`, `ve`, `us`) con su moneda, precios y pasare
 ## 9. Mantenimiento
 
 - [x] Quitada la importación desde Mercado Libre y portales inmobiliarios; queda solo Catálogo → Importar (CSV / Excel) — 🤖 (2026-10-14, rama `feat/remove-portal-imports`)
+- [x] **Catálogo en PDF** (Catálogo → Descargar PDF): modal con vista previa en vivo, 3 diseños (Clásico, Vitrina, Boutique), 1/2/3/4/6/9 productos por hoja o lista, qué se ve de cada producto, foto principal y fotos extra por producto, texto y campos propios (con 1 o 2 por hoja), logo, color, fondo (color o imagen), portada, encabezado, pie, textos al inicio y al final, formas de pago con QR (del sistema o personalizado); descargar, compartir y guardar como predeterminado. A4. El agente IA sigue compartiendo solo la URL de la tienda — 🤖 (2026-12-01)
+- [ ] Probar el catálogo PDF con un catálogo real grande (cientos de productos con fotos): tiempo de generación y peso del archivo — 🧑
 - [ ] Borrar las tablas sin uso `portal_connections`, `portal_feeds`, `portal_import_runs` y el ajuste `mercadolibre` (se dejaron por si tenían datos; revisar en producción antes) — 🤖
 
 - [ ] Revisar las 5 actualizaciones de dependabot pendientes — 🤖
