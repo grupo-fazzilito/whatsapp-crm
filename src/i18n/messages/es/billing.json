@@ -42,7 +42,8 @@
       "call_minute": "Minuto de llamada atendida por la IA",
       "mcp_reply": "Mensaje enviado desde el conector MCP (Claude, ChatGPT…)",
       "api_reply": "Mensaje enviado por la API",
-      "usedThisMonth": "{n} usados este mes"
+      "usedThisMonth": "{n} usados este mes",
+      "freeOnPlan": "Gratis con tu plan"
     },
     "account": {
       "title": "Datos de facturación",
@@ -325,9 +326,16 @@
       "verifyFailed": "El banco no pudo verificar el pago. No se cobró nada; prueba de nuevo o usa otra tarjeta.",
       "detailsTitle": "Tus datos de facturación",
       "detailsBody": "Los necesitamos una sola vez para cobrar con tarjeta y emitir tu comprobante. Luego se abre el pago.",
-      "detailsContinue": "Guardar y continuar al pago"
+      "detailsContinue": "Guardar y continuar al pago",
+      "step1": "Paso 1 de 2 · Datos del comprobante",
+      "step2": "Paso 2 de 2 · Escribe tu tarjeta en la ventana segura de Culqi."
     },
-    "alreadyActive": "Tu plan mensual ya está activo."
+    "alreadyActive": "Tu plan mensual ya está activo.",
+    "paidTitle": "¡Listo! Tu plan está activo",
+    "paidBody": "Cobramos {price}. Te enviamos el comprobante a tu correo y tus créditos ya están disponibles.",
+    "paidSetupHint": "Ahora configura tu negocio: nombre, horario, lo que vendes y tu agente IA. Toma unos minutos.",
+    "paidSetup": "Configurar mi negocio",
+    "paidOk": "Entendido"
   },
   "invoicing": {
     "tab": "Facturación",

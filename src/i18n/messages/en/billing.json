@@ -42,7 +42,8 @@
       "call_minute": "Minute of a call answered by the AI",
       "mcp_reply": "Message sent from the MCP connector (Claude, ChatGPT…)",
       "api_reply": "Message sent through the API",
-      "usedThisMonth": "{n} used this month"
+      "usedThisMonth": "{n} used this month",
+      "freeOnPlan": "Free with your plan"
     },
     "account": {
       "title": "Billing details",
@@ -325,9 +326,16 @@
       "verifyFailed": "The bank couldn't verify the payment. Nothing was charged; try again or use another card.",
       "detailsTitle": "Your billing details",
       "detailsBody": "We need them once to charge your card and issue your receipt. The payment opens next.",
-      "detailsContinue": "Save and continue to payment"
+      "detailsContinue": "Save and continue to payment",
+      "step1": "Step 1 of 2 · Receipt details",
+      "step2": "Step 2 of 2 · Enter your card in Culqi’s secure window."
     },
-    "alreadyActive": "Your monthly plan is already active."
+    "alreadyActive": "Your monthly plan is already active.",
+    "paidTitle": "Done! Your plan is active",
+    "paidBody": "We charged {price}. Your receipt is on its way to your email and your credits are ready.",
+    "paidSetupHint": "Now set up your business: name, hours, what you sell and your AI agent. It takes a few minutes.",
+    "paidSetup": "Set up my business",
+    "paidOk": "Got it"
   },
   "invoicing": {
     "tab": "Billing",

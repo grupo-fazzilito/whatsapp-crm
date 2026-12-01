@@ -150,6 +150,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
                 t("mktPlans.sub.accounts"),
                 t("mktPlans.sub.broadcasts"),
                 t("mktPlans.sub.store"),
+                t("mktPlans.sub.playground"),
                 t("mktPlans.sub.mcp"),
                 t("mktPlans.sub.extra", { price: formatPlanCents(Math.round(plan.step_price * 100), plan.currency), n: plan.step_tokens.toLocaleString("en-US") }),
                 t("mktPlans.sub.limit"),

@@ -443,7 +443,17 @@
         "whereProducts": "Catálogo",
         "none": "Tu rubro no usa servicios ni productos. Puedes activarlos después en Mi negocio → Rubro.",
         "servicePlaceholder": "Ej. Corte clásico",
-        "productPlaceholder": "Ej. Aceite para barba 30 ml"
+        "productPlaceholder": "Ej. Aceite para barba 30 ml",
+        "kind": "¿Qué vendes?",
+        "kinds": {
+          "products": "Productos",
+          "services": "Servicios"
+        },
+        "kindHints": {
+          "products": "Cosas con precio y stock: ropa, comida, equipos…",
+          "services": "Citas o trabajos con duración: cortes, consultas, clases…"
+        },
+        "switchNote": "¿Vendes los dos? Agrega unos, cambia a la otra opción y agrega los demás."
       },
       "faqs": {
         "question": "Pregunta",

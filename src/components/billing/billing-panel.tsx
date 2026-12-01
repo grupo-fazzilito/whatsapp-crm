@@ -57,6 +57,8 @@ export function BillingPanel() {
 
   const s = data.settings;
   const replyCost = s.action_costs.reply || 1;
+  // Paid plan: testing agents costs nothing.
+  const paidPlan = !!data.subscription && ['active', 'trialing', 'past_due'].includes(data.subscription.status);
   const depleted = s.enforce && data.balance < replyCost;
   const low = !depleted && data.balance <= s.low_credit_threshold;
   return (
@@ -128,7 +130,9 @@ export function BillingPanel() {
                 <div key={a} className="flex items-center justify-between gap-4 py-2">
                   <dt className="text-slate-600 dark:text-slate-300">{t(`billing.costs.${a}`)}</dt>
                   <dd className="flex items-center gap-3 tabular-nums">
-                    <span className="text-slate-900 dark:text-white">{t('billing.costs.unit', { n: s.action_costs[a] })}</span>
+                    <span className="text-slate-900 dark:text-white">
+                      {a === 'playground' && paidPlan ? t('billing.costs.freeOnPlan') : t('billing.costs.unit', { n: s.action_costs[a] })}
+                    </span>
                     {data.usage_month[a] ? (
                       <span className="text-xs text-slate-500 dark:text-slate-400">
                         {t('billing.costs.usedThisMonth', { n: nf.format(data.usage_month[a]) })}

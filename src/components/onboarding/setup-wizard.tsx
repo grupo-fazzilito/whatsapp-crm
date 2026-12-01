@@ -22,6 +22,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
+import { useInCheckout } from '@/lib/billing/checkout-mode';
 import { useAuth } from '@/hooks/use-auth';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { Button } from '@/components/ui/button';
@@ -100,7 +101,9 @@ export function SetupWizardProvider({ children }: { children: ReactNode }) {
   const { impersonating, profile } = useAuth();
   const [open, setOpen] = useState(false);
   const autoOpened = useRef<string | null>(null);
-  const due = !!workspace && !impersonating && !profile?.is_platform_admin && wizardDue(workspace.settings, role);
+  // Someone who came to pay sees the payment first; the wizard opens once it is done.
+  const paying = useInCheckout();
+  const due = !!workspace && !impersonating && !profile?.is_platform_admin && !paying && wizardDue(workspace.settings, role);
 
   useEffect(() => {
     if (!due || !workspace || autoOpened.current === workspace.id) return;
@@ -153,7 +156,6 @@ function SetupWizard({ onClose }: { onClose: () => void }) {
   });
   // Step 3–6: loaded from what the business already has.
   const [hours, setHours] = useState<DayHours[]>(DEFAULT_HOURS);
-  const [items, setItems] = useState<ItemRow[]>([emptyItem(), emptyItem(), emptyItem()]);
   const [faqs, setFaqs] = useState<FaqRow[]>([{ q: '', a: '' }, { q: '', a: '' }, { q: '', a: '' }]);
   const [counts, setCounts] = useState({ services: 0, products: 0, faqs: 0 });
   const [agentId, setAgentId] = useState<string | null>(null);
@@ -162,7 +164,13 @@ function SetupWizard({ onClose }: { onClose: () => void }) {
   const [done, setDone] = useState<Record<string, boolean>>({});
 
   const agentOptions = templatesFor(biz.industry, { bookings: modules.bookings, products: modules.products, orders: modules.orders }).filter((o) => o.key !== 'blank');
-  const catalogKind: 'services' | 'products' | null = modules.services ? 'services' : modules.products ? 'products' : null;
+  // What they sell: products, services, or both (one list at a time; they can switch).
+  const [catalogKind, setCatalogKind] = useState<'services' | 'products'>(modules.services && !modules.products ? 'services' : 'products');
+  // One list per kind, so switching between products and services loses nothing.
+  const [lists, setLists] = useState<Record<'services' | 'products', ItemRow[]>>(() => ({ products: [emptyItem(), emptyItem(), emptyItem()], services: [emptyItem(), emptyItem(), emptyItem()] }));
+  const items = lists[catalogKind];
+  const setItems = (next: ItemRow[] | ((all: ItemRow[]) => ItemRow[])) =>
+    setLists((l) => ({ ...l, [catalogKind]: typeof next === 'function' ? next(l[catalogKind]) : next }));
 
   useEffect(() => {
     let alive = true;
@@ -249,26 +257,40 @@ function SetupWizard({ onClose }: { onClose: () => void }) {
         return true;
       }
       case 'catalog': {
-        const rows = items.filter((r) => r.name.trim());
         const price = (v: string) => {
           const n = Number(v.replace(',', '.'));
           return v.trim() && Number.isFinite(n) && n >= 0 ? n : null;
         };
-        for (const r of rows) {
-          if (catalogKind === 'services') {
-            const minutes = Math.round(Number(r.duration));
-            await api('/api/business/services', {
-              method: 'POST',
-              body: { name: r.name.trim(), price: price(r.price), ...(minutes > 0 ? { duration_minutes: Math.min(Math.max(minutes, 5), 1440) } : {}) },
-            });
-          } else if (catalogKind === 'products') {
-            await api('/api/catalog/products', { method: 'POST', body: { product: { name: r.name.trim(), price: price(r.price), images: [], tags: [] }, variants: [] } });
+        const rowsOf = (k: 'services' | 'products') => lists[k].filter((r) => r.name.trim());
+        const kinds = (['products', 'services'] as const).filter((k) => rowsOf(k).length);
+        // Selling a kind turns its module on (only the switches that differ from the type's recommendation are stored).
+        if (kinds.some((k) => !moduleOn(k))) {
+          const overrides = { ...moduleOverrides, ...Object.fromEntries(kinds.map((k) => [k, true])) };
+          setModuleOverrides(overrides);
+          const mods: Record<string, boolean> = {};
+          for (const k of MODULE_KEYS) {
+            const on = typeof overrides[k] === 'boolean' ? overrides[k] : preset.modules[k];
+            if (on !== preset.modules[k]) mods[k] = on;
           }
+          await api('/api/business/workspace', { method: 'PATCH', body: { settings: { modules: mods } } });
+          await refresh();
         }
-        if (rows.length && catalogKind) {
-          setCounts((c) => ({ ...c, [catalogKind]: c[catalogKind] + rows.length }));
-          setItems([emptyItem(), emptyItem(), emptyItem()]);
+        for (const k of kinds) {
+          for (const r of rowsOf(k)) {
+            if (k === 'services') {
+              const minutes = Math.round(Number(r.duration));
+              await api('/api/business/services', {
+                method: 'POST',
+                body: { name: r.name.trim(), price: price(r.price), ...(minutes > 0 ? { duration_minutes: Math.min(Math.max(minutes, 5), 1440) } : {}) },
+              });
+            } else {
+              await api('/api/catalog/products', { method: 'POST', body: { product: { name: r.name.trim(), price: price(r.price), images: [], tags: [] }, variants: [] } });
+            }
+          }
+          const n = rowsOf(k).length;
+          setCounts((c) => ({ ...c, [k]: c[k] + n }));
         }
+        if (kinds.length) setLists({ products: [emptyItem(), emptyItem(), emptyItem()], services: [emptyItem(), emptyItem(), emptyItem()] });
         return true;
       }
       case 'faqs': {
@@ -525,10 +547,28 @@ function SetupWizard({ onClose }: { onClose: () => void }) {
           </div>
         );
       case 'catalog': {
-        if (!catalogKind) return <p className="rounded-lg bg-muted px-4 py-3 text-sm text-muted-foreground">{w('catalog.none')}</p>;
         const existing = counts[catalogKind];
         return (
           <div className="space-y-3">
+            <div role="radiogroup" aria-label={w('catalog.kind')} className="grid grid-cols-2 gap-2">
+              {(['products', 'services'] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  role="radio"
+                  aria-checked={catalogKind === k}
+                  onClick={() => setCatalogKind(k)}
+                  className={cn(
+                    'rounded-lg border px-3 py-2.5 text-left text-sm transition-colors',
+                    catalogKind === k ? 'border-primary bg-primary/10 font-medium text-foreground' : 'border-border text-muted-foreground hover:bg-muted',
+                  )}
+                >
+                  <span className="block font-medium">{w(`catalog.kinds.${k}`)}</span>
+                  <span className="block text-xs text-muted-foreground">{w(`catalog.kindHints.${k}`)}</span>
+                </button>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground">{w('catalog.switchNote')}</p>
             <p className="text-sm font-medium text-foreground">{w(`catalog.${catalogKind}`)}</p>
             {existing > 0 && <p className="text-xs text-muted-foreground">{w('catalog.existing', { n: existing })}</p>}
             {items.map((r, i) => (
@@ -631,7 +671,7 @@ function SetupWizard({ onClose }: { onClose: () => void }) {
           [!!done.business, w('done.business')],
           [!!done.contact, w('done.contact')],
           [!!done.hours, w('done.hours')],
-          [catalogKind ? counts[catalogKind] > 0 : false, w('done.catalog', { n: catalogKind ? counts[catalogKind] : 0 })],
+          [counts.products + counts.services > 0, w('done.catalog', { n: counts.products + counts.services })],
           [counts.faqs > 0, w('done.faqs', { n: counts.faqs })],
           [!!agentId, w('done.agent', { name: agent.name })],
         ];

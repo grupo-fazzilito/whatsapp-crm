@@ -151,7 +151,8 @@
       "noteMessenger": "Messenger no muestra negritas; las fotos llegan sin texto, así que el nombre y precio van en un mensaje aparte.",
       "noteWebchat": "Así se verá en el chat de tu sitio web.",
       "online": "en línea",
-      "viewOptions": "Ver opciones"
+      "viewOptions": "Ver opciones",
+      "free": "Probar el agente es gratis e ilimitado con tu plan mensual."
     }
   }
 }

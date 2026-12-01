@@ -8,6 +8,7 @@ import { useWorkspace } from '@/hooks/use-workspace';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { SETUP_HELP_PRICE, setupHelpWhatsAppUrl } from '@/lib/support/setup-offer';
+import { useInCheckout } from '@/lib/billing/checkout-mode';
 
 /** Support WhatsApp number set in the admin panel (null when unset). */
 async function supportWhatsApp(): Promise<string | null> {
@@ -35,7 +36,8 @@ export function SetupHelpOffer() {
   const [whatsapp, setWhatsapp] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
-  const eligible = !impersonating && !!profile && !!profile.tour_completed_at && !profile.setup_offer_seen_at && (role === 'owner' || role === 'admin');
+  const paying = useInCheckout();
+  const eligible = !paying && !impersonating && !!profile && !!profile.tour_completed_at && !profile.setup_offer_seen_at && (role === 'owner' || role === 'admin');
 
   useEffect(() => {
     if (!eligible) return;
