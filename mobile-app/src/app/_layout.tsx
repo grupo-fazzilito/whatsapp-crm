@@ -91,6 +91,12 @@ function RootNavigator() {
           <Stack.Screen name="conversation/[id]/details" options={{ title: 'Contacto' }} />
           <Stack.Screen name="order/[id]" options={{ title: 'Pedido' }} />
           <Stack.Screen name="contact/[id]" options={{ title: 'Contacto' }} />
+          <Stack.Screen name="config/profile" options={{ title: 'Perfil' }} />
+          <Stack.Screen name="config/members" options={{ title: 'Miembros' }} />
+          <Stack.Screen name="config/teams" options={{ title: 'Grupos de atención' }} />
+          <Stack.Screen name="config/tags" options={{ title: 'Etiquetas' }} />
+          <Stack.Screen name="config/custom-fields" options={{ title: 'Campos personalizados' }} />
+          <Stack.Screen name="config/quick-replies" options={{ title: 'Respuestas rápidas' }} />
         </Stack.Protected>
         <Stack.Protected guard={status === 'ready' || status === 'choose-workspace'}>
           <Stack.Screen

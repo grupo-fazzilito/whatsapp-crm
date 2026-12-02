@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import Constants from 'expo-constants';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Avatar } from '@/components/ui/avatar';
@@ -10,6 +10,16 @@ import { useSession } from '@/providers/session';
 import { radius, useTheme } from '@/theme';
 
 const ROLE: Record<string, string> = { owner: 'Dueño', admin: 'Administrador', agent: 'Agente' };
+
+/** Same order as the web settings menu (../src/components/layout/nav-groups.ts settingsTabs). */
+const GENERAL: { href: Href; label: string; icon: keyof typeof Ionicons.glyphMap; admin?: boolean }[] = [
+  { href: '/config/profile', label: 'Perfil', icon: 'person-outline' },
+  { href: '/config/members', label: 'Miembros', icon: 'people-outline' },
+  { href: '/config/teams', label: 'Grupos de atención', icon: 'people-circle-outline' },
+  { href: '/config/tags', label: 'Etiquetas', icon: 'pricetag-outline' },
+  { href: '/config/custom-fields', label: 'Campos personalizados', icon: 'list-outline' },
+  { href: '/config/quick-replies', label: 'Respuestas rápidas', icon: 'flash-outline' },
+];
 
 function Row({
   icon,
@@ -48,7 +58,7 @@ function Row({
 
 export default function SettingsScreen() {
   const { colors } = useTheme();
-  const { user, workspace, role, memberships, signOut } = useSession();
+  const { user, workspace, role, memberships, signOut, can } = useSession();
   const me = useMe();
   const name = me.data?.profile?.full_name || user?.name || user?.email || '';
 
@@ -63,7 +73,10 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.content}>
-      <View style={[card, styles.profile]}>
+      <Pressable
+        onPress={() => router.push('/config/profile')}
+        accessibilityRole="button"
+        style={[card, styles.profile]}>
         <Avatar name={name} uri={me.data?.profile?.avatar_url} size={56} />
         <View style={styles.flex}>
           <Text variant="heading" numberOfLines={1}>
@@ -73,6 +86,19 @@ export default function SettingsScreen() {
             {user?.email}
           </Text>
         </View>
+        <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+      </Pressable>
+
+      <Text variant="label" muted style={styles.section}>
+        GENERAL
+      </Text>
+      <View style={card}>
+        {GENERAL.filter((i) => !i.admin || can('admin')).map((i, n) => (
+          <View key={i.label}>
+            {n > 0 ? <View style={[styles.sep, { backgroundColor: colors.border }]} /> : null}
+            <Row icon={i.icon} label={i.label} onPress={() => router.push(i.href)} />
+          </View>
+        ))}
       </View>
 
       <Text variant="label" muted style={styles.section}>

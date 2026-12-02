@@ -1,0 +1,231 @@
+// Queries and writes of Ajustes (same routes as the web's settings tabs).
+import { useQuery } from '@tanstack/react-query';
+
+import { api } from './api';
+import { keys, useAction } from './queries';
+import type { CustomField, WorkspaceRole } from './types';
+
+export interface TeamMember {
+  id: string;
+  user_id: string;
+  role: WorkspaceRole;
+  status: string;
+  profile: { full_name: string | null; email: string | null; avatar_url: string | null } | null;
+}
+
+export interface Invitation {
+  id: string;
+  email: string;
+  role: WorkspaceRole;
+  expires_at: string;
+}
+
+export interface TagFull {
+  id: string;
+  name: string;
+  color: string | null;
+  ai_hint: string | null;
+}
+
+export interface TeamsData {
+  teams: { id: string; name: string; description: string | null; member_ids?: string[] }[];
+  members: {
+    user_id: string;
+    role: string;
+    available: boolean;
+    full_name: string;
+    email: string;
+    avatar_url: string | null;
+  }[];
+  settings: { auto_assign: 'off' | 'round_robin'; default_team_id: string | null };
+}
+
+export interface QuickReplyFull {
+  id: string;
+  shortcut: string;
+  title: string;
+  body: string;
+  attachments: { path: string; url?: string; type: 'image' | 'video' | 'audio' | 'document'; name: string }[];
+  created_by: string | null;
+  is_shared: boolean;
+}
+
+// ---- Profile --------------------------------------------------------------------
+
+export function useSaveProfile() {
+  return useAction(
+    async (body: { full_name: string; avatar_url: string | null; email?: string }) => {
+      const { email, ...profile } = body;
+      await api('/api/profile', { method: 'PATCH', body: profile });
+      if (email) await api('/api/me/email', { method: 'PATCH', body: { email } });
+    },
+    () => [keys.me, keys.directory, ['members']],
+  );
+}
+
+// ---- Members and invitations ----------------------------------------------------
+
+export function useMembers() {
+  return useQuery({
+    queryKey: ['members'],
+    queryFn: () => api<{ members: TeamMember[]; me: string }>('/api/workspaces/members'),
+  });
+}
+
+export function useInvitations(enabled: boolean) {
+  return useQuery({
+    queryKey: ['invitations'],
+    queryFn: async () => (await api<{ invitations: Invitation[] }>('/api/workspaces/invitations')).invitations,
+    enabled,
+  });
+}
+
+export function useInvite() {
+  return useAction(
+    (body: { email: string; role: 'admin' | 'agent' }) =>
+      api<{ delivered: boolean; link?: string }>('/api/workspaces/invitations', { body }),
+    () => [['invitations']],
+  );
+}
+
+export function useRevokeInvitation() {
+  return useAction(
+    (id: string) => api(`/api/workspaces/invitations?id=${id}`, { method: 'DELETE' }),
+    () => [['invitations']],
+  );
+}
+
+export function useUpdateMember() {
+  return useAction(
+    (body: { memberId: string; role?: WorkspaceRole; status?: string }) =>
+      api('/api/workspaces/members', { method: 'PATCH', body }),
+    () => [['members'], keys.directory],
+  );
+}
+
+export function useRemoveMember() {
+  return useAction(
+    (id: string) => api(`/api/workspaces/members?id=${id}`, { method: 'DELETE' }),
+    () => [['members'], keys.directory],
+  );
+}
+
+// ---- Groups (teams) ---------------------------------------------------------------
+
+export function useTeamsData() {
+  return useQuery({ queryKey: ['teams', 'full'], queryFn: () => api<TeamsData>('/api/teams') });
+}
+
+const teamKeys = () => [['teams'], keys.directory];
+
+export function useSaveTeam() {
+  return useAction(
+    ({ id, ...body }: { id?: string; name: string; description: string; member_ids: string[] }) =>
+      id ? api(`/api/teams/${id}`, { method: 'PATCH', body }) : api('/api/teams', { body }),
+    teamKeys,
+  );
+}
+
+export function useDeleteTeam() {
+  return useAction((id: string) => api(`/api/teams/${id}`, { method: 'DELETE' }), teamKeys);
+}
+
+export function useTeamSettings() {
+  return useAction(
+    (patch: Partial<TeamsData['settings']>) => api('/api/teams/settings', { method: 'PATCH', body: patch }),
+    teamKeys,
+  );
+}
+
+export function useAvailability() {
+  return useAction(
+    (available: boolean) => api('/api/teams/availability', { method: 'PATCH', body: { available } }),
+    teamKeys,
+  );
+}
+
+// ---- Tags -------------------------------------------------------------------------
+
+export function useTagList() {
+  return useQuery({
+    queryKey: ['tags', 'full'],
+    queryFn: async () => (await api<{ tags: TagFull[] }>('/api/tags')).tags,
+  });
+}
+
+export function useSaveTag() {
+  return useAction(
+    ({ id, ...body }: { id?: string; name: string; color: string; ai_hint: string | null }) =>
+      id ? api(`/api/tags/${id}`, { method: 'PATCH', body }) : api('/api/tags', { body }),
+    () => [['tags']],
+  );
+}
+
+export function useDeleteTag() {
+  return useAction(
+    (id: string) => api(`/api/tags/${id}`, { method: 'DELETE' }),
+    () => [['tags'], ['contact']],
+  );
+}
+
+// ---- Custom fields ----------------------------------------------------------------
+
+export function useCustomFields() {
+  return useQuery({
+    queryKey: ['custom-fields'],
+    queryFn: async () => (await api<{ fields: CustomField[] }>('/api/crm/custom-fields')).fields,
+  });
+}
+
+export function useSaveCustomField() {
+  return useAction(
+    ({ id, ...body }: { id?: string; field_name: string; field_type: string; field_options: string[] | null }) =>
+      id ? api(`/api/crm/custom-fields/${id}`, { method: 'PATCH', body }) : api('/api/crm/custom-fields', { body }),
+    () => [['custom-fields'], ['contact']],
+  );
+}
+
+export function useDeleteCustomField() {
+  return useAction(
+    (id: string) => api(`/api/crm/custom-fields/${id}`, { method: 'DELETE' }),
+    () => [['custom-fields'], ['contact']],
+  );
+}
+
+// ---- Quick replies ----------------------------------------------------------------
+
+export function useQuickReplyList() {
+  return useQuery({
+    queryKey: ['quick-replies', 'full'],
+    queryFn: async () => (await api<{ quick_replies: QuickReplyFull[] }>('/api/quick-replies')).quick_replies,
+  });
+}
+
+export function useSaveQuickReply() {
+  return useAction(
+    ({
+      id,
+      ...body
+    }: {
+      id?: string;
+      shortcut: string;
+      title: string;
+      body: string;
+      attachments: QuickReplyFull['attachments'];
+      is_shared?: boolean;
+    }) => (id ? api(`/api/quick-replies/${id}`, { method: 'PATCH', body }) : api('/api/quick-replies', { body })),
+    () => [keys.quickReplies],
+  );
+}
+
+export function useDeleteQuickReply() {
+  return useAction(
+    (id: string) => api(`/api/quick-replies/${id}`, { method: 'DELETE' }),
+    () => [keys.quickReplies],
+  );
+}
+
+/** Files uploaded while editing and then dropped (the web cleans them the same way). */
+export function removeQuickReplyFiles(paths: string[]) {
+  return api('/api/quick-replies/attachments', { method: 'DELETE', body: { paths } }).catch(() => undefined);
+}
