@@ -10,6 +10,12 @@ export class SunatApiError extends Error {
   }
 }
 
+interface RequestInitLite {
+  method?: string
+  json?: unknown
+  form?: FormData
+}
+
 const tokens = new Map<string, string>()
 const keyOf = (cfg: SunatConfig) => `${cfg.url}|${cfg.email}`
 const TIMEOUT_MS = 60_000
@@ -28,7 +34,7 @@ async function login(cfg: SunatConfig): Promise<string> {
 }
 
 /** Calls api-sunat with Whasalia's token. Returns the raw response (JSON or a file). */
-export async function sunatRequest(cfg: SunatConfig, path: string, init: { method?: string; json?: unknown } = {}): Promise<Response> {
+export async function sunatRequest(cfg: SunatConfig, path: string, init: RequestInitLite = {}): Promise<Response> {
   const send = (token: string) =>
     fetch(`${cfg.url}/api${path}`, {
       method: init.method ?? 'GET',
@@ -37,7 +43,8 @@ export async function sunatRequest(cfg: SunatConfig, path: string, init: { metho
         Authorization: `Bearer ${token}`,
         ...(init.json !== undefined ? { 'Content-Type': 'application/json' } : {}),
       },
-      body: init.json !== undefined ? JSON.stringify(init.json) : undefined,
+      // FormData sets its own multipart Content-Type.
+      body: init.form ?? (init.json !== undefined ? JSON.stringify(init.json) : undefined),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     })
   let res = await send(tokens.get(keyOf(cfg)) ?? (await login(cfg)))
@@ -46,7 +53,7 @@ export async function sunatRequest(cfg: SunatConfig, path: string, init: { metho
 }
 
 /** Same, reading the JSON body; throws SunatApiError when the API says no. */
-export async function sunatJson<T>(cfg: SunatConfig, path: string, init: { method?: string; json?: unknown } = {}): Promise<T> {
+export async function sunatJson<T>(cfg: SunatConfig, path: string, init: RequestInitLite = {}): Promise<T> {
   const res = await sunatRequest(cfg, path, init)
   const body = (await res.json().catch(() => null)) as (T & { message?: string; errors?: Record<string, string[]> }) | null
   if (!res.ok) {

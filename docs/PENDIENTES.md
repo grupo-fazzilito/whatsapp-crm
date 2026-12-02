@@ -102,8 +102,10 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
   1. Hacer merge de `feat/secure-multiproject` en `api-sunat`
   2. Crear MySQL en el proyecto «Api SUNAT» y un volumen para `storage/` (certificados, XML, CDR, PDF)
   3. Variables: `DB_*` del MySQL, `APP_KEY` fija, `SETUP_TOKEN`, `APP_ENV=production`, `APP_DEBUG=false`
-  4. Inicializar (superadmin), crear la empresa Grupo Fazzilito con el certificado digital (.pfx → .pem) y el usuario SOL secundario, sucursal, series B001/F001 y un usuario `company_admin` para Whasalia
-  5. Superadmin de Whasalia → Comprobantes SUNAT: URL, usuario, clave, empresa, sucursal → «Probar conexión» → probar en beta → pasar la empresa a producción → «Activar comprobantes»
+  4. Inicializar (superadmin) y crear la empresa Grupo Fazzilito (RUC), su sucursal, las series B001/F001 y un usuario `company_admin` para Whasalia — 🤖
+  5. Superadmin de Whasalia → Ajustes → Facturación → «Comprobantes SUNAT»: URL, usuario, clave, empresa, sucursal → «Probar conexión» — 🤖
+  6. En «Datos de la empresa en SUNAT» (mismo lugar): subir el **certificado digital** (.pfx + contraseña), el **usuario SOL secundario** y su clave, y la dirección fiscal con ubigeo; van directo a api-sunat, Whasalia no los guarda — 🧑
+  7. Probar en beta → cambiar a Producción → «Activar comprobantes» — 🧑🤖
 
 ## 6. Sitio y seguridad
 

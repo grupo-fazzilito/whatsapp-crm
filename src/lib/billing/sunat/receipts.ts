@@ -226,7 +226,7 @@ export async function checkSunatConnection(): Promise<{ ok: true; company: strin
   const c = await getSunatConfig({ evenIfOff: true })
   if (!c) return { ok: false, error: 'Faltan datos (URL, usuario, clave, empresa o sucursal).' }
   try {
-    const res = await sunatJson<{ data?: { razon_social?: string; ruc?: string; modo_produccion?: boolean } }>(c, `/v1/companies/${c.companyId}`)
+    const res = await sunatJson<{ data?: { razon_social?: string; ruc?: string; modo_produccion?: boolean } }>(c, `/v1/companies/${c.companyId}/sunat`)
     const co = res.data
     return { ok: true, company: `${co?.razon_social ?? ''} (RUC ${co?.ruc ?? '?'}) · ${co?.modo_produccion ? 'producción' : 'beta'}` }
   } catch (err) {
