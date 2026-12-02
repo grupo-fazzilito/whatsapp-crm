@@ -176,17 +176,45 @@ export interface InvoiceView {
   /** Extra credits of the previous month billed on this invoice. */
   overage_credits: number
   overage_cents: number
+  /** Its SUNAT boleta / factura, once there is one. */
+  receipt: ReceiptView | null
+}
+
+export interface ReceiptView {
+  kind: string
+  /** "B001-42" once SUNAT numbered it */
+  number: string | null
+  status: string
+}
+
+/** Extra credits billed on each invoice (a renewal can carry several closed months). */
+export async function overageByInvoice(where: { workspace_id?: string; invoice_id?: string }): Promise<Map<string, { credits: number; cents: number }>> {
+  const periods = await prisma.subscription_overage_periods.findMany({
+    where: { ...(where.workspace_id ? { workspace_id: where.workspace_id } : {}), invoice_id: where.invoice_id ?? { not: null } },
+    select: { invoice_id: true, credits_used: true, amount_cents: true },
+  })
+  const out = new Map<string, { credits: number; cents: number }>()
+  for (const p of periods) {
+    const cur = out.get(p.invoice_id!) ?? { credits: 0, cents: 0 }
+    out.set(p.invoice_id!, { credits: cur.credits + p.credits_used, cents: cur.cents + p.amount_cents })
+  }
+  return out
 }
 
 /** The business's paid subscription invoices (newest first) for Settings → Billing. */
 export async function subscriptionInvoices(workspaceId: string, take = 24): Promise<InvoiceView[]> {
-  const [rows, periods] = await Promise.all([
-    prisma.subscription_invoices.findMany({ where: { workspace_id: workspaceId }, orderBy: { created_at: 'desc' }, take }),
-    prisma.subscription_overage_periods.findMany({ where: { workspace_id: workspaceId, invoice_id: { not: null } }, select: { invoice_id: true, credits_used: true, amount_cents: true } }),
+  const [rows, byInvoice] = await Promise.all([
+    prisma.subscription_invoices.findMany({
+      where: { workspace_id: workspaceId },
+      orderBy: { created_at: 'desc' },
+      take,
+      include: { sunat_receipts: { select: { kind: true, serie: true, numero: true, status: true } } },
+    }),
+    overageByInvoice({ workspace_id: workspaceId }),
   ])
-  const byInvoice = new Map(periods.map((p) => [p.invoice_id, p]))
   return rows.map((r) => {
     const o = byInvoice.get(r.invoice_id)
+    const sr = r.sunat_receipts
     return {
       id: r.invoice_id,
       created_at: new Date(r.created_at).toISOString(),
@@ -197,8 +225,9 @@ export async function subscriptionInvoices(workspaceId: string, take = 24): Prom
       hosted_url: r.hosted_url,
       period_start: r.period_start ? new Date(r.period_start).toISOString() : null,
       period_end: r.period_end ? new Date(r.period_end).toISOString() : null,
-      overage_credits: o?.credits_used ?? 0,
-      overage_cents: o?.amount_cents ?? 0,
+      overage_credits: o?.credits ?? 0,
+      overage_cents: o?.cents ?? 0,
+      receipt: sr ? { kind: sr.kind, number: sr.numero ? `${sr.serie}-${sr.numero}` : null, status: sr.status } : null,
     }
   })
 }

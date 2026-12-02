@@ -93,5 +93,50 @@
     "remove": "Quitar",
     "imagesOnly": "Sube una imagen JPG, PNG o WebP.",
     "tooLarge": "La imagen pesa más de 8 MB."
+  },
+  "adminSunat": {
+    "title": "Comprobantes SUNAT",
+    "subtitle": "Boleta o factura electrónica por cada cobro del plan (Culqi), emitida con el servicio api-sunat. Boleta si el negocio puso DNI, CE o pasaporte; factura si puso RUC.",
+    "on": "Activo",
+    "off": "Apagado",
+    "fields": {
+      "url": "URL de api-sunat",
+      "email": "Usuario de Whasalia en api-sunat (correo)",
+      "password": "Clave de ese usuario",
+      "company_id": "ID de la empresa",
+      "branch_id": "ID de la sucursal",
+      "serie_boleta": "Serie de boletas",
+      "serie_factura": "Serie de facturas"
+    },
+    "since": "Emite comprobantes de los cobros hechos desde el {date}.",
+    "save": "Guardar",
+    "saved": "Guardado.",
+    "test": "Probar conexión",
+    "testOk": "Conexión correcta: {company}.",
+    "testFail": "No se pudo conectar: {error}",
+    "enable": "Activar comprobantes",
+    "disable": "Apagar comprobantes",
+    "receipts": "Comprobantes emitidos",
+    "attempts": "{n} intentos",
+    "retry": "Reintentar",
+    "status": {
+      "accepted": "Aceptados por SUNAT",
+      "issued": "Enviados, esperando a SUNAT",
+      "pending": "Por emitir",
+      "error": "Con error",
+      "rejected": "Rechazados por SUNAT"
+    },
+    "errors": {
+      "url": "La URL debe empezar con https://.",
+      "company_id": "El ID de la empresa debe ser un número.",
+      "branch_id": "El ID de la sucursal debe ser un número.",
+      "serie_boleta": "La serie de boletas es B y 3 letras o números (ej. B001).",
+      "serie_factura": "La serie de facturas es F y 3 letras o números (ej. F001).",
+      "incomplete": "Completa la URL, el usuario, la clave, la empresa y la sucursal antes de activarlo.",
+      "email": "El correo no es válido.",
+      "password": "La clave debe tener al menos 8 caracteres."
+    },
+    "passwordSet": "Guardada. Escribe otra para cambiarla.",
+    "passwordHelp": "Se guarda cifrada y no se vuelve a mostrar."
   }
 }

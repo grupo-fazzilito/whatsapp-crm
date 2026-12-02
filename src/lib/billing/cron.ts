@@ -4,12 +4,13 @@ import { normalizeRaw } from '@/lib/db/compat'
 import { closeStaleOverage } from './overage'
 import { enforceAccountLimits } from './accounts'
 import { renewCulqiSubscriptions } from './culqi-subscriptions'
+import { runSunatReceipts } from './sunat/receipts'
 
 /**
  * Billing work of the platform cron: close extra-credit months nobody closed,
  * renew the Culqi plans whose month ended (plan + extra credits in one
- * charge), enforce the free plan's one account per service, and expire old
- * credit lots. Each part fails on its own without stopping the rest.
+ * charge), issue or retry their SUNAT receipts, enforce the free plan's one
+ * account per service, and expire old credit lots. Each part fails on its own without stopping the rest.
  */
 export async function runBillingCron(): Promise<{ expiredLots: number }> {
   try {
@@ -21,6 +22,11 @@ export async function runBillingCron(): Promise<{ expiredLots: number }> {
     await renewCulqiSubscriptions()
   } catch (err) {
     console.error('[billing] culqi renewals failed:', err instanceof Error ? err.message : err)
+  }
+  try {
+    await runSunatReceipts()
+  } catch (err) {
+    console.error('[billing] sunat receipts failed:', err instanceof Error ? err.message : err)
   }
   try {
     await enforceAccountLimits()

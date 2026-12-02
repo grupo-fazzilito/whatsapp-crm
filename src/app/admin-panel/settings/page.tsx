@@ -12,6 +12,7 @@ import { MetaWhatsAppCard } from "./meta-whatsapp-card";
 import { MetaPublishingCard } from "./meta-publishing-card";
 import { BillingCard } from "./billing-card";
 import { PlanImagesCard } from "./plan-images-card";
+import { SunatCard } from "./sunat-card";
 import { SupportCard } from "./support-card";
 import { AdminNotificationsCard } from "./notifications-card";
 import { useI18n } from "@/i18n/client";
@@ -111,6 +112,7 @@ export default function AdminSettingsPage() {
             <>
               <PlanImagesCard />
               <BillingCard />
+              <SunatCard />
             </>
           )}
           {tab === "meta" && (

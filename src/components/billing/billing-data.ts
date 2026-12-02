@@ -31,6 +31,8 @@ export interface InvoiceRow {
   period_end: string | null;
   overage_credits: number;
   overage_cents: number;
+  /** SUNAT boleta / factura of the charge. */
+  receipt: { kind: string; number: string | null; status: string } | null;
 }
 
 export interface BillingData {

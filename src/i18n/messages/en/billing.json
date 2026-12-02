@@ -304,6 +304,12 @@
     "extraCredits": "+ {n} extra credits from the previous month",
     "igvNote": "All amounts include IGV.",
     "free": "Free (you pay nothing)",
-    "paidPlanValue": "{price} a month for {n} credits (IGV included)"
+    "paidPlanValue": "{price} a month for {n} credits (IGV included)",
+    "receipt": {
+      "column": "Receipt",
+      "boleta": "Boleta {number}",
+      "factura": "Factura {number}",
+      "processing": "Processing"
+    }
   }
 }

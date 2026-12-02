@@ -6,6 +6,7 @@ import { BILLING_LINK, notifyBilling } from './credits'
 import { closeOverage } from './overage'
 import { cardLabel, chargeCard, createCard, createCustomer, culqiConfig, CulqiError, needs3DS, type CulqiCard, type CulqiConfig, type Culqi3DSResult } from './culqi'
 import { defaultOverageLimit, planCents, validOverageLimit, type SubscriptionPricing } from './subscription-pricing'
+import { queueReceipt } from './sunat/receipts'
 
 // The credit plan charged with Culqi (Peru, soles). Culqi Checkout turns the
 // card into a token in the browser; we charge the token (the first month,
@@ -92,6 +93,8 @@ async function applyPaidMonth(input: {
       period_end: input.periodEnd,
     },
   })
+  // SUNAT boleta / factura (when it is on): issued in the background, the cron retries.
+  void queueReceipt(input.chargeId)
   await prisma.$executeRaw`UPDATE public.credit_lots SET expires_at = NOW() WHERE workspace_id = ${workspaceId}::uuid AND source IN ('subscription', 'overage') AND credits_remaining > 0`
   await prisma.$queryRaw`SELECT public.expire_credit_lots()::text AS n`
   const expires = new Date(input.periodEnd.getTime() + GRACE_MS)
@@ -374,6 +377,7 @@ async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, presen
       await prisma.subscription_invoices.create({
         data: { invoice_id: chargeId, workspace_id: workspaceId, reason: 'final', tokens: 0, amount_cents: total, currency: 'PEN', period_start: periodEnd, period_end: periodEnd },
       })
+      void queueReceipt(chargeId)
     }
     await prisma.token_subscriptions.updateMany({ where: { workspace_id: workspaceId }, data: { status: 'canceled', renewing_at: null, last_error: null, updated_at: now, ended_at: now, end_reason: 'canceled' } })
     return { outcome: 'ended' }

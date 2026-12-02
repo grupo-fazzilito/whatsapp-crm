@@ -1893,6 +1893,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "subscription_overage_periods": {
       "rel": "subscription_overage_periods"
     },
+    "sunat_receipts": {
+      "rel": "sunat_receipts"
+    },
     "subscription_invoices": {
       "rel": "subscription_invoices"
     },
@@ -2371,6 +2374,21 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "created_at": "timestamp",
     "period_start": "timestamp",
     "period_end": "timestamp",
+    "workspaces": {
+      "rel": "workspaces"
+    },
+    "sunat_receipts": {
+      "rel": "sunat_receipts"
+    }
+  },
+  "sunat_receipts": {
+    "next_try_at": "timestamp",
+    "emailed_at": "timestamp",
+    "created_at": "timestamp",
+    "updated_at": "timestamp",
+    "subscription_invoices": {
+      "rel": "subscription_invoices"
+    },
     "workspaces": {
       "rel": "workspaces"
     }
