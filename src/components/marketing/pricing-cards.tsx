@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, CreditCard, Gift, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/marketing/spotlight-card";
@@ -55,9 +56,19 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
   const { credits } = pricing;
   // Whasalia sells in Peru: the plan in soles (Culqi).
   const plan = pricing.subscription;
+  // The two buttons float at the bottom of the screen while the plans are in view.
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <div className="space-y-6">
+    <div ref={ref} className="space-y-6 pb-20">
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
       {pricing.plans.map((plan) => (
         <SpotlightCard
@@ -115,13 +126,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
                 ))}
               </ul>
             </div>
-            <div className="space-y-3 pt-2">
-              <Link
-                href="/signup"
-                className="w-full py-3 rounded-xl text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
-              >
-                {t("mktPlans.plan.cta")}
-              </Link>
+            <div className="pt-2">
               <p className="text-[10px] text-[var(--m-text-muted)] text-center">{t("mktPlans.plan.note")}</p>
             </div>
           </div>
@@ -163,14 +168,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
               <Integrations label={t("mktPlans.sub.integrations")} />
             </ul>
           </div>
-          <div className="space-y-3 pt-2">
-            <Link
-              href="/subscribe"
-              className="w-full py-3 rounded-xl text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
-            >
-              <CreditCard className="size-3.5" aria-hidden />
-              {t("mktPlans.sub.cta", { price: formatPlanCents(planCents(plan)) })}
-            </Link>
+          <div className="pt-2">
             <div className="space-y-1 text-[10px] text-[var(--m-text-muted)] leading-relaxed">
               <p>{t("mktPlans.sub.renews")}</p>
               <p>{t("mktPlans.sub.payment")}</p>
@@ -178,6 +176,27 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
           </div>
         </div>
       </SpotlightCard>
+    </div>
+    <div
+      aria-hidden={!inView}
+      inert={!inView}
+      className={`fixed inset-x-0 bottom-0 z-40 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-all duration-300 motion-reduce:transition-none ${inView ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"}`}
+    >
+      <div className="mx-auto grid max-w-xl grid-cols-2 gap-2 rounded-2xl border border-[var(--m-border-primary)] bg-[var(--m-bg-primary)]/90 p-2 shadow-2xl backdrop-blur">
+        <Link
+          href="/signup"
+          className="flex items-center justify-center rounded-xl border border-emerald-500/50 px-3 py-3 text-center text-xs font-bold text-emerald-400 transition-colors hover:bg-emerald-500/10"
+        >
+          {t("mktPlans.plan.cta")}
+        </Link>
+        <Link
+          href="/subscribe"
+          className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-3 py-3 text-center text-xs font-bold text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.2)] transition-colors hover:bg-emerald-400"
+        >
+          <CreditCard className="size-3.5 shrink-0" aria-hidden />
+          {t("mktPlans.sub.cta", { price: formatPlanCents(planCents(plan)) })}
+        </Link>
+      </div>
     </div>
     </div>
   );
