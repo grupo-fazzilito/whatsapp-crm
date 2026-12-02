@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { betterAuth } from 'better-auth'
 import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { nextCookies } from 'better-auth/next-js'
+import { expo } from '@better-auth/expo'
 import { baseClient } from '@/lib/db/prisma'
 import { APIError, createAuthMiddleware } from 'better-auth/api'
 import { hashPassword, verifyPassword } from './password'
@@ -52,6 +53,9 @@ function createAuth() {
     secret: secret(),
     database: prismaAdapter(baseClient(), { provider: 'postgresql' }),
     telemetry: { enabled: false },
+    // The mobile app (mobile-app/, scheme whasalia://). The expo() plugin
+    // already trusts exp:// (Expo Go) in development.
+    trustedOrigins: ['whasalia://'],
     socialProviders: socialCredentials(),
     emailAndPassword: {
       enabled: true,
@@ -149,7 +153,9 @@ function createAuth() {
         }
       }),
     },
-    plugins: [impersonation(), nextCookies()],
+    // expo(): the mobile app keeps the session in SecureStore and sends it as a
+    // cookie header; it sends its scheme in expo-origin (native has no Origin).
+    plugins: [impersonation(), expo(), nextCookies()],
   })
 }
 
