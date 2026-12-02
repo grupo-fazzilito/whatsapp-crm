@@ -13,6 +13,7 @@ import { hasRole, type WorkspaceRole } from "@/lib/workspace/constants";
 import type { Workspace } from "@/lib/workspace/types";
 import { industryLabel, resolveIndustry, type IndustryLabels, type ModuleKey } from "@/lib/industries";
 import { useI18n } from "@/i18n/client";
+import { canSee, type SectionKey } from "@/lib/workspace/sections";
 
 export interface MembershipSummary {
   role: WorkspaceRole;
@@ -27,6 +28,10 @@ interface WorkspaceContextValue {
   /** Set when the signed-in user has no workspace at all. */
   missing: boolean;
   can: (min: WorkspaceRole) => boolean;
+  /** Panel sections open for this person (null = all). */
+  sections: SectionKey[] | null;
+  /** Whether a panel section is open for this person. */
+  sees: (section: SectionKey) => boolean;
   /** Effective module switches (industry preset + workspace overrides). */
   modules: Record<ModuleKey, boolean>;
   /** Industry noun in the current UI locale, e.g. label("staffPlural"). */
@@ -42,6 +47,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const { locale } = useI18n();
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [role, setRole] = useState<WorkspaceRole | null>(null);
+  const [sections, setSections] = useState<SectionKey[] | null>(null);
   const [memberships, setMemberships] = useState<MembershipSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [missing, setMissing] = useState(false);
@@ -59,6 +65,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       // realtime stream read, so no reload is needed.
       setWorkspace(data.workspace);
       setRole(data.role);
+      setSections(data.sections ?? null);
       setMemberships(data.memberships);
       setMissing(false);
     } finally {
@@ -89,12 +96,14 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       loading,
       missing,
       can: (min) => hasRole(role, min),
+      sections,
+      sees: (section) => canSee(sections, section),
       modules: resolveIndustry(industry, settings).modules,
       label: (key) => industryLabel(industry, key, locale, settings),
       switchWorkspace,
       refresh,
     };
-  }, [workspace, role, memberships, loading, missing, locale, switchWorkspace, refresh]);
+  }, [workspace, role, sections, memberships, loading, missing, locale, switchWorkspace, refresh]);
 
   return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>;
 }

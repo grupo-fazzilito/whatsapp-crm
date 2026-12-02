@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { Copy, Loader2, Mail, Trash2, UserPlus } from 'lucide-react';
+import { Copy, Loader2, Mail, ShieldCheck, Trash2, UserPlus } from 'lucide-react';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { useI18n } from '@/i18n/client';
 import type { WorkspaceRole } from '@/lib/workspace/constants';
@@ -11,12 +11,16 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import type { SectionKey } from '@/lib/workspace/sections';
+import { SectionPicker, initialSections, sectionsPayload } from './section-picker';
 
 const selectClass =
   'h-9 rounded-md border border-input bg-background px-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60';
 
 export function TeamManager() {
-  const { can, role: myRole } = useWorkspace();
+  const { can, role: myRole, modules } = useWorkspace();
   const { t, locale } = useI18n();
   const [members, setMembers] = useState<WorkspaceMember[]>([]);
   const [invitations, setInvitations] = useState<WorkspaceInvitation[]>([]);
@@ -25,6 +29,12 @@ export function TeamManager() {
   const [email, setEmail] = useState('');
   const [inviteRole, setInviteRole] = useState<'agent' | 'admin'>('agent');
   const [inviting, setInviting] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const [inviteSections, setInviteSections] = useState<Set<SectionKey>>(new Set());
+  // Permissions dialog of an existing agent.
+  const [editing, setEditing] = useState<WorkspaceMember | null>(null);
+  const [editSections, setEditSections] = useState<Set<SectionKey>>(new Set());
+  const [savingAccess, setSavingAccess] = useState(false);
   const [shareLink, setShareLink] = useState<string | null>(null);
 
   const isAdmin = can('admin');
@@ -45,21 +55,37 @@ export function TeamManager() {
     load();
   }, [load]);
 
+  const openInvite = () => {
+    setEmail('');
+    setInviteRole('agent');
+    setInviteSections(initialSections(null, modules));
+    setInviteOpen(true);
+  };
+
   const invite = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (inviteRole === 'agent' && inviteSections.size === 0) {
+      toast.error(t('team.chooseOne'));
+      return;
+    }
     setInviting(true);
     setShareLink(null);
     try {
       const res = await fetch('/api/workspaces/invitations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, role: inviteRole }),
+        body: JSON.stringify({
+          email,
+          role: inviteRole,
+          sections: inviteRole === 'agent' ? sectionsPayload(inviteSections, modules) : null,
+        }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       toast.success(t('team.inviteSent', { email }));
       if (data.link) setShareLink(data.link);
       setEmail('');
+      setInviteOpen(false);
       load();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t('common.error'));
@@ -78,6 +104,40 @@ export function TeamManager() {
     if (!res.ok) toast.error(data.error ?? t('common.error'));
     load();
   };
+
+  const openAccess = (m: WorkspaceMember) => {
+    setEditSections(initialSections(m.sections, modules));
+    setEditing(m);
+  };
+
+  const saveAccess = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editing) return;
+    if (editSections.size === 0) {
+      toast.error(t('team.chooseOne'));
+      return;
+    }
+    setSavingAccess(true);
+    try {
+      const res = await fetch('/api/workspaces/members', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ memberId: editing.id, sections: sectionsPayload(editSections, modules) }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      toast.success(t('team.saved'));
+      setEditing(null);
+      load();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t('common.error'));
+    } finally {
+      setSavingAccess(false);
+    }
+  };
+
+  const accessLabel = (sections: SectionKey[] | null | undefined) =>
+    sections ? t('team.seesSome', { count: sections.length }) : t('team.seesAll');
 
   const removeMember = async (m: WorkspaceMember) => {
     const name = m.profile?.full_name || m.profile?.email || '';
@@ -120,30 +180,10 @@ export function TeamManager() {
         </CardHeader>
         <CardContent className="space-y-4">
           {isAdmin && (
-            <form onSubmit={invite} className="flex flex-col gap-2 sm:flex-row">
-              <Input
-                type="email"
-                required
-                placeholder={t('team.inviteEmail')}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="sm:flex-1"
-                aria-label={t('team.inviteEmail')}
-              />
-              <select
-                aria-label={t('common.role')}
-                className={selectClass}
-                value={inviteRole}
-                onChange={(e) => setInviteRole(e.target.value as 'agent' | 'admin')}
-              >
-                <option value="agent">{t('roles.agent')}</option>
-                {isOwner && <option value="admin">{t('roles.admin')}</option>}
-              </select>
-              <Button type="submit" disabled={inviting}>
-                {inviting ? <Loader2 className="size-4 animate-spin" /> : <UserPlus className="size-4" />}
-                {t('team.invite')}
-              </Button>
-            </form>
+            <Button type="button" onClick={openInvite}>
+              <UserPlus className="size-4" />
+              {t('team.invite')}
+            </Button>
           )}
 
           {shareLink && (
@@ -186,6 +226,7 @@ export function TeamManager() {
                     <p className="truncate text-xs text-muted-foreground">
                       {m.profile?.email}
                       {m.status === 'disabled' && ` · ${t('team.disabled')}`}
+                      {m.role === 'agent' && ` · ${accessLabel(m.sections)}`}
                     </p>
                   </div>
                   {canEdit ? (
@@ -205,6 +246,12 @@ export function TeamManager() {
                     <span className="rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground">
                       {t(`roles.${m.role}`)}
                     </span>
+                  )}
+                  {canEdit && m.role === 'agent' && (
+                    <Button variant="outline" size="sm" onClick={() => openAccess(m)}>
+                      <ShieldCheck className="size-4" />
+                      {t('team.permissions')}
+                    </Button>
                   )}
                   {(canEdit || (isMe && myRole !== 'owner')) && (
                     <Button
@@ -236,7 +283,8 @@ export function TeamManager() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm text-foreground">{inv.email}</p>
                     <p className="text-xs text-muted-foreground">
-                      {t(`roles.${inv.role}`)} ·{' '}
+                      {t(`roles.${inv.role}`)}
+                      {inv.role === 'agent' && ` · ${accessLabel(inv.sections)}`} ·{' '}
                       {t('team.expires', { date: new Date(inv.expires_at).toLocaleDateString(locale) })}
                     </p>
                   </div>
@@ -249,6 +297,75 @@ export function TeamManager() {
           </CardContent>
         </Card>
       )}
+
+      <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
+        <DialogContent className="sm:max-w-2xl">
+          <form onSubmit={invite} className="grid gap-4">
+            <DialogHeader>
+              <DialogTitle>{t('team.inviteTitle')}</DialogTitle>
+              <DialogDescription>{t('team.inviteDescription')}</DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+              <div className="grid gap-1.5">
+                <Label htmlFor="invite-email">{t('team.inviteEmail')}</Label>
+                <Input id="invite-email" type="email" required autoFocus value={email} onChange={(e) => setEmail(e.target.value)} />
+              </div>
+              <div className="grid gap-1.5">
+                <Label htmlFor="invite-role">{t('common.role')}</Label>
+                <select
+                  id="invite-role"
+                  className={selectClass}
+                  value={inviteRole}
+                  onChange={(e) => setInviteRole(e.target.value as 'agent' | 'admin')}
+                >
+                  <option value="agent">{t('roles.agent')}</option>
+                  {isOwner && <option value="admin">{t('roles.admin')}</option>}
+                </select>
+              </div>
+            </div>
+            <div className="grid gap-2">
+              <p className="text-sm font-medium text-foreground">{t('team.access')}</p>
+              {inviteRole === 'agent' ? (
+                <SectionPicker value={inviteSections} onChange={setInviteSections} />
+              ) : (
+                <p className="text-sm text-muted-foreground">{t('team.accessAdmin')}</p>
+              )}
+            </div>
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={() => setInviteOpen(false)}>
+                {t('common.cancel')}
+              </Button>
+              <Button type="submit" disabled={inviting}>
+                {inviting ? <Loader2 className="size-4 animate-spin" /> : <UserPlus className="size-4" />}
+                {t('team.invite')}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
+        <DialogContent className="sm:max-w-2xl">
+          <form onSubmit={saveAccess} className="grid gap-4">
+            <DialogHeader>
+              <DialogTitle>
+                {t('team.permissionsTitle', { name: editing?.profile?.full_name || editing?.profile?.email || '' })}
+              </DialogTitle>
+              <DialogDescription>{t('team.access')}</DialogDescription>
+            </DialogHeader>
+            <SectionPicker value={editSections} onChange={setEditSections} />
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={() => setEditing(null)}>
+                {t('common.cancel')}
+              </Button>
+              <Button type="submit" disabled={savingAccess}>
+                {savingAccess && <Loader2 className="size-4 animate-spin" />}
+                {t('common.save')}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

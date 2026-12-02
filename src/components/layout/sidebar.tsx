@@ -11,6 +11,7 @@ import { useWorkspace } from "@/hooks/use-workspace";
 import { useT } from "@/i18n/client";
 import { WorkspaceSwitcher } from "./workspace-switcher";
 import { isActiveEntry, sectionGroups } from "./nav-groups";
+import { pageAllowed } from "@/lib/workspace/sections";
 import { usePendingOrders } from "@/components/orders/use-pending-orders";
 import {
   LayoutDashboard,
@@ -104,14 +105,18 @@ interface SidebarProps {
 export function Sidebar({ open = false, onClose }: SidebarProps) {
   const pathname = usePathname();
   const { profile, signOut } = useAuth();
-  const { modules, label, can, workspace } = useWorkspace();
+  const { modules, label, can, workspace, sections } = useWorkspace();
+  // Only the sections open for this person (agents may have some closed).
+  const isOpen = (i: NavItem) => pageAllowed(sections, i.href);
+  const mainItems = navItems.filter(isOpen);
+  const toolItems = toolNavItems.filter(isOpen);
   const t = useT();
   const pendingOrders = usePendingOrders();
 
   // Business section: only the modules this workspace's industry uses,
   // named with the industry's own nouns (Doctors, Barbers, Teachers...).
   // Services sit inside the catalog when the industry has both.
-  const businessNavItems: NavItem[] = [
+  const businessNavItems: NavItem[] = ([
     ...(modules.bookings ? [{ href: "/business/bookings", label: label("bookingPlural"), icon: Calendar }] : []),
     ...(modules.products
       ? [{ href: "/catalog", label: label("productPlural"), icon: Package }]
@@ -123,10 +128,10 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
     ...(modules.orders && modules.products ? [{ href: "/waitlist", label: t("waitlist.navTitle"), icon: BellRing }] : []),
     ...(modules.staff ? [{ href: "/business/staff", label: label("staffPlural"), icon: UserRound }] : []),
     ...(workspace?.industry === "real_estate" ? [{ href: "/captures", label: t("realestate.captures.navTitle"), icon: HousePlus }] : []),
-  ];
+  ] as NavItem[]).filter(isOpen);
   const groups = sectionGroups({ t, label, modules, isAdmin: can("admin"), industry: workspace?.industry });
   const isActive = (href: string) => isActiveEntry(groups, href, pathname);
-  const toolActive = toolNavItems.some((i) => isActive(i.href));
+  const toolActive = toolItems.some((i) => isActive(i.href));
   const [toolsOpen, setToolsOpen] = useState(true);
   useEffect(() => {
     try {
@@ -250,7 +255,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
             <WorkspaceSwitcher />
           </div>
           <ul className="flex flex-col gap-1">
-            {navItems.map((item) => {
+            {mainItems.map((item) => {
               const active = isActive(item.href);
               const showUnreadDot =
                 item.href === "/inbox" && totalUnread > 0 && !active;
@@ -349,6 +354,8 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
             </>
           )}
 
+          {toolItems.length > 0 && (
+          <>
           <div className="my-4 border-t border-sidebar-border" />
           <button
             type="button"
@@ -362,7 +369,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
           </button>
           {(toolsOpen || toolActive || collapsed) && (
             <ul id="nav-tools" className={cn("flex flex-col gap-1", !(toolsOpen || toolActive) && "hidden lg:flex")}>
-              {toolNavItems.map((item) => (
+              {toolItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     data-tour={`nav:${item.href}`}
@@ -381,6 +388,8 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                 </li>
               ))}
             </ul>
+          )}
+          </>
           )}
 
 
