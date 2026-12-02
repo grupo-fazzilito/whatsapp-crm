@@ -53,12 +53,13 @@ function createAuth() {
     secret: secret(),
     database: prismaAdapter(baseClient(), { provider: 'postgresql' }),
     telemetry: { enabled: false },
-    // The mobile app: whasalia:// (its own builds) and exp:// (Expo Go, which
-    // the expo() plugin only trusts in development). Also trusted in production
-    // so Expo Go can sign in against whasalia.com. The origin check guards
+    // The mobile app: whasalia:// (its own builds), exp:// and exps:// (Expo Go;
+    // exps:// when Metro is reached over HTTPS, e.g. `expo start --tunnel`).
+    // The expo() plugin only trusts exp:// in development; these are also
+    // trusted in production so Expo Go can sign in against whasalia.com. The origin check guards
     // browsers against cross-site requests; a native client can send any
     // origin anyway, so this does not weaken it for web users.
-    trustedOrigins: ['whasalia://', 'exp://'],
+    trustedOrigins: ['whasalia://', 'exp://', 'exps://'],
     socialProviders: socialCredentials(),
     emailAndPassword: {
       enabled: true,
