@@ -1,4 +1,5 @@
 import type { WorkspaceRole } from './constants'
+import type { SectionKey } from './sections'
 
 export interface WorkspaceSettings {
   /** Label overrides on top of the industry preset, per locale. */
@@ -46,6 +47,8 @@ export interface WorkspaceMember {
   user_id: string
   role: WorkspaceRole
   status: 'active' | 'disabled'
+  /** Sections an agent may open (null = all). */
+  sections?: SectionKey[] | null
   created_at: string
   profile?: { full_name: string | null; email: string; avatar_url: string | null } | null
 }
@@ -55,6 +58,7 @@ export interface WorkspaceInvitation {
   workspace_id: string
   email: string
   role: Exclude<WorkspaceRole, 'owner'>
+  sections?: SectionKey[] | null
   expires_at: string
   accepted_at: string | null
   created_at: string

@@ -16,6 +16,7 @@ import { orderFees, storeSettings, storeStockRules, type StoreReadiness, type St
 import { productStockRules, publicAvailable, stockLabel, type StockLabel } from './stock-display'
 import { orderWeight, quoteShipping, toShippingProfile, type ShippingProfile } from './shipping'
 import { addressLine, type CheckoutInput, type CheckoutItem } from './checkout'
+import { memberSees } from '@/lib/workspace/sections'
 
 const round2 = (n: number) => Math.round(n * 100) / 100
 
@@ -429,7 +430,9 @@ export async function placeStoreOrder(store: PublicStore, input: CheckoutInput, 
 
 export async function notifyTeam(ws: StoreWorkspace, orderId: string, number: number, customer: string, total: number) {
   const db = tenantDb(ws.id)
-  const members = await db.workspace_members.findMany({ where: { status: 'active' }, select: { user_id: true } })
+  const members = (
+    await db.workspace_members.findMany({ where: { status: 'active' }, select: { user_id: true, role: true, sections: true } })
+  ).filter((m) => memberSees(m, 'orders'))
   if (!members.length) return
   const money = storeMoney(ws)
   const en = ws.locale === 'en'

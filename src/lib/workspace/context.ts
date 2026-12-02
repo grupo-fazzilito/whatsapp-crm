@@ -1,23 +1,27 @@
 import 'server-only'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { NextResponse } from 'next/server'
 import { getSessionUser, type AppUser } from '@/lib/auth/session'
 import { prisma } from '@/lib/db/prisma'
 import { tenantDb, type TenantDb } from '@/lib/db/tenant'
 import { WORKSPACE_COOKIE, hasRole, isUuid, type WorkspaceRole } from './constants'
 import type { Workspace } from './types'
+import { apiAllowed, effectiveSections, type SectionKey } from './sections'
 import { currentMcpActor } from '@/lib/mcp/actor'
 
 export interface WorkspaceContext {
   user: AppUser
   workspace: Workspace
   role: WorkspaceRole
+  /** Panel sections this person may open (null = all; owners/admins always null). */
+  sections: SectionKey[] | null
   /** Prisma client confined to `workspace` (use this). */
   db: TenantDb
 }
 
 export interface Membership {
   role: WorkspaceRole
+  sections: SectionKey[] | null
   workspace: Workspace
 }
 
@@ -26,12 +30,16 @@ export async function listMemberships(userId: string): Promise<Membership[]> {
   // Platform client: memberships of one user across workspaces.
   const data = await prisma.workspace_members.findMany({
     where: { user_id: userId, status: 'active' },
-    select: { role: true, created_at: true, workspaces: true },
+    select: { role: true, sections: true, created_at: true, workspaces: true },
     orderBy: { created_at: 'asc' },
   })
   return data
     .filter((m) => m.workspaces)
-    .map((m) => ({ role: m.role as WorkspaceRole, workspace: m.workspaces as unknown as Workspace }))
+    .map((m) => ({
+      role: m.role as WorkspaceRole,
+      sections: effectiveSections(m.role as WorkspaceRole, m.sections),
+      workspace: m.workspaces as unknown as Workspace,
+    }))
 }
 
 /**
@@ -43,7 +51,7 @@ export async function getWorkspaceContext(): Promise<WorkspaceContext | null> {
   // Inside an MCP tool call: the business the connection was approved for
   // (membership and role checked by /api/mcp on every request).
   const actor = currentMcpActor()
-  if (actor) return { user: actor.user, workspace: actor.workspace, role: actor.role, db: tenantDb(actor.workspace.id) }
+  if (actor) return { user: actor.user, workspace: actor.workspace, role: actor.role, sections: actor.sections, db: tenantDb(actor.workspace.id) }
 
   const user = await getSessionUser()
   if (!user) return null
@@ -60,6 +68,7 @@ export async function getWorkspaceContext(): Promise<WorkspaceContext | null> {
     user,
     workspace: active.workspace,
     role: active.role,
+    sections: active.sections,
     db: tenantDb(active.workspace.id),
   }
 }
@@ -68,7 +77,19 @@ type Guarded =
   | { ok: true; ctx: WorkspaceContext }
   | { ok: false; response: NextResponse }
 
-/** Route-handler guard: 401 when signed out, 403 below `minRole`. */
+/** The API path of the current request (set by the proxy), or null outside a request. */
+async function requestPath(): Promise<string | null> {
+  try {
+    return (await headers()).get('x-pathname')
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Route-handler guard: 401 when signed out, 403 below `minRole`, and 403
+ * when the route belongs to a panel section closed for this agent.
+ */
 export async function requireWorkspace(minRole: WorkspaceRole = 'agent'): Promise<Guarded> {
   const ctx = await getWorkspaceContext()
   if (!ctx) {
@@ -76,6 +97,13 @@ export async function requireWorkspace(minRole: WorkspaceRole = 'agent'): Promis
   }
   if (!hasRole(ctx.role, minRole)) {
     return { ok: false, response: NextResponse.json({ error: 'Forbidden' }, { status: 403 }) }
+  }
+  // MCP tool calls run in-process under /api/mcp; their tools are filtered by section.
+  if (ctx.sections && !currentMcpActor()) {
+    const path = await requestPath()
+    if (path && !apiAllowed(ctx.sections, path)) {
+      return { ok: false, response: NextResponse.json({ error: 'Forbidden', code: 'section_closed' }, { status: 403 }) }
+    }
   }
   return { ok: true, ctx }
 }

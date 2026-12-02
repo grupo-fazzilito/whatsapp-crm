@@ -569,5 +569,9 @@ export const resultCompat = Prisma.defineExtension({
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
     },
+    push_devices: {
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+      last_seen_at: { needs: { last_seen_at: true }, compute: (r) => r.last_seen_at.toISOString() },
+    },
   },
 })

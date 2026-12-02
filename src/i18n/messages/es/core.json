@@ -80,7 +80,40 @@
     "you": "tú",
     "disabled": "Desactivado",
     "leave": "Salir del negocio",
-    "confirmRemove": "¿Quitar a {name} del negocio?"
+    "confirmRemove": "¿Quitar a {name} del negocio?",
+    "inviteTitle": "Invitar miembro",
+    "inviteDescription": "Le llega un correo con el enlace para unirse.",
+    "access": "Qué puede ver",
+    "accessAdmin": "Los administradores ven todo el panel.",
+    "all": "Todo",
+    "groups": {
+      "main": "Principal",
+      "business": "Negocio",
+      "tools": "Herramientas"
+    },
+    "sections": {
+      "dashboard": "Inicio",
+      "inbox": "Bandeja de entrada",
+      "contacts": "Contactos",
+      "pipelines": "Embudos",
+      "tasks": "Tareas",
+      "bookings": "Reservas",
+      "catalog": "Catálogo",
+      "orders": "Pedidos y tienda",
+      "ai_agents": "Agentes IA",
+      "automations": "Automatizaciones y flujos",
+      "posts": "Publicaciones",
+      "broadcasts": "Difusiones",
+      "channels": "Canales",
+      "reports": "Reportes"
+    },
+    "accessAlways": "Ajustes y Soporte siempre están disponibles.",
+    "chooseOne": "Elige al menos una sección.",
+    "permissions": "Permisos",
+    "permissionsTitle": "Permisos de {name}",
+    "seesAll": "Ve todo",
+    "seesSome": "{count} secciones",
+    "saved": "Permisos guardados"
   },
   "invite": {
     "title": "Invitación a {workspace}",

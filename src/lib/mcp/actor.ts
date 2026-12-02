@@ -3,6 +3,7 @@ import { AsyncLocalStorage } from 'node:async_hooks'
 import type { AppUser } from '@/lib/auth/session'
 import type { WorkspaceRole } from '@/lib/workspace/constants'
 import type { Workspace } from '@/lib/workspace/types'
+import type { SectionKey } from '@/lib/workspace/sections'
 
 // While an MCP tool runs, the app's own route handlers are called in-process
 // "as" the person who approved the connection, in the business they chose.
@@ -14,6 +15,8 @@ export interface McpActor {
   user: AppUser
   workspace: Workspace
   role: WorkspaceRole
+  /** Panel sections the person may open (null = all). */
+  sections: SectionKey[] | null
 }
 
 const store = new AsyncLocalStorage<McpActor>()
