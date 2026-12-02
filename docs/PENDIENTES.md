@@ -253,6 +253,11 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] Entrar con Google en la app: IDs de cliente de iOS y Android en Google Cloud Console — 🧑→🤖
 - [ ] Probar en el teléfono la versión CRM de la app (filtros, chat, contacto, pedidos, agentes) con una cuenta de prueba en producción — 🧑
 - [ ] Cuenta de Expo / EAS, cuentas de Apple Developer y Google Play, y primera compilación para las tiendas — 🧑→🤖
+- [x] Paridad con la web, parte 1 (menú lateral con las secciones de la web y los mismos permisos por rol): Panel personalizable igual al de la web, Contactos, Embudos, Tareas, Reportes («Mi desempeño» para agentes), Agentes IA completos (crear desde plantilla, entrenamiento, probar, configuración, canales, eliminar) — 🤖 (2026-12-02, rama `feat/mobile-parity`)
+- [x] Paridad con la web, Ajustes completos: Perfil, Miembros (invitar con rol), Grupos de atención, Plantillas de WhatsApp (editor, vista previa, enviar a Meta, sincronizar, reglas de IA por botón), Etiquetas, Campos personalizados, Respuestas rápidas, Conector MCP, Tokens y Facturación solo de consulta (sin precios ni pagos), Integraciones (tiendas y ERP, claves de API, webhooks, Google Calendar y Calendly), Respaldo; Configuración del negocio (perfil, industria y módulos, horarios, pedidos y pagos) — 🤖 (2026-12-02, rama `feat/mobile-parity`)
+- [ ] Probar en el teléfono todas las pantallas nuevas de `feat/mobile-parity` (subidas de archivos, selectores de fecha, guardar ajustes, descargas de comprobantes y respaldo) con una cuenta de prueba — 🧑
+- [ ] Conectar Google Calendar y Calendly desde la app: hoy abre whasalia.com en el navegador porque el OAuth necesita la sesión web — 🤖
+- [ ] Paridad con la web, parte 2: Reservas, Catálogo y Servicios, Personal, Tienda, Lista de espera, Captaciones (inmobiliaria) y reparto de leads; Automatizaciones, Flujos, Comentarios, Recordatorios, Publicaciones, Difusiones, Canales, Preguntas frecuentes y Registro de la IA (editores pesados dentro de la app con la sesión de la web) — 🤖
 
 ---
 ---
