@@ -3,6 +3,7 @@ import { requireWorkspace } from '@/lib/workspace/context'
 import { hasRole, isUuid } from '@/lib/workspace/constants'
 import { isPreset, resolveRange } from '@/lib/reports/range'
 import { queueReportExport } from '@/lib/reports/exports'
+import { paidOnly } from '@/lib/billing/paid-only'
 
 /** Most PDFs a person can have in progress at once. */
 const MAX_PENDING = 3
@@ -17,6 +18,8 @@ export async function POST(request: Request) {
   const guard = await requireWorkspace('agent')
   if (!guard.ok) return guard.response
   const { user, workspace, role, db } = guard.ctx
+  const locked = await paidOnly(workspace.id)
+  if (locked) return locked
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
   const str = (k: string) => (typeof body?.[k] === 'string' && body[k] ? (body[k] as string) : null)
   const preset = str('preset') ?? '7d'

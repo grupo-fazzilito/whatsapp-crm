@@ -106,6 +106,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
   5. Superadmin de Whasalia → Ajustes → Facturación → «Comprobantes SUNAT»: URL, usuario, clave, empresa, sucursal → «Probar conexión» — 🤖
   6. En «Datos de la empresa en SUNAT» (mismo lugar): subir el **certificado digital** (.pfx + contraseña), el **usuario SOL secundario** y su clave, y la dirección fiscal con ubigeo; van directo a api-sunat, Whasalia no los guarda — 🧑
   7. Probar en beta → cambiar a Producción → «Activar comprobantes» — 🧑🤖
+- [x] **Exportaciones solo en el plan pago**: respaldo (ZIP con conversaciones, contactos, productos, automatizaciones/flujos y plantillas), CSV de conversaciones, PDF de reportes y los CSV de cada tabla de reportes. En el plan gratis se ven con candado y «Suscribirse»; la API responde 402 `paid_plan_required`. MCP y API pública siguen igual en el plan gratis — 🤖 2026-12-02, rama `feat/free-plan-exports`
 
 ## 6. Sitio y seguridad
 

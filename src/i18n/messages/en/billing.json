@@ -108,7 +108,12 @@
       },
       "view": "View invoice"
     },
-    "nextRenewal": "{credits} credits renew on {date}"
+    "nextRenewal": "{credits} credits renew on {date}",
+    "paidOnly": {
+      "exports": "Exports and backups are included in the paid plan.",
+      "subscribe": "Subscribe",
+      "locked": "Paid plan"
+    }
   },
   "billingAdmin": {
     "title": "Plan and credits",

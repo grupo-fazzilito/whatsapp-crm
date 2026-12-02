@@ -108,7 +108,12 @@
       },
       "view": "Ver factura"
     },
-    "nextRenewal": "{credits} créditos se renuevan el {date}"
+    "nextRenewal": "{credits} créditos se renuevan el {date}",
+    "paidOnly": {
+      "exports": "Exportar y descargar respaldos está incluido en el plan pago.",
+      "subscribe": "Suscribirse",
+      "locked": "Plan pago"
+    }
   },
   "billingAdmin": {
     "title": "Plan y créditos",

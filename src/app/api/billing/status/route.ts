@@ -26,6 +26,7 @@ export async function GET() {
     // Paid plan: testing agents is free.
     playground_cost: paid ? 0 : actionCost('playground', settings),
     playground_free: paid,
+    paid,
     next_expiry: nextExpiryView(next.data, sub),
     enforce: settings.enforce,
     low: balance <= settings.low_credit_threshold,
