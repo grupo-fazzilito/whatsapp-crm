@@ -102,6 +102,8 @@ function RootNavigator() {
           <Stack.Screen name="config/mcp" options={{ title: 'Conector MCP' }} />
           <Stack.Screen name="config/billing" options={{ title: 'Tokens' }} />
           <Stack.Screen name="config/invoicing" options={{ title: 'Facturación' }} />
+          <Stack.Screen name="config/integrations" options={{ title: 'Integraciones' }} />
+          <Stack.Screen name="config/integration/[module]" options={{ title: 'Integración' }} />
           <Stack.Screen name="config/backup" options={{ title: 'Respaldo' }} />
           <Stack.Screen name="config/template/[id]" options={{ title: 'Plantilla' }} />
           <Stack.Screen name="config/business" options={{ title: 'Configuración del negocio' }} />
