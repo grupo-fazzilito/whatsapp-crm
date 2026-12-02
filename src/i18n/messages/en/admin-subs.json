@@ -82,12 +82,12 @@
   },
   "adminPlanImages": {
     "title": "Plan pictures",
-    "hint": "Shown at the top of each plan on the pricing page and the home page. Use a landscape picture (16:9, e.g. 1200×675). It is converted to WebP.",
+    "hint": "Shown at the top of each plan on the pricing page and the home page. Use a landscape picture (16:9, e.g. 1200×675). It is converted to WebP. Until you upload one, the default picture is used; “Remove” goes back to it.",
     "plans": {
       "free": "Free Forever plan",
       "paid": "Monthly plan (paid)"
     },
-    "none": "No picture",
+    "none": "Whasalia default picture. Upload another one to change it.",
     "upload": "Upload picture",
     "change": "Change",
     "remove": "Remove",
