@@ -1,317 +1,295 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, type Href } from 'expo-router';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
+import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Section } from '@/components/ui/section';
+import { WidgetView } from '@/components/dashboard-widgets';
+import { Button } from '@/components/ui/button';
+import { Sheet } from '@/components/ui/sheet';
 import { StateView } from '@/components/ui/state-view';
 import { Text } from '@/components/ui/text';
-import { listTime } from '@/lib/format';
-import { money } from '@/lib/labels';
-import { useActivity, useDashboard } from '@/lib/queries';
-import type { ActivityItem, DashboardKpis } from '@/lib/types';
+import { CATEGORIES, kpiIds, moveWidget, WIDGET_IDS, WIDGETS, widgetAvailable, type WidgetId } from '@/lib/dashboard';
+import { useDashboard, useDashboardLayout, useSaveDashboardLayout } from '@/lib/queries';
 import { useSession } from '@/providers/session';
 import { fonts, radius, useTheme } from '@/theme';
 
-// Same KPI ids as the web dashboard; the server drops what this member may not see.
-const IDS = [
-  'unanswered',
-  'active_conversations',
-  'conversations_handled',
-  'messages_today',
-  'new_leads',
-  'tasks_due',
-  'open_deals',
-  'orders_today',
-  'bookings_today',
-  'ai_today',
-  'first_response',
-  'hot_leads',
-];
-
-type Card = {
-  key: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  label: string;
-  value: string;
-  hint?: string;
-  tone?: 'warning' | 'primary';
-  to?: Href;
-};
-
-function trend(cur: number, prev: number, unit: string): string {
-  if (!prev) return cur ? `Nuevo esta semana` : `Sin ${unit} la semana pasada`;
-  const pct = Math.round(((cur - prev) / prev) * 100);
-  return `${pct >= 0 ? '+' : ''}${pct}% vs. semana pasada`;
-}
-
-function minutes(m: number | null): string {
-  if (m === null || m === undefined) return '—';
-  if (m < 1) return '< 1 min';
-  if (m < 60) return `${Math.round(m)} min`;
-  return `${(m / 60).toFixed(1)} h`;
-}
-
-function cards(d: DashboardKpis): Card[] {
-  const out: Card[] = [];
-  if (d.unanswered)
-    out.push({
-      key: 'unanswered',
-      icon: 'alert-circle-outline',
-      label: 'Sin responder',
-      value: String(d.unanswered.count),
-      hint: d.unanswered.oldestSince ? `La más antigua: ${listTime(d.unanswered.oldestSince)}` : 'Todo al día',
-      tone: d.unanswered.count ? 'warning' : undefined,
-      to: '/',
-    });
-  if (d.active_conversations)
-    out.push({
-      key: 'active',
-      icon: 'chatbubbles-outline',
-      label: 'Conversaciones activas',
-      value: String(d.active_conversations.current),
-      hint: trend(d.active_conversations.current, d.active_conversations.previous, 'conversaciones'),
-      to: '/',
-    });
-  if (d.conversations_handled)
-    out.push({
-      key: 'handled',
-      icon: 'checkmark-done-outline',
-      label: 'Atendidas hoy',
-      value: String(d.conversations_handled.total),
-      hint: `IA ${d.conversations_handled.ai} · Equipo ${d.conversations_handled.human}`,
-    });
-  if (d.messages_today)
-    out.push({
-      key: 'messages',
-      icon: 'swap-vertical-outline',
-      label: 'Mensajes hoy',
-      value: String(d.messages_today.inbound + d.messages_today.outbound),
-      hint: `${d.messages_today.inbound} recibidos · ${d.messages_today.outbound} enviados`,
-    });
-  if (d.new_leads)
-    out.push({
-      key: 'leads',
-      icon: 'person-add-outline',
-      label: 'Clientes nuevos',
-      value: String(d.new_leads.current),
-      hint: trend(d.new_leads.current, d.new_leads.previous, 'clientes'),
-      to: '/contacts',
-    });
-  if (d.tasks_due)
-    out.push({
-      key: 'tasks',
-      icon: 'checkbox-outline',
-      label: 'Tareas para hoy',
-      value: String(d.tasks_due.today + d.tasks_due.overdue),
-      hint: d.tasks_due.overdue ? `${d.tasks_due.overdue} vencidas` : `${d.tasks_due.open} abiertas`,
-      tone: d.tasks_due.overdue ? 'warning' : undefined,
-      to: '/tasks',
-    });
-  if (d.open_deals)
-    out.push({
-      key: 'deals',
-      icon: 'git-branch-outline',
-      label: 'Negocios abiertos',
-      value: money(d.open_deals.value, d.open_deals.currency),
-      hint: `${d.open_deals.count} en tus embudos`,
-      to: '/pipelines',
-    });
-  if (d.orders_today)
-    out.push({
-      key: 'orders',
-      icon: 'bag-handle-outline',
-      label: 'Pedidos hoy',
-      value: String(d.orders_today.today),
-      hint: `${money(d.orders_today.revenue, d.orders_today.currency)} · ${d.orders_today.pending} por atender`,
-      tone: d.orders_today.pending ? 'primary' : undefined,
-      to: '/orders',
-    });
-  if (d.bookings_today)
-    out.push({
-      key: 'bookings',
-      icon: 'calendar-outline',
-      label: 'Reservas hoy',
-      value: String(d.bookings_today.today),
-    });
-  if (d.ai_today)
-    out.push({
-      key: 'ai',
-      icon: 'sparkles-outline',
-      label: 'Respuestas de la IA hoy',
-      value: String(d.ai_today.replies),
-      hint: `${d.ai_today.conversations} chats · ${d.ai_today.handovers} pasados a una persona`,
-      to: '/agents',
-    });
-  if (d.first_response)
-    out.push({
-      key: 'first',
-      icon: 'timer-outline',
-      label: 'Primera respuesta',
-      value: minutes(d.first_response.thisWeekAvg),
-      hint: `Semana pasada: ${minutes(d.first_response.lastWeekAvg)}`,
-    });
-  if (d.hot_leads)
-    out.push({
-      key: 'hot',
-      icon: 'flame-outline',
-      label: 'Interesados calientes',
-      value: String(d.hot_leads.hot),
-      hint: `${d.hot_leads.warm} tibios · ${d.hot_leads.qualifiedWeek} calificados esta semana`,
-    });
-  return out;
-}
-
-/** Web "/dashboard": today's numbers, next bookings and recent activity. */
+/** Web "/dashboard": the member's own widgets (same layout as the web), customizable. */
 export default function DashboardScreen() {
   const { colors } = useTheme();
-  const { user } = useSession();
-  const kpis = useDashboard(IDS);
-  const activity = useActivity();
+  const qc = useQueryClient();
+  const session = useSession();
+  const layout = useDashboardLayout();
+  const save = useSaveDashboardLayout();
+  // While editing, changes stay local until "Listo" (like the web).
+  const [draft, setDraft] = useState<WidgetId[] | null>(null);
+  const [catalog, setCatalog] = useState(false);
 
-  if (kpis.isPending) return <StateView loading />;
-  if (kpis.isError)
+  const ctx = {
+    isAdmin: session.can('admin'),
+    modules: { bookings: session.modules.bookings, orders: session.modules.orders },
+    industry: session.workspace?.industry,
+  };
+  const editing = draft !== null;
+  const widgets = draft ?? layout.data?.widgets ?? [];
+  const kpis = useDashboard(kpiIds(widgets));
+  const available = WIDGET_IDS.filter((id) => widgetAvailable(id, ctx));
+
+  const fail = () => Alert.alert('No se pudo guardar', 'Revisa tu conexión e inténtalo de nuevo.');
+
+  function finish() {
+    if (!draft) return;
+    save.mutate(draft, { onSuccess: () => setDraft(null), onError: fail });
+  }
+
+  function reset() {
+    Alert.alert('Restablecer panel', 'Vuelves a los widgets que vienen por defecto.', [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Restablecer', onPress: () => save.mutate(null, { onSuccess: () => setDraft(null), onError: fail }) },
+    ]);
+  }
+
+  if (layout.isPending) return <StateView loading />;
+  if (layout.isError)
     return (
       <StateView
         icon="cloud-offline-outline"
-        title="No pudimos cargar el inicio"
-        action={{ title: 'Reintentar', onPress: () => kpis.refetch() }}
+        title="No pudimos cargar tu panel"
+        action={{ title: 'Reintentar', onPress: () => layout.refetch() }}
       />
     );
 
-  const list = cards(kpis.data ?? {});
-  const upcoming = kpis.data?.bookings_today?.upcoming ?? [];
-  const first = (user?.name || '').split(' ')[0];
-
   return (
-    <ScrollView
-      style={{ backgroundColor: colors.background }}
-      contentContainerStyle={styles.scroll}
-      refreshControl={
-        <RefreshControl
-          refreshing={kpis.isRefetching}
-          onRefresh={() => {
-            void kpis.refetch();
-            void activity.refetch();
-          }}
-          tintColor={colors.primary}
-          colors={[colors.primary]}
-        />
-      }>
-      <Text variant="title">{first ? `Hola, ${first}` : 'Hola'}</Text>
-      <View style={styles.grid}>
-        {list.map((c) => (
-          <KpiCard key={c.key} card={c} />
-        ))}
-      </View>
+    <View style={[styles.flex, { backgroundColor: colors.background }]}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        refreshControl={
+          <RefreshControl
+            refreshing={layout.isRefetching || kpis.isRefetching}
+            onRefresh={() => {
+              void qc.invalidateQueries({ queryKey: ['dashboard'] });
+              void qc.invalidateQueries({ queryKey: ['billing', 'status'] });
+              void qc.invalidateQueries({ queryKey: ['channels'] });
+              void qc.invalidateQueries({ queryKey: ['meta-usage'] });
+            }}
+            tintColor={colors.primary}
+            colors={[colors.primary]}
+          />
+        }>
+        <View style={styles.head}>
+          <View style={styles.flex}>
+            <Text variant="title">Panel</Text>
+            <Text variant="caption" muted>
+              {editing
+                ? 'Agrega, quita y ordena los widgets. Los cambios se guardan solo para ti.'
+                : 'Lo más importante de tu negocio hoy.'}
+            </Text>
+          </View>
+          {!editing ? (
+            <Button title="Personalizar" variant="secondary" onPress={() => setDraft(layout.data?.widgets ?? [])} />
+          ) : null}
+        </View>
 
-      {upcoming.length ? (
-        <Section title="Próximas reservas">
-          {upcoming.map((b, i) => (
-            <View
-              key={b.id}
-              style={[
-                styles.item,
-                i < upcoming.length - 1 && {
-                  borderBottomWidth: StyleSheet.hairlineWidth,
-                  borderBottomColor: colors.border,
-                },
-              ]}>
-              <Ionicons name="calendar-outline" size={18} color={colors.primary} />
-              <View style={styles.flex}>
-                <Text variant="label">{b.customer_name || 'Cliente'}</Text>
-                <Text variant="caption" muted>
-                  {[b.service || b.product, `${b.date} · ${b.time}`].filter(Boolean).join(' · ')}
-                </Text>
-              </View>
+        {editing ? (
+          <View style={styles.toolbar}>
+            <View style={styles.flex}>
+              <Button title="Agregar" variant="secondary" onPress={() => setCatalog(true)} />
             </View>
-          ))}
-        </Section>
-      ) : null}
+            <View style={styles.flex}>
+              <Button title="Restablecer" variant="ghost" onPress={reset} disabled={save.isPending} />
+            </View>
+            <View style={styles.flex}>
+              <Button title="Listo" onPress={finish} loading={save.isPending} />
+            </View>
+          </View>
+        ) : null}
 
-      {activity.data?.length ? (
-        <Section title="Actividad reciente">
-          {activity.data.map((a, i, all) => (
-            <ActivityRow key={a.id} item={a} last={i === all.length - 1} />
-          ))}
-        </Section>
-      ) : null}
-    </ScrollView>
+        {widgets.length === 0 && !editing ? (
+          <View style={[styles.empty, { borderColor: colors.border }]}>
+            <Text muted style={styles.center}>
+              No tienes widgets. Pulsa Personalizar para agregar.
+            </Text>
+          </View>
+        ) : (
+          <View style={styles.grid}>
+            {widgets.map((id, i) => (
+              <View
+                key={id}
+                style={[
+                  WIDGETS[id].size === 'sm' ? styles.half : styles.full,
+                  editing && [styles.editing, { borderColor: colors.primary }],
+                ]}>
+                <WidgetView id={id} kpis={kpis.data} loading={kpis.isPending} />
+                {editing ? (
+                  <View style={[styles.controls, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+                    <Control
+                      icon="arrow-up"
+                      label={`Mover antes: ${WIDGETS[id].title}`}
+                      disabled={i === 0}
+                      onPress={() => setDraft(moveWidget(widgets, id, -1))}
+                    />
+                    <Control
+                      icon="arrow-down"
+                      label={`Mover después: ${WIDGETS[id].title}`}
+                      disabled={i === widgets.length - 1}
+                      onPress={() => setDraft(moveWidget(widgets, id, 1))}
+                    />
+                    <Control
+                      icon="close"
+                      danger
+                      label={`Quitar widget: ${WIDGETS[id].title}`}
+                      onPress={() => setDraft(widgets.filter((x) => x !== id))}
+                    />
+                  </View>
+                ) : null}
+              </View>
+            ))}
+            {editing ? (
+              <Pressable
+                onPress={() => setCatalog(true)}
+                accessibilityRole="button"
+                style={[styles.half, styles.addTile, { borderColor: colors.border }]}>
+                <Ionicons name="add" size={22} color={colors.textMuted} />
+                <Text variant="label" muted>
+                  Agregar widget
+                </Text>
+              </Pressable>
+            ) : null}
+          </View>
+        )}
+      </ScrollView>
+
+      <Sheet visible={catalog} onClose={() => setCatalog(false)} title="Agregar widgets">
+        <Text muted style={styles.sheetIntro}>
+          {available.every((id) => widgets.includes(id))
+            ? 'Ya agregaste todos los widgets disponibles.'
+            : 'Elige qué quieres ver en tu panel.'}
+        </Text>
+        {CATEGORIES.map((cat) => {
+          const items = available.filter((id) => WIDGETS[id].category === cat.id);
+          if (!items.length) return null;
+          return (
+            <View key={cat.id} style={styles.category}>
+              <Text variant="caption" muted style={styles.categoryTitle}>
+                {cat.label.toUpperCase()}
+              </Text>
+              {items.map((id) => {
+                const on = widgets.includes(id);
+                return (
+                  <View key={id} style={[styles.catalogItem, { borderColor: colors.border }]}>
+                    <View style={styles.flex}>
+                      <Text variant="label">{WIDGETS[id].title}</Text>
+                      <Text variant="caption" muted>
+                        {WIDGETS[id].desc}
+                      </Text>
+                    </View>
+                    {on ? (
+                      <View style={styles.added}>
+                        <Ionicons name="checkmark" size={16} color={colors.primary} />
+                        <Text variant="caption" color={colors.primary}>
+                          Agregado
+                        </Text>
+                      </View>
+                    ) : (
+                      <Pressable
+                        onPress={() => setDraft([...widgets, id])}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Agregar ${WIDGETS[id].title}`}
+                        style={[styles.addBtn, { borderColor: colors.primary }]}>
+                        <Ionicons name="add" size={16} color={colors.primary} />
+                        <Text variant="caption" color={colors.primary} style={styles.bold}>
+                          Agregar
+                        </Text>
+                      </Pressable>
+                    )}
+                  </View>
+                );
+              })}
+            </View>
+          );
+        })}
+      </Sheet>
+    </View>
   );
 }
 
-function KpiCard({ card: c }: { card: Card }) {
+function Control({
+  icon,
+  label,
+  onPress,
+  disabled,
+  danger,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
+  danger?: boolean;
+}) {
   const { colors } = useTheme();
-  const tint = c.tone === 'warning' ? colors.warning : colors.primary;
   return (
     <Pressable
-      disabled={!c.to}
-      onPress={() => c.to && router.navigate(c.to)}
-      accessibilityRole={c.to ? 'button' : undefined}
-      accessibilityLabel={`${c.label}: ${c.value}`}
-      style={({ pressed }) => [
-        styles.card,
-        {
-          backgroundColor: pressed ? colors.surfaceAlt : colors.surface,
-          borderColor: c.tone ? tint : colors.border,
-        },
-      ]}>
-      <View style={styles.cardTop}>
-        <Ionicons name={c.icon} size={18} color={c.tone ? tint : colors.textMuted} />
-        <Text variant="caption" muted numberOfLines={2} style={styles.flex}>
-          {c.label}
-        </Text>
-      </View>
-      <Text style={[styles.value, { color: c.tone ? tint : colors.text }]} numberOfLines={1} adjustsFontSizeToFit>
-        {c.value}
-      </Text>
-      {c.hint ? (
-        <Text variant="caption" muted numberOfLines={2}>
-          {c.hint}
-        </Text>
-      ) : null}
-    </Pressable>
-  );
-}
-
-/** Web links → app screens (only the ones the app has). */
-function target(href: string | undefined): Href | null {
-  if (!href) return null;
-  const conv = href.match(/^\/inbox\?c=([\w-]+)/);
-  if (conv) return { pathname: '/conversation/[id]', params: { id: conv[1] } };
-  if (href.startsWith('/contacts')) return '/contacts';
-  if (href.startsWith('/pipelines')) return '/pipelines';
-  return null;
-}
-
-function ActivityRow({ item, last }: { item: ActivityItem; last: boolean }) {
-  const { colors } = useTheme();
-  const to = target(item.href);
-  return (
-    <Pressable
-      disabled={!to}
-      onPress={() => to && router.push(to)}
-      style={({ pressed }) => [
-        styles.item,
-        !last && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
-        pressed && { backgroundColor: colors.surfaceAlt },
-      ]}>
-      <View style={styles.flex}>
-        <Text numberOfLines={2}>{item.text}</Text>
-        <Text variant="caption" muted>
-          {listTime(item.at)}
-        </Text>
-      </View>
-      {to ? <Ionicons name="chevron-forward" size={16} color={colors.textMuted} /> : null}
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={4}
+      style={[styles.control, disabled && styles.disabled]}>
+      <Ionicons name={icon} size={18} color={danger ? colors.danger : colors.textMuted} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  scroll: { padding: 16, gap: 20, paddingBottom: 40 },
+  center: { textAlign: 'center' },
+  bold: { fontFamily: fonts.semibold },
+  scroll: { padding: 16, gap: 14, paddingBottom: 40 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  toolbar: { flexDirection: 'row', gap: 8 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  card: { flexBasis: '45%', flexGrow: 1, borderWidth: 1, borderRadius: radius.lg, padding: 12, gap: 6 },
-  cardTop: { flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
-  value: { fontFamily: fonts.bold, fontSize: 24 },
-  item: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 12 },
+  half: { flexBasis: '45%', flexGrow: 1 },
+  full: { flexBasis: '100%' },
+  editing: { borderWidth: 2, borderStyle: 'dashed', borderRadius: radius.lg + 4, padding: 2 },
+  controls: {
+    position: 'absolute',
+    top: 6,
+    right: 6,
+    flexDirection: 'row',
+    borderWidth: 1,
+    borderRadius: radius.md,
+    padding: 2,
+  },
+  control: { padding: 6 },
+  disabled: { opacity: 0.35 },
+  addTile: {
+    minHeight: 120,
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderRadius: radius.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  empty: { borderWidth: 1, borderStyle: 'dashed', borderRadius: radius.lg, padding: 32 },
+  sheetIntro: { paddingHorizontal: 12, paddingBottom: 8 },
+  category: { paddingHorizontal: 8, paddingBottom: 12, gap: 8 },
+  categoryTitle: { paddingHorizontal: 4 },
+  catalogItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    borderWidth: 1,
+    borderRadius: radius.md,
+    padding: 12,
+  },
+  added: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  addBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    borderWidth: 1,
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
 });

@@ -30,7 +30,13 @@ function dueAt(days: number | null): string | null {
   return d.toISOString();
 }
 
-type Form = { title: string; description: string; due: string | null; priority: Task['priority']; assignee: string | null };
+type Form = {
+  title: string;
+  description: string;
+  due: string | null;
+  priority: Task['priority'];
+  assignee: string | null;
+};
 
 /** Create or edit a task (title, notes, due date, priority, who does it). */
 export function TaskSheet({
@@ -109,7 +115,9 @@ export function TaskSheet({
             <SheetOption
               key={o.label}
               label={o.label}
-              selected={o.days === null ? form.due === null : !!form.due && dueLabel(form.due) === dueLabel(dueAt(o.days)!)}
+              selected={
+                o.days === null ? form.due === null : !!form.due && dueLabel(form.due) === dueLabel(dueAt(o.days)!)
+              }
               onPress={() => setForm({ ...form, due: dueAt(o.days) })}
             />
           ))}
@@ -132,7 +140,11 @@ export function TaskSheet({
           <Text variant="label" muted>
             Responsable
           </Text>
-          <SheetOption label="Sin responsable" selected={!form.assignee} onPress={() => setForm({ ...form, assignee: null })} />
+          <SheetOption
+            label="Sin responsable"
+            selected={!form.assignee}
+            onPress={() => setForm({ ...form, assignee: null })}
+          />
           {(directory.data?.members ?? []).map((m) => (
             <SheetOption
               key={m.user_id}

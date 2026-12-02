@@ -1,9 +1,11 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type QueryKey } from '@tanstack/react-query';
 
 import { api } from './api';
+import type { WidgetId } from './dashboard';
 import type {
-  ActivityItem,
   AiAgent,
+  BillingStatus,
+  ChannelSummary,
   ContactOrders,
   ContactPanel,
   ContactRecord,
@@ -15,6 +17,7 @@ import type {
   MeResponse,
   Message,
   MessageTemplate,
+  MetaUsage,
   Order,
   OrderDetail,
   PipelineDeal,
@@ -49,8 +52,8 @@ export const keys = {
   agents: ['agents'] as const,
   tasks: (status: string, mine: boolean) => ['tasks', status, mine] as const,
   contacts: (search: string) => ['contacts', search] as const,
-  dashboard: (ids: string) => ['dashboard', ids] as const,
-  activity: ['dashboard', 'activity'] as const,
+  dashboard: (ids: string) => ['dashboard', 'kpis', ids] as const,
+  dashboardLayout: ['dashboard', 'layout'] as const,
   pipelineDeals: (id: string) => ['deals', id] as const,
 };
 
@@ -501,6 +504,24 @@ export function useDeleteContact() {
 
 const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 
+/** The member's dashboard widgets (same layout as the web; default until customized). */
+export function useDashboardLayout() {
+  return useQuery({
+    queryKey: keys.dashboardLayout,
+    queryFn: () => api<{ widgets: WidgetId[]; customized: boolean }>('/api/dashboard/layout'),
+  });
+}
+
+/** Save the layout; `null` goes back to the default. */
+export function useSaveDashboardLayout() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (widgets: WidgetId[] | null) =>
+      api<{ widgets: WidgetId[]; customized: boolean }>('/api/dashboard/layout', { method: 'PUT', body: { widgets } }),
+    onSuccess: (data) => qc.setQueryData(keys.dashboardLayout, data),
+  });
+}
+
 /** KPI widgets; the server drops the ones this member may not see (admin, module, industry). */
 export function useDashboard(ids: string[]) {
   const joined = ids.join(',');
@@ -508,19 +529,38 @@ export function useDashboard(ids: string[]) {
     queryKey: keys.dashboard(joined),
     queryFn: async () =>
       (await api<{ data: DashboardKpis }>(`/api/dashboard/widgets?ids=${joined}&tz=${encodeURIComponent(tz())}`)).data,
+    enabled: ids.length > 0,
   });
 }
 
-export function useActivity() {
+/** One section of GET /api/dashboard (series, pipeline, response-time, activity). */
+export function useDashboardSection<T>(section: string, key: string, params: Record<string, string> = {}) {
+  const qs = new URLSearchParams({ section, tz: tz(), ...params }).toString();
   return useQuery({
-    queryKey: keys.activity,
-    queryFn: async () =>
-      (
-        await api<{ activity: ActivityItem[] }>(
-          `/api/dashboard?section=activity&limit=15&tz=${encodeURIComponent(tz())}`,
-        )
-      ).activity,
+    queryKey: ['dashboard', 'section', qs],
+    queryFn: async () => (await api<Record<string, T>>(`/api/dashboard?${qs}`))[key],
   });
+}
+
+export function useBillingStatus(enabled = true) {
+  return useQuery({
+    queryKey: ['billing', 'status'],
+    queryFn: () => api<BillingStatus>('/api/billing/status'),
+    enabled,
+  });
+}
+
+export function useChannels() {
+  return useQuery({
+    queryKey: ['channels'],
+    queryFn: () =>
+      api<{ channels: ChannelSummary[]; features?: { tiktok?: boolean; tiktokConnect?: boolean } }>('/api/channels'),
+    staleTime: LONG,
+  });
+}
+
+export function useMetaUsage(enabled = true) {
+  return useQuery({ queryKey: ['meta-usage'], queryFn: () => api<MetaUsage>('/api/reports/meta-usage'), enabled });
 }
 
 // ---- Pipelines ------------------------------------------------------------------

@@ -7,6 +7,9 @@ export interface WorkspaceSummary {
   name: string;
   industry: string | null;
   logo_url: string | null;
+  /** Only on the active business (full row from GET /api/workspaces). */
+  currency?: string | null;
+  country?: string | null;
 }
 
 export interface WorkspacesResponse {
@@ -310,6 +313,47 @@ export interface DashboardKpis {
   };
   orders_today?: { today: number; revenue: number; pending: number; currency: string };
   hot_leads?: { hot: number; warm: number; qualifiedWeek: number };
+  channel_breakdown?: { type: string; inbound: number; conversations: number }[];
+}
+
+export interface SeriesPoint {
+  day: string;
+  incoming: number;
+  outgoing: number;
+}
+
+export interface PipelineDonut {
+  stages: { id: string; name: string; color: string; dealCount: number; totalValue: number }[];
+  totalValue: number;
+}
+
+export interface ResponseTime {
+  /** dow 0 = Monday … 6 = Sunday; minutes. */
+  buckets: { dow: number; avgMinutes: number | null; samples: number }[];
+  thisWeekAvg: number | null;
+  lastWeekAvg: number | null;
+}
+
+export interface BillingStatus {
+  balance: number;
+  reply_cost: number;
+  enforce?: boolean;
+  low?: boolean;
+  depleted?: boolean;
+  next_expiry: { at: string; credits: number; renews: boolean } | null;
+}
+
+export interface ChannelSummary {
+  id: string;
+  type: string;
+  name: string;
+  status: string;
+  display_handle?: string | null;
+}
+
+export interface MetaUsage {
+  freePerNumber: number;
+  numbers: { channelId: string; name: string; estimate: { freeUsed: number; billableService: number } }[];
 }
 
 export interface ActivityItem {

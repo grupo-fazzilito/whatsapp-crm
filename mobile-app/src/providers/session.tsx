@@ -44,7 +44,14 @@ interface WsState {
 export type ModuleKey = 'staff' | 'services' | 'bookings' | 'products' | 'orders' | 'triage';
 export type Modules = Record<ModuleKey, boolean>;
 
-const NO_MODULES: Modules = { staff: false, services: false, bookings: false, products: false, orders: false, triage: false };
+const NO_MODULES: Modules = {
+  staff: false,
+  services: false,
+  bookings: false,
+  products: false,
+  orders: false,
+  triage: false,
+};
 
 // Industry presets (../src/lib/industries/presets.ts) — keep in sync.
 const PRESET_MODULES: Record<string, Partial<Modules>> = {

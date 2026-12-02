@@ -33,8 +33,7 @@ export function useRealtime(workspaceId: string | null) {
           qc.invalidateQueries({ queryKey: ['contact'] });
           qc.invalidateQueries({ queryKey: ['tasks'] });
           qc.invalidateQueries({ queryKey: ['deals'] });
-        }
-        else qc.invalidateQueries({ queryKey: keys.messages(k) });
+        } else qc.invalidateQueries({ queryKey: keys.messages(k) });
       }
       pending.clear();
     };
