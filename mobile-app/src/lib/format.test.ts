@@ -15,7 +15,11 @@ test('channels without a reply window never block', () => {
 });
 
 test('WhatsApp: 24 h after the last customer message', () => {
-  assert.deepEqual(replyWindow('whatsapp', ago(2 * HOUR), now), { applies: true, expired: false, label: 'Quedan 22 h' });
+  assert.deepEqual(replyWindow('whatsapp', ago(2 * HOUR), now), {
+    applies: true,
+    expired: false,
+    label: 'Quedan 22 h',
+  });
   assert.equal(replyWindow('whatsapp', ago(23.75 * HOUR), now).label, 'Quedan 15 min');
   assert.equal(replyWindow('whatsapp', ago(25 * HOUR), now).expired, true);
   assert.equal(replyWindow('whatsapp', null, now).expired, true);
@@ -31,4 +35,11 @@ test('initials', () => {
   assert.equal(initials('ana'), 'A');
   assert.equal(initials(''), '?');
   assert.equal(initials(null), '?');
+});
+
+test('money: soles first', async () => {
+  const { money } = await import('./labels.ts');
+  assert.equal(money(12.5, 'PEN'), 'S/ 12.50');
+  assert.equal(money(3, null), 'S/ 3.00');
+  assert.equal(money(10, 'USD'), 'US$ 10.00');
 });

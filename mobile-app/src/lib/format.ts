@@ -73,3 +73,13 @@ export function replyWindow(channel: string | null, lastCustomerAt: string | nul
     label: left >= 60 ? `Quedan ${Math.floor(left / 60)} h` : `Quedan ${left} min`,
   };
 }
+
+/** Due date of a task: "hoy", "mañana" or the weekday and date. */
+export function dueLabel(iso: string, now = new Date()): string {
+  const d = new Date(iso);
+  const tomorrow = new Date(now);
+  tomorrow.setDate(now.getDate() + 1);
+  if (d.toDateString() === now.toDateString()) return 'hoy';
+  if (d.toDateString() === tomorrow.toDateString()) return 'mañana';
+  return d.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
+}

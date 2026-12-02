@@ -1,18 +1,20 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useEffect, useMemo, useState } from 'react';
-import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
+import { FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { Composer } from '@/components/composer';
+import { ConversationActions, type ActionSheet } from '@/components/conversation-actions';
 import { contactName } from '@/components/conversation-row';
 import { MessageBubble } from '@/components/message-bubble';
 import { Avatar } from '@/components/ui/avatar';
 import { channelLabel } from '@/components/ui/channel-icon';
 import { StateView } from '@/components/ui/state-view';
 import { Text } from '@/components/ui/text';
-import { ApiError, authCookieHeader } from '@/lib/api';
+import { authCookieHeader } from '@/lib/api';
 import { clockTime, dayLabel, replyWindow } from '@/lib/format';
-import { useConversations, useMarkRead, useMessages, useSendText } from '@/lib/queries';
+import { useAddNote, useConversations, useMarkRead, useMessages, useSend } from '@/lib/queries';
 import type { Message } from '@/lib/types';
 import { radius, useTheme } from '@/theme';
 
@@ -41,7 +43,9 @@ export default function ConversationScreen() {
   const conversation = conversations.data?.find((c) => c.id === id);
   const messages = useMessages(id);
   const markRead = useMarkRead();
-  const send = useSendText(id);
+  const send = useSend(id);
+  const addNote = useAddNote(id);
+  const [sheet, setSheet] = useState<ActionSheet>(null);
   const [cookie, setCookie] = useState('');
   const [now, setNow] = useState(() => Date.now());
 
@@ -70,23 +74,18 @@ export default function ConversationScreen() {
   const name = conversation ? contactName(conversation) : '';
   const aiPaused = conversation?.ai_paused_until && new Date(conversation.ai_paused_until).getTime() > now;
 
-  let disabledReason: string | null = null;
-  if (window.expired) {
-    disabledReason =
-      conversation?.channel_type === 'whatsapp'
-        ? 'Pasaron más de 24 h desde el último mensaje del cliente. Para escribirle, envía una plantilla aprobada desde whasalia.com.'
-        : 'La ventana para responder en este canal ya cerró. Podrás escribir cuando el cliente vuelva a enviar un mensaje.';
-  }
-
-  const sendError =
-    send.error instanceof ApiError ? send.error.message : send.error ? 'No se pudo enviar el mensaje.' : null;
+  const openDetails = () => router.push({ pathname: '/conversation/[id]/details', params: { id } });
 
   return (
     <View style={[styles.flex, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
           headerTitle: () => (
-            <View style={styles.header}>
+            <Pressable
+              onPress={openDetails}
+              accessibilityRole="button"
+              accessibilityLabel={`${name}, ver contacto y CRM`}
+              style={styles.header}>
               <Avatar name={name} uri={conversation?.contact?.avatar_url} size={34} />
               <View style={styles.flexShrink}>
                 <Text variant="bodyStrong" numberOfLines={1}>
@@ -97,10 +96,24 @@ export default function ConversationScreen() {
                   {window.applies ? ` · ${window.label}` : ''}
                 </Text>
               </View>
-            </View>
+            </Pressable>
           ),
+          headerRight: () =>
+            conversation ? (
+              <Pressable
+                onPress={() => setSheet('menu')}
+                hitSlop={10}
+                accessibilityRole="button"
+                accessibilityLabel="Acciones de la conversación"
+                style={styles.headerBtn}>
+                <Ionicons name="ellipsis-horizontal-circle-outline" size={26} color={colors.primary} />
+              </Pressable>
+            ) : null,
         }}
       />
+      {conversation ? (
+        <ConversationActions conversation={conversation} sheet={sheet} onSheet={setSheet} onOpenDetails={openDetails} />
+      ) : null}
 
       {conversation?.needs_human_since || aiPaused ? (
         <View
@@ -150,10 +163,12 @@ export default function ConversationScreen() {
           />
         )}
         <Composer
-          onSend={(text) => send.mutateAsync(text)}
-          sending={send.isPending}
-          disabledReason={disabledReason}
-          error={sendError}
+          conversationId={id}
+          channelId={conversation?.channel_id ?? null}
+          channelType={conversation?.channel_type ?? null}
+          onSend={(body) => send.mutateAsync(body)}
+          onNote={(text) => addNote.mutateAsync(text)}
+          windowClosed={window.expired}
         />
       </KeyboardAvoidingView>
     </View>
@@ -163,7 +178,8 @@ export default function ConversationScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   flexShrink: { flexShrink: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 10, maxWidth: 260 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 10, maxWidth: 240 },
+  headerBtn: { paddingHorizontal: 4 },
   list: { paddingVertical: 10 },
   day: { alignItems: 'center', marginVertical: 8 },
   dayText: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: radius.pill, overflow: 'hidden' },
