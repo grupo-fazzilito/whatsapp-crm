@@ -6,7 +6,7 @@ import { prisma } from '@/lib/db/prisma'
 import { tenantDb, type TenantDb } from '@/lib/db/tenant'
 import { WORKSPACE_COOKIE, hasRole, isUuid, type WorkspaceRole } from './constants'
 import type { Workspace } from './types'
-import { apiAllowed, effectiveSections, type SectionKey } from './sections'
+import { apiAllowed, effectiveSections, manageApiAllowed, type SectionKey } from './sections'
 import { currentMcpActor } from '@/lib/mcp/actor'
 
 export interface WorkspaceContext {
@@ -96,7 +96,11 @@ export async function requireWorkspace(minRole: WorkspaceRole = 'agent'): Promis
     return { ok: false, response: NextResponse.json({ error: 'Unauthorized' }, { status: 401 }) }
   }
   if (!hasRole(ctx.role, minRole)) {
-    return { ok: false, response: NextResponse.json({ error: 'Forbidden' }, { status: 403 }) }
+    // An agent given a setting (templates, tags, business setup...) may use
+    // that setting's admin-only routes. Owner-only routes stay owner-only.
+    const granted =
+      minRole === 'admin' && ctx.role === 'agent' && !currentMcpActor() && manageApiAllowed(ctx.sections, (await requestPath()) ?? '')
+    if (!granted) return { ok: false, response: NextResponse.json({ error: 'Forbidden' }, { status: 403 }) }
   }
   // MCP tool calls run in-process under /api/mcp; their tools are filtered by section.
   if (ctx.sections && !currentMcpActor()) {

@@ -89,7 +89,8 @@
     "groups": {
       "main": "Principal",
       "business": "Negocio",
-      "tools": "Herramientas"
+      "tools": "Herramientas",
+      "settings": "Configuración"
     },
     "sections": {
       "dashboard": "Inicio",
@@ -105,15 +106,21 @@
       "posts": "Publicaciones",
       "broadcasts": "Difusiones",
       "channels": "Canales",
-      "reports": "Reportes"
+      "reports": "Reportes",
+      "templates": "Plantillas de WhatsApp",
+      "tags": "Etiquetas",
+      "custom_fields": "Campos personalizados",
+      "teams": "Grupos",
+      "business_setup": "Configuración del negocio"
     },
-    "accessAlways": "Ajustes y Soporte siempre están disponibles.",
+    "accessAlways": "Su perfil y Soporte siempre están disponibles, y puede usar (no cambiar) plantillas, etiquetas y respuestas rápidas.",
     "chooseOne": "Elige al menos una sección.",
     "permissions": "Permisos",
     "permissionsTitle": "Permisos de {name}",
     "seesAll": "Ve todo",
     "seesSome": "{count} secciones",
-    "saved": "Permisos guardados"
+    "saved": "Permisos guardados",
+    "settingsHint": "Puede crearlos y cambiarlos (sin esto, solo los usa). Facturación, Miembros, Integraciones y Respaldo son solo de administradores."
   },
   "invite": {
     "title": "Invitación a {workspace}",

@@ -72,6 +72,32 @@ describe.skipIf(!pg)('agent sections on PostgreSQL', async () => {
     expect(g.ok && g.ctx.sections).toBeNull()
   })
 
+  it('an agent given a setting passes the admin check of that setting only', async () => {
+    const plain = await addUser('agent', null)
+    signIn(plain)
+    state.path = '/api/whatsapp/templates'
+    expect((await requireWorkspace('admin')).ok).toBe(false)
+
+    const granted = await addUser('agent', ['inbox', 'templates', 'business_setup'])
+    signIn(granted)
+    state.path = '/api/whatsapp/templates/x/submit'
+    expect((await requireWorkspace('admin')).ok).toBe(true)
+    state.path = '/api/business/hours'
+    expect((await requireWorkspace('admin')).ok).toBe(true)
+    // Never members, billing or owner-only routes.
+    state.path = '/api/workspaces/members'
+    expect((await requireWorkspace('admin')).ok).toBe(false)
+    state.path = '/api/billing/subscription'
+    expect((await requireWorkspace('admin')).ok).toBe(false)
+    state.path = '/api/whatsapp/templates'
+    expect((await requireWorkspace('owner')).ok).toBe(false)
+    // Granting a setting keeps the list (it is not "everything").
+    signIn({ userId: a.userId, email: a.email })
+    state.path = '/api/workspaces/members'
+    const body = (await (await members.GET()).json()).members as { user_id: string; sections: unknown }[]
+    expect(body.find((m) => m.user_id === granted.userId)?.sections).toEqual(['inbox', 'templates', 'business_setup'])
+  })
+
   it('invitation carries the sections to the new member', async () => {
     signIn({ userId: a.userId, email: a.email })
     state.path = '/api/workspaces/invitations'

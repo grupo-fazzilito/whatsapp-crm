@@ -13,7 +13,7 @@ import { hasRole, type WorkspaceRole } from "@/lib/workspace/constants";
 import type { Workspace } from "@/lib/workspace/types";
 import { industryLabel, resolveIndustry, type IndustryLabels, type ModuleKey } from "@/lib/industries";
 import { useI18n } from "@/i18n/client";
-import { canSee, type SectionKey } from "@/lib/workspace/sections";
+import { canManage, canSee, type SectionKey } from "@/lib/workspace/sections";
 
 export interface MembershipSummary {
   role: WorkspaceRole;
@@ -32,6 +32,8 @@ interface WorkspaceContextValue {
   sections: SectionKey[] | null;
   /** Whether a panel section is open for this person. */
   sees: (section: SectionKey) => boolean;
+  /** Whether this person may change a setting (admins, or agents given it). */
+  manages: (section: SectionKey) => boolean;
   /** Effective module switches (industry preset + workspace overrides). */
   modules: Record<ModuleKey, boolean>;
   /** Industry noun in the current UI locale, e.g. label("staffPlural"). */
@@ -98,6 +100,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       can: (min) => hasRole(role, min),
       sections,
       sees: (section) => canSee(sections, section),
+      manages: (section) => canManage(role, sections, section),
       modules: resolveIndustry(industry, settings).modules,
       label: (key) => industryLabel(industry, key, locale, settings),
       switchWorkspace,

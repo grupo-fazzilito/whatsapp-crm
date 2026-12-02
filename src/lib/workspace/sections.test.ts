@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
   SECTIONS,
+  VIEW_SECTIONS,
+  canManage,
+  canSee,
+  manageApiAllowed,
   apiAllowed,
   availableSections,
   effectiveSections,
@@ -18,7 +22,10 @@ describe('member sections', () => {
     expect(normalizeSections(null)).toBeNull()
     expect(normalizeSections(undefined)).toBeNull()
     expect(normalizeSections('inbox')).toBeNull()
-    expect(normalizeSections([...SECTIONS])).toBeNull()
+    expect(normalizeSections([...VIEW_SECTIONS])).toBeNull()
+    // Settings are never implied: everything + a setting stays a list.
+    expect(normalizeSections([...VIEW_SECTIONS, 'templates'])).toEqual([...VIEW_SECTIONS, 'templates'])
+    expect(normalizeSections([...SECTIONS])).toEqual(SECTIONS)
     expect(normalizeSections(['orders', 'nope', 'inbox', 'inbox'])).toEqual(['inbox', 'orders'])
   })
 
@@ -76,6 +83,23 @@ describe('member sections', () => {
     expect(apiAllowed(['inbox'], '/api/business/dashboard')).toBe(false)
     expect(apiAllowed(['inbox'], '/api/business/hours')).toBe(true)
     expect(apiAllowed(null, '/api/orders')).toBe(true)
+  })
+
+  it('settings: only when given; admins always', () => {
+    expect(canSee(null, 'templates')).toBe(false)
+    expect(canSee(['inbox', 'templates'], 'templates')).toBe(true)
+    expect(canManage('agent', null, 'business_setup')).toBe(false)
+    expect(canManage('agent', ['business_setup'], 'business_setup')).toBe(true)
+    expect(canManage('admin', null, 'business_setup')).toBe(true)
+    expect(pageAllowed(null, '/business/setup', 'agent')).toBe(false)
+    expect(pageAllowed(null, '/business/setup', 'admin')).toBe(true)
+    expect(pageAllowed(['inbox', 'business_setup'], '/business/setup', 'agent')).toBe(true)
+    expect(manageApiAllowed(['templates'], '/api/whatsapp/templates/abc/submit')).toBe(true)
+    expect(manageApiAllowed(['templates'], '/api/business/workspace')).toBe(false)
+    expect(manageApiAllowed(null, '/api/whatsapp/templates')).toBe(false)
+    expect(manageApiAllowed(['business_setup'], '/api/workspaces/members')).toBe(false)
+    expect(homeFor(['templates', 'orders'])).toBe('/orders')
+    expect(homeFor(['templates'])).toBe('/settings')
   })
 
   it('MCP tools follow the same sections', () => {

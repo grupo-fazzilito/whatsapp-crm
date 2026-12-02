@@ -22,7 +22,7 @@ import { homeFor, pageAllowed } from "@/lib/workspace/sections";
 
 function DashboardShellInner({ children }: { children: React.ReactNode }) {
   const { user, loading, profile } = useAuth();
-  const { workspace, loading: wsLoading, missing, sections } = useWorkspace();
+  const { workspace, loading: wsLoading, missing, sections, role } = useWorkspace();
   const t = useT();
   const router = useRouter();
   const pathname = usePathname() ?? "";
@@ -32,7 +32,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
   const fullWidth = pathname.startsWith("/inbox");
   // A section closed for this agent: go to the first one they can open
   // (the API refuses its data anyway).
-  const closed = !wsLoading && !!workspace && !pageAllowed(sections, pathname);
+  const closed = !wsLoading && !!workspace && !pageAllowed(sections, pathname, role);
   useEffect(() => {
     if (closed) router.replace(homeFor(sections));
   }, [closed, sections, router]);

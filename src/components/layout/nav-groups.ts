@@ -22,6 +22,8 @@ export interface NavContext {
   label: (noun: 'productPlural' | 'servicePlural') => string
   modules: { products?: boolean; services?: boolean; bookings?: boolean; orders?: boolean }
   isAdmin: boolean
+  /** Admins, or an agent given the business setup. */
+  canSetup?: boolean
   industry: string | null | undefined
 }
 
@@ -79,7 +81,7 @@ export function sectionGroups(ctx: NavContext): SectionTab[][] {
     ],
     [
       { href: '/settings', label: ctx.t('nav.general'), tabs: settingsTabs(ctx) },
-      ...(ctx.isAdmin ? [{ href: '/business/setup', label: ctx.t('nav.setup'), tabs: setupTabs(ctx) }] : []),
+      ...(ctx.isAdmin || ctx.canSetup ? [{ href: '/business/setup', label: ctx.t('nav.setup'), tabs: setupTabs(ctx) }] : []),
     ],
   ]
   // Catalog: products, plus services (when the industry has both).

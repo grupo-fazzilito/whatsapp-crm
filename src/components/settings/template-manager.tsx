@@ -37,10 +37,10 @@ const statusColors: Record<TemplateStatus, string> = {
 const outlineBtn = 'border-slate-200 dark:border-slate-700 bg-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60';
 
 export function TemplateManager() {
-  const { workspace, loading: workspaceLoading, can } = useWorkspace();
+  const { workspace, loading: workspaceLoading, manages } = useWorkspace();
   const { t, locale } = useI18n();
   const router = useRouter();
-  const isAdmin = can('admin');
+  const isAdmin = manages('templates');
   const lang: 'es' | 'en' = locale === 'en' ? 'en' : 'es';
 
   const [loading, setLoading] = useState(true);
