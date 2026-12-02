@@ -18,7 +18,7 @@ function SectionNavInner({ children }: { children: React.ReactNode }) {
   const t = useT();
   const { modules, label, can, manages, workspace } = useWorkspace();
   const group = groupForPath(
-    sectionGroups({ t, label, modules, isAdmin: can("admin"), canSetup: manages("business_setup"), industry: workspace?.industry }),
+    sectionGroups({ t, label, modules, isAdmin: can("admin"), canSetup: manages("business_setup"), canMcp: manages("mcp"), industry: workspace?.industry }),
     pathname,
   );
   if (!group) return <>{children}</>;

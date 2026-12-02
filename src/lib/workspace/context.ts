@@ -6,7 +6,7 @@ import { prisma } from '@/lib/db/prisma'
 import { tenantDb, type TenantDb } from '@/lib/db/tenant'
 import { WORKSPACE_COOKIE, hasRole, isUuid, type WorkspaceRole } from './constants'
 import type { Workspace } from './types'
-import { apiAllowed, effectiveSections, manageApiAllowed, type SectionKey } from './sections'
+import { apiAllowed, effectiveSections, manageApiAllowed, settingApiAllowed, type SectionKey } from './sections'
 import { currentMcpActor } from '@/lib/mcp/actor'
 
 export interface WorkspaceContext {
@@ -103,9 +103,9 @@ export async function requireWorkspace(minRole: WorkspaceRole = 'agent'): Promis
     if (!granted) return { ok: false, response: NextResponse.json({ error: 'Forbidden' }, { status: 403 }) }
   }
   // MCP tool calls run in-process under /api/mcp; their tools are filtered by section.
-  if (ctx.sections && !currentMcpActor()) {
+  if (ctx.role === 'agent' && !currentMcpActor()) {
     const path = await requestPath()
-    if (path && !apiAllowed(ctx.sections, path)) {
+    if (path && (!apiAllowed(ctx.sections, path) || !settingApiAllowed(ctx.role, ctx.sections, path))) {
       return { ok: false, response: NextResponse.json({ error: 'Forbidden', code: 'section_closed' }, { status: 403 }) }
     }
   }

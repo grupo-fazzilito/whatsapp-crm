@@ -111,7 +111,8 @@
       "tags": "Tags",
       "custom_fields": "Custom fields",
       "teams": "Groups",
-      "business_setup": "Business setup"
+      "business_setup": "Business setup",
+      "mcp": "MCP connector (Claude, ChatGPT…)"
     },
     "accessAlways": "Their profile and Support are always available, and they can use (not change) templates, tags and quick replies.",
     "chooseOne": "Choose at least one section.",
@@ -120,7 +121,7 @@
     "seesAll": "Sees everything",
     "seesSome": "{count} sections",
     "saved": "Permissions saved",
-    "settingsHint": "They can create and change them (without this, they only use them). Billing, Members, Integrations and Backup are for admins only."
+    "settingsHint": "They can create and change them (without this, they only use them). The MCP connector lets them connect Claude, ChatGPT or other apps with their own permissions. Billing, Members, Integrations and Backup are for admins only."
   },
   "invite": {
     "title": "Invitation to {workspace}",

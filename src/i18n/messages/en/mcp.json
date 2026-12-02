@@ -17,7 +17,7 @@
       "approve": "Allow access",
       "deny": "Cancel",
       "redirectNote": "You'll go back to {host}",
-      "noAdmin": "Your account doesn't belong to any active business.",
+      "noAdmin": "You aren't allowed to connect apps to any business. Ask an admin to give you «MCP connector» in Settings → Members → Permissions.",
       "errorTitle": "Can't connect",
       "failed": "It didn't work. Try again."
     },

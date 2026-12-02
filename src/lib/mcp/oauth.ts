@@ -1,6 +1,6 @@
 import 'server-only'
 import { prisma } from '@/lib/db/prisma'
-import { hasRole, type WorkspaceRole } from '@/lib/workspace/constants'
+import { mayUseMcp } from '@/lib/workspace/sections'
 import { MCP_SCOPE } from './urls'
 import { ACCESS_PREFIX, ACCESS_TTL_S, CODE_PREFIX, CODE_TTL_S, REFRESH_PREFIX, REFRESH_TTL_S, randomSecret, sha256Hex, verifyPkce } from './tokens'
 import type { OAuthClient } from './clients'
@@ -8,10 +8,10 @@ import type { OAuthClient } from './clients'
 // Authorization codes, access / refresh tokens and connections.
 
 /**
- * Any active member may connect an app: it then works with that person's
- * role (and the business's active modules), exactly like the panel.
+ * Owners and admins may connect an app; agents only when an admin gave them
+ * the "MCP connector" setting. It then works with that person's role,
+ * sections and the business's active modules, exactly like the panel.
  */
-export const MCP_MIN_ROLE: WorkspaceRole = 'agent'
 
 export class GrantError extends Error {
   constructor(
@@ -22,11 +22,11 @@ export class GrantError extends Error {
   }
 }
 
-async function activeRole(userId: string, workspaceId: string): Promise<WorkspaceRole | null> {
+async function mayConnect(userId: string, workspaceId: string): Promise<boolean> {
   const m = await prisma.workspace_members
-    .findFirst({ where: { user_id: userId, workspace_id: workspaceId, status: 'active' }, select: { role: true } })
+    .findFirst({ where: { user_id: userId, workspace_id: workspaceId, status: 'active' }, select: { role: true, sections: true } })
     .catch(() => null)
-  return (m?.role as WorkspaceRole | undefined) ?? null
+  return mayUseMcp(m)
 }
 
 /** The person approved: new connection + a single-use code. Returns the code. */
@@ -38,7 +38,7 @@ export async function approve(input: {
   codeChallenge: string
   resource: string | null
 }): Promise<string> {
-  if (!hasRole(await activeRole(input.userId, input.workspaceId), MCP_MIN_ROLE)) throw new GrantError('access_denied', 'You are not an active member of this business.')
+  if (!(await mayConnect(input.userId, input.workspaceId))) throw new GrantError('access_denied', 'You are not allowed to connect apps to this business.')
   const connection = await prisma.mcp_connections.create({
     data: { workspace_id: input.workspaceId, user_id: input.userId, client_id: input.client.id, client_name: input.client.name, scope: MCP_SCOPE },
     select: { id: true },

@@ -9,7 +9,7 @@ export const SECTION_GROUPS = {
   main: ['dashboard', 'inbox', 'contacts', 'pipelines', 'tasks'],
   business: ['bookings', 'catalog', 'orders'],
   tools: ['ai_agents', 'automations', 'posts', 'broadcasts', 'channels', 'reports'],
-  settings: ['templates', 'tags', 'custom_fields', 'teams', 'business_setup'],
+  settings: ['templates', 'tags', 'custom_fields', 'teams', 'business_setup', 'mcp'],
 } as const
 
 export type SectionGroup = keyof typeof SECTION_GROUPS
@@ -191,6 +191,22 @@ export function manageApiAllowed(sections: SectionKey[] | null | undefined, path
   if (!sections) return false
   const hit = MANAGE_API.find(([p]) => under(path, p))
   return !!hit && sections.includes(hit[1])
+}
+
+// Routes every agent needs a setting for (admins always pass).
+const SETTING_API: [string, SectionKey][] = [['/api/integrations/mcp', 'mcp']]
+
+/** Whether this person may call a route that needs a setting (true when none is needed). */
+export function settingApiAllowed(role: WorkspaceRole | null | undefined, sections: SectionKey[] | null | undefined, path: string): boolean {
+  const hit = SETTING_API.find(([p]) => under(path, p))
+  return !hit || canManage(role, sections, hit[1])
+}
+
+/** Whether a member row may use the MCP connector (admins and owners always; agents when given it). */
+export function mayUseMcp(m: { role: string | null; sections?: unknown } | null | undefined): boolean {
+  if (!m) return false
+  const role = m.role as WorkspaceRole
+  return canManage(role, effectiveSections(role, m.sections), 'mcp')
 }
 
 /** Whether a member with these sections may call this API path. */

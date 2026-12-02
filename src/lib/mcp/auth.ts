@@ -1,12 +1,12 @@
 import 'server-only'
 import { prisma } from '@/lib/db/prisma'
-import { hasRole, type WorkspaceRole } from '@/lib/workspace/constants'
+import type { WorkspaceRole } from '@/lib/workspace/constants'
 import type { Workspace } from '@/lib/workspace/types'
 import { authenticateApiKey } from '@/lib/public-api/auth'
 import { bearerToken, parseApiKey } from '@/lib/public-api/keys'
 import type { McpActor } from './actor'
-import { effectiveSections } from '@/lib/workspace/sections'
-import { MCP_MIN_ROLE, verifyAccessToken } from './oauth'
+import { effectiveSections, mayUseMcp } from '@/lib/workspace/sections'
+import { verifyAccessToken } from './oauth'
 
 // Who is calling /api/mcp: an OAuth connection (Claude, ChatGPT...) or an
 // API key with the `mcp` scope (Claude Code, n8n...). Either way the call
@@ -34,7 +34,8 @@ async function actorFor(userId: string, workspaceId: string): Promise<McpActor |
   ])
   if (!user || user.banned || !member || !workspace) return null
   const role = member.role as WorkspaceRole
-  if (!hasRole(role, MCP_MIN_ROLE)) return null
+  // Checked on every request: taking the setting away cuts existing connections.
+  if (!mayUseMcp(member)) return null
   return {
     user: { id: user.id, email: user.email, name: user.name ?? '', emailVerified: !!user.email_verified, impersonatedBy: null },
     workspace: workspace as unknown as Workspace,
