@@ -228,6 +228,10 @@
       "banner": "Hay stock nuevo en productos que tus clientes esperan: {products} producto(s), {people} persona(s) por avisar.",
       "go": "Ir a Lista de espera",
       "restocked": "Hay {n} persona(s) esperando este producto. Avísales desde la Lista de espera."
+    },
+    "storeCatalog": {
+      "text": "El catálogo en PDF (descarga y diseño) y el catálogo de WhatsApp se activan en Tienda online.",
+      "go": "Ir al catálogo"
     }
   }
 }

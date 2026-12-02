@@ -261,7 +261,12 @@
     "tabs": {
       "general": "General",
       "shipping": "Envíos",
+      "catalog": "Catálogo",
       "whatsapp": "WhatsApp"
+    },
+    "catalog": {
+      "pdfTitle": "Catálogo en PDF",
+      "pdfIntro": "Tu equipo y tus clientes descargan el catálogo con el diseño que armes aquí. Se actualiza solo cuando cambias productos, precios o el diseño."
     },
     "readOnly": "Solo los administradores pueden cambiar la tienda.",
     "publish": {
@@ -462,6 +467,8 @@
       },
       "feedTitle": "Conectar con el feed de productos",
       "feedIntro": "Meta lee tus productos desde este enlace cada hora. No necesitas permisos especiales: solo configúralo una vez en Meta.",
+      "feedPaid": "El feed de productos es una exportación de tu catálogo y está incluido en el plan pago.",
+      "feedSubscribe": "Suscribirse",
       "feedLink": "Enlace del feed",
       "feedCreate": "Crear enlace del feed",
       "feedRenew": "Cambiar enlace",

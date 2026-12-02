@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
-import { AlertTriangle, CheckCircle2, ExternalLink, Loader2, RefreshCw, Search, Unplug } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ExternalLink, Loader2, Lock, RefreshCw, Search, Unplug } from 'lucide-react';
 import { CopyField } from '@/components/channels/copy-field';
 import { useI18n, useT } from '@/i18n/client';
 import { useWorkspace } from '@/hooks/use-workspace';
@@ -261,14 +261,20 @@ export function WhatsAppCatalog({ readOnly, storeEnabled }: { readOnly: boolean;
 function FeedSection({ readOnly }: { readOnly: boolean }) {
   const t = useT();
   const [url, setUrl] = useState<string | null | undefined>(undefined);
+  // The feed is an export: paid plan only.
+  const [paid, setPaid] = useState(true);
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     fetch('/api/store/feed', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : { url: null }))
-      .then((d: { url: string | null }) => !cancelled && setUrl(d.url))
+      .then((r) => (r.ok ? r.json() : { url: null, paid: true }))
+      .then((d: { url: string | null; paid?: boolean }) => {
+        if (cancelled) return;
+        setUrl(d.url);
+        setPaid(d.paid !== false);
+      })
       .catch(() => !cancelled && setUrl(null));
     return () => {
       cancelled = true;
@@ -282,7 +288,8 @@ function FeedSection({ readOnly }: { readOnly: boolean }) {
     if (res?.ok) {
       setUrl(((await res.json()) as { url: string }).url);
       toast.success(t('store.whatsapp.feedCreated'));
-    } else toast.error(t('store.whatsapp.error.failed'));
+    } else if (res?.status === 402) setPaid(false);
+    else toast.error(t('store.whatsapp.error.failed'));
   };
 
   return (
@@ -293,6 +300,14 @@ function FeedSection({ readOnly }: { readOnly: boolean }) {
       </div>
       {url === undefined ? (
         <Loader2 className="size-4 animate-spin text-muted-foreground" aria-hidden />
+      ) : !paid ? (
+        <div role="note" className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-muted/40 p-3 text-sm">
+          <Lock className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+          <p className="min-w-0 flex-1 text-muted-foreground">{t('store.whatsapp.feedPaid')}</p>
+          <Button size="sm" render={<Link href="/settings?tab=invoicing&plan=1" />}>
+            {t('store.whatsapp.feedSubscribe')}
+          </Button>
+        </div>
       ) : url ? (
         <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
           <CopyField label={t('store.whatsapp.feedLink')} value={url} />

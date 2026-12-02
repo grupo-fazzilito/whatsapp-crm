@@ -261,7 +261,12 @@
     "tabs": {
       "general": "General",
       "shipping": "Shipping",
+      "catalog": "Catalog",
       "whatsapp": "WhatsApp"
+    },
+    "catalog": {
+      "pdfTitle": "PDF catalog",
+      "pdfIntro": "Your team and your customers download the catalog with the design you build here. It updates on its own when you change products, prices or the design."
     },
     "readOnly": "Only admins can change the store.",
     "publish": {
@@ -462,6 +467,8 @@
       },
       "feedTitle": "Connect with the product feed",
       "feedIntro": "Meta reads your products from this link every hour. No special permissions needed: just set it up once in Meta.",
+      "feedPaid": "The product feed is an export of your catalog and is included in the paid plan.",
+      "feedSubscribe": "Subscribe",
       "feedLink": "Feed link",
       "feedCreate": "Create feed link",
       "feedRenew": "Change link",
