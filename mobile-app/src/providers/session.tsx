@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { api, ApiError } from '@/lib/api';
 import { authClient } from '@/lib/auth-client';
 import type { WorkspaceRole, WorkspacesResponse, WorkspaceSummary } from '@/lib/types';
+import { registerForPush, unregisterPush } from '@/lib/push';
 import { loadWorkspaceId, saveWorkspaceId } from '@/lib/workspace-store';
 
 /**
@@ -91,6 +92,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     };
   }, [userId, fetchWorkspaces]);
 
+  // Once signed in with a business: this phone gets push notifications.
+  const readyUser = ws.state === 'ready' && ws.userId === userId ? userId : null;
+  useEffect(() => {
+    if (readyUser) void registerForPush();
+  }, [readyUser]);
+
   /** Keeps the previous result on screen while reloading (no flash on switch / retry). */
   const refresh = useCallback(async () => {
     if (!userId) return;
@@ -110,6 +117,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   );
 
   const signOut = useCallback(async () => {
+    await unregisterPush(); // needs the session, so before signing out
     await authClient.signOut().catch(() => {});
     await saveWorkspaceId(null);
     qc.clear();

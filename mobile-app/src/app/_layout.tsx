@@ -13,6 +13,7 @@ import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { usePushNavigation } from '@/hooks/use-push-navigation';
 import { useRealtime } from '@/hooks/use-realtime';
 import { ApiError } from '@/lib/api';
 import { SessionProvider, useSession } from '@/providers/session';
@@ -52,6 +53,7 @@ function RootNavigator() {
   const { status, workspace } = useSession();
   const { colors, dark } = useTheme();
   useRealtime(status === 'ready' ? (workspace?.id ?? null) : null);
+  usePushNavigation();
 
   useEffect(() => {
     if (status !== 'loading') SplashScreen.hideAsync();
