@@ -15,7 +15,12 @@
     "status": "Status",
     "actions": "Actions",
     "error": "Something went wrong",
-    "language": "Language"
+    "language": "Language",
+    "noTags": {
+      "empty": "No tags yet.",
+      "create": "Create tags",
+      "askAdmin": "Ask an admin to create them."
+    }
   },
   "nav": {
     "dashboard": "Dashboard",

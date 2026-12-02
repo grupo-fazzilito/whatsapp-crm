@@ -15,7 +15,12 @@
     "status": "Estado",
     "actions": "Acciones",
     "error": "Ocurrió un error",
-    "language": "Idioma"
+    "language": "Idioma",
+    "noTags": {
+      "empty": "No hay etiquetas.",
+      "create": "Crear etiquetas",
+      "askAdmin": "Pídele a un administrador que las cree."
+    }
   },
   "nav": {
     "dashboard": "Panel",

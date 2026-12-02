@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { apiJson } from '@/lib/crm/api-client';
 import { useT } from '@/i18n/client';
+import { NoTagsHint } from '@/components/tags/no-tags-hint';
 import { CustomFieldInput } from '@/components/crm/custom-field-input';
 import { toast } from 'sonner';
 import type { Contact, Tag, ContactTag, ContactNote, CustomField, ContactCustomValue, Deal } from '@/types';
@@ -434,9 +435,7 @@ export function ContactDetailView({
                     Click a tag to add or remove it from this contact.
                   </p>
                   {allTags.length === 0 ? (
-                    <p className="text-sm text-slate-500">
-                      No tags available. Create tags in Settings.
-                    </p>
+                    <NoTagsHint className="text-sm" />
                   ) : (
                     <div className="flex flex-wrap gap-2">
                       {allTags.map((tag) => {

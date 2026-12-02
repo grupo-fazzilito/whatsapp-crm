@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
+import { NoTagsHint } from '@/components/tags/no-tags-hint';
 
 type AudienceType = 'all' | 'tags' | 'custom_field' | 'csv';
 type CustomFieldOperator = 'is' | 'is_not' | 'contains';
@@ -246,9 +247,7 @@ export function Step2SelectAudience({
           {loadingTags ? (
             <Loader2 className="h-5 w-5 animate-spin text-primary" />
           ) : tags.length === 0 ? (
-            <p className="text-xs text-muted-foreground">
-              {t('bc.s2.noTags')}
-            </p>
+            <NoTagsHint />
           ) : (
             <div className="flex flex-wrap gap-2">
               {tags.map((tag) => {
