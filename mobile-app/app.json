@@ -52,7 +52,8 @@
           "icon": "./assets/images/android-icon-monochrome.png",
           "color": "#10b981"
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": false,

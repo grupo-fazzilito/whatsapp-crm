@@ -12,8 +12,34 @@ export interface WorkspaceSummary {
   country?: string | null;
 }
 
+export interface DateException {
+  date: string;
+  is_closed: boolean;
+  opening_time?: string | null;
+  closing_time?: string | null;
+  reason?: string | null;
+}
+
+/** The active business as GET /api/workspaces returns it (only the fields the app uses are typed). */
+export interface WorkspaceFull extends WorkspaceSummary {
+  description?: string | null;
+  business_type_detail?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  website?: string | null;
+  address?: string | null;
+  city?: string | null;
+  state?: string | null;
+  postal_code?: string | null;
+  google_map_link?: string | null;
+  timezone?: string | null;
+  locale?: string | null;
+  settings?: Record<string, unknown> | null;
+  date_exceptions?: DateException[] | null;
+}
+
 export interface WorkspacesResponse {
-  workspace: WorkspaceSummary & Record<string, unknown>;
+  workspace: WorkspaceFull;
   role: WorkspaceRole;
   memberships: { role: WorkspaceRole; workspace: WorkspaceSummary }[];
 }

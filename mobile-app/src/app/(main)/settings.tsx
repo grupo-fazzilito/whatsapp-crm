@@ -19,6 +19,7 @@ const GENERAL: { href: Href; label: string; icon: keyof typeof Ionicons.glyphMap
   { href: '/config/tags', label: 'Etiquetas', icon: 'pricetag-outline' },
   { href: '/config/custom-fields', label: 'Campos personalizados', icon: 'list-outline' },
   { href: '/config/quick-replies', label: 'Respuestas rápidas', icon: 'flash-outline' },
+  { href: '/config/business', label: 'Configuración del negocio', icon: 'storefront-outline', admin: true },
 ];
 
 function Row({

@@ -229,3 +229,84 @@ export function useDeleteQuickReply() {
 export function removeQuickReplyFiles(paths: string[]) {
   return api('/api/quick-replies/attachments', { method: 'DELETE', body: { paths } }).catch(() => undefined);
 }
+
+// ---- Business setup (admins) -----------------------------------------------------
+
+export interface DayHours {
+  day_name: string;
+  opening_time: string | null;
+  closing_time: string | null;
+  is_closed: boolean | null;
+  break_start: string | null;
+  break_end: string | null;
+}
+
+export type PaymentMethodType = 'qr' | 'bank_transfer' | 'cash' | 'card_on_delivery' | 'other';
+
+export interface PaymentMethod {
+  id: string;
+  name: string;
+  type: PaymentMethodType;
+  instructions: string | null;
+  qr_image_url: string | null;
+  requires_proof: boolean;
+  is_active: boolean;
+  sort_order: number;
+}
+
+/** PATCH /api/business/workspace (merged into the stored settings by the server); refresh the session after. */
+export function usePatchWorkspace() {
+  return useAction(
+    (body: Record<string, unknown>) => api('/api/business/workspace', { method: 'PATCH', body }),
+    () => [['dashboard']],
+  );
+}
+
+export function useHours() {
+  return useQuery({
+    queryKey: ['business', 'hours'],
+    queryFn: async () => (await api<{ hours: DayHours[] }>('/api/business/hours')).hours,
+  });
+}
+
+export function useSaveHours() {
+  return useAction(
+    (hours: DayHours[]) => api('/api/business/hours', { method: 'PUT', body: { hours } }),
+    () => [['business', 'hours']],
+  );
+}
+
+export function usePaymentMethods() {
+  return useQuery({
+    queryKey: ['business', 'payment-methods'],
+    queryFn: async () => (await api<{ methods: PaymentMethod[] }>('/api/business/payment-methods')).methods,
+  });
+}
+
+const pmKeys = () => [['business', 'payment-methods']];
+
+export function useSavePaymentMethod() {
+  return useAction(
+    ({ id, ...row }: Omit<PaymentMethod, 'id' | 'sort_order'> & { id?: string }) =>
+      id
+        ? api(`/api/business/payment-methods/${id}`, { method: 'PATCH', body: row })
+        : api('/api/business/payment-methods', { body: row }),
+    pmKeys,
+  );
+}
+
+export function useTogglePaymentMethod() {
+  return useAction(
+    ({ id, is_active }: { id: string; is_active: boolean }) =>
+      api(`/api/business/payment-methods/${id}`, { method: 'PATCH', body: { is_active } }),
+    pmKeys,
+  );
+}
+
+export function useReorderPaymentMethods() {
+  return useAction((ids: string[]) => api('/api/business/payment-methods/reorder', { body: { ids } }), pmKeys);
+}
+
+export function useDeletePaymentMethod() {
+  return useAction((id: string) => api(`/api/business/payment-methods/${id}`, { method: 'DELETE' }), pmKeys);
+}

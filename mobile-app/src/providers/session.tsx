@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 import { api, ApiError } from '@/lib/api';
 import { authClient } from '@/lib/auth-client';
-import type { WorkspaceRole, WorkspacesResponse, WorkspaceSummary } from '@/lib/types';
+import type { WorkspaceFull, WorkspaceRole, WorkspacesResponse } from '@/lib/types';
 import { registerForPush, unregisterPush } from '@/lib/push';
 import { loadWorkspaceId, saveWorkspaceId } from '@/lib/workspace-store';
 
@@ -20,7 +20,7 @@ export type SessionStatus = 'loading' | 'signed-out' | 'choose-workspace' | 'no-
 interface SessionValue {
   status: SessionStatus;
   user: { id: string; email: string; name: string } | null;
-  workspace: WorkspaceSummary | null;
+  workspace: WorkspaceFull | null;
   role: WorkspaceRole | null;
   memberships: WorkspacesResponse['memberships'];
   /** Orders module on (industry preset or settings.modules.orders), like the web sidebar. */
@@ -44,7 +44,7 @@ interface WsState {
 export type ModuleKey = 'staff' | 'services' | 'bookings' | 'products' | 'orders' | 'triage';
 export type Modules = Record<ModuleKey, boolean>;
 
-const NO_MODULES: Modules = {
+export const NO_MODULES: Modules = {
   staff: false,
   services: false,
   bookings: false,
@@ -54,7 +54,7 @@ const NO_MODULES: Modules = {
 };
 
 // Industry presets (../src/lib/industries/presets.ts) — keep in sync.
-const PRESET_MODULES: Record<string, Partial<Modules>> = {
+export const PRESET_MODULES: Record<string, Partial<Modules>> = {
   clinic: { staff: true, services: true, bookings: true, triage: true },
   barbershop: { staff: true, services: true, bookings: true, products: true },
   spa_salon: { staff: true, services: true, bookings: true, products: true },
@@ -167,7 +167,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       user: session.data
         ? { id: session.data.user.id, email: session.data.user.email, name: session.data.user.name ?? '' }
         : null,
-      workspace: status === 'ready' ? (active?.workspace ?? null) : null,
+      // Full row of the active business (currency, settings, hours exceptions…).
+      workspace: status === 'ready' ? (ws.data?.workspace ?? active?.workspace ?? null) : null,
       role: status === 'ready' ? (ws.data?.role ?? null) : null,
       memberships: ws.data?.memberships ?? [],
       ordersEnabled: status === 'ready' && modules.orders,
