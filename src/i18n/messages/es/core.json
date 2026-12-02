@@ -111,7 +111,8 @@
       "tags": "Etiquetas",
       "custom_fields": "Campos personalizados",
       "teams": "Grupos",
-      "business_setup": "Configuración del negocio"
+      "business_setup": "Configuración del negocio",
+      "mcp": "Conector MCP (Claude, ChatGPT…)"
     },
     "accessAlways": "Su perfil y Soporte siempre están disponibles, y puede usar (no cambiar) plantillas, etiquetas y respuestas rápidas.",
     "chooseOne": "Elige al menos una sección.",
@@ -120,7 +121,7 @@
     "seesAll": "Ve todo",
     "seesSome": "{count} secciones",
     "saved": "Permisos guardados",
-    "settingsHint": "Puede crearlos y cambiarlos (sin esto, solo los usa). Facturación, Miembros, Integraciones y Respaldo son solo de administradores."
+    "settingsHint": "Puede crearlos y cambiarlos (sin esto, solo los usa). El Conector MCP permite conectar Claude, ChatGPT u otras apps con sus mismos permisos. Facturación, Miembros, Integraciones y Respaldo son solo de administradores."
   },
   "invite": {
     "title": "Invitación a {workspace}",

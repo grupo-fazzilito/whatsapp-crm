@@ -5,6 +5,8 @@ import {
   canManage,
   canSee,
   manageApiAllowed,
+  mayUseMcp,
+  settingApiAllowed,
   apiAllowed,
   availableSections,
   effectiveSections,
@@ -100,6 +102,18 @@ describe('member sections', () => {
     expect(manageApiAllowed(['business_setup'], '/api/workspaces/members')).toBe(false)
     expect(homeFor(['templates', 'orders'])).toBe('/orders')
     expect(homeFor(['templates'])).toBe('/settings')
+  })
+
+  it('MCP connector: admins always, agents only when given it', () => {
+    expect(mayUseMcp({ role: 'owner', sections: null })).toBe(true)
+    expect(mayUseMcp({ role: 'admin', sections: ['inbox'] })).toBe(true)
+    expect(mayUseMcp({ role: 'agent', sections: null })).toBe(false)
+    expect(mayUseMcp({ role: 'agent', sections: ['inbox', 'mcp'] })).toBe(true)
+    expect(mayUseMcp(null)).toBe(false)
+    expect(settingApiAllowed('agent', null, '/api/integrations/mcp/connections')).toBe(false)
+    expect(settingApiAllowed('agent', ['mcp'], '/api/integrations/mcp/connections')).toBe(true)
+    expect(settingApiAllowed('admin', null, '/api/integrations/mcp/activity')).toBe(true)
+    expect(settingApiAllowed('agent', null, '/api/tags')).toBe(true)
   })
 
   it('MCP tools follow the same sections', () => {

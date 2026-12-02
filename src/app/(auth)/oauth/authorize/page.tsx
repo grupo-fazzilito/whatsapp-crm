@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { listMemberships } from "@/lib/workspace/context";
-import { hasRole } from "@/lib/workspace/constants";
 import { AUTHORIZE_PARAMS, checkAuthorizeRequest } from "@/lib/mcp/authorize";
-import { MCP_MIN_ROLE } from "@/lib/mcp/oauth";
+import { canManage } from "@/lib/workspace/sections";
 import { getT } from "@/i18n/server";
 import { ConsentForm } from "./consent-form";
 
@@ -33,7 +32,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: Pr
   if (!user) redirect(`/login?next=${encodeURIComponent(`/oauth/authorize?${new URLSearchParams(params).toString()}`)}`);
 
   const businesses = (await listMemberships(user.id))
-    .filter((m) => hasRole(m.role, MCP_MIN_ROLE))
+    .filter((m) => canManage(m.role, m.sections, "mcp"))
     .map((m) => ({ id: m.workspace.id, name: (m.workspace as unknown as { name?: string }).name ?? m.workspace.id }));
   if (businesses.length === 0) return <ConsentForm mode="error" message={t("mcp.consent.noAdmin")} />;
 

@@ -26,11 +26,12 @@ export default function SettingsPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const t = useT();
-  const { can } = useWorkspace();
+  const { can, manages } = useWorkspace();
   const isAdmin = can('admin');
+  const canMcp = manages('mcp');
 
   // The URL is the single source of truth: the inner menu on the left links to ?tab=<key>.
-  const tab = activeSubTab(settingsTabs({ t, isAdmin }), searchParams.get('tab'));
+  const tab = activeSubTab(settingsTabs({ t, isAdmin, canMcp }), searchParams.get('tab'));
 
   // Channels moved to their own page: old /settings?tab=whatsapp links go there.
   const legacyChannels = searchParams.get('tab') === 'whatsapp';
@@ -73,9 +74,11 @@ export default function SettingsPage() {
           <QuickRepliesManager />
         </TabsContent>
 
-        <TabsContent value="mcp">
-          <McpCard />
-        </TabsContent>
+        {canMcp && (
+          <TabsContent value="mcp">
+            <McpCard />
+          </TabsContent>
+        )}
 
         <TabsContent value="teams">
           <TeamsManager />

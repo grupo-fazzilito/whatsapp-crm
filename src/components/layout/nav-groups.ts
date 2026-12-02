@@ -24,11 +24,13 @@ export interface NavContext {
   isAdmin: boolean
   /** Admins, or an agent given the business setup. */
   canSetup?: boolean
+  /** Admins, or an agent given the MCP connector. */
+  canMcp?: boolean
   industry: string | null | undefined
 }
 
 /** Settings › General: everyone's tabs, plus billing and integrations for admins. */
-export function settingsTabs(ctx: Pick<NavContext, 't' | 'isAdmin'>): SubTab[] {
+export function settingsTabs(ctx: Pick<NavContext, 't' | 'isAdmin' | 'canMcp'>): SubTab[] {
   return [
     { key: 'profile', label: ctx.t('settingsPage.tabs.profile'), icon: User },
     { key: 'team', label: ctx.t('team.tab'), icon: Users },
@@ -37,7 +39,7 @@ export function settingsTabs(ctx: Pick<NavContext, 't' | 'isAdmin'>): SubTab[] {
     { key: 'tags', label: ctx.t('settingsPage.tabs.tags'), icon: Tag },
     { key: 'custom-fields', label: ctx.t('crm.customFields.tab'), icon: ListPlus },
     { key: 'quick-replies', label: ctx.t('inboxpro.quickReplies.tab'), icon: Zap },
-    { key: 'mcp', label: ctx.t('mcp.tab'), icon: PlugZap },
+    ...(ctx.isAdmin || ctx.canMcp ? [{ key: 'mcp', label: ctx.t('mcp.tab'), icon: PlugZap }] : []),
     ...(ctx.isAdmin
       ? [
           { key: 'billing', label: ctx.t('billing.tab'), icon: Coins },

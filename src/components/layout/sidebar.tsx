@@ -129,7 +129,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
     ...(modules.staff ? [{ href: "/business/staff", label: label("staffPlural"), icon: UserRound }] : []),
     ...(workspace?.industry === "real_estate" ? [{ href: "/captures", label: t("realestate.captures.navTitle"), icon: HousePlus }] : []),
   ] as NavItem[]).filter(isOpen);
-  const groups = sectionGroups({ t, label, modules, isAdmin: can("admin"), canSetup: manages("business_setup"), industry: workspace?.industry });
+  const groups = sectionGroups({ t, label, modules, isAdmin: can("admin"), canSetup: manages("business_setup"), canMcp: manages("mcp"), industry: workspace?.industry });
   const isActive = (href: string) => isActiveEntry(groups, href, pathname);
   const toolActive = toolItems.some((i) => isActive(i.href));
   const [toolsOpen, setToolsOpen] = useState(true);

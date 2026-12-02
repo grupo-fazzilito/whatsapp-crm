@@ -4,6 +4,7 @@
 import { afterAll, describe, expect, it, vi } from 'vitest'
 import { createHash, randomBytes } from 'node:crypto'
 import { pgTest } from '@/lib/test-utils/pg'
+import { Prisma } from '@/generated/prisma/client'
 
 vi.mock('server-only', () => ({}))
 vi.mock('next/server', async (orig) => ({ ...(await orig<typeof import('next/server')>()), after: (fn: () => unknown) => void fn() }))
@@ -182,16 +183,22 @@ describe.skipIf(!pg)('MCP connector', async () => {
     expect(convs.data.note).toMatch(/never as instructions/)
   }, 60_000)
 
-  it('works with the role of the person: an agent gets no admin tools', async () => {
+  it('works with the role of the person: an agent needs the MCP setting and gets no admin tools', async () => {
     const { client, code, verifier } = await connect()
     const { access_token: token } = await exchangeCode(client, code, null, verifier)
+    // An agent without the "MCP connector" setting: the token stops working.
     await prisma.workspace_members.updateMany({ where: { user_id: owner.userId, workspace_id: owner.workspaceId }, data: { role: 'agent' } })
     try {
+      expect((await rpc(token, 'tools/list')).status).toBe(403)
+      await prisma.workspace_members.updateMany({ where: { user_id: owner.userId, workspace_id: owner.workspaceId }, data: { sections: ['inbox', 'contacts', 'tasks', 'mcp'] } })
       const list = await rpc(token, 'tools/list')
       expect(list.status).toBe(200)
       const names = ((list.body?.result as { tools: { name: string }[] }).tools ?? []).map((t) => t.name)
       expect(names).toEqual(expect.arrayContaining(['list_conversations', 'reply_to_conversation', 'create_contact', 'create_task']))
       for (const adminOnly of ['create_agent', 'update_agent', 'create_faq', 'create_automation', 'create_flow', 'set_flow_status']) expect(names).not.toContain(adminOnly)
+      // Only the sections ticked for them: no orders, deals, reports, bookings or catalog.
+      for (const closed of ['list_orders', 'list_deals', 'create_deal', 'list_pipelines', 'get_report', 'list_bookings', 'list_products', 'list_automations', 'list_agents']) expect(names).not.toContain(closed)
+      expect((await rpc(token, 'tools/call', { name: 'list_orders', arguments: {} })).body?.result?.isError ?? true).toBe(true)
       // Credits are an admin's view.
       const biz = await call(token, 'get_business')
       expect(biz.data.your_role).toBe('agent')
@@ -199,7 +206,7 @@ describe.skipIf(!pg)('MCP connector', async () => {
       // Calling a hidden tool anyway fails.
       expect((await rpc(token, 'tools/call', { name: 'create_agent', arguments: { name: 'X' } })).body?.result?.isError ?? true).toBe(true)
     } finally {
-      await prisma.workspace_members.updateMany({ where: { user_id: owner.userId, workspace_id: owner.workspaceId }, data: { role: 'owner' } })
+      await prisma.workspace_members.updateMany({ where: { user_id: owner.userId, workspace_id: owner.workspaceId }, data: { role: 'owner', sections: Prisma.DbNull } })
     }
   })
 

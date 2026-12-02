@@ -17,7 +17,7 @@
       "approve": "Permitir acceso",
       "deny": "Cancelar",
       "redirectNote": "Después volverás a {host}",
-      "noAdmin": "Tu cuenta no pertenece a ningún negocio activo.",
+      "noAdmin": "No tienes permiso para conectar apps a ningún negocio. Pídele a un administrador que te dé «Conector MCP» en Ajustes → Miembros → Permisos.",
       "errorTitle": "No se puede conectar",
       "failed": "No se pudo completar. Inténtalo de nuevo."
     },
