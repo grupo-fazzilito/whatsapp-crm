@@ -380,7 +380,7 @@ export function buildSystemPrompt(input: PromptInput): string {
   }
   if (agent.training_context?.trim()) {
     sections.push(
-      `BUSINESS KNOWLEDGE FROM THE OWNER (your main source: answer from it, never contradict it, never invent beyond it):\n${agent.training_context.trim()}`,
+      `EXTRA KNOWLEDGE FROM THE OWNER (policies, delivery, warranties, how to talk… never contradict it; for prices, stock, hours, services and products the business data and catalog in this prompt are the source of truth, as they are always up to date):\n${agent.training_context.trim()}`,
     )
   }
 
