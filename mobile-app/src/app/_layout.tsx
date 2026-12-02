@@ -86,10 +86,11 @@ function RootNavigator() {
           contentStyle: { backgroundColor: colors.background },
         }}>
         <Stack.Protected guard={status === 'ready'}>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="(main)" options={{ headerShown: false }} />
           <Stack.Screen name="conversation/[id]/index" options={{ title: '' }} />
           <Stack.Screen name="conversation/[id]/details" options={{ title: 'Contacto' }} />
           <Stack.Screen name="order/[id]" options={{ title: 'Pedido' }} />
+          <Stack.Screen name="contact/[id]" options={{ title: 'Contacto' }} />
         </Stack.Protected>
         <Stack.Protected guard={status === 'ready' || status === 'choose-workspace'}>
           <Stack.Screen

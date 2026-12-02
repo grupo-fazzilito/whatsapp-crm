@@ -280,3 +280,50 @@ export interface AiAgent {
   enabled: boolean;
   language: string | null;
 }
+
+// ---- Dashboard ----------------------------------------------------------------
+
+type Trend = { current: number; previous: number };
+
+/** GET /api/dashboard/widgets data; a key is missing when the member may not see that widget. */
+export interface DashboardKpis {
+  conversations_handled?: { total: number; ai: number; human: number; yesterday: number };
+  new_leads?: Trend;
+  active_conversations?: Trend;
+  unanswered?: { count: number; oldestSince: string | null };
+  messages_today?: { inbound: number; outbound: number; sentYesterday: number };
+  /** Minutes. */
+  first_response?: { thisWeekAvg: number | null; lastWeekAvg: number | null };
+  ai_today?: { replies: number; conversations: number; handovers: number; tokens: number };
+  open_deals?: { value: number; count: number; currency: string };
+  tasks_due?: { overdue: number; today: number; open: number };
+  bookings_today?: {
+    today: number;
+    upcoming: {
+      id: string;
+      date: string;
+      time: string;
+      customer_name: string | null;
+      service: string | null;
+      product: string | null;
+    }[];
+  };
+  orders_today?: { today: number; revenue: number; pending: number; currency: string };
+  hot_leads?: { hot: number; warm: number; qualifiedWeek: number };
+}
+
+export interface ActivityItem {
+  id: string;
+  kind: string;
+  text: string;
+  at: string;
+  href?: string;
+}
+
+// ---- Pipelines ----------------------------------------------------------------
+
+export interface PipelineDeal extends Deal {
+  assigned_to: string | null;
+  contact: { id: string; name: string | null; phone: string | null } | null;
+  assignee: { id: string; full_name: string | null; email: string | null } | null;
+}

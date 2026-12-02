@@ -26,7 +26,7 @@ import { Text } from './ui/text';
 import { TextField } from './ui/text-field';
 
 // Same defaults as the web (workspaces.settings.crm.lost_reasons has no GET endpoint).
-const LOST_REASONS = ['Precio', 'Eligió a la competencia', 'Sin respuesta', 'No era el momento', 'Otro'];
+export const LOST_REASONS = ['Precio', 'Eligió a la competencia', 'Sin respuesta', 'No era el momento', 'Otro'];
 
 const DUE_OPTIONS: { label: string; days: number | null }[] = [
   { label: 'Sin fecha', days: null },
@@ -49,7 +49,7 @@ function fail(err: unknown) {
 }
 
 /** "CRM" tab: the contact's open deals and tasks. */
-export function CrmTab({ contactId, conversationId }: { contactId: string; conversationId: string }) {
+export function CrmTab({ contactId, conversationId }: { contactId: string; conversationId?: string }) {
   const { colors } = useTheme();
   const deals = useContactDeals(contactId);
   const tasks = useContactTasks(contactId);

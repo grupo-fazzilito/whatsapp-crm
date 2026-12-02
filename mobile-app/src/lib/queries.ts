@@ -1,13 +1,15 @@
-import { useMutation, useQuery, useQueryClient, type QueryKey } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type QueryKey } from '@tanstack/react-query';
 
 import { api } from './api';
 import type {
+  ActivityItem,
   AiAgent,
   ContactOrders,
   ContactPanel,
   ContactRecord,
   Conversation,
   CustomValues,
+  DashboardKpis,
   Deal,
   Directory,
   MeResponse,
@@ -15,6 +17,7 @@ import type {
   MessageTemplate,
   Order,
   OrderDetail,
+  PipelineDeal,
   Pipelines,
   QuickReply,
   Tag,
@@ -44,6 +47,11 @@ export const keys = {
   order: (id: string) => ['orders', id] as const,
   pendingOrders: ['orders', 'pending-count'] as const,
   agents: ['agents'] as const,
+  tasks: (status: string, mine: boolean) => ['tasks', status, mine] as const,
+  contacts: (search: string) => ['contacts', search] as const,
+  dashboard: (ids: string) => ['dashboard', ids] as const,
+  activity: ['dashboard', 'activity'] as const,
+  pipelineDeals: (id: string) => ['deals', id] as const,
 };
 
 const LONG = 5 * 60_000;
@@ -416,4 +424,142 @@ export function useToggleAgent() {
       qc.invalidateQueries({ queryKey: keys.directory });
     },
   });
+}
+
+export function useTasks(status: 'open' | 'done', mine: boolean) {
+  return useQuery({
+    queryKey: keys.tasks(status, mine),
+    queryFn: async () =>
+      (await api<{ tasks: Task[] }>(`/api/tasks?status=${status}${mine ? '&mine=1' : ''}&limit=300`)).tasks,
+  });
+}
+
+export type TaskInput = {
+  title: string;
+  description?: string;
+  due_at?: string | null;
+  priority?: 'low' | 'normal' | 'high' | 'urgent';
+  assignee_user_id?: string | null;
+  contact_id?: string;
+};
+
+export function useSaveTask() {
+  return useAction(
+    ({ id, ...body }: TaskInput & { id?: string }) =>
+      id ? api(`/api/tasks/${id}`, { method: 'PATCH', body }) : api('/api/tasks', { body }),
+    () => [['tasks'], ['contact']],
+  );
+}
+
+export function useTaskDone() {
+  return useAction(
+    ({ id, result }: { id: string; result?: string }) => api(`/api/tasks/${id}/complete`, { body: { result } }),
+    () => [['tasks'], ['contact']],
+  );
+}
+
+export function useCancelTask() {
+  return useAction(
+    (id: string) => api(`/api/tasks/${id}`, { method: 'PATCH', body: { status: 'cancelled' } }),
+    () => [['tasks'], ['contact']],
+  );
+}
+
+// ---- Contacts -------------------------------------------------------------------
+
+const CONTACTS_PAGE = 30;
+
+/** Every contact of the business, newest first, 30 per page; `search` matches name, phone or email. */
+export function useContactList(search: string) {
+  return useInfiniteQuery({
+    queryKey: keys.contacts(search),
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) =>
+      api<{ contacts: ContactRecord[]; count: number; contact_tags: { contact_id: string; tag_id: string }[] }>(
+        `/api/contacts?page=${pageParam}&page_size=${CONTACTS_PAGE}${search ? `&search=${encodeURIComponent(search)}` : ''}`,
+      ),
+    getNextPageParam: (last, all) => (all.length * CONTACTS_PAGE < last.count ? all.length : undefined),
+  });
+}
+
+export function useCreateContact() {
+  return useAction(
+    (body: { phone: string; name?: string; email?: string; company?: string }) =>
+      api<{ contact: { id: string } }>('/api/crm/contacts', { body }),
+    () => [['contacts']],
+  );
+}
+
+export function useDeleteContact() {
+  return useAction(
+    (id: string) => api(`/api/contacts/${id}`, { method: 'DELETE' }),
+    () => [['contacts'], keys.conversations],
+  );
+}
+
+// ---- Dashboard ------------------------------------------------------------------
+
+const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+
+/** KPI widgets; the server drops the ones this member may not see (admin, module, industry). */
+export function useDashboard(ids: string[]) {
+  const joined = ids.join(',');
+  return useQuery({
+    queryKey: keys.dashboard(joined),
+    queryFn: async () =>
+      (await api<{ data: DashboardKpis }>(`/api/dashboard/widgets?ids=${joined}&tz=${encodeURIComponent(tz())}`)).data,
+  });
+}
+
+export function useActivity() {
+  return useQuery({
+    queryKey: keys.activity,
+    queryFn: async () =>
+      (
+        await api<{ activity: ActivityItem[] }>(
+          `/api/dashboard?section=activity&limit=15&tz=${encodeURIComponent(tz())}`,
+        )
+      ).activity,
+  });
+}
+
+// ---- Pipelines ------------------------------------------------------------------
+
+export function usePipelineDeals(pipelineId: string | null) {
+  return useQuery({
+    queryKey: keys.pipelineDeals(pipelineId ?? ''),
+    queryFn: async () => (await api<{ deals: PipelineDeal[] }>(`/api/pipelines/${pipelineId}/deals`)).deals,
+    enabled: !!pipelineId,
+  });
+}
+
+const dealKeys = (): QueryKey[] => [['deals'], ['contact']];
+
+export function useSaveDeal() {
+  return useAction(
+    ({
+      id,
+      ...body
+    }: {
+      id?: string;
+      pipeline_id: string;
+      stage_id: string;
+      title: string;
+      value?: number;
+      contact_id?: string | null;
+    }) => (id ? api(`/api/crm/deals/${id}`, { method: 'PATCH', body }) : api('/api/crm/deals', { body })),
+    dealKeys,
+  );
+}
+
+export function useSetDealStatus() {
+  return useAction(
+    ({ id, status, reason }: { id: string; status: 'won' | 'lost' | 'open'; reason?: string }) =>
+      api(`/api/deals/${id}/status`, { body: { status, reason } }),
+    dealKeys,
+  );
+}
+
+export function useDeleteDeal() {
+  return useAction((id: string) => api(`/api/crm/deals/${id}`, { method: 'DELETE' }), dealKeys);
 }

@@ -25,6 +25,10 @@ interface SessionValue {
   memberships: WorkspacesResponse['memberships'];
   /** Orders module on (industry preset or settings.modules.orders), like the web sidebar. */
   ordersEnabled: boolean;
+  /** Business modules (industry preset + settings.modules overrides), like the web sidebar. */
+  modules: Modules;
+  /** Role at least `min` (owner > admin > agent). */
+  can: (min: WorkspaceRole) => boolean;
   selectWorkspace: (id: string) => Promise<void>;
   signOut: () => Promise<void>;
   /** Re-reads the businesses (e.g. after creating one on the web). */
@@ -37,16 +41,32 @@ interface WsState {
   data: WorkspacesResponse | null;
 }
 
-// Industries whose preset turns orders on (../src/lib/industries/presets.ts).
-const ORDER_INDUSTRIES = new Set(['restaurant', 'store']);
+export type ModuleKey = 'staff' | 'services' | 'bookings' | 'products' | 'orders' | 'triage';
+export type Modules = Record<ModuleKey, boolean>;
 
-function ordersModule(ws: WorkspacesResponse['workspace'] | undefined): boolean {
-  if (!ws) return false;
-  const settings = ws.settings as { modules?: { orders?: unknown } } | null | undefined;
-  const override = settings?.modules?.orders;
-  if (typeof override === 'boolean') return override;
-  return ORDER_INDUSTRIES.has(ws.industry ?? '');
+const NO_MODULES: Modules = { staff: false, services: false, bookings: false, products: false, orders: false, triage: false };
+
+// Industry presets (../src/lib/industries/presets.ts) — keep in sync.
+const PRESET_MODULES: Record<string, Partial<Modules>> = {
+  clinic: { staff: true, services: true, bookings: true, triage: true },
+  barbershop: { staff: true, services: true, bookings: true, products: true },
+  spa_salon: { staff: true, services: true, bookings: true, products: true },
+  academy: { staff: true, services: true, bookings: true, products: true },
+  restaurant: { bookings: true, products: true, orders: true },
+  store: { products: true, orders: true },
+  real_estate: { staff: true, bookings: true, products: true },
+  generic: { services: true, bookings: true, products: true },
+};
+
+export function resolveModules(ws: { industry?: string | null; settings?: unknown } | undefined | null): Modules {
+  if (!ws) return NO_MODULES;
+  const out: Modules = { ...NO_MODULES, ...(PRESET_MODULES[ws.industry ?? ''] ?? PRESET_MODULES.generic) };
+  const overrides = (ws.settings as { modules?: Record<string, unknown> } | null | undefined)?.modules ?? {};
+  for (const [k, v] of Object.entries(overrides)) if (k in out && typeof v === 'boolean') out[k as ModuleKey] = v;
+  return out;
 }
+
+const RANK: Record<WorkspaceRole, number> = { agent: 0, admin: 1, owner: 2 };
 
 const SessionContext = createContext<SessionValue | null>(null);
 
@@ -133,6 +153,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     else if (ws.state === 'error') status = 'error';
     else status = 'ready';
 
+    const modules = status === 'ready' ? resolveModules(ws.data?.workspace) : NO_MODULES;
     const active = ws.data ? (ws.data.memberships.find((m) => m.workspace.id === ws.data!.workspace.id) ?? null) : null;
     return {
       status,
@@ -142,7 +163,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       workspace: status === 'ready' ? (active?.workspace ?? null) : null,
       role: status === 'ready' ? (ws.data?.role ?? null) : null,
       memberships: ws.data?.memberships ?? [],
-      ordersEnabled: status === 'ready' && ordersModule(ws.data?.workspace),
+      ordersEnabled: status === 'ready' && modules.orders,
+      modules,
+      can: (min: WorkspaceRole) => status === 'ready' && !!ws.data && RANK[ws.data.role] >= RANK[min],
       selectWorkspace,
       signOut,
       refresh,
