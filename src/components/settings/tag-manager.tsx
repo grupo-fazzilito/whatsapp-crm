@@ -33,8 +33,8 @@ const EMPTY: Draft = { id: null, name: '', color: PRESET_COLORS[3], ai_hint: '' 
 
 export function TagManager() {
   const { t } = useI18n();
-  const { workspace, loading: workspaceLoading, can } = useWorkspace();
-  const isAdmin = can('admin');
+  const { workspace, loading: workspaceLoading, manages } = useWorkspace();
+  const isAdmin = manages('tags');
 
   const [loading, setLoading] = useState(true);
   const [tags, setTags] = useState<Tag[]>([]);

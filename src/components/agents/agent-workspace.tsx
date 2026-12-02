@@ -16,7 +16,7 @@ import { CHANNEL_STYLE } from '@/components/channels/channel-types';
 import type { ChannelType } from '@/lib/channels/types';
 import { AGENT_TEMPLATES } from '@/lib/agents/templates';
 import { AgentEditor } from './agent-editor';
-import { AgentTraining } from './agent-training';
+import { AgentTraining, type AgentKnowledge } from './agent-training';
 import { AgentTestChat } from './agent-test-chat';
 import { AGENT_TONES, type AiAgent } from './types';
 
@@ -39,6 +39,7 @@ export function AgentWorkspace({ agentId }: { agentId: string }) {
   const [agent, setAgent] = useState<AiAgent | null>(null);
   const [all, setAll] = useState<AiAgent[]>([]);
   const [channels, setChannels] = useState<ChannelRef[]>([]);
+  const [knowledge, setKnowledge] = useState<AgentKnowledge | null>(null);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
 
@@ -59,6 +60,7 @@ export function AgentWorkspace({ agentId }: { agentId: string }) {
     ]).catch(() => [null, null]);
     setAgent((one?.agent as AiAgent) ?? null);
     setChannels((one?.channels as ChannelRef[]) ?? []);
+    setKnowledge((one?.knowledge as AgentKnowledge) ?? null);
     setAll((list?.agents as AiAgent[]) ?? []);
     setLoading(false);
   }, [agentId]);
@@ -141,7 +143,7 @@ export function AgentWorkspace({ agentId }: { agentId: string }) {
       <Tabs value={tab}>
 
         <TabsContent value="training">
-          <AgentTraining key={agent.id + (agent.updated_at ?? '')} agent={agent} readOnly={!isAdmin} placeholder={trainingExample} onSaved={setAgent} />
+          <AgentTraining key={agent.id + (agent.updated_at ?? '')} agent={agent} readOnly={!isAdmin} placeholder={trainingExample} knowledge={knowledge} onSaved={setAgent} />
         </TabsContent>
 
         {isAdmin && (

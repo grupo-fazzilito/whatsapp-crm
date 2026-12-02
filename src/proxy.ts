@@ -86,6 +86,13 @@ async function route(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
+  // API routes learn their own path (requireWorkspace checks the agent's
+  // sections with it). Always overwritten, so a client can't forge it.
+  if (path.startsWith('/api/')) {
+    const headers = new Headers(request.headers)
+    headers.set('x-pathname', path)
+    return NextResponse.next({ request: { headers } })
+  }
   return NextResponse.next()
 }
 

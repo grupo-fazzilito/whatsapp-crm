@@ -113,19 +113,37 @@
       "disabled": "Disabled: it doesn't answer customers."
     },
     "training": {
-      "title": "Training context",
-      "description": "Write what the agent must know about your business: products or services, prices, policies, delivery areas, FAQs and how you want it to talk. It is its main source: it answers from this and doesn't invent beyond it.",
-      "placeholder": "Example:\n• We are a bakery downtown, open Monday to Saturday 9 am to 8 pm.\n• Custom cakes need 48 hours' notice and a 50% deposit.\n• Delivery to the north side for $5.\n• Sugar-free cakes: yes, on request.\n• Be friendly and use emojis sparingly.",
+      "title": "What the agent can't find in the system",
+      "description": "The agent already reads your business details, hours, services, catalog and FAQs on its own (see the list on the right); don't copy them here. Write only what's missing: policies, delivery, warranties, payment methods or how you want it to talk.",
+      "placeholder": "Example:\n• Custom cakes need 48 hours' notice and a 50% deposit.\n• Delivery to the north side for $5.\n• We take cards and bank transfers.\n• Exchanges within 7 days with receipt.\n• Be friendly and use emojis sparingly.",
       "counter": "{n} / {max} characters",
       "tooLong": "Over the {max}-character limit.",
       "save": "Save training",
       "saved": "Training saved",
       "tips": "Tips",
       "tip1": "Use short, concrete sentences, one idea per line.",
-      "tip2": "Include exact prices, hours and conditions: the agent will repeat them as written.",
+      "tip2": "Don't repeat prices, hours or products: when you change them in the system, the agent always uses the new ones. If something here clashes with the system, the system wins.",
       "tip3": "After saving, try it in the Test tab with real customer questions.",
-      "alsoUses": "Besides this text, the agent already knows the hours, services, catalog and FAQs set up in the system.",
-      "unsaved": "Unsaved changes"
+      "alsoUses": "This text is added to what the agent reads from the system.",
+      "unsaved": "Unsaved changes",
+      "optional": "Optional",
+      "fromSystem": "Already read from the system",
+      "fromSystemHint": "Always up to date: whatever you change there, the agent uses on its next reply.",
+      "k": {
+        "profile": "Business details",
+        "hours": "Hours",
+        "services": "Services",
+        "staff": "Staff",
+        "products": "Catalog",
+        "faqs": "FAQs"
+      },
+      "kCount": "{n} set up",
+      "kDone": "Complete",
+      "kEmpty": "Not set up",
+      "kOpen": "Set up",
+      "kHidden": "This agent can't see it",
+      "kActivate": "Turn on",
+      "kActivated": "Skill turned on"
     },
     "test": {
       "title": "Test agent",

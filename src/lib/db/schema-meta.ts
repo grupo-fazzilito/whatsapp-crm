@@ -1751,6 +1751,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "workspace_members": {
       "rel": "workspace_members"
     },
+    "push_devices": {
+      "rel": "push_devices"
+    },
     "workspaces": {
       "rel": "workspaces"
     },
@@ -2476,6 +2479,13 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "workspaces": {
       "rel": "workspaces"
     },
+    "users": {
+      "rel": "users"
+    }
+  },
+  "push_devices": {
+    "created_at": "timestamp",
+    "last_seen_at": "timestamp",
     "users": {
       "rel": "users"
     }

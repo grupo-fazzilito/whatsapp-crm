@@ -2,6 +2,8 @@ import 'server-only'
 import crypto from 'crypto'
 import { prisma } from '@/lib/db/prisma'
 import { tenantDb } from '@/lib/db/tenant'
+import { Prisma } from '@/generated/prisma/client'
+import { effectiveSections, type SectionKey } from './sections'
 
 export function newInviteToken(): { token: string; hash: string } {
   const token = crypto.randomBytes(32).toString('base64url')
@@ -17,6 +19,8 @@ export interface PendingInvitation {
   workspace_id: string
   email: string
   role: 'admin' | 'agent'
+  /** Sections an agent may open (null = all). */
+  sections: SectionKey[] | null
   workspace_name: string
 }
 
@@ -27,7 +31,7 @@ export async function findPendingInvitation(token: string): Promise<PendingInvit
   const data = await prisma.workspace_invitations
     .findUnique({
       where: { token_hash: hashInviteToken(token) },
-      select: { id: true, workspace_id: true, email: true, role: true, expires_at: true, accepted_at: true, workspaces: { select: { name: true } } },
+      select: { id: true, workspace_id: true, email: true, role: true, sections: true, expires_at: true, accepted_at: true, workspaces: { select: { name: true } } },
     })
     .catch((err) => {
       console.error('[invitations] lookup failed:', err instanceof Error ? err.message : err)
@@ -40,6 +44,7 @@ export async function findPendingInvitation(token: string): Promise<PendingInvit
     workspace_id: data.workspace_id,
     email: data.email,
     role: data.role as PendingInvitation['role'],
+    sections: effectiveSections(data.role as PendingInvitation['role'], data.sections),
     workspace_name: ws?.name ?? '',
   }
 }
@@ -48,7 +53,7 @@ export async function findPendingInvitation(token: string): Promise<PendingInvit
 export async function acceptInvitation(inv: PendingInvitation, userId: string): Promise<void> {
   const db = tenantDb(inv.workspace_id)
   await db.workspace_members.createMany({
-    data: [{ workspace_id: inv.workspace_id, user_id: userId, role: inv.role, status: 'active' }],
+    data: [{ workspace_id: inv.workspace_id, user_id: userId, role: inv.role, sections: inv.sections ?? Prisma.DbNull, status: 'active' }],
     skipDuplicates: true,
   })
   await db.workspace_invitations

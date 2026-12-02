@@ -173,7 +173,7 @@ function Counter({ value, max }: { value: number; max: number }) {
 export function TemplateEditor({ templateId, suggestionId }: { templateId?: string; suggestionId?: string }) {
   const { t, locale } = useI18n();
   const router = useRouter();
-  const { can, loading: workspaceLoading } = useWorkspace();
+  const { manages, loading: workspaceLoading } = useWorkspace();
   const lang: 'es' | 'en' = locale === 'en' ? 'en' : 'es';
   const defaultLanguage = lang === 'en' ? 'en_US' : 'es';
 
@@ -485,7 +485,7 @@ export function TemplateEditor({ templateId, suggestionId }: { templateId?: stri
     </div>
   );
 
-  if (!can('admin')) {
+  if (!manages('templates')) {
     return (
       <div className="mx-auto max-w-3xl space-y-4">
         {header}

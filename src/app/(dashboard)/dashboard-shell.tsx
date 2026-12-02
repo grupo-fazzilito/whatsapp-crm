@@ -14,6 +14,7 @@ import { SetupHelpOffer } from "@/components/support/setup-help-dialog";
 import { SetupWizardProvider } from "@/components/onboarding/setup-wizard";
 import { CallCenter } from "@/components/calls/call-center";
 import { ImpersonationBar } from "@/components/admin/impersonation-bar";
+import { homeFor, pageAllowed } from "@/lib/workspace/sections";
 
 // Auth-gated dashboard shell. Extracted from the layout so the layout
 // itself can stay a server component and export metadata (noindex) —
@@ -21,13 +22,20 @@ import { ImpersonationBar } from "@/components/admin/impersonation-bar";
 
 function DashboardShellInner({ children }: { children: React.ReactNode }) {
   const { user, loading, profile } = useAuth();
-  const { workspace, loading: wsLoading, missing } = useWorkspace();
+  const { workspace, loading: wsLoading, missing, sections, role } = useWorkspace();
   const t = useT();
   const router = useRouter();
+  const pathname = usePathname() ?? "";
   // The inbox is a full-height, edge-to-edge workspace: it uses all the width
   // the sidebar leaves (more when the menu is collapsed) instead of the
   // centred column the other pages use.
-  const fullWidth = usePathname()?.startsWith("/inbox") ?? false;
+  const fullWidth = pathname.startsWith("/inbox");
+  // A section closed for this agent: go to the first one they can open
+  // (the API refuses its data anyway).
+  const closed = !wsLoading && !!workspace && !pageAllowed(sections, pathname, role);
+  useEffect(() => {
+    if (closed) router.replace(homeFor(sections));
+  }, [closed, sections, router]);
 
   // Sidebar drawer state — only used on mobile. On lg+ the sidebar is
   // always visible and this stays at `false` (ignored by the component).
@@ -48,7 +56,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
     if (sendToAdminPanel) router.replace("/admin-panel");
   }, [sendToAdminPanel, router]);
 
-  if (loading || (user && wsLoading) || sendToAdminPanel) {
+  if (loading || (user && wsLoading) || sendToAdminPanel || closed) {
     return (
       <div className="flex h-screen items-center justify-center bg-background text-foreground animate-fade-in">
         <div className="flex flex-col items-center gap-3">

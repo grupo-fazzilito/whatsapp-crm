@@ -198,7 +198,7 @@ export function voiceInstructions(input: { agent: AiAgentRow; ctx: BusinessConte
 
   if (agent.instructions?.trim()) sections.push(`OWNER INSTRUCTIONS (follow them):\n${agent.instructions.trim()}`)
   if (agent.training_context?.trim()) {
-    sections.push(`BUSINESS KNOWLEDGE FROM THE OWNER (your main source: never contradict it, never invent beyond it):\n${agent.training_context.trim()}`)
+    sections.push(`EXTRA KNOWLEDGE FROM THE OWNER (policies, delivery, warranties, how to talk… never contradict it; for prices, stock, hours, services and products the business data in this prompt is the source of truth):\n${agent.training_context.trim()}`)
   }
   const rules = preset.ai.rules.map((r) => `- ${r.en}`)
   if (rules.length) sections.push(`INDUSTRY RULES:\n${rules.join('\n')}`)

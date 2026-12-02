@@ -20,6 +20,7 @@ export async function GET() {
   const res = NextResponse.json({
     workspace: ctx.workspace,
     role: ctx.role,
+    sections: ctx.sections,
     memberships: memberships.map((m) => ({
       role: m.role,
       workspace: { id: m.workspace.id, name: m.workspace.name, industry: m.workspace.industry, logo_url: m.workspace.logo_url },

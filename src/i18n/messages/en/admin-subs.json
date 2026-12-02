@@ -137,6 +137,40 @@
       "password": "The password must have at least 8 characters."
     },
     "passwordSet": "Saved. Type another one to change it.",
-    "passwordHelp": "Stored encrypted and never shown again."
+    "passwordHelp": "Stored encrypted and never shown again.",
+    "company": {
+      "title": "Company data in SUNAT",
+      "subtitle": "The digital certificate, secondary SOL user and fiscal address used to sign and send the receipts. They go straight to api-sunat: Whasalia does not keep them.",
+      "certificate": "Digital certificate",
+      "certNone": "Not uploaded",
+      "certExpired": "Expired",
+      "certLoaded": "Uploaded",
+      "certUntil": "Valid until {date}",
+      "certOtherRuc": "The certificate does not seem to belong to this RUC.",
+      "sol": "Secondary SOL user",
+      "solNone": "Not set",
+      "credentials": "Certificate and SOL user",
+      "credentialsHelp": "Leave empty what you don't want to change. The secondary SOL user is created in SUNAT Operaciones en Línea, allowed to issue electronic receipts; type it without the RUC.",
+      "address": "Fiscal address",
+      "mode": "Environment",
+      "beta": "Beta (testing, no fiscal value)",
+      "production": "Production",
+      "modeHelp": "Test in beta first. Production needs a valid certificate and the SOL user.",
+      "save": "Save to api-sunat",
+      "saved": "Saved to api-sunat.",
+      "fields": {
+        "certificado": "Certificate (.pfx, .p12 or .pem)",
+        "certificado_password": "Certificate password",
+        "usuario_sol": "Secondary SOL user",
+        "clave_sol": "SOL password",
+        "razon_social": "Legal name",
+        "nombre_comercial": "Trade name",
+        "direccion": "Fiscal address",
+        "ubigeo": "Ubigeo",
+        "distrito": "District",
+        "provincia": "Province",
+        "departamento": "Department"
+      }
+    }
   }
 }
