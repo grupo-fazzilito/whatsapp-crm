@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { api } from './api';
 import { keys, useAction } from './queries';
+import type { AgentFull } from './agents';
 import type { CustomField, WorkspaceRole } from './types';
 
 export interface TeamMember {
@@ -309,4 +310,70 @@ export function useReorderPaymentMethods() {
 
 export function useDeletePaymentMethod() {
   return useAction((id: string) => api(`/api/business/payment-methods/${id}`, { method: 'DELETE' }), pmKeys);
+}
+
+// ---- AI agents (web /agents and /agents/[id]) ------------------------------------
+
+export function useAgent(id: string) {
+  return useQuery({
+    queryKey: ['agents', id],
+    queryFn: () =>
+      api<{ agent: AgentFull; channels: { id: string; name: string; type: string; display_handle: string | null }[] }>(
+        `/api/agents/${id}`,
+      ),
+  });
+}
+
+export function useCreateAgent() {
+  return useAction(
+    (body: Record<string, unknown>) => api<{ agent: AgentFull }>('/api/agents', { method: 'POST', body }),
+    () => [keys.agents],
+  );
+}
+
+export function usePatchAgent(id: string) {
+  return useAction(
+    (body: Record<string, unknown>) => api<{ agent: AgentFull }>(`/api/agents/${id}`, { method: 'PATCH', body }),
+    () => [keys.agents, ['agents', id]],
+  );
+}
+
+export function useDeleteAgent() {
+  return useAction(
+    (id: string) => api(`/api/agents/${id}`, { method: 'DELETE' }),
+    () => [keys.agents],
+  );
+}
+
+/** Which agent answers a channel (null = none). Admin. */
+export function useAssignChannelAgent() {
+  return useAction(
+    ({ channelId, agentId }: { channelId: string; agentId: string | null; current: string }) =>
+      api(`/api/channels/${channelId}`, { method: 'PATCH', body: { ai_agent_id: agentId } }),
+    (v) => [['agents', v.current], keys.directory, ['channels']],
+  );
+}
+
+export interface PlaygroundReply {
+  reply: string;
+  handover?: boolean;
+  transferTo?: { id: string; name: string } | null;
+  catalogSearch?: string | null;
+  draft?: Record<string, unknown>;
+  messages?: PreviewMessage[];
+  credits?: { cost: number; balance: number; free: boolean };
+}
+
+/** What the channel would receive (subset of the web OutboundContent). */
+export interface PreviewMessage {
+  type: string;
+  text?: string;
+  caption?: string;
+  url?: string;
+  mediaType?: string;
+  options?: { title: string }[];
+  sections?: { title?: string; options: { title: string }[] }[];
+  cards?: { title?: string; body?: string; text?: string }[];
+  name?: string;
+  address?: string;
 }
