@@ -106,6 +106,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
   5. Superadmin de Whasalia → Ajustes → Facturación → «Comprobantes SUNAT»: URL, usuario, clave, empresa, sucursal → «Probar conexión» — 🤖
   6. En «Datos de la empresa en SUNAT» (mismo lugar): subir el **certificado digital** (.pfx + contraseña), el **usuario SOL secundario** y su clave, y la dirección fiscal con ubigeo; van directo a api-sunat, Whasalia no los guarda — 🧑
   7. Probar en beta → cambiar a Producción → «Activar comprobantes» — 🧑🤖
+- [x] **Canales repetidos (abuso de cuentas gratis)**: cada WhatsApp, Instagram, Facebook, TikTok o Telegram que se conecta queda registrado por negocio (se guarda aunque borren el canal o la cuenta). Admin panel → «Reused channels» lista los que están en más de una cuenta, con dueño, fecha, plan y créditos, y el botón «Quitar créditos» (solo cuentas gratis; al plan pago no se le quita nada). El dueño ve un aviso de abuso una vez la próxima vez que entra — 🤖 2026-12-02, rama `feat/channel-abuse-log` (migración 50)
 
 ## 6. Sitio y seguridad
 

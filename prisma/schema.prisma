@@ -2306,6 +2306,8 @@ model workspaces {
   social_posts                  social_posts[]
   messenger_marketing           messenger_marketing?
   messenger_subscribers         messenger_subscribers[]
+  abuse_notice_at               DateTime?                       @db.Timestamptz(6)
+  abuse_notice_seen_at          DateTime?                       @db.Timestamptz(6)
   name                          String
   slug                          String                          @unique
   industry                      String                          @default("generic")
@@ -2883,4 +2885,20 @@ model push_devices {
   users        users    @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([user_id], map: "push_devices_user")
+}
+
+/// Every channel ever connected, per business (kept after deletes): reused accounts across free businesses.
+model channel_registrations {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type           String
+  external_id    String
+  workspace_id   String   @db.Uuid
+  workspace_name String?
+  owner_email    String?
+  handle         String?
+  first_seen_at  DateTime @default(now()) @db.Timestamptz(6)
+  last_seen_at   DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([type, external_id, workspace_id])
+  @@index([type, external_id], map: "idx_channel_registrations_account")
 }

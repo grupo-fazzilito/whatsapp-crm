@@ -180,5 +180,28 @@
       "passwordMismatch": "Las contraseñas nuevas no coinciden.",
       "passwordWrong": "La contraseña actual no es correcta."
     }
+  },
+  "channelAbuse": {
+    "nav": "Canales repetidos",
+    "title": "Canales repetidos",
+    "subtitle": "Cada WhatsApp, Instagram, Facebook, TikTok o Telegram conectado en más de una cuenta. El registro se guarda aunque borren el canal o la cuenta.",
+    "registered": "{n} canales registrados en total",
+    "empty": "Ningún canal se ha conectado en más de una cuenta.",
+    "accounts": "{n} cuentas",
+    "business": "Negocio",
+    "owner": "Dueño",
+    "connectedOn": "Conectado",
+    "plan": "Plan",
+    "balance": "Créditos",
+    "paid": "Pago",
+    "free": "Gratis",
+    "deleted": "Cuenta eliminada",
+    "current": "Conectado ahora",
+    "removeCredits": "Quitar créditos",
+    "confirm": "¿Quitar los {n} créditos de «{name}»? El dueño verá un aviso de abuso la próxima vez que entre. No se puede deshacer.",
+    "removed": "Créditos retirados el {date}",
+    "paidHint": "Tiene el plan pago: no se le quita nada.",
+    "error": "No se pudo quitar los créditos.",
+    "loadError": "No se pudo cargar el registro."
   }
 }

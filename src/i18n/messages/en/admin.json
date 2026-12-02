@@ -180,5 +180,28 @@
       "passwordMismatch": "The new passwords don’t match.",
       "passwordWrong": "The current password is incorrect."
     }
+  },
+  "channelAbuse": {
+    "nav": "Reused channels",
+    "title": "Reused channels",
+    "subtitle": "Every WhatsApp, Instagram, Facebook, TikTok or Telegram account connected in more than one business. The log is kept even if the channel or the business is deleted.",
+    "registered": "{n} channels registered in total",
+    "empty": "No channel has been connected in more than one business.",
+    "accounts": "{n} businesses",
+    "business": "Business",
+    "owner": "Owner",
+    "connectedOn": "Connected",
+    "plan": "Plan",
+    "balance": "Credits",
+    "paid": "Paid",
+    "free": "Free",
+    "deleted": "Business deleted",
+    "current": "Connected now",
+    "removeCredits": "Remove credits",
+    "confirm": "Remove the {n} credits of “{name}”? The owner will see an abuse notice next time they sign in. This can't be undone.",
+    "removed": "Credits removed on {date}",
+    "paidHint": "On the paid plan: nothing is removed.",
+    "error": "Couldn't remove the credits.",
+    "loadError": "Couldn't load the log."
   }
 }

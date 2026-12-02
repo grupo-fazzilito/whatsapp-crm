@@ -108,7 +108,14 @@
       },
       "view": "View invoice"
     },
-    "nextRenewal": "{credits} credits renew on {date}"
+    "nextRenewal": "{credits} credits renew on {date}",
+    "abuse": {
+      "title": "Credits removed",
+      "body": "We detected abuse: the same channels (WhatsApp, Instagram, Facebook or TikTok) were connected in several different accounts to get more free credits. That's why this account's credits were removed.",
+      "next": "You can keep using the platform. With the paid plan you get your credits every month and nothing is removed.",
+      "ok": "Got it",
+      "subscribe": "See the plan"
+    }
   },
   "billingAdmin": {
     "title": "Plan and credits",

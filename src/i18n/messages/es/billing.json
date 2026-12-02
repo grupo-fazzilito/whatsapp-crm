@@ -108,7 +108,14 @@
       },
       "view": "Ver factura"
     },
-    "nextRenewal": "{credits} créditos se renuevan el {date}"
+    "nextRenewal": "{credits} créditos se renuevan el {date}",
+    "abuse": {
+      "title": "Créditos retirados",
+      "body": "Detectamos un abuso: los mismos canales (WhatsApp, Instagram, Facebook o TikTok) se conectaron en varias cuentas distintas para recibir más créditos gratis. Por eso retiramos los créditos de esta cuenta.",
+      "next": "Puedes seguir usando la plataforma. Con el plan pago recibes tus créditos cada mes y no se retira nada.",
+      "ok": "Entendido",
+      "subscribe": "Ver el plan"
+    }
   },
   "billingAdmin": {
     "title": "Plan y créditos",
