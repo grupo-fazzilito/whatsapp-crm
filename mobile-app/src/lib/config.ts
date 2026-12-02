@@ -1,21 +1,14 @@
-import Constants from 'expo-constants';
-
 /**
  * Base URL of the Whasalia web app (all data comes from its API).
  *
- * - EXPO_PUBLIC_API_URL wins when set (e.g. a staging server).
- * - In development, the web server on port 3001 of the computer that runs
- *   Metro (Expo Go on a phone reaches it through the LAN IP).
- * - Release builds: production.
+ * - EXPO_PUBLIC_API_URL wins when set (e.g. the local web server:
+ *   `EXPO_PUBLIC_API_URL=http://192.168.1.11:3001` in .env.local, with
+ *   `npm run start:lan` on the same Wi-Fi).
+ * - Otherwise production, in development too (Expo Go through the tunnel).
  */
 function resolveApiUrl(): string {
   const fromEnv = process.env.EXPO_PUBLIC_API_URL;
   if (fromEnv) return fromEnv.replace(/\/$/, '');
-  if (__DEV__) {
-    const host = Constants.expoConfig?.hostUri?.split(':')[0];
-    if (host) return `http://${host}:3001`;
-    return 'http://localhost:3001';
-  }
   return 'https://whasalia.com';
 }
 
