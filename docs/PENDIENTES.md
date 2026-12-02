@@ -76,7 +76,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] Cuando haya un plan pago: agregarlo a la tabla `plans`, permitir cambiar el plan de un negocio desde Superadmin y cobrar la mensualidad — 🤖
 - [x] **Solo Perú, solo Culqi** (2026-12-01): se borraron Payment Latam (recargas, webhook, credenciales en Superadmin), Stripe (suscripción, portal, webhook), los paquetes de tokens y recargas, y los precios por país y regiones (selector de país, cookie `region`, región de cada cliente). Superadmin → Ajustes → Tokens y pagos ahora muestra solo el plan mensual en soles, las reglas de créditos y si Culqi está en prueba o producción. Migración 46: se borraron de la base de datos la tabla `billing_payments` (con su historial y sus funciones), la columna `workspaces.billing_region`, las suscripciones de Stripe, la columna `invoice_item_id`, los eventos `payment.*` (webhooks de plataforma y notificaciones del Superadmin) y la configuración guardada de Payment Latam, paquetes, regiones y precios en dólares. Las ventas del mes en Superadmin → Tokens salen de los cobros de Culqi — 🤖
 - [x] Avisos de pago con Culqi (migración 47): cada cobro del plan genera `payment.paid` y cada renovación rechazada `payment.failed`, como notificación del Superadmin (lleva a Suscripciones) y evento de webhook de plataforma — 🤖 2026-12-01
-- [ ] Borrar en Railway las variables que ya no se usan: `PAYMENT_LATAM_BASE_URL`, `PAYMENT_LATAM_MERCHANT`, `PAYMENT_LATAM_USER`, `PAYMENT_LATAM_PASS`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` (si existen) — 🧑
+- [x] Variables de Railway que ya no se usan: las de Stripe y Payment Latam no existían; se borraron `PADDLE_API_KEY` y `PADDLE_WEBHOOK_SECRET` — 🤖 2026-12-01
 
 ## 5c. Plan de créditos
 
