@@ -1,18 +1,18 @@
 'use client';
 
+import Link from 'next/link';
 import { AlertTriangle, Coins, Loader2 } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { BILLABLE_ACTIONS } from '@/lib/billing/pricing';
-import { SubscriptionCard } from './subscription-card';
 import { useBillingData } from './billing-data';
 
-/** Settings → Tokens: the balance, the plan that gives them, and what each action costs. Invoices live in Settings → Billing. */
+/** Settings → Tokens: the balance and what each action costs. The plan and its invoices live in Settings → Billing. */
 export function BillingPanel() {
   const { t, locale } = useI18n();
-  const { data, loading, load } = useBillingData();
+  const { data, loading } = useBillingData();
 
   const nf = new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-PE');
   const date = (iso: string, withTime = false) =>
@@ -47,6 +47,9 @@ export function BillingPanel() {
           <p className="flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
             {t('billing.plan.label')} <Badge variant="secondary">{data.plan.name}</Badge>
             {data.plan.price === 0 && <span className="text-xs text-slate-500 dark:text-slate-400">{t('billing.plan.free')}</span>}
+            <Link href="/settings?tab=invoicing&plan=1" className="text-xs font-medium text-primary hover:underline">
+              {t('invoicing.title')}
+            </Link>
           </p>
           <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
             <div>
@@ -76,18 +79,6 @@ export function BillingPanel() {
           )}
         </CardContent>
       </Card>
-
-      {/* Monthly plan: also in Settings → Billing, with its invoices and billing details */}
-      <SubscriptionCard
-        pricing={data.subscription_pricing}
-        subscription={data.subscription}
-        overage={data.overage}
-        ready={data.subscription_ready}
-        onChanged={() => void load()}
-        culqiPublicKey={data.culqi_public_key ?? null}
-        account={data.account}
-        onAccountSaved={() => void load()}
-      />
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Costs + month usage */}

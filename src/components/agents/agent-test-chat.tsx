@@ -238,7 +238,7 @@ export function AgentTestChat({ agent }: { agent: AiAgent }) {
         {noCredits && (
           <div role="alert" className="flex flex-wrap items-center gap-3 rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive">
             {t('agents.test.noCredits')}
-            <Link href="/settings?tab=billing" className="font-semibold underline underline-offset-2">
+            <Link href="/settings?tab=invoicing&plan=1" className="font-semibold underline underline-offset-2">
               {t('agents.test.seePlan')}
             </Link>
           </div>
