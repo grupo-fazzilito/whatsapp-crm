@@ -1,5 +1,10 @@
 {
   "billing": {
+    "paidOnly": {
+      "exports": "Exports and backups are included in the paid plan.",
+      "subscribe": "Subscribe",
+      "locked": "Paid plan"
+    },
     "tab": "Tokens",
     "title": "AI tokens",
     "subtitle": "Your AI agents and comment replies spend credits. The monthly plan gives you new credits every month.",
@@ -108,12 +113,7 @@
       },
       "view": "View invoice"
     },
-    "nextRenewal": "{credits} credits renew on {date}",
-    "paidOnly": {
-      "exports": "Exports and backups are included in the paid plan.",
-      "subscribe": "Subscribe",
-      "locked": "Paid plan"
-    }
+    "nextRenewal": "{credits} credits renew on {date}"
   },
   "billingAdmin": {
     "title": "Plan and credits",
