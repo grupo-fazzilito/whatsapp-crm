@@ -1,5 +1,7 @@
 # Whasalia Mobile (Expo)
 
+@AGENTS.md
+
 Native app (iOS and Android) of **Whasalia**, the omnichannel CRM for selling on WhatsApp, Instagram, Messenger, TikTok, Telegram and web chat (Grupo Fazzilito). The web app and the whole backend live in the parent folder (`../`, Next.js 16 + Prisma + PostgreSQL on Railway). This app **only consumes the existing API**; when it needs something new from the server, that change goes in the web app, on its own branch.
 
 ## How to work in this session
@@ -18,6 +20,14 @@ Native app (iOS and Android) of **Whasalia**, the omnichannel CRM for selling on
 - This folder is a **separate Expo project** with its own `package.json` and `node_modules`. Do not install its packages from the root, and do not add React Native packages to the root `package.json`. The web uses React 19.2 and Next 16, and Expo pins its own React / React Native versions.
 - The web's TypeScript and ESLint already ignore `mobile-app/`. Railway builds only the web from the root.
 - Suggested stack: Expo SDK (latest stable), Expo Router, TypeScript, TanStack Query for the API, Expo Notifications, Expo SecureStore, EAS Build / Submit. Check the current Expo docs before choosing versions.
+
+## Running and checks
+
+- Stack in use: Expo SDK 58, Expo Router (`src/app/`), TypeScript, TanStack Query, Better Auth Expo client (session in SecureStore), `react-native-sse` for `/api/realtime`, Inter font, Ionicons.
+- `npm start` → scan the QR with Expo Go. In development the API is `http://<IP of the computer running Metro>:3001` (`src/lib/config.ts`); override with `EXPO_PUBLIC_API_URL`. Release builds use `https://whasalia.com`.
+- Requests send the cookie header by hand (`src/lib/api.ts`): Better Auth session + `ws_id` of the business chosen in the app. `credentials: 'omit'`, never the native cookie jar.
+- Checks: `npm run typecheck`, `npm run lint`, `npm test` (node:test on pure helpers), `npx expo-doctor`.
+- Local test account (local database only): `app-movil@whasalia.invalid`, business «Tienda Prueba Móvil».
 
 ## First version (proposed, confirm with the user)
 
