@@ -22,6 +22,7 @@ import { cancelFollowupsForInbound } from '@/lib/automations/followups'
 import { handleCheckoutText, handleCommerceAction, handlePaymentProof, isCommerceAction, type CommerceCtx } from '@/lib/orders/chat'
 import type { Workspace } from '@/lib/workspace/types'
 import { autoAssignConversation, recordEvent } from '@/lib/inbox/server'
+import { pushInboundMessage } from '@/lib/push/server'
 import { handleVisitAction, isVisitAction } from '@/lib/real-estate/leads/visits'
 import { inboundMediaText } from '@/lib/ai/assist/service'
 
@@ -377,6 +378,19 @@ const DB_CONTENT_TYPE: Record<MessageEvent['contentType'], string> = {
  * AI agent (if the channel has one and no human took over) → flows →
  * automations.
  */
+/** Push text for messages without text (photo, audio…). */
+function inboundLabel(type: string): string {
+  const labels: Record<string, string> = {
+    image: '📷 Foto',
+    video: '🎥 Video',
+    audio: '🎤 Audio',
+    document: '📄 Documento',
+    sticker: 'Sticker',
+    location: '📍 Ubicación',
+  }
+  return labels[type] ?? 'Nuevo mensaje'
+}
+
 export async function ingestMessage(channel: LoadedChannel, ev: MessageEvent): Promise<IngestOutcome | null> {
   const ws = channel.workspace_id
   const db = tenantDb(ws)
@@ -591,6 +605,16 @@ export async function ingestMessage(channel: LoadedChannel, ev: MessageEvent): P
   //     round-robin auto-assignment when the workspace enabled it.
   if (isFirstInboundMessage && !flow.consumed && !aiHandled && !conversation.assigned_agent_id && !(conversationAgentId ?? channel.ai_agent_id)) {
     await autoAssignConversation(ws, conversation.id, 'new_conversation')
+  }
+
+  // 2c) Push to the mobile app when a person has to answer (no AI reply).
+  if (!flow.consumed && !aiHandled) {
+    void pushInboundMessage({
+      workspaceId: ws,
+      conversationId: conversation.id,
+      contactName: ev.from.name?.trim() || ev.from.handle || ev.from.phone || 'Cliente',
+      text: text || inboundLabel(ev.contentType),
+    })
   }
 
   // 3) Automations (fire-and-forget).
