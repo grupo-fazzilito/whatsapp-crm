@@ -30,6 +30,31 @@ function createClient() {
       },
     })
     .$extends(resultCompat)
+    .$extends({
+      name: 'push-mirror',
+      query: {
+        notifications: {
+          // Every in-app notification also goes to the recipient's phones (mobile app).
+          async create({ args, query }) {
+            const row = await query(args)
+            mirrorToPush([args.data])
+            return row
+          },
+          async createMany({ args, query }) {
+            const res = await query(args)
+            mirrorToPush(Array.isArray(args.data) ? args.data : [args.data])
+            return res
+          },
+        },
+      },
+    })
+}
+
+/** Fire-and-forget; loaded lazily (src/lib/push imports this module). */
+function mirrorToPush(rows: unknown[]) {
+  import('@/lib/push/server')
+    .then((m) => m.pushForNotifications(rows as Parameters<typeof m.pushForNotifications>[0]))
+    .catch((err) => console.error('[push] mirror:', err instanceof Error ? err.message : err))
 }
 
 export type Db = ReturnType<typeof createClient>
