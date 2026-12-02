@@ -3,7 +3,7 @@
 Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fecha.
 **Quién:** 🧑 = Toño · 🤖 = Claude · 🧑→🤖 = Toño da los datos y Claude lo configura.
 
-Última actualización: 2026-11-30
+Última actualización: 2026-12-01
 
 ---
 
@@ -228,6 +228,20 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 
 - [ ] Revisar las 5 actualizaciones de dependabot pendientes — 🤖
 
+## 10. App móvil (Expo, carpeta `mobile-app/`)
+
+- [x] Inicio de sesión de la app con la misma cuenta de la web: plugin Expo de Better Auth y esquema `whasalia://` como origen de confianza — 🤖 (2026-12-01, rama `feat/mobile-auth-expo`)
+- [x] Base de la app: Expo SDK 58, Expo Router, colores y letra Inter de la web, modo claro y oscuro. Pantallas: iniciar sesión (correo y contraseña), elegir negocio, Bandeja (lista con búsqueda y filtros No leídas / Necesita humano, chat, responder con texto, marcar como leído, ventana de 24 h por canal), Ajustes (cambiar de negocio, cerrar sesión). Tiempo real por SSE mientras la app está abierta — 🤖 (2026-12-01, rama `feat/mobile-app-init`)
+- [ ] Probar en Expo Go con la cuenta local `app-movil@whasalia.invalid` (y con una conversación real de prueba en el servidor local) — 🧑
+- [ ] Bandeja: enviar imagen y documento, respuestas rápidas, plantillas de WhatsApp cuando la ventana de 24 h cerró, asignar o transferir, tomar el control del agente IA, notas internas — 🤖
+- [ ] Notificaciones push: tabla de tokens por dispositivo en el servidor, rutas para registrar y borrar el token, envío por Expo Push al llegar un mensaje, cuando una conversación necesita humano o entra un pedido (respetando asignaciones y equipos) — 🤖
+- [ ] Ficha del contacto (datos, etiquetas, notas, últimos pedidos) — 🤖
+- [ ] Pedidos: lista, detalle, cambiar estado, marcar como pagado — 🤖
+- [ ] Agentes IA: encender y apagar cada uno (solo administradores) — 🤖
+- [ ] Entrar con Google en la app: IDs de cliente de iOS y Android en Google Cloud Console — 🧑→🤖
+- [ ] Cuenta de Expo / EAS, cuentas de Apple Developer y Google Play, y primera compilación para las tiendas — 🧑→🤖
+
+---
 ---
 - [ ] **Changelog público (/changelog) en pausa**: se vació el 2026-10-26 y la página, el enlace del pie y el sitemap están ocultos mientras no tenga entradas. Cuando el sistema esté 100 % en producción, reiniciarlo con una primera entrada de lanzamiento y volver a sumar una entrada por cada cambio visible — 🧑→🤖
 

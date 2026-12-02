@@ -1,0 +1,105 @@
+import {
+  Inter_400Regular,
+  Inter_500Medium,
+  Inter_600SemiBold,
+  Inter_700Bold,
+  useFonts,
+} from '@expo-google-fonts/inter';
+import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useState } from 'react';
+import { AppState } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
+import { useRealtime } from '@/hooks/use-realtime';
+import { ApiError } from '@/lib/api';
+import { SessionProvider, useSession } from '@/providers/session';
+import { fonts, useTheme } from '@/theme';
+
+SplashScreen.preventAutoHideAsync();
+
+// Refetch when the app comes back to the foreground.
+AppState.addEventListener('change', (s) => focusManager.setFocused(s === 'active'));
+
+export default function RootLayout() {
+  const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold });
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 15_000,
+            retry: (count, err) => !(err instanceof ApiError && err.status < 500) && count < 2,
+          },
+        },
+      }),
+  );
+  if (!fontsLoaded) return null;
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <QueryClientProvider client={queryClient}>
+        <SessionProvider>
+          <RootNavigator />
+        </SessionProvider>
+      </QueryClientProvider>
+    </GestureHandlerRootView>
+  );
+}
+
+function RootNavigator() {
+  const { status, workspace } = useSession();
+  const { colors, dark } = useTheme();
+  useRealtime(status === 'ready' ? (workspace?.id ?? null) : null);
+
+  useEffect(() => {
+    if (status !== 'loading') SplashScreen.hideAsync();
+  }, [status]);
+
+  if (status === 'loading') return null;
+
+  const base = dark ? DarkTheme : DefaultTheme;
+  const navTheme = {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: colors.primary,
+      background: colors.background,
+      card: colors.surface,
+      text: colors.text,
+      border: colors.border,
+    },
+  };
+
+  return (
+    <ThemeProvider value={navTheme}>
+      <StatusBar style={dark ? 'light' : 'dark'} />
+      <Stack
+        screenOptions={{
+          headerTitleStyle: { fontFamily: fonts.semibold },
+          headerStyle: { backgroundColor: colors.surface },
+          headerShadowVisible: false,
+          headerBackButtonDisplayMode: 'minimal',
+          contentStyle: { backgroundColor: colors.background },
+        }}>
+        <Stack.Protected guard={status === 'ready'}>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="conversation/[id]" options={{ title: '' }} />
+        </Stack.Protected>
+        <Stack.Protected guard={status === 'ready' || status === 'choose-workspace'}>
+          <Stack.Screen
+            name="select-workspace"
+            options={{ title: 'Elige tu negocio', headerShown: status === 'ready' }}
+          />
+        </Stack.Protected>
+        <Stack.Protected guard={status === 'no-workspace' || status === 'error'}>
+          <Stack.Screen name="no-workspace" options={{ headerShown: false }} />
+        </Stack.Protected>
+        <Stack.Protected guard={status === 'signed-out'}>
+          <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+        </Stack.Protected>
+      </Stack>
+    </ThemeProvider>
+  );
+}

@@ -1,0 +1,137 @@
+import { useQueryClient } from '@tanstack/react-query';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+
+import { api, ApiError } from '@/lib/api';
+import { authClient } from '@/lib/auth-client';
+import type { WorkspaceRole, WorkspacesResponse, WorkspaceSummary } from '@/lib/types';
+import { loadWorkspaceId, saveWorkspaceId } from '@/lib/workspace-store';
+
+/**
+ * - loading: reading the stored session / business
+ * - signed-out: sign-in screen
+ * - choose-workspace: belongs to several businesses and none is chosen yet
+ * - no-workspace: signed in but without a business (created on the web)
+ * - error: the server could not be reached (retry)
+ * - ready: inbox
+ */
+export type SessionStatus = 'loading' | 'signed-out' | 'choose-workspace' | 'no-workspace' | 'error' | 'ready';
+
+interface SessionValue {
+  status: SessionStatus;
+  user: { id: string; email: string; name: string } | null;
+  workspace: WorkspaceSummary | null;
+  role: WorkspaceRole | null;
+  memberships: WorkspacesResponse['memberships'];
+  selectWorkspace: (id: string) => Promise<void>;
+  signOut: () => Promise<void>;
+  /** Re-reads the businesses (e.g. after creating one on the web). */
+  refresh: () => Promise<void>;
+}
+
+interface WsState {
+  userId: string | null;
+  state: 'choose' | 'none' | 'error' | 'ready';
+  data: WorkspacesResponse | null;
+}
+
+const SessionContext = createContext<SessionValue | null>(null);
+
+export function SessionProvider({ children }: { children: ReactNode }) {
+  const qc = useQueryClient();
+  const session = authClient.useSession();
+  // Businesses of `userId` (a result for another user counts as still loading).
+  const [ws, setWs] = useState<WsState>({ userId: null, state: 'none', data: null });
+
+  const userId = session.data?.user.id ?? null;
+
+  /** Next business state for `forUser`; null when the session was dropped. */
+  const fetchWorkspaces = useCallback(async (forUser: string): Promise<WsState | null> => {
+    const stored = await loadWorkspaceId();
+    try {
+      const data = await api<WorkspacesResponse>('/api/workspaces');
+      const valid = stored && data.memberships.some((m) => m.workspace.id === stored);
+      if (valid || data.memberships.length === 1) {
+        // The server falls back to the first business when the cookie is missing.
+        if (!valid) await saveWorkspaceId(data.workspace.id);
+        return { userId: forUser, state: 'ready', data };
+      }
+      return { userId: forUser, state: 'choose', data };
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 404) return { userId: forUser, state: 'none', data: null };
+      if (err instanceof ApiError && err.status === 401) {
+        // Session expired or revoked on the server.
+        await authClient.signOut().catch(() => {});
+        return null;
+      }
+      return { userId: forUser, state: 'error', data: null };
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!userId) return;
+    let cancelled = false;
+    fetchWorkspaces(userId).then((next) => {
+      if (!cancelled && next) setWs(next);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, fetchWorkspaces]);
+
+  /** Keeps the previous result on screen while reloading (no flash on switch / retry). */
+  const refresh = useCallback(async () => {
+    if (!userId) return;
+    const next = await fetchWorkspaces(userId);
+    if (next) setWs(next);
+  }, [userId, fetchWorkspaces]);
+
+  const selectWorkspace = useCallback(
+    async (id: string) => {
+      // Also sets ws_id on the server response (ignored: we send our own cookie).
+      await api('/api/workspaces/switch', { body: { workspaceId: id } });
+      await saveWorkspaceId(id);
+      qc.clear();
+      await refresh();
+    },
+    [qc, refresh],
+  );
+
+  const signOut = useCallback(async () => {
+    await authClient.signOut().catch(() => {});
+    await saveWorkspaceId(null);
+    qc.clear();
+  }, [qc]);
+
+  const value = useMemo<SessionValue>(() => {
+    let status: SessionStatus;
+    if (session.isPending) status = 'loading';
+    else if (!session.data) status = 'signed-out';
+    else if (ws.userId !== session.data.user.id) status = 'loading';
+    else if (ws.state === 'choose') status = 'choose-workspace';
+    else if (ws.state === 'none') status = 'no-workspace';
+    else if (ws.state === 'error') status = 'error';
+    else status = 'ready';
+
+    const active = ws.data ? (ws.data.memberships.find((m) => m.workspace.id === ws.data!.workspace.id) ?? null) : null;
+    return {
+      status,
+      user: session.data
+        ? { id: session.data.user.id, email: session.data.user.email, name: session.data.user.name ?? '' }
+        : null,
+      workspace: status === 'ready' ? (active?.workspace ?? null) : null,
+      role: status === 'ready' ? (ws.data?.role ?? null) : null,
+      memberships: ws.data?.memberships ?? [],
+      selectWorkspace,
+      signOut,
+      refresh,
+    };
+  }, [session.isPending, session.data, ws, selectWorkspace, signOut, refresh]);
+
+  return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
+}
+
+export function useSession(): SessionValue {
+  const v = useContext(SessionContext);
+  if (!v) throw new Error('useSession outside SessionProvider');
+  return v;
+}
