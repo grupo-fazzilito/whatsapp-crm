@@ -10,12 +10,18 @@ import { useTheme } from '@/theme';
 /** Web "Configuración del negocio" (admins): same tabs as ../src/components/layout/nav-groups.ts setupTabs. */
 export default function BusinessSetupScreen() {
   const { colors } = useTheme();
-  const { modules } = useSession();
+  const { modules, workspace } = useSession();
   const items: { href: Href; label: string; icon: keyof typeof Ionicons.glyphMap; show: boolean }[] = [
     { href: '/config/business-profile', label: 'Perfil del negocio', icon: 'storefront-outline', show: true },
     { href: '/config/business-industry', label: 'Industria y módulos', icon: 'construct-outline', show: true },
     { href: '/config/business-hours', label: 'Horarios', icon: 'time-outline', show: true },
     { href: '/config/business-orders', label: 'Pedidos y pagos', icon: 'bag-handle-outline', show: modules.orders },
+    {
+      href: '/config/lead-routing',
+      label: 'Reparto de leads',
+      icon: 'git-branch-outline',
+      show: workspace?.industry === 'real_estate',
+    },
   ];
   const visible = items.filter((i) => i.show);
   return (

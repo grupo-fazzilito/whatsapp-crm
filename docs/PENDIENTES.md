@@ -257,7 +257,9 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [x] Paridad con la web, Ajustes completos: Perfil, Miembros (invitar con rol), Grupos de atención, Plantillas de WhatsApp (editor, vista previa, enviar a Meta, sincronizar, reglas de IA por botón), Etiquetas, Campos personalizados, Respuestas rápidas, Conector MCP, Tokens y Facturación solo de consulta (sin precios ni pagos), Integraciones (tiendas y ERP, claves de API, webhooks, Google Calendar y Calendly), Respaldo; Configuración del negocio (perfil, industria y módulos, horarios, pedidos y pagos) — 🤖 (2026-12-02, rama `feat/mobile-parity`)
 - [ ] Probar en el teléfono todas las pantallas nuevas de `feat/mobile-parity` (subidas de archivos, selectores de fecha, guardar ajustes, descargas de comprobantes y respaldo) con una cuenta de prueba — 🧑
 - [ ] Conectar Google Calendar y Calendly desde la app: hoy abre whasalia.com en el navegador porque el OAuth necesita la sesión web — 🤖
-- [ ] Paridad con la web, parte 2: Reservas, Catálogo y Servicios, Personal, Tienda, Lista de espera, Captaciones (inmobiliaria) y reparto de leads; Automatizaciones, Flujos, Comentarios, Recordatorios, Publicaciones, Difusiones, Canales, Preguntas frecuentes y Registro de la IA (editores pesados dentro de la app con la sesión de la web) — 🤖
+- [x] Paridad con la web, parte 2: Reservas, Catálogo, Servicios, Tienda, Lista de espera, Personal, Captaciones, Reparto de leads, Preguntas frecuentes, Registro de la IA, Automatizaciones, Flujos, Comentarios, Recordatorios, Publicaciones, Difusiones y Canales, como páginas de la web dentro de la app con la sesión de la app (sin el menú de la web; enlaces a planes y pagos ocultos y bloqueados) — 🤖 (2026-12-02, rama `feat/mobile-parity`)
+- [ ] Probar en el teléfono las secciones web dentro de la app (que entren con la sesión, se vean bien en pantalla chica y no muestren precios ni botones de suscripción) — 🧑
+- [ ] Pasar a pantallas nativas las secciones más usadas en el teléfono (Reservas, Catálogo, Canales) si la versión web dentro de la app se siente lenta o incómoda — 🤖
 
 ---
 ---

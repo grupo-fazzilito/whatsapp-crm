@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/ui/avatar';
 import { Text } from '@/components/ui/text';
+import { INDUSTRIES } from '@/lib/industries';
 import { itemLabel, NAV, visibleItems, type NavContext } from '@/lib/nav';
 import { useConversations, usePendingOrders } from '@/lib/queries';
 import { useSession } from '@/providers/session';
@@ -16,7 +17,14 @@ const ROLE: Record<string, string> = { owner: 'Dueño', admin: 'Administrador', 
 export default function MainLayout() {
   const { colors } = useTheme();
   const session = useSession();
-  const ctx: NavContext = { modules: session.modules, industry: session.workspace?.industry ?? null, can: session.can };
+  const industry = session.workspace?.industry ?? null;
+  const own = (session.workspace?.settings as { labels?: { es?: Record<string, string> } } | null)?.labels?.es ?? {};
+  const ctx: NavContext = {
+    modules: session.modules,
+    industry,
+    can: session.can,
+    labels: { ...(INDUSTRIES.find((x) => x.id === industry)?.labels ?? {}), ...own },
+  };
   // Every screen of the group is declared; hidden ones (module / role) keep drawerItem off and are never linked.
   const allowed = new Set(NAV.flatMap((g) => visibleItems(g, ctx)).map((i) => i.screen));
 

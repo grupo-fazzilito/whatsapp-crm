@@ -111,6 +111,7 @@ function RootNavigator() {
           <Stack.Screen name="config/business-industry" options={{ title: 'Industria y módulos' }} />
           <Stack.Screen name="config/business-hours" options={{ title: 'Horarios' }} />
           <Stack.Screen name="config/business-orders" options={{ title: 'Pedidos y pagos' }} />
+          <Stack.Screen name="config/lead-routing" options={{ title: 'Reparto de leads' }} />
         </Stack.Protected>
         <Stack.Protected guard={status === 'ready' || status === 'choose-workspace'}>
           <Stack.Screen
