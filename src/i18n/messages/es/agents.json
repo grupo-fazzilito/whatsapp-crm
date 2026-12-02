@@ -113,19 +113,37 @@
       "disabled": "Desactivado: no responde a clientes."
     },
     "training": {
-      "title": "Contexto de entrenamiento",
-      "description": "Escribe lo que el agente debe saber de tu negocio: productos o servicios, precios, políticas, zonas de envío, preguntas frecuentes y cómo quieres que hable. Es su fuente principal: responde con esto y no inventa más allá.",
-      "placeholder": "Ejemplo:\n• Somos una pastelería en Miraflores, abrimos de lunes a sábado de 9 a. m. a 8 p. m.\n• Tortas por encargo con 48 horas de anticipación; adelanto del 50%.\n• Delivery a Miraflores, San Isidro y Barranco por S/ 10.\n• Si preguntan por tortas sin azúcar: sí tenemos, a pedido.\n• Trata al cliente de tú y usa emojis con moderación.",
+      "title": "Lo que el agente no encuentra en el sistema",
+      "description": "El agente ya lee solo los datos de tu negocio, horarios, servicios, catálogo y preguntas frecuentes (mira la lista a la derecha); no los copies aquí. Escribe solo lo que falta: políticas, envíos, garantías, formas de pago o cómo quieres que hable.",
+      "placeholder": "Ejemplo:\n• Tortas por encargo con 48 horas de anticipación; adelanto del 50%.\n• Delivery a Miraflores, San Isidro y Barranco por S/ 10.\n• Pagos por Yape, Plin o transferencia.\n• Cambios dentro de 7 días con boleta.\n• Trata al cliente de tú y usa emojis con moderación.",
       "counter": "{n} / {max} caracteres",
       "tooLong": "Supera el límite de {max} caracteres.",
       "save": "Guardar entrenamiento",
       "saved": "Entrenamiento guardado",
       "tips": "Consejos",
       "tip1": "Usa frases cortas y concretas, una idea por línea.",
-      "tip2": "Incluye precios, horarios y condiciones exactas: el agente los repetirá tal cual.",
+      "tip2": "No repitas precios, horarios ni productos: si los cambias en el sistema, el agente usa siempre lo nuevo. Si algo de aquí choca con el sistema, manda el sistema.",
       "tip3": "Después de guardar, pruébalo en la pestaña Probar con preguntas reales de tus clientes.",
-      "alsoUses": "Además de este texto, el agente ya conoce tus horarios, servicios, catálogo y preguntas frecuentes configurados en el sistema.",
-      "unsaved": "Cambios sin guardar"
+      "alsoUses": "Lo de este cuadro se suma a lo que el agente lee del sistema.",
+      "unsaved": "Cambios sin guardar",
+      "optional": "Opcional",
+      "fromSystem": "Ya lo lee del sistema",
+      "fromSystemHint": "Se actualiza solo: lo que cambies ahí, el agente lo usa en la siguiente respuesta.",
+      "k": {
+        "profile": "Datos del negocio",
+        "hours": "Horarios",
+        "services": "Servicios",
+        "staff": "Profesionales",
+        "products": "Catálogo",
+        "faqs": "Preguntas frecuentes"
+      },
+      "kCount": "{n} cargados",
+      "kDone": "Completo",
+      "kEmpty": "Sin cargar",
+      "kOpen": "Configurar",
+      "kHidden": "Este agente no lo ve",
+      "kActivate": "Activar",
+      "kActivated": "Habilidad activada"
     },
     "test": {
       "title": "Probar agente",

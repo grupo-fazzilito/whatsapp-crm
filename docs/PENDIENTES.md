@@ -129,6 +129,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] Responder cada reclamación en Superadmin → Complaints dentro de 15 días hábiles (llega aviso a `support@whasalia.com`; requiere el buzón del punto 2) — 🧑
 - [x] **Permisos por miembro** (migración 49): al invitar (ahora en un modal) o con el botón «Permisos» de cada agente en Ajustes → Miembros se marca qué secciones ve, agrupadas en Principal, Negocio y Herramientas, con «Todo» y seleccionar todo por grupo. Lo no marcado desaparece del menú y el servidor lo bloquea (API, app móvil y conector MCP). Administradores y propietarios ven todo; los agentes que ya existían siguen viendo todo. A quien no tiene la Bandeja no se le asignan chats ni le llegan push de mensajes; a quien no tiene Pedidos no le llegan avisos de pedidos — 🤖 2026-12-02, rama `feat/member-permissions`
 - [ ] (Mejora) Alcance de la Bandeja por agente: todas, solo las asignadas a él o las de sus grupos — 🤖, si se pide
+- [x] **Entrenamiento del agente IA sin datos repetidos**: el cuadro ahora es «Lo que el agente no encuentra en el sistema (opcional)» y al lado muestra lo que el agente ya lee solo (datos del negocio, horarios, servicios, profesionales, catálogo, preguntas frecuentes) con su estado, enlace para configurarlo y botón «Activar» cuando al agente le falta la habilidad para verlo. En la instrucción del agente, los datos del sistema mandan en precios, stock, horarios y productos; el cuadro solo suma — 🤖 2026-12-02, rama `feat/agent-training-hint`
 
 ## 7. Registro y configuración asistida
 
