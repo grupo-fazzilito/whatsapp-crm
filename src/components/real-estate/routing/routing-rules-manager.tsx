@@ -19,9 +19,9 @@ import { RuleFormDialog, type RuleDraft, type TeamOption, type MemberOption } fr
  * conversation to a member, or round robin inside a team.
  */
 export function RoutingRulesManager() {
-  const { workspace, can } = useWorkspace();
+  const { workspace, manages } = useWorkspace();
   const { t, locale } = useI18n();
-  const isAdmin = can('admin');
+  const isAdmin = manages('business_setup');
   const [rules, setRules] = useState<RoutingRule[]>([]);
   const [teams, setTeams] = useState<TeamOption[]>([]);
   const [members, setMembers] = useState<MemberOption[]>([]);

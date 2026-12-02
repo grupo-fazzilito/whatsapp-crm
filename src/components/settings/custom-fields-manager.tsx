@@ -27,8 +27,8 @@ const selectClass =
 /** Settings → Custom fields: create, rename, retype and delete the workspace's contact fields. */
 export function CustomFieldsManager() {
   const t = useT();
-  const { can } = useWorkspace();
-  const isAdmin = can('admin');
+  const { manages } = useWorkspace();
+  const isAdmin = manages('custom_fields');
   const [fields, setFields] = useState<CustomField[] | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [busy, setBusy] = useState(false);

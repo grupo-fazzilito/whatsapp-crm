@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { useT } from '@/i18n/client';
-import { SECTION_GROUPS, availableSections, type SectionGroup, type SectionKey } from '@/lib/workspace/sections';
+import { MANAGE_SECTIONS, SECTION_GROUPS, availableSections, type SectionGroup, type SectionKey } from '@/lib/workspace/sections';
 import { cn } from '@/lib/utils';
 
 /** A checkbox that can show "some ticked" (indeterminate). */
@@ -48,7 +48,7 @@ export function SectionPicker({ value, onChange }: { value: Set<SectionKey>; onC
   return (
     <div className="space-y-3">
       <TriCheckbox strong label={t('team.all')} checked={allOn} mixed={value.size > 0} onChange={(on) => set(available, on)} />
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         {(Object.keys(SECTION_GROUPS) as SectionGroup[]).map((g) => {
           const keys = SECTION_GROUPS[g].filter((s) => available.includes(s));
           if (keys.length === 0) return null;
@@ -57,6 +57,7 @@ export function SectionPicker({ value, onChange }: { value: Set<SectionKey>; onC
             <fieldset key={g} className="space-y-2 rounded-md border border-border p-3">
               <legend className="sr-only">{t(`team.groups.${g}`)}</legend>
               <TriCheckbox strong label={t(`team.groups.${g}`)} checked={on === keys.length} mixed={on > 0} onChange={(v) => set(keys, v)} />
+              {g === 'settings' && <p className="text-xs text-muted-foreground">{t('team.settingsHint')}</p>}
               <div className="space-y-1.5 ps-6">
                 {keys.map((k) => (
                   <TriCheckbox key={k} label={name(k)} checked={value.has(k)} onChange={(v) => set([k], v)} />
@@ -71,14 +72,20 @@ export function SectionPicker({ value, onChange }: { value: Set<SectionKey>; onC
   );
 }
 
-/** What to send: null when every section this business has is ticked (= everything, future ones too). */
+const isManage = (s: SectionKey) => MANAGE_SECTIONS.includes(s);
+
+/**
+ * What to send: null when every section this business has is ticked and no
+ * setting (= see everything, future sections too; settings are never implied).
+ */
 export function sectionsPayload(value: Set<SectionKey>, modules: Partial<Record<string, boolean>>): SectionKey[] | null {
   const available = availableSections(modules);
-  if (available.every((s) => value.has(s))) return null;
+  const views = available.filter((s) => !isManage(s));
+  if (views.every((s) => value.has(s)) && !MANAGE_SECTIONS.some((s) => value.has(s))) return null;
   return available.filter((s) => value.has(s));
 }
 
-/** The picker's starting state for a stored list (null = everything). */
+/** The picker's starting state for a stored list (null = every section, no settings). */
 export function initialSections(stored: SectionKey[] | null | undefined, modules: Partial<Record<string, boolean>>): Set<SectionKey> {
-  return new Set(stored ?? availableSections(modules));
+  return new Set(stored ?? availableSections(modules).filter((s) => !isManage(s)));
 }

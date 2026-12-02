@@ -48,10 +48,10 @@ function initials(name: string): string {
 }
 
 export function TeamsManager() {
-  const { workspace, can } = useWorkspace();
+  const { workspace, manages } = useWorkspace();
   const { user } = useAuth();
   const { t } = useI18n();
-  const isAdmin = can('admin');
+  const isAdmin = manages('teams');
   const [teams, setTeams] = useState<Team[]>([]);
   const [members, setMembers] = useState<MemberRow[]>([]);
   const [settings, setSettings] = useState<InboxSettings>({ auto_assign: 'off', default_team_id: null });

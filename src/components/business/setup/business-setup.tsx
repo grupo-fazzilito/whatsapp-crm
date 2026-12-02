@@ -14,8 +14,8 @@ import { RoutingRulesManager } from '@/components/real-estate/routing/routing-ru
 
 export function BusinessSetup() {
   const t = useT();
-  const { workspace, can, modules } = useWorkspace();
-  const readOnly = !can('admin');
+  const { workspace, manages, modules } = useWorkspace();
+  const readOnly = !manages('business_setup');
   const searchParams = useSearchParams();
   // The inner menu on the left links to ?tab=<key>; options the business doesn't use fall back to the first.
   const tab = activeSubTab(setupTabs({ t, modules, industry: workspace?.industry }), searchParams.get('tab'));

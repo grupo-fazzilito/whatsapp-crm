@@ -89,7 +89,8 @@
     "groups": {
       "main": "Main",
       "business": "Business",
-      "tools": "Tools"
+      "tools": "Tools",
+      "settings": "Settings"
     },
     "sections": {
       "dashboard": "Home",
@@ -105,15 +106,21 @@
       "posts": "Posts",
       "broadcasts": "Broadcasts",
       "channels": "Channels",
-      "reports": "Reports"
+      "reports": "Reports",
+      "templates": "WhatsApp templates",
+      "tags": "Tags",
+      "custom_fields": "Custom fields",
+      "teams": "Groups",
+      "business_setup": "Business setup"
     },
-    "accessAlways": "Settings and Support are always available.",
+    "accessAlways": "Their profile and Support are always available, and they can use (not change) templates, tags and quick replies.",
     "chooseOne": "Choose at least one section.",
     "permissions": "Permissions",
     "permissionsTitle": "Permissions for {name}",
     "seesAll": "Sees everything",
     "seesSome": "{count} sections",
-    "saved": "Permissions saved"
+    "saved": "Permissions saved",
+    "settingsHint": "They can create and change them (without this, they only use them). Billing, Members, Integrations and Backup are for admins only."
   },
   "invite": {
     "title": "Invitation to {workspace}",

@@ -1,18 +1,26 @@
 // Client-safe: which panel sections a member may open. Owners and admins see
-// everything; an agent sees the sections ticked for them (null = all).
-// Settings (their profile), Support and the welcome page are always open.
+// and manage everything. An agent sees the sections ticked for them (null =
+// every section to see, none of the settings), and may also be given
+// settings that are otherwise for admins only (templates, tags, business
+// setup...). Their profile, Support and the welcome page are always open.
 import type { WorkspaceRole } from './constants'
 
 export const SECTION_GROUPS = {
   main: ['dashboard', 'inbox', 'contacts', 'pipelines', 'tasks'],
   business: ['bookings', 'catalog', 'orders'],
   tools: ['ai_agents', 'automations', 'posts', 'broadcasts', 'channels', 'reports'],
+  settings: ['templates', 'tags', 'custom_fields', 'teams', 'business_setup'],
 } as const
 
 export type SectionGroup = keyof typeof SECTION_GROUPS
 export type SectionKey = (typeof SECTION_GROUPS)[SectionGroup][number]
 
 export const SECTIONS: SectionKey[] = Object.values(SECTION_GROUPS).flat() as SectionKey[]
+
+/** Settings an agent can be given: never part of "everything" (null), always ticked one by one. */
+export const MANAGE_SECTIONS: SectionKey[] = [...SECTION_GROUPS.settings]
+export const VIEW_SECTIONS: SectionKey[] = SECTIONS.filter((s) => !MANAGE_SECTIONS.includes(s))
+const isManage = (s: SectionKey) => MANAGE_SECTIONS.includes(s)
 
 /** Business sections that only exist when the workspace module is on. */
 export const SECTION_MODULE: Partial<Record<SectionKey, 'bookings' | 'products' | 'services' | 'orders'>> = {
@@ -29,13 +37,13 @@ export function availableSections(modules: Partial<Record<string, boolean>>): Se
   })
 }
 
-/** Stored value → clean list, or null (= everything). */
+/** Stored value → clean list, or null (= every section to see, no settings). */
 export function normalizeSections(value: unknown): SectionKey[] | null {
   if (value === null || value === undefined) return null
   if (!Array.isArray(value)) return null
   const set = new Set(value.filter((v): v is SectionKey => SECTIONS.includes(v as SectionKey)))
-  // Every section ticked is the same as "everything" (new sections included).
-  if (SECTIONS.every((s) => set.has(s))) return null
+  // Every section ticked and no settings is "everything" (new sections included).
+  if (VIEW_SECTIONS.every((s) => set.has(s)) && !MANAGE_SECTIONS.some((s) => set.has(s))) return null
   return SECTIONS.filter((s) => set.has(s))
 }
 
@@ -58,8 +66,15 @@ export function memberSees(m: { role: string | null; sections?: unknown }, key: 
   return canSee(effectiveSections(m.role as WorkspaceRole, m.sections), key)
 }
 
+/** A section to see: null = all of them. A setting: only when ticked (use canManage for roles). */
 export function canSee(sections: SectionKey[] | null | undefined, key: SectionKey): boolean {
+  if (isManage(key)) return !!sections?.includes(key)
   return !sections || sections.includes(key)
+}
+
+/** Whether this person may change a setting: admins always, agents when it was given to them. */
+export function canManage(role: WorkspaceRole | null | undefined, sections: SectionKey[] | null | undefined, key: SectionKey): boolean {
+  return role === 'owner' || role === 'admin' || !!sections?.includes(key)
 }
 
 // Panel pages (longest prefix first where they overlap).
@@ -87,6 +102,7 @@ const PAGE_SECTIONS: [string, SectionKey][] = [
   ['/broadcasts', 'broadcasts'],
   ['/channels', 'channels'],
   ['/reports', 'reports'],
+  ['/business/setup', 'business_setup'],
 ]
 
 const under = (path: string, prefix: string) => path === prefix || path.startsWith(prefix + '/')
@@ -96,15 +112,16 @@ export function sectionOfPage(path: string): SectionKey | null {
   return PAGE_SECTIONS.find(([p]) => under(path, p))?.[1] ?? null
 }
 
-export function pageAllowed(sections: SectionKey[] | null | undefined, path: string): boolean {
+export function pageAllowed(sections: SectionKey[] | null | undefined, path: string, role?: WorkspaceRole | null): boolean {
   const s = sectionOfPage(path)
-  return !s || canSee(sections, s)
+  if (!s) return true
+  return isManage(s) ? canManage(role, sections, s) : canSee(sections, s)
 }
 
 /** Where to land when the asked page is closed: the first open section. */
 export function homeFor(sections: SectionKey[] | null | undefined): string {
   if (!sections) return '/dashboard'
-  const first = sections[0]
+  const first = sections.find((s) => !isManage(s))
   const page = first ? PAGE_SECTIONS.find(([, s]) => s === first)?.[0] : null
   return page ?? '/settings'
 }
@@ -156,6 +173,25 @@ const API_SECTIONS: [string, SectionKey[]][] = [
   ['/api/dashboard', ['dashboard']],
   ['/api/business/dashboard', ['dashboard']],
 ]
+
+// Admin-only API routes an agent may use once given that setting.
+const MANAGE_API: [string, SectionKey][] = [
+  ['/api/whatsapp/templates', 'templates'],
+  ['/api/tags', 'tags'],
+  ['/api/crm/custom-fields', 'custom_fields'],
+  ['/api/teams', 'teams'],
+  ['/api/business/workspace', 'business_setup'],
+  ['/api/business/hours', 'business_setup'],
+  ['/api/business/payment-methods', 'business_setup'],
+  ['/api/real-estate/routing-rules', 'business_setup'],
+]
+
+/** Whether an agent's settings let them use this admin-only API path. */
+export function manageApiAllowed(sections: SectionKey[] | null | undefined, path: string): boolean {
+  if (!sections) return false
+  const hit = MANAGE_API.find(([p]) => under(path, p))
+  return !!hit && sections.includes(hit[1])
+}
 
 /** Whether a member with these sections may call this API path. */
 export function apiAllowed(sections: SectionKey[] | null | undefined, path: string): boolean {
