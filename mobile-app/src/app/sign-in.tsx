@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { TextField, type TextInputRef } from '@/components/ui/text-field';
 import { authClient } from '@/lib/auth-client';
+import { openWeb } from '@/lib/web';
 import { radius, useTheme } from '@/theme';
 
 /** Server error codes → short Spanish messages. */
@@ -26,6 +27,7 @@ export default function SignInScreen() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [fbLoading, setFbLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const passwordRef = useRef<TextInputRef>(null);
 
@@ -43,6 +45,22 @@ export default function SignInScreen() {
       setError(errorMessage(null));
     } finally {
       setLoading(false);
+    }
+  }
+
+  /** Facebook in the in-app browser; the session comes back through whasalia:// (exp:// in Expo Go). */
+  async function signInWithFacebook() {
+    if (fbLoading || loading) return;
+    setFbLoading(true);
+    setError(null);
+    try {
+      const res = await authClient.signIn.social({ provider: 'facebook', callbackURL: '/' });
+      if (res?.error) setError(errorMessage(res.error));
+      // Cancelled: nothing to show. Success: the session changes and the navigator moves on.
+    } catch {
+      setError('No pudimos entrar con Facebook. Inténtalo de nuevo.');
+    } finally {
+      setFbLoading(false);
     }
   }
 
@@ -108,12 +126,34 @@ export default function SignInScreen() {
               </View>
             ) : null}
 
-            <Button title="Iniciar sesión" onPress={submit} loading={loading} disabled={!canSubmit} />
+            <Button title="Iniciar sesión" onPress={submit} loading={loading} disabled={!canSubmit || fbLoading} />
+
+            <View style={styles.divider} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              <View style={[styles.line, { backgroundColor: colors.border }]} />
+              <Text variant="caption" muted>
+                o
+              </Text>
+              <View style={[styles.line, { backgroundColor: colors.border }]} />
+            </View>
+
+            <Button
+              title="Continuar con Facebook"
+              variant="facebook"
+              icon={<Ionicons name="logo-facebook" size={20} color="#ffffff" />}
+              onPress={signInWithFacebook}
+              loading={fbLoading}
+              disabled={loading}
+            />
           </View>
 
-          <Text variant="caption" muted style={styles.center}>
-            ¿Aún no tienes cuenta? Crea tu negocio en whasalia.com
-          </Text>
+          <View style={styles.signup}>
+            <Text muted>¿Aún no tienes cuenta?</Text>
+            <Pressable onPress={() => openWeb('/signup')} hitSlop={8} accessibilityRole="link">
+              <Text variant="label" color={colors.primary}>
+                Crear cuenta
+              </Text>
+            </Pressable>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -134,5 +174,8 @@ const styles = StyleSheet.create({
   header: { alignItems: 'center', gap: 10 },
   center: { textAlign: 'center' },
   card: { gap: 16, padding: 20, borderRadius: radius.xl, borderWidth: StyleSheet.hairlineWidth },
+  divider: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  line: { flex: 1, height: StyleSheet.hairlineWidth },
+  signup: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
   error: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: radius.md },
 });

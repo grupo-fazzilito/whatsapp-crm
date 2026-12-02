@@ -4,7 +4,7 @@ import { radius, useTheme } from '@/theme';
 
 import { Text } from './text';
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'facebook';
 
 export function Button({
   title,
@@ -27,6 +27,8 @@ export function Button({
     secondary: { bg: colors.surface, pressed: colors.surfaceAlt, fg: colors.text, border: colors.border },
     ghost: { bg: 'transparent', pressed: colors.surfaceAlt, fg: colors.text, border: 'transparent' },
     danger: { bg: colors.dangerSoft, pressed: colors.dangerSoft, fg: colors.danger, border: 'transparent' },
+    // Facebook brand colors (same as the web's button).
+    facebook: { bg: '#1877F2', pressed: '#166FE5', fg: '#ffffff', border: '#1877F2' },
   }[variant];
   const off = disabled || loading;
   return (
