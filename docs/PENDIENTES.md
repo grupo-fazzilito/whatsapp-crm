@@ -3,7 +3,7 @@
 Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fecha.
 **Quién:** 🧑 = Toño · 🤖 = Claude · 🧑→🤖 = Toño da los datos y Claude lo configura.
 
-Última actualización: 2026-12-01
+Última actualización: 2026-12-02
 
 ---
 
@@ -238,6 +238,10 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] Ficha del contacto (datos, etiquetas, notas, últimos pedidos) — 🤖
 - [ ] Pedidos: lista, detalle, cambiar estado, marcar como pagado — 🤖
 - [ ] Agentes IA: encender y apagar cada uno (solo administradores) — 🤖
+- [x] Entrar con Facebook en la app, enlace «Crear cuenta» y «Crear mi negocio» (abre whasalia.com) — 2026-12-02
+- [ ] Probar en el teléfono la entrada con Facebook (necesita una cuenta real de Facebook) — 🧑
+- [ ] Crear el negocio dentro de la app (hoy se crea en whasalia.com, en el navegador de la app) — 🤖
+- [ ] Antes de enviar a las tiendas: revisar que las páginas web que abre la app (registro, /welcome y lo que sigue) no lleven a planes ni pagos — 🤖
 - [ ] Entrar con Google en la app: IDs de cliente de iOS y Android en Google Cloud Console — 🧑→🤖
 - [ ] Cuenta de Expo / EAS, cuentas de Apple Developer y Google Play, y primera compilación para las tiendas — 🧑→🤖
 
