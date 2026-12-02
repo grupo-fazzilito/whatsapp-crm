@@ -97,6 +97,21 @@ export async function uploadFile(
   return { path: data.path, url: data.url };
 }
 
+/** Sample file of a WhatsApp template header (admins) → public url Meta can fetch. */
+export async function uploadTemplateMedia(file: LocalFile): Promise<string> {
+  const form = new FormData();
+  form.append('file', file as unknown as Blob);
+  const res = await fetch(`${API_URL}/api/whatsapp/templates/media`, {
+    method: 'POST',
+    headers: { accept: 'application/json', cookie: await authCookieHeader() },
+    body: form,
+    credentials: 'omit',
+  });
+  const data = (await res.json().catch(() => null)) as { url?: string; error?: string } | null;
+  if (!res.ok || !data?.url) throw new ApiError(data?.error ?? `HTTP ${res.status}`, res.status, data);
+  return data.url;
+}
+
 /** A chat attachment (private bucket, signed url reachable by Meta, so it can be sent as media). */
 export function uploadAttachment(file: LocalFile, folder: string): Promise<{ path: string; url: string }> {
   return uploadFile(file, { bucket: 'attachments', folder });

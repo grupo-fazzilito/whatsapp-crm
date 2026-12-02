@@ -98,6 +98,8 @@ function RootNavigator() {
           <Stack.Screen name="config/tags" options={{ title: 'Etiquetas' }} />
           <Stack.Screen name="config/custom-fields" options={{ title: 'Campos personalizados' }} />
           <Stack.Screen name="config/quick-replies" options={{ title: 'Respuestas rápidas' }} />
+          <Stack.Screen name="config/templates" options={{ title: 'Plantillas de mensaje' }} />
+          <Stack.Screen name="config/template/[id]" options={{ title: 'Plantilla' }} />
           <Stack.Screen name="config/business" options={{ title: 'Configuración del negocio' }} />
           <Stack.Screen name="config/business-profile" options={{ title: 'Perfil del negocio' }} />
           <Stack.Screen name="config/business-industry" options={{ title: 'Industria y módulos' }} />

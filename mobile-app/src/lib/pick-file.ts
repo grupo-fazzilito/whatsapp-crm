@@ -6,9 +6,16 @@ import type { LocalFile } from './api';
 export type PickSource = 'library' | 'camera' | 'document';
 
 /** Opens the gallery, the camera or the files app; null when cancelled. Throws a Spanish message on a missing permission. */
-export async function pickFile(source: PickSource, opts: { imagesOnly?: boolean } = {}): Promise<LocalFile | null> {
+export async function pickFile(
+  source: PickSource,
+  opts: { imagesOnly?: boolean; noCrop?: boolean; types?: string[] } = {},
+): Promise<LocalFile | null> {
   if (source === 'document') {
-    const res = await DocumentPicker.getDocumentAsync({ copyToCacheDirectory: true, multiple: false });
+    const res = await DocumentPicker.getDocumentAsync({
+      copyToCacheDirectory: true,
+      multiple: false,
+      ...(opts.types ? { type: opts.types } : {}),
+    });
     const a = res.canceled ? null : res.assets?.[0];
     return a ? { uri: a.uri, name: a.name, type: a.mimeType || 'application/octet-stream' } : null;
   }
@@ -19,8 +26,8 @@ export async function pickFile(source: PickSource, opts: { imagesOnly?: boolean 
   const options: ImagePicker.ImagePickerOptions = {
     mediaTypes: opts.imagesOnly ? ['images'] : ['images', 'videos'],
     quality: 0.8,
-    allowsEditing: opts.imagesOnly,
-    aspect: opts.imagesOnly ? [1, 1] : undefined,
+    allowsEditing: opts.imagesOnly && !opts.noCrop,
+    aspect: opts.imagesOnly && !opts.noCrop ? [1, 1] : undefined,
   };
   const res =
     source === 'camera'

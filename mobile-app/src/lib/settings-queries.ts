@@ -1,9 +1,10 @@
 // Queries and writes of Ajustes (same routes as the web's settings tabs).
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, type QueryKey } from '@tanstack/react-query';
 
 import { api } from './api';
 import { keys, useAction } from './queries';
 import type { AgentFull } from './agents';
+import type { TemplateDraft, TemplateRow } from './template-model';
 import type { CustomField, WorkspaceRole } from './types';
 
 export interface TeamMember {
@@ -376,4 +377,78 @@ export interface PreviewMessage {
   cards?: { title?: string; body?: string; text?: string }[];
   name?: string;
   address?: string;
+}
+
+// ---- WhatsApp templates (web Ajustes › Plantillas) --------------------------------
+
+export function useTemplateList() {
+  return useQuery({
+    queryKey: ['wa-templates'],
+    queryFn: async () => (await api<{ templates: TemplateRow[] }>('/api/whatsapp/templates')).templates,
+  });
+}
+
+export function useTemplateRow(id: string | null) {
+  return useQuery({
+    queryKey: ['wa-templates', id],
+    enabled: !!id,
+    queryFn: async () =>
+      (
+        await api<{ template: TemplateRow & { button_rules?: Record<string, string> } }>(
+          `/api/whatsapp/templates/${id}`,
+        )
+      ).template,
+  });
+}
+
+const TEMPLATE_KEYS = (): QueryKey[] => [['wa-templates'], ['templates']];
+
+export interface SaveTemplateResult {
+  template: TemplateRow;
+  submitted: boolean;
+  error?: string;
+}
+
+export function useSaveTemplate() {
+  return useAction(
+    ({ id, ...body }: { id: string | null; draft: TemplateDraft; submit: boolean; channel_id?: string }) =>
+      api<SaveTemplateResult>(id ? `/api/whatsapp/templates/${id}` : '/api/whatsapp/templates', {
+        method: id ? 'PUT' : 'POST',
+        body,
+      }),
+    TEMPLATE_KEYS,
+  );
+}
+
+export function useSubmitTemplate() {
+  return useAction(
+    (id: string) => api<SaveTemplateResult>(`/api/whatsapp/templates/${id}/submit`, { method: 'POST' }),
+    TEMPLATE_KEYS,
+  );
+}
+
+export function useDeleteTemplate() {
+  return useAction((id: string) => api(`/api/whatsapp/templates/${id}`, { method: 'DELETE' }), TEMPLATE_KEYS);
+}
+
+export function useSyncTemplates() {
+  return useAction(
+    () =>
+      api<{
+        total?: number;
+        inserted?: number;
+        updated?: number;
+        errors?: { name: string; language: string }[];
+        truncated?: boolean;
+      }>('/api/whatsapp/templates/sync', { method: 'POST' }),
+    TEMPLATE_KEYS,
+  );
+}
+
+export function useSaveButtonRules() {
+  return useAction(
+    ({ id, rules }: { id: string; rules: Record<string, string> }) =>
+      api(`/api/whatsapp/templates/${id}/button-rules`, { method: 'PUT', body: { rules } }),
+    (v) => [['wa-templates', v.id]],
+  );
 }

@@ -16,6 +16,7 @@ const GENERAL: { href: Href; label: string; icon: keyof typeof Ionicons.glyphMap
   { href: '/config/profile', label: 'Perfil', icon: 'person-outline' },
   { href: '/config/members', label: 'Miembros', icon: 'people-outline' },
   { href: '/config/teams', label: 'Grupos de atención', icon: 'people-circle-outline' },
+  { href: '/config/templates', label: 'Plantillas', icon: 'chatbox-ellipses-outline' },
   { href: '/config/tags', label: 'Etiquetas', icon: 'pricetag-outline' },
   { href: '/config/custom-fields', label: 'Campos personalizados', icon: 'list-outline' },
   { href: '/config/quick-replies', label: 'Respuestas rápidas', icon: 'flash-outline' },
