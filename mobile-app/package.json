@@ -44,7 +44,8 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
-    "start": "expo start",
+    "start": "expo start --tunnel",
+    "start:lan": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "lint": "expo lint",
