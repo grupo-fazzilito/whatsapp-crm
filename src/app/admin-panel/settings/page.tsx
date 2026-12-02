@@ -13,6 +13,7 @@ import { MetaPublishingCard } from "./meta-publishing-card";
 import { BillingCard } from "./billing-card";
 import { PlanImagesCard } from "./plan-images-card";
 import { SunatCard } from "./sunat-card";
+import { SunatCompanyCard } from "./sunat-company-card";
 import { SupportCard } from "./support-card";
 import { AdminNotificationsCard } from "./notifications-card";
 import { useI18n } from "@/i18n/client";
@@ -113,6 +114,7 @@ export default function AdminSettingsPage() {
               <PlanImagesCard />
               <BillingCard />
               <SunatCard />
+              <SunatCompanyCard />
             </>
           )}
           {tab === "meta" && (

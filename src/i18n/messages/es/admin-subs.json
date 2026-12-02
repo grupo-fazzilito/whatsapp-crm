@@ -137,6 +137,40 @@
       "password": "La clave debe tener al menos 8 caracteres."
     },
     "passwordSet": "Guardada. Escribe otra para cambiarla.",
-    "passwordHelp": "Se guarda cifrada y no se vuelve a mostrar."
+    "passwordHelp": "Se guarda cifrada y no se vuelve a mostrar.",
+    "company": {
+      "title": "Datos de la empresa en SUNAT",
+      "subtitle": "El certificado digital, el usuario SOL secundario y la dirección fiscal con los que se firman y envían los comprobantes. Se envían directo a api-sunat: Whasalia no los guarda.",
+      "certificate": "Certificado digital",
+      "certNone": "Sin cargar",
+      "certExpired": "Vencido",
+      "certLoaded": "Cargado",
+      "certUntil": "Vigente hasta el {date}",
+      "certOtherRuc": "El certificado no parece ser de este RUC.",
+      "sol": "Usuario SOL secundario",
+      "solNone": "Sin configurar",
+      "credentials": "Certificado y usuario SOL",
+      "credentialsHelp": "Deja vacío lo que no quieras cambiar. El usuario SOL secundario se crea en SUNAT Operaciones en Línea, con permiso para emitir comprobantes electrónicos; escríbelo sin el RUC.",
+      "address": "Dirección fiscal",
+      "mode": "Ambiente",
+      "beta": "Beta (pruebas, sin valor fiscal)",
+      "production": "Producción",
+      "modeHelp": "Prueba primero en beta. Producción necesita el certificado vigente y el usuario SOL.",
+      "save": "Guardar en api-sunat",
+      "saved": "Guardado en api-sunat.",
+      "fields": {
+        "certificado": "Certificado (.pfx, .p12 o .pem)",
+        "certificado_password": "Contraseña del certificado",
+        "usuario_sol": "Usuario SOL secundario",
+        "clave_sol": "Clave SOL",
+        "razon_social": "Razón social",
+        "nombre_comercial": "Nombre comercial",
+        "direccion": "Dirección fiscal",
+        "ubigeo": "Ubigeo",
+        "distrito": "Distrito",
+        "provincia": "Provincia",
+        "departamento": "Departamento"
+      }
+    }
   }
 }
