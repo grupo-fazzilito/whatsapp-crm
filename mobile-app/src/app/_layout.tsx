@@ -99,6 +99,10 @@ function RootNavigator() {
           <Stack.Screen name="config/custom-fields" options={{ title: 'Campos personalizados' }} />
           <Stack.Screen name="config/quick-replies" options={{ title: 'Respuestas rápidas' }} />
           <Stack.Screen name="config/templates" options={{ title: 'Plantillas de mensaje' }} />
+          <Stack.Screen name="config/mcp" options={{ title: 'Conector MCP' }} />
+          <Stack.Screen name="config/billing" options={{ title: 'Tokens' }} />
+          <Stack.Screen name="config/invoicing" options={{ title: 'Facturación' }} />
+          <Stack.Screen name="config/backup" options={{ title: 'Respaldo' }} />
           <Stack.Screen name="config/template/[id]" options={{ title: 'Plantilla' }} />
           <Stack.Screen name="config/business" options={{ title: 'Configuración del negocio' }} />
           <Stack.Screen name="config/business-profile" options={{ title: 'Perfil del negocio' }} />

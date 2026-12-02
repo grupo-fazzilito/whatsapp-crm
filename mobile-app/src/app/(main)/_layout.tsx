@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/ui/avatar';
 import { Text } from '@/components/ui/text';
-import { NAV, visibleItems, type NavContext } from '@/lib/nav';
+import { itemLabel, NAV, visibleItems, type NavContext } from '@/lib/nav';
 import { useConversations, usePendingOrders } from '@/lib/queries';
 import { useSession } from '@/providers/session';
 import { fonts, radius, useTheme } from '@/theme';
@@ -37,7 +37,10 @@ export default function MainLayout() {
         <Drawer.Screen
           key={i.screen}
           name={i.screen}
-          options={{ title: i.label, drawerItemStyle: allowed.has(i.screen) ? undefined : { display: 'none' } }}
+          options={{
+            title: itemLabel(i, ctx),
+            drawerItemStyle: allowed.has(i.screen) ? undefined : { display: 'none' },
+          }}
         />
       ))}
       <Drawer.Screen name="settings" options={{ title: 'Ajustes' }} />
@@ -106,7 +109,7 @@ function MenuContent({ state, navigation, ctx }: DrawerContentComponentProps & {
                       variant="label"
                       color={active ? colors.primary : colors.text}
                       style={[styles.flex, styles.itemText]}>
-                      {i.label}
+                      {itemLabel(i, ctx)}
                     </Text>
                     {i.screen === 'index' && attention > 0 ? (
                       <View style={[styles.badge, { backgroundColor: colors.warning }]}>

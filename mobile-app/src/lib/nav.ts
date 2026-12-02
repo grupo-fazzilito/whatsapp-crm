@@ -12,6 +12,8 @@ import type { WorkspaceRole } from './types';
 export interface NavItem {
   screen: string;
   label: string;
+  /** Label for members below admin (e.g. «Mi desempeño»). */
+  agentLabel?: string;
   icon: keyof typeof Ionicons.glyphMap;
   minRole?: WorkspaceRole;
   module?: keyof Modules;
@@ -47,9 +49,14 @@ export const NAV: NavGroup[] = [
   },
   {
     title: 'Automatización',
-    items: [{ screen: 'agents', label: 'Agentes IA', icon: 'sparkles-outline' }],
+    items: [
+      { screen: 'agents', label: 'Agentes IA', icon: 'sparkles-outline' },
+      { screen: 'reports', label: 'Reportes', agentLabel: 'Mi desempeño', icon: 'bar-chart-outline' },
+    ],
   },
 ];
+
+export const itemLabel = (i: NavItem, ctx: NavContext) => (i.agentLabel && !ctx.can('admin') ? i.agentLabel : i.label);
 
 export function visibleItems(group: NavGroup, ctx: NavContext): NavItem[] {
   return group.items.filter(

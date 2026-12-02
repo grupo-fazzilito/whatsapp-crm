@@ -20,6 +20,10 @@ const GENERAL: { href: Href; label: string; icon: keyof typeof Ionicons.glyphMap
   { href: '/config/tags', label: 'Etiquetas', icon: 'pricetag-outline' },
   { href: '/config/custom-fields', label: 'Campos personalizados', icon: 'list-outline' },
   { href: '/config/quick-replies', label: 'Respuestas rápidas', icon: 'flash-outline' },
+  { href: '/config/mcp', label: 'Conector MCP', icon: 'git-network-outline' },
+  { href: '/config/billing', label: 'Tokens', icon: 'sparkles-outline', admin: true },
+  { href: '/config/invoicing', label: 'Facturación', icon: 'receipt-outline', admin: true },
+  { href: '/config/backup', label: 'Respaldo', icon: 'cloud-download-outline', admin: true },
   { href: '/config/business', label: 'Configuración del negocio', icon: 'storefront-outline', admin: true },
 ];
 
