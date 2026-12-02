@@ -13,11 +13,12 @@ import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { AppHeader } from '@/components/app-header';
 import { usePushNavigation } from '@/hooks/use-push-navigation';
 import { useRealtime } from '@/hooks/use-realtime';
 import { ApiError } from '@/lib/api';
 import { SessionProvider, useSession } from '@/providers/session';
-import { fonts, useTheme } from '@/theme';
+import { useTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -79,10 +80,9 @@ function RootNavigator() {
       <StatusBar style={dark ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
-          headerTitleStyle: { fontFamily: fonts.semibold },
-          headerStyle: { backgroundColor: colors.surface },
-          headerShadowVisible: false,
-          headerBackButtonDisplayMode: 'minimal',
+          header: ({ options, route, navigation, back }) => (
+            <AppHeader options={options} routeName={route.name} onBack={back ? navigation.goBack : undefined} />
+          ),
           contentStyle: { backgroundColor: colors.background },
         }}>
         <Stack.Protected guard={status === 'ready'}>
