@@ -82,12 +82,12 @@
   },
   "adminPlanImages": {
     "title": "Imágenes de los planes",
-    "hint": "Se muestran arriba de cada plan en la página de precios y en la portada. Usa una imagen horizontal (16:9, por ejemplo 1200×675). Se convierte a WebP sola.",
+    "hint": "Se muestran arriba de cada plan en la página de precios y en la portada. Usa una imagen horizontal (16:9, por ejemplo 1200×675). Se convierte a WebP sola. Mientras no subas una, se usa la imagen por defecto; «Quitar» vuelve a ella.",
     "plans": {
       "free": "Plan Free Forever",
       "paid": "Plan mensual (pago)"
     },
-    "none": "Sin imagen",
+    "none": "Imagen por defecto de Whasalia. Sube otra para cambiarla.",
     "upload": "Subir imagen",
     "change": "Cambiar",
     "remove": "Quitar",

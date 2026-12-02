@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ImagePlus, Loader2, Trash2 } from "lucide-react";
 import { useI18n } from "@/i18n/client";
+import { DEFAULT_PLAN_IMAGES } from "@/lib/billing/plan-image-defaults";
 
 type Key = "free" | "paid";
 type Images = Record<Key, string | null>;
@@ -76,13 +77,10 @@ export function PlanImagesCard() {
               <div key={key} className="space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-300">{t(`adminPlanImages.plans.${key}`)}</p>
                 <div className="aspect-[16/9] overflow-hidden rounded-lg border border-slate-700 bg-slate-800">
-                  {url ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- image from storage
-                    <img src={url} alt="" className="size-full object-cover" />
-                  ) : (
-                    <div className="flex size-full items-center justify-center text-xs text-slate-500">{t("adminPlanImages.none")}</div>
-                  )}
+                  {/* eslint-disable-next-line @next/next/no-img-element -- image from storage or the app's default */}
+                  <img src={url ?? DEFAULT_PLAN_IMAGES[key]} alt="" className="size-full object-cover" />
                 </div>
+                {!url && <p className="text-xs text-slate-400">{t("adminPlanImages.none")}</p>}
                 <input
                   ref={(el) => {
                     inputs.current[key] = el;
