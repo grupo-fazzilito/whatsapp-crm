@@ -24,7 +24,8 @@ Native app (iOS and Android) of **Whasalia**, the omnichannel CRM for selling on
 ## Running and checks
 
 - Stack in use: Expo SDK 58, Expo Router (`src/app/`), TypeScript, TanStack Query, Better Auth Expo client (session in SecureStore), `react-native-sse` for `/api/realtime`, Inter font, Ionicons.
-- `npm start` → scan the QR with Expo Go. In development the API is `http://<IP of the computer running Metro>:3001` (`src/lib/config.ts`); override with `EXPO_PUBLIC_API_URL`. Release builds use `https://whasalia.com`.
+- `npm start` runs Metro through an Expo tunnel (the phone is not on the same network) → scan the QR with Expo Go. The tunnel only carries Metro: the API needs its own public URL, e.g. `ngrok http 3001`, written as `EXPO_PUBLIC_API_URL=https://…` in `mobile-app/.env.local` (gitignored), then restart `npm start`.
+- `npm run start:lan`: same Wi-Fi, no tunnel; the API is then `http://<IP of the computer running Metro>:3001` (`src/lib/config.ts`). Release builds use `https://whasalia.com`.
 - Requests send the cookie header by hand (`src/lib/api.ts`): Better Auth session + `ws_id` of the business chosen in the app. `credentials: 'omit'`, never the native cookie jar.
 - Checks: `npm run typecheck`, `npm run lint`, `npm test` (node:test on pure helpers), `npx expo-doctor`.
 - Local test account (local database only): `app-movil@whasalia.invalid`, business «Tienda Prueba Móvil».
