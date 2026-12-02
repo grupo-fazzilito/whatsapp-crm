@@ -96,7 +96,14 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] Probar 3D Secure en el navegador con las tarjetas de prueba de Culqi (Visa 4456 5300 0000 1096, 07/30, CVV 111, correo de facturación `review@culqi.com`: pide código; 4456 5300 0000 1013: falla la verificación). En modo de prueba Culqi acepta cualquier resultado; en vivo lo valida el banco — 🧑🤖
 - [ ] Preguntar a Culqi cómo marcar los cobros recurrentes a tarjeta guardada para que el banco no pida 3D Secure cada mes (en pruebas, la tarjeta 3DS pide verificación también al cobrar la tarjeta guardada) — 🧑
 - [ ] Pasar a producción: cambiar en Railway `CULQI_PUBLIC_KEY` y `CULQI_SECRET_KEY` por las llaves live (`pk_live_…`, `sk_live_…`) cuando Culqi active la cuenta — 🧑
-- [ ] **Facturación electrónica (SUNAT)** para Perú: emitir boleta/factura por cada cobro mensual con el detalle (plan + créditos adicionales), con un proveedor OSE/PSE (p. ej. Nubefact) y los datos DNI/RUC del cliente que ya pedimos en Configuración → Tokens — 🧑🤖
+- [x] **Facturación electrónica (SUNAT)** en Whasalia: por cada cobro de Culqi se emite una boleta (DNI, CE, pasaporte) o factura (RUC) con el plan y los créditos adicionales en líneas separadas, IGV incluido y el total igual al cobro; se envía a SUNAT, el negocio la descarga en Configuración → Facturación y le llega un correo; si SUNAT no responde, el cron reintenta; si SUNAT la rechaza, Superadmin la ve y la reemite con «Reintentar». Conexión en Superadmin → Ajustes → Facturación → «Comprobantes SUNAT» (URL, usuario y clave cifrada, empresa, sucursal, series B001/F001, probar conexión, activar). Solo los cobros hechos después de activarlo llevan comprobante (migración 48) — 🤖 2026-12-02, rama `feat/sunat-receipts`
+- [x] **api-sunat** (servicio aparte, compartido entre proyectos; Railway → proyecto «Api SUNAT»): rutas de setup cerradas con `SETUP_TOKEN`, cada proyecto solo ve su empresa, certificados y archivos por RUC, modo producción; probado contra SUNAT beta (boleta y factura ACEPTADO). Volumen viejo de MySQL borrado — 🤖 2026-12-02, rama `feat/secure-multiproject` del repo `api-sunat` (**no hacer merge hasta lanzarlo**: Railway despliega solo al hacer merge en `main`)
+- [ ] **Lanzar api-sunat** (lo único que falta; se deja para no generar gasto hasta que Meta apruebe la app) — 🧑→🤖:
+  1. Hacer merge de `feat/secure-multiproject` en `api-sunat`
+  2. Crear MySQL en el proyecto «Api SUNAT» y un volumen para `storage/` (certificados, XML, CDR, PDF)
+  3. Variables: `DB_*` del MySQL, `APP_KEY` fija, `SETUP_TOKEN`, `APP_ENV=production`, `APP_DEBUG=false`
+  4. Inicializar (superadmin), crear la empresa Grupo Fazzilito con el certificado digital (.pfx → .pem) y el usuario SOL secundario, sucursal, series B001/F001 y un usuario `company_admin` para Whasalia
+  5. Superadmin de Whasalia → Comprobantes SUNAT: URL, usuario, clave, empresa, sucursal → «Probar conexión» → probar en beta → pasar la empresa a producción → «Activar comprobantes»
 
 ## 6. Sitio y seguridad
 

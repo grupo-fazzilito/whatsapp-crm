@@ -944,20 +944,20 @@ model conversations {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model credit_ledger {
-  id               BigInt            @id @default(autoincrement())
-  workspace_id     String            @db.Uuid
-  kind             String
-  credits          Int
-  action           String?
-  conversation_id  String?           @db.Uuid
-  lot_id           String?           @db.Uuid
-  note             String?
-  created_by       String?           @db.Uuid
-  created_at       DateTime          @default(now()) @db.Timestamptz(6)
-  conversations    conversations?    @relation(fields: [conversation_id], references: [id], onUpdate: NoAction)
-  users            users?            @relation(fields: [created_by], references: [id], onUpdate: NoAction)
-  credit_lots      credit_lots?      @relation(fields: [lot_id], references: [id], onUpdate: NoAction)
-  workspaces       workspaces        @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  id              BigInt         @id @default(autoincrement())
+  workspace_id    String         @db.Uuid
+  kind            String
+  credits         Int
+  action          String?
+  conversation_id String?        @db.Uuid
+  lot_id          String?        @db.Uuid
+  note            String?
+  created_by      String?        @db.Uuid
+  created_at      DateTime       @default(now()) @db.Timestamptz(6)
+  conversations   conversations? @relation(fields: [conversation_id], references: [id], onUpdate: NoAction)
+  users           users?         @relation(fields: [created_by], references: [id], onUpdate: NoAction)
+  credit_lots     credit_lots?   @relation(fields: [lot_id], references: [id], onUpdate: NoAction)
+  workspaces      workspaces     @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([workspace_id, created_at(sort: Desc)], map: "idx_credit_ledger_ws")
 }
@@ -2295,6 +2295,7 @@ model workspaces {
   token_subscriptions           token_subscriptions?
   subscription_overage_grants   subscription_overage_grants[]
   subscription_overage_periods  subscription_overage_periods[]
+  sunat_receipts                sunat_receipts[]
   subscription_invoices         subscription_invoices[]
   meta_catalogs                 meta_catalogs?
   stock_waitlist                stock_waitlist[]
@@ -2697,32 +2698,58 @@ model subscription_overage_grants {
 
 /// A closed billing period: extra credits used and the Culqi charge that billed them (invoice_id).
 model subscription_overage_periods {
-  workspace_id    String     @db.Uuid
-  period_end      DateTime   @db.Timestamptz(6)
-  credits_used    Int        @default(0)
-  amount_cents    Int        @default(0)
-  invoice_id      String?
-  closed_at       DateTime   @default(now()) @db.Timestamptz(6)
-  workspaces      workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  workspace_id String     @db.Uuid
+  period_end   DateTime   @db.Timestamptz(6)
+  credits_used Int        @default(0)
+  amount_cents Int        @default(0)
+  invoice_id   String?
+  closed_at    DateTime   @default(now()) @db.Timestamptz(6)
+  workspaces   workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@id([workspace_id, period_end])
 }
 
 /// Paid subscription invoices already turned into tokens (webhook dedupe).
 model subscription_invoices {
-  invoice_id   String     @id
-  workspace_id String     @db.Uuid
-  reason       String?
-  tokens       Int        @default(0)
-  amount_cents Int        @default(0)
-  currency     String     @default("PEN")
-  created_at   DateTime   @default(now()) @db.Timestamptz(6)
-  period_start DateTime?  @db.Timestamptz(6)
-  period_end   DateTime?  @db.Timestamptz(6)
-  hosted_url   String?
-  workspaces   workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  invoice_id     String          @id
+  workspace_id   String          @db.Uuid
+  reason         String?
+  tokens         Int             @default(0)
+  amount_cents   Int             @default(0)
+  currency       String          @default("PEN")
+  created_at     DateTime        @default(now()) @db.Timestamptz(6)
+  period_start   DateTime?       @db.Timestamptz(6)
+  period_end     DateTime?       @db.Timestamptz(6)
+  hosted_url     String?
+  workspaces     workspaces      @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sunat_receipts sunat_receipts?
 
   @@index([workspace_id, created_at(sort: Desc)], map: "subscription_invoices_workspace")
+}
+
+/// SUNAT boleta / factura of each plan charge, issued through the api-sunat service.
+model sunat_receipts {
+  invoice_id            String                @id
+  workspace_id          String                @db.Uuid
+  kind                  String
+  serie                 String
+  numero                Int?
+  remote_id             String?
+  status                String                @default("pending")
+  total_cents           Int
+  customer              Json                  @default("{}")
+  sunat_code            String?
+  sunat_description     String?
+  attempts              Int                   @default(0)
+  last_error            String?
+  next_try_at           DateTime              @default(now()) @db.Timestamptz(6)
+  emailed_at            DateTime?             @db.Timestamptz(6)
+  created_at            DateTime              @default(now()) @db.Timestamptz(6)
+  updated_at            DateTime              @default(now()) @db.Timestamptz(6)
+  subscription_invoices subscription_invoices @relation(fields: [invoice_id], references: [invoice_id], onDelete: Cascade, onUpdate: NoAction)
+  workspaces            workspaces            @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([workspace_id, created_at(sort: Desc)], map: "sunat_receipts_workspace")
 }
 
 /// PDF reports built in the background (Reports → «Descargar PDF»).

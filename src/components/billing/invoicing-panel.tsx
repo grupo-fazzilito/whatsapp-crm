@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ExternalLink, Loader2, Receipt } from 'lucide-react';
+import { ExternalLink, FileDown, Loader2, Receipt } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -179,6 +179,7 @@ export function InvoicingPanel() {
                     <th scope="col" className="py-2 pr-4 text-right font-medium">{t('invoicing.plan')}</th>
                     <th scope="col" className="py-2 pr-4 text-right font-medium">{t('invoicing.extra')}</th>
                     <th scope="col" className="py-2 pr-4 text-right font-medium">{t('billing.invoices.total')}</th>
+                    <th scope="col" className="py-2 text-right font-medium">{t('invoicing.receipt.column')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -201,7 +202,19 @@ export function InvoicingPanel() {
                       <td className="py-2.5 pr-4 text-right tabular-nums">{inv.overage_cents > 0 ? formatSoles(inv.overage_cents / 100) : '—'}</td>
                       <td className="py-2.5 pr-4 text-right font-medium tabular-nums">{formatSoles(inv.amount_cents / 100)}</td>
                       <td className="py-2.5 text-right whitespace-nowrap">
-                        {inv.hosted_url && (
+                        {inv.receipt && (inv.receipt.status === 'accepted' && inv.receipt.number ? (
+                          <a
+                            href={`/api/billing/receipts/${encodeURIComponent(inv.id)}/pdf`}
+                            download
+                            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                          >
+                            <FileDown className="size-3.5" aria-hidden />
+                            {t(`invoicing.receipt.${inv.receipt.kind === 'factura' ? 'factura' : 'boleta'}`, { number: inv.receipt.number })}
+                          </a>
+                        ) : (
+                          <span className="text-xs text-slate-500 dark:text-slate-400">{t('invoicing.receipt.processing')}</span>
+                        ))}
+                        {!inv.receipt && inv.hosted_url && (
                           <a
                             href={inv.hosted_url}
                             target="_blank"

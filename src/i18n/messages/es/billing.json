@@ -304,6 +304,12 @@
     "extraCredits": "+ {n} créditos adicionales del mes anterior",
     "igvNote": "Todos los montos incluyen IGV.",
     "free": "S/ 0 (no pagas nada)",
-    "paidPlanValue": "{price} al mes por {n} créditos (incluye IGV)"
+    "paidPlanValue": "{price} al mes por {n} créditos (incluye IGV)",
+    "receipt": {
+      "column": "Comprobante",
+      "boleta": "Boleta {number}",
+      "factura": "Factura {number}",
+      "processing": "En proceso"
+    }
   }
 }

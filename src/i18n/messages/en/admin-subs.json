@@ -93,5 +93,50 @@
     "remove": "Remove",
     "imagesOnly": "Upload a JPG, PNG or WebP image.",
     "tooLarge": "The image is larger than 8 MB."
+  },
+  "adminSunat": {
+    "title": "SUNAT receipts",
+    "subtitle": "An electronic boleta or factura for each plan charge (Culqi), issued through the api-sunat service. Boleta when the business gave a DNI, CE or passport; factura when it gave a RUC.",
+    "on": "On",
+    "off": "Off",
+    "fields": {
+      "url": "api-sunat URL",
+      "email": "Whasalia's api-sunat user (email)",
+      "password": "That user's password",
+      "company_id": "Company ID",
+      "branch_id": "Branch ID",
+      "serie_boleta": "Boleta series",
+      "serie_factura": "Factura series"
+    },
+    "since": "Issues receipts for charges made since {date}.",
+    "save": "Save",
+    "saved": "Saved.",
+    "test": "Test connection",
+    "testOk": "Connected: {company}.",
+    "testFail": "Could not connect: {error}",
+    "enable": "Turn receipts on",
+    "disable": "Turn receipts off",
+    "receipts": "Issued receipts",
+    "attempts": "{n} attempts",
+    "retry": "Retry",
+    "status": {
+      "accepted": "Accepted by SUNAT",
+      "issued": "Sent, waiting for SUNAT",
+      "pending": "To issue",
+      "error": "With errors",
+      "rejected": "Rejected by SUNAT"
+    },
+    "errors": {
+      "url": "The URL must start with https://.",
+      "company_id": "The company ID must be a number.",
+      "branch_id": "The branch ID must be a number.",
+      "serie_boleta": "The boleta series is B plus 3 letters or digits (e.g. B001).",
+      "serie_factura": "The factura series is F plus 3 letters or digits (e.g. F001).",
+      "incomplete": "Fill in the URL, user, password, company and branch before turning it on.",
+      "email": "The email is not valid.",
+      "password": "The password must have at least 8 characters."
+    },
+    "passwordSet": "Saved. Type another one to change it.",
+    "passwordHelp": "Stored encrypted and never shown again."
   }
 }
