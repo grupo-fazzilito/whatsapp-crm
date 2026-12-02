@@ -7,6 +7,7 @@ import { siteOrigin } from './urls'
 import type { McpPrincipal } from './auth'
 import { hasRole, type WorkspaceRole } from '@/lib/workspace/constants'
 import { resolveIndustry, type ModuleKey } from '@/lib/industries'
+import { toolSectionAllowed } from '@/lib/workspace/sections'
 
 // Helpers shared by the MCP tools: registration, results, errors.
 
@@ -44,8 +45,9 @@ export interface ToolDef<S extends z.ZodObject> {
  * Whether the person may use a tool: their role in the business and its
  * active modules, as in the panel. Tools they can't use are not listed.
  */
-export function toolAllowed(p: McpPrincipal, def: Pick<ToolDef<z.ZodObject>, 'role' | 'module'>): boolean {
+export function toolAllowed(p: McpPrincipal, def: Pick<ToolDef<z.ZodObject>, 'role' | 'module'>, name?: string): boolean {
   if (!hasRole(p.actor.role, def.role ?? 'agent')) return false
+  if (name && !toolSectionAllowed(p.actor.sections, name)) return false
   if (def.module) {
     const { modules } = resolveIndustry(p.actor.workspace.industry, p.actor.workspace.settings)
     if (!modules[def.module]) return false
@@ -54,7 +56,7 @@ export function toolAllowed(p: McpPrincipal, def: Pick<ToolDef<z.ZodObject>, 'ro
 }
 
 export function defineTool<S extends z.ZodObject>(server: McpServer, p: McpPrincipal, name: string, def: ToolDef<S>, run: (args: z.infer<S>) => Promise<unknown>) {
-  if (!toolAllowed(p, def)) return
+  if (!toolAllowed(p, def, name)) return
   server.registerTool(
     name,
     {

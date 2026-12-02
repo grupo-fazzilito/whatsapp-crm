@@ -80,7 +80,40 @@
     "you": "you",
     "disabled": "Disabled",
     "leave": "Leave business",
-    "confirmRemove": "Remove {name} from this business?"
+    "confirmRemove": "Remove {name} from this business?",
+    "inviteTitle": "Invite member",
+    "inviteDescription": "They get an email with the link to join.",
+    "access": "What they can see",
+    "accessAdmin": "Admins see the whole panel.",
+    "all": "Everything",
+    "groups": {
+      "main": "Main",
+      "business": "Business",
+      "tools": "Tools"
+    },
+    "sections": {
+      "dashboard": "Home",
+      "inbox": "Inbox",
+      "contacts": "Contacts",
+      "pipelines": "Pipelines",
+      "tasks": "Tasks",
+      "bookings": "Bookings",
+      "catalog": "Catalog",
+      "orders": "Orders and store",
+      "ai_agents": "AI agents",
+      "automations": "Automations and flows",
+      "posts": "Posts",
+      "broadcasts": "Broadcasts",
+      "channels": "Channels",
+      "reports": "Reports"
+    },
+    "accessAlways": "Settings and Support are always available.",
+    "chooseOne": "Choose at least one section.",
+    "permissions": "Permissions",
+    "permissionsTitle": "Permissions for {name}",
+    "seesAll": "Sees everything",
+    "seesSome": "{count} sections",
+    "saved": "Permissions saved"
   },
   "invite": {
     "title": "Invitation to {workspace}",

@@ -4,6 +4,7 @@ import { tenantDb } from '@/lib/db/tenant'
 import { parseInboxSettings, pickRoundRobin, type AssignCandidate } from './assignment'
 import { notificationText, snippet } from './texts'
 import type { ConversationEventType, NotificationType } from './types'
+import { memberSees } from '@/lib/workspace/sections'
 
 // Server-side inbox helpers (tenant client per workspace; profiles via the
 // platform client).
@@ -139,11 +140,12 @@ export async function pickAssignee(workspaceId: string, teamId: string | null, e
   const data = await quiet(
     tenantDb(workspaceId).workspace_members.findMany({
       where: { status: 'active', ...(memberIds ? { user_id: { in: memberIds } } : {}) },
-      select: { user_id: true, available: true, last_assigned_at: true },
+      select: { user_id: true, available: true, last_assigned_at: true, role: true, sections: true },
     }),
     [],
   )
-  return pickRoundRobin(data as unknown as AssignCandidate[], exclude)
+  // Never hand a chat to someone whose inbox is closed.
+  return pickRoundRobin(data.filter((m) => memberSees(m, 'inbox')) as unknown as AssignCandidate[], exclude)
 }
 
 export async function markAssigned(workspaceId: string, userId: string): Promise<void> {
@@ -348,10 +350,10 @@ async function attentionRecipients(workspaceId: string, teamId: string | null): 
   const members = await quiet(
     tenantDb(workspaceId).workspace_members.findMany({
       where: { status: 'active', ...(team?.memberIds.length ? { user_id: { in: team.memberIds } } : {}) },
-      select: { user_id: true, available: true },
+      select: { user_id: true, available: true, role: true, sections: true },
     }),
     [],
-  )
+  ).then((rows) => rows.filter((m) => memberSees(m, 'inbox')))
   const available = members.filter((m) => m.available !== false).map((m) => m.user_id)
   return available.length ? available : members.map((m) => m.user_id)
 }
