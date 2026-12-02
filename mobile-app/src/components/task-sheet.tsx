@@ -44,17 +44,24 @@ export function TaskSheet({
   onClose,
   task,
   contactId,
+  dealId,
+  conversationId,
+  defaultTitle,
 }: {
   visible: boolean;
   onClose: () => void;
   task?: Task | null;
   contactId?: string;
+  /** New task linked to a deal (from Embudos), like the web's deal form. */
+  dealId?: string;
+  conversationId?: string;
+  defaultTitle?: string;
 }) {
   const { user } = useSession();
   const directory = useDirectory();
   const save = useSaveTask();
   const initial = (): Form => ({
-    title: task?.title ?? '',
+    title: task?.title ?? defaultTitle ?? '',
     description: task?.description ?? '',
     due: task?.due_at ?? dueAt(1),
     priority: task?.priority ?? 'normal',
@@ -78,6 +85,8 @@ export function TaskSheet({
       priority: form.priority,
       assignee_user_id: form.assignee,
       contact_id: task ? undefined : contactId,
+      deal_id: task ? undefined : dealId,
+      conversation_id: task ? undefined : conversationId,
     };
     save.mutate(body, {
       onSuccess: onClose,

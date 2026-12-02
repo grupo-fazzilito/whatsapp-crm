@@ -23,6 +23,13 @@ export const LABEL_NAMES: Record<LabelKey, string> = {
   customerPlural: 'Cliente (plural)',
 };
 
+/** Menu name of the catalog per business type (web preset `productPlural`); default «Productos». */
+export const PRODUCT_PLURAL: Record<string, string> = {
+  academy: 'Materiales',
+  restaurant: 'Menú',
+  real_estate: 'Propiedades',
+};
+
 export interface Industry {
   id: string;
   name: string;

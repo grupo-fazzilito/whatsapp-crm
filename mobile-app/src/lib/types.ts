@@ -394,6 +394,12 @@ export interface ActivityItem {
 
 export interface PipelineDeal extends Deal {
   assigned_to: string | null;
+  notes?: string | null;
+  won_at?: string | null;
+  lost_at?: string | null;
+  lost_reason?: string | null;
+  close_note?: string | null;
+  updated_at?: string | null;
   contact: { id: string; name: string | null; phone: string | null } | null;
   assignee: { id: string; full_name: string | null; email: string | null } | null;
 }

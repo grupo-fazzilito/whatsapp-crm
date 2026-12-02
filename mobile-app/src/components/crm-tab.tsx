@@ -6,6 +6,7 @@ import { useNow } from '@/hooks/use-now';
 import { ApiError } from '@/lib/api';
 import { dueLabel } from '@/lib/format';
 import { money } from '@/lib/labels';
+import { lostReasons } from '@/lib/pipelines';
 import {
   useCompleteTask,
   useContactDeals,
@@ -17,6 +18,7 @@ import {
   usePipelines,
 } from '@/lib/queries';
 import type { Deal } from '@/lib/types';
+import { useSession } from '@/providers/session';
 import { useTheme } from '@/theme';
 
 import { Button } from './ui/button';
@@ -26,7 +28,6 @@ import { Text } from './ui/text';
 import { TextField } from './ui/text-field';
 
 // Same defaults as the web (workspaces.settings.crm.lost_reasons has no GET endpoint).
-export const LOST_REASONS = ['Precio', 'Eligió a la competencia', 'Sin respuesta', 'No era el momento', 'Otro'];
 
 const DUE_OPTIONS: { label: string; days: number | null }[] = [
   { label: 'Sin fecha', days: null },
@@ -50,6 +51,7 @@ function fail(err: unknown) {
 
 /** "CRM" tab: the contact's open deals and tasks. */
 export function CrmTab({ contactId, conversationId }: { contactId: string; conversationId?: string }) {
+  const { workspace } = useSession();
   const { colors } = useTheme();
   const deals = useContactDeals(contactId);
   const tasks = useContactTasks(contactId);
@@ -199,7 +201,7 @@ export function CrmTab({ contactId, conversationId }: { contactId: string; conve
       </Sheet>
 
       <Sheet visible={!!lostFor} onClose={() => setLostFor(null)} title="¿Por qué se perdió?">
-        {LOST_REASONS.map((r) => (
+        {lostReasons(workspace?.settings).map((r) => (
           <SheetOption
             key={r}
             label={r}

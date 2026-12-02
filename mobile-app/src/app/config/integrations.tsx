@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
-import { Button } from '@/components/ui/button';
+import { Fab } from '@/components/ui/fab';
 import { Sheet } from '@/components/ui/sheet';
 import { StateView } from '@/components/ui/state-view';
 import { Text } from '@/components/ui/text';
@@ -61,7 +61,6 @@ export default function IntegrationsScreen() {
           />
         }>
         <Text muted>Las integraciones activas de tu negocio.</Text>
-        <Button title="Nueva integración" variant="secondary" onPress={() => setCatalog(true)} />
         {visible.length === 0 ? (
           <View style={[styles.empty, { borderColor: colors.border }]}>
             <Text variant="heading" style={styles.center}>
@@ -99,6 +98,7 @@ export default function IntegrationsScreen() {
           ))
         )}
       </ScrollView>
+      <Fab icon="add" label="Nueva integración" onPress={() => setCatalog(true)} />
 
       <Sheet visible={catalog} onClose={() => setCatalog(false)} title="Nueva integración">
         <Text muted style={styles.intro}>
@@ -140,7 +140,7 @@ export default function IntegrationsScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   center: { textAlign: 'center' },
-  content: { padding: 16, gap: 12, paddingBottom: 40 },
+  content: { padding: 16, gap: 12, paddingBottom: 100 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   empty: { borderWidth: 1, borderStyle: 'dashed', borderRadius: radius.lg, padding: 24, gap: 8 },
   card: {

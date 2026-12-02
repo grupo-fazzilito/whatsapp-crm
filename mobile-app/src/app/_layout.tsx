@@ -92,6 +92,7 @@ function RootNavigator() {
           <Stack.Screen name="order/[id]" options={{ title: 'Pedido' }} />
           <Stack.Screen name="contact/[id]" options={{ title: 'Contacto' }} />
           <Stack.Screen name="agent/[id]" options={{ title: 'Agente' }} />
+          <Stack.Screen name="pipeline/[id]" options={{ title: 'Administrar embudo' }} />
           <Stack.Screen name="config/profile" options={{ title: 'Perfil' }} />
           <Stack.Screen name="config/members" options={{ title: 'Miembros' }} />
           <Stack.Screen name="config/teams" options={{ title: 'Grupos de atención' }} />

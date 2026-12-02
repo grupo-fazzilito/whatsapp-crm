@@ -374,8 +374,8 @@ export function useMoveDeal(contactId: string) {
 
 export function useDealStatus(contactId: string) {
   return useAction(
-    ({ id, status, reason }: { id: string; status: 'won' | 'lost' | 'open'; reason?: string }) =>
-      api(`/api/deals/${id}/status`, { body: { status, reason } }),
+    ({ id, status, reason, note }: { id: string; status: 'won' | 'lost' | 'open'; reason?: string; note?: string }) =>
+      api(`/api/deals/${id}/status`, { body: { status, reason, note } }),
     () => [keys.contactDeals(contactId), keys.contactPanel(contactId)],
   );
 }
@@ -444,6 +444,8 @@ export type TaskInput = {
   priority?: 'low' | 'normal' | 'high' | 'urgent';
   assignee_user_id?: string | null;
   contact_id?: string;
+  conversation_id?: string;
+  deal_id?: string;
 };
 
 export function useSaveTask() {
@@ -586,7 +588,12 @@ export function useSaveDeal() {
       stage_id: string;
       title: string;
       value?: number;
+      currency?: string;
       contact_id?: string | null;
+      assigned_to?: string | null;
+      notes?: string | null;
+      expected_close_date?: string | null;
+      conversation_id?: string | null;
     }) => (id ? api(`/api/crm/deals/${id}`, { method: 'PATCH', body }) : api('/api/crm/deals', { body })),
     dealKeys,
   );
@@ -594,8 +601,8 @@ export function useSaveDeal() {
 
 export function useSetDealStatus() {
   return useAction(
-    ({ id, status, reason }: { id: string; status: 'won' | 'lost' | 'open'; reason?: string }) =>
-      api(`/api/deals/${id}/status`, { body: { status, reason } }),
+    ({ id, status, reason, note }: { id: string; status: 'won' | 'lost' | 'open'; reason?: string; note?: string }) =>
+      api(`/api/deals/${id}/status`, { body: { status, reason, note } }),
     dealKeys,
   );
 }

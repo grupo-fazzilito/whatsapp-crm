@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, FlatList, Pressable, RefreshControl, StyleSheet, Switch, View } from 'react-native';
 
+import { SectionTabs } from '@/components/section-tabs';
 import { Avatar } from '@/components/ui/avatar';
 import { Fab } from '@/components/ui/fab';
 import { Sheet, SheetOption } from '@/components/ui/sheet';
@@ -63,6 +64,7 @@ export default function AgentsScreen() {
 
   return (
     <View style={[styles.flex, { backgroundColor: colors.background }]}>
+      <SectionTabs screen="agents" />
       <FlatList
         data={data}
         keyExtractor={(a) => a.id}

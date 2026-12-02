@@ -6,8 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/ui/avatar';
 import { Text } from '@/components/ui/text';
-import { INDUSTRIES } from '@/lib/industries';
-import { itemLabel, NAV, visibleItems, type NavContext } from '@/lib/nav';
+import { itemLabel, menuItems, menuScreenFor, NAV, type NavContext } from '@/lib/nav';
+import { useNavContext } from '@/hooks/use-nav-context';
 import { useConversations, usePendingOrders } from '@/lib/queries';
 import { useSession } from '@/providers/session';
 import { fonts, radius, useTheme } from '@/theme';
@@ -16,17 +16,8 @@ const ROLE: Record<string, string> = { owner: 'Dueño', admin: 'Administrador', 
 
 export default function MainLayout() {
   const { colors } = useTheme();
-  const session = useSession();
-  const industry = session.workspace?.industry ?? null;
-  const own = (session.workspace?.settings as { labels?: { es?: Record<string, string> } } | null)?.labels?.es ?? {};
-  const ctx: NavContext = {
-    modules: session.modules,
-    industry,
-    can: session.can,
-    labels: { ...(INDUSTRIES.find((x) => x.id === industry)?.labels ?? {}), ...own },
-  };
-  // Every screen of the group is declared; hidden ones (module / role) keep drawerItem off and are never linked.
-  const allowed = new Set(NAV.flatMap((g) => visibleItems(g, ctx)).map((i) => i.screen));
+  const ctx = useNavContext();
+  // Every screen is declared; the menu (MenuContent) shows only the visible entries.
 
   return (
     <Drawer
@@ -47,7 +38,7 @@ export default function MainLayout() {
           name={i.screen}
           options={{
             title: itemLabel(i, ctx),
-            drawerItemStyle: allowed.has(i.screen) ? undefined : { display: 'none' },
+            drawerItemStyle: { display: 'none' },
           }}
         />
       ))}
@@ -64,7 +55,7 @@ function MenuContent({ state, navigation, ctx }: DrawerContentComponentProps & {
   const pendingOrders = usePendingOrders(ctx.modules.orders).data ?? 0;
   const unread = conversations.data?.filter((c) => (c.unread_count ?? 0) > 0).length ?? 0;
   const attention = conversations.data?.filter((c) => c.needs_human_since && c.status !== 'closed').length ?? 0;
-  const current = state.routes[state.index]?.name;
+  const current = menuScreenFor(state.routes[state.index]?.name ?? '');
 
   const badge = (screen: string) => (screen === 'index' ? unread : screen === 'orders' ? pendingOrders : 0);
 
@@ -90,7 +81,7 @@ function MenuContent({ state, navigation, ctx }: DrawerContentComponentProps & {
 
       <DrawerContentScrollView contentContainerStyle={styles.list} style={styles.flex}>
         {NAV.map((g, gi) => {
-          const items = visibleItems(g, ctx);
+          const items = menuItems(g, ctx);
           if (!items.length) return null;
           return (
             <View key={g.title ?? gi} style={styles.group}>
