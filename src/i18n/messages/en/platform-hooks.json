@@ -148,6 +148,8 @@
       "ticket_created": "Support ticket created",
       "ticket_replied": "Support ticket replied",
       "ticket_status_changed": "Ticket status changed",
+      "payment_paid": "Plan charge confirmed",
+      "payment_failed": "Plan charge declined",
       "tokens_added": "Tokens added",
       "tokens_low": "Low token balance",
       "tokens_depleted": "Tokens depleted",

@@ -12,11 +12,14 @@ describe('admin notifications', () => {
     expect(notificationLink('ticket.replied')).toBe('/admin-panel/support')
     expect(notificationLink('complaint.created')).toBe('/admin-panel/complaints')
     expect(notificationLink('tokens.depleted')).toBe('/admin-panel/billing')
+    expect(notificationLink('payment.failed')).toBe('/admin-panel/subscriptions')
     expect(notificationLink('workspace.created')).toBe('/admin-panel/clients')
   })
 
   it('builds the text values from the event data', () => {
     expect(notificationVars('tokens.depleted', { balance: 0 }, 'Ana')).toMatchObject({ business: 'Ana', balance: '0' })
+    expect(notificationVars('payment.paid', { payment: { amount: 39.9, currency: 'PEN', workspace_name: 'Ana' } }, null)).toMatchObject({ business: 'Ana', amount: 'S/ 39.90' })
+    expect(notificationVars('payment.failed', { payment: { amount: 39.9, error: 'Fondos insuficientes' } }, 'Ana')).toMatchObject({ amount: 'S/ 39.90', error: ' · Fondos insuficientes' })
     expect(notificationVars('ticket.created', { ticket: { number: 7, subject: 'Ayuda' } }, 'Panadería')).toMatchObject({ business: 'Panadería', number: '7', subject: 'Ayuda' })
     expect(notificationVars('user.signed_up', { user: { email: 'a@b.com', name: '' } }, null)).toMatchObject({ name: 'a@b.com', email: 'a@b.com', business: '—' })
   })
