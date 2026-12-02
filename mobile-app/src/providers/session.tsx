@@ -22,6 +22,8 @@ interface SessionValue {
   workspace: WorkspaceSummary | null;
   role: WorkspaceRole | null;
   memberships: WorkspacesResponse['memberships'];
+  /** Orders module on (industry preset or settings.modules.orders), like the web sidebar. */
+  ordersEnabled: boolean;
   selectWorkspace: (id: string) => Promise<void>;
   signOut: () => Promise<void>;
   /** Re-reads the businesses (e.g. after creating one on the web). */
@@ -32,6 +34,17 @@ interface WsState {
   userId: string | null;
   state: 'choose' | 'none' | 'error' | 'ready';
   data: WorkspacesResponse | null;
+}
+
+// Industries whose preset turns orders on (../src/lib/industries/presets.ts).
+const ORDER_INDUSTRIES = new Set(['restaurant', 'store']);
+
+function ordersModule(ws: WorkspacesResponse['workspace'] | undefined): boolean {
+  if (!ws) return false;
+  const settings = ws.settings as { modules?: { orders?: unknown } } | null | undefined;
+  const override = settings?.modules?.orders;
+  if (typeof override === 'boolean') return override;
+  return ORDER_INDUSTRIES.has(ws.industry ?? '');
 }
 
 const SessionContext = createContext<SessionValue | null>(null);
@@ -121,6 +134,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       workspace: status === 'ready' ? (active?.workspace ?? null) : null,
       role: status === 'ready' ? (ws.data?.role ?? null) : null,
       memberships: ws.data?.memberships ?? [],
+      ordersEnabled: status === 'ready' && ordersModule(ws.data?.workspace),
       selectWorkspace,
       signOut,
       refresh,

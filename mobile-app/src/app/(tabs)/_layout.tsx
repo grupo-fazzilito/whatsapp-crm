@@ -1,13 +1,16 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 
-import { useConversations } from '@/lib/queries';
+import { useConversations, usePendingOrders } from '@/lib/queries';
+import { useSession } from '@/providers/session';
 import { fonts, useTheme } from '@/theme';
 
 export default function TabsLayout() {
   const { colors } = useTheme();
   const { data } = useConversations();
   const unread = data?.filter((c) => (c.unread_count ?? 0) > 0).length ?? 0;
+  const { ordersEnabled } = useSession();
+  const pending = usePendingOrders(ordersEnabled).data ?? 0;
   return (
     <Tabs
       screenOptions={{
@@ -28,6 +31,29 @@ export default function TabsLayout() {
           tabBarBadgeStyle: { backgroundColor: colors.primary, color: colors.onPrimary, fontFamily: fonts.semibold },
           tabBarIcon: ({ color, focused, size }) => (
             <Ionicons name={focused ? 'chatbubbles' : 'chatbubbles-outline'} size={size} color={color as string} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="orders"
+        options={{
+          title: 'Pedidos',
+          // Only for businesses with the orders module (like the web sidebar).
+          href: ordersEnabled ? undefined : null,
+          tabBarBadge: pending > 0 ? (pending > 99 ? '99+' : pending) : undefined,
+          tabBarBadgeStyle: { backgroundColor: colors.primary, color: colors.onPrimary, fontFamily: fonts.semibold },
+          tabBarIcon: ({ color, focused, size }) => (
+            <Ionicons name={focused ? 'bag-handle' : 'bag-handle-outline'} size={size} color={color as string} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="agents"
+        options={{
+          title: 'Agentes IA',
+          tabBarLabel: 'Agentes',
+          tabBarIcon: ({ color, focused, size }) => (
+            <Ionicons name={focused ? 'sparkles' : 'sparkles-outline'} size={size} color={color as string} />
           ),
         }}
       />
