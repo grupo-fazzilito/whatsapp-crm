@@ -1,7 +1,9 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { listTime } from '@/lib/format';
-import type { Conversation } from '@/lib/types';
+import { priorityOf } from '@/lib/inbox/priority';
+import { PRIORITY_COLORS, PRIORITY_LABELS } from '@/lib/labels';
+import type { Conversation, Tag } from '@/lib/types';
 import { fonts, radius, useTheme } from '@/theme';
 
 import { Avatar } from './ui/avatar';
@@ -12,11 +14,17 @@ export function contactName(c: Conversation): string {
   return c.contact?.name?.trim() || c.contact?.phone || 'Sin nombre';
 }
 
-export function ConversationRow({ item, onPress }: { item: Conversation; onPress: () => void }) {
+export function ConversationRow({ item, tags, onPress }: { item: Conversation; tags?: Tag[]; onPress: () => void }) {
   const { colors } = useTheme();
   const unread = item.unread_count ?? 0;
   const needsHuman = !!item.needs_human_since && item.status !== 'resolved' && item.status !== 'closed';
   const name = contactName(item);
+  const priority = priorityOf(item.priority);
+  const flagged = priority === 'urgent' || priority === 'high';
+  const rowTags = (item.conversation_tags ?? [])
+    .map((t) => tags?.find((x) => x.id === t.tag_id))
+    .filter((t): t is Tag => !!t)
+    .slice(0, 3);
   return (
     <Pressable
       onPress={onPress}
@@ -53,11 +61,30 @@ export function ConversationRow({ item, onPress }: { item: Conversation; onPress
             </View>
           ) : null}
         </View>
-        {needsHuman ? (
-          <View style={[styles.pill, { backgroundColor: colors.warningSoft }]}>
-            <Text variant="caption" color={colors.warning} style={styles.bold}>
-              Necesita humano
-            </Text>
+        {needsHuman || flagged || rowTags.length ? (
+          <View style={styles.pills}>
+            {needsHuman ? (
+              <View style={[styles.pill, { backgroundColor: colors.warningSoft }]}>
+                <Text variant="caption" color={colors.warning} style={styles.bold}>
+                  Necesita humano
+                </Text>
+              </View>
+            ) : null}
+            {flagged ? (
+              <View style={[styles.pill, { backgroundColor: `${PRIORITY_COLORS[priority]}22` }]}>
+                <Text variant="caption" color={PRIORITY_COLORS[priority]} style={styles.bold}>
+                  {PRIORITY_LABELS[priority]}
+                </Text>
+              </View>
+            ) : null}
+            {rowTags.map((t) => (
+              <View key={t.id} style={[styles.pill, styles.tag, { borderColor: t.color || colors.border }]}>
+                <View style={[styles.dot, { backgroundColor: t.color || colors.textMuted }]} />
+                <Text variant="caption" muted numberOfLines={1}>
+                  {t.name}
+                </Text>
+              </View>
+            ))}
           </View>
         ) : null}
       </View>
@@ -86,5 +113,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  pill: { alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.pill, marginTop: 2 },
+  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 2 },
+  pill: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.pill },
+  tag: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, maxWidth: 140 },
+  dot: { width: 7, height: 7, borderRadius: 4 },
 });

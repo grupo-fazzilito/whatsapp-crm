@@ -28,6 +28,8 @@ export function useRealtime(workspaceId: string | null) {
       timer = null;
       for (const k of pending) {
         if (k === 'conversations') qc.invalidateQueries({ queryKey: keys.conversations });
+        else if (k === 'orders') qc.invalidateQueries({ queryKey: keys.orders });
+        else if (k === 'crm') qc.invalidateQueries({ queryKey: ['contact'] });
         else qc.invalidateQueries({ queryKey: keys.messages(k) });
       }
       pending.clear();
@@ -55,6 +57,10 @@ export function useRealtime(workspaceId: string | null) {
             schedule('conversations');
           } else if (change.table === 'conversations' || change.table === 'contacts') {
             schedule('conversations');
+          } else if (change.table === 'orders') {
+            schedule('orders');
+          } else if (change.table === 'tasks' || change.table === 'deals') {
+            schedule('crm');
           }
         } catch {
           // ignore malformed events

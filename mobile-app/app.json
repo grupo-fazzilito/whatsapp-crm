@@ -27,6 +27,14 @@
       "expo-router",
       "expo-secure-store",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "Whasalia usa tus fotos para enviarlas a tus clientes.",
+          "cameraPermission": "Whasalia usa la cámara para tomar fotos y enviarlas a tus clientes.",
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#f9fafc",

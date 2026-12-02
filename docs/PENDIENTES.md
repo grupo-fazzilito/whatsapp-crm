@@ -240,16 +240,17 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [x] Inicio de sesión de la app con la misma cuenta de la web: plugin Expo de Better Auth y esquema `whasalia://` como origen de confianza — 🤖 (2026-12-01, rama `feat/mobile-auth-expo`)
 - [x] Base de la app: Expo SDK 58, Expo Router, colores y letra Inter de la web, modo claro y oscuro. Pantallas: iniciar sesión (correo y contraseña), elegir negocio, Bandeja (lista con búsqueda y filtros No leídas / Necesita humano, chat, responder con texto, marcar como leído, ventana de 24 h por canal), Ajustes (cambiar de negocio, cerrar sesión). Tiempo real por SSE mientras la app está abierta — 🤖 (2026-12-01, rama `feat/mobile-app-init`)
 - [ ] Probar en Expo Go con la cuenta local `app-movil@whasalia.invalid` (y con una conversación real de prueba en el servidor local) — 🧑
-- [ ] Bandeja: enviar imagen y documento, respuestas rápidas, plantillas de WhatsApp cuando la ventana de 24 h cerró, asignar o transferir, tomar el control del agente IA, notas internas — 🤖
-- [ ] Notificaciones push: tabla de tokens por dispositivo en el servidor, rutas para registrar y borrar el token, envío por Expo Push al llegar un mensaje, cuando una conversación necesita humano o entra un pedido (respetando asignaciones y equipos) — 🤖
-- [ ] Ficha del contacto (datos, etiquetas, notas, últimos pedidos) — 🤖
-- [ ] Pedidos: lista, detalle, cambiar estado, marcar como pagado — 🤖
-- [ ] Agentes IA: encender y apagar cada uno (solo administradores) — 🤖
+- [x] Bandeja: vistas y filtros como la web (Atención, Mías, Sin asignar, Resueltas; canal, estado, etiquetas, prioridad, orden), enviar foto, video y documento, respuestas rápidas, plantillas de WhatsApp cuando la ventana de 24 h cerró, asignar o transferir, tomar el control del agente IA, notas internas, resolver y reabrir, prioridad y etiquetas — 🤖 (2026-12-02, rama `feat/mobile-crm`)
+- [ ] Notificaciones push: tabla de tokens por dispositivo en el servidor, rutas para registrar y borrar el token, envío por Expo Push al llegar un mensaje, cuando una conversación necesita humano o entra un pedido (respetando asignaciones y equipos). Expo Go no recibe push: se prueba con una compilación de desarrollo de EAS — 🤖 (necesita la cuenta de Expo 🧑)
+- [x] Pantalla «Contacto» del chat: atención (estado, prioridad, asignación, agente IA, etiquetas), datos editables, canales, etiquetas, campos personalizados, notas, últimos pedidos, y pestaña CRM con negocios (etapa, ganado o perdido, nuevo) y tareas (completar, nueva) — 🤖 (2026-12-02, rama `feat/mobile-crm`)
+- [x] Pedidos: lista con filtros y búsqueda, detalle, cambiar estado, marcar como pagado (pestaña solo si el negocio tiene pedidos) — 🤖 (2026-12-02, rama `feat/mobile-crm`)
+- [x] Agentes IA: encender y apagar cada uno (solo administradores) — 🤖 (2026-12-02, rama `feat/mobile-crm`)
 - [x] Entrar con Facebook en la app, enlace «Crear cuenta» y «Crear mi negocio» (abre whasalia.com) — 2026-12-02
-- [ ] Probar en el teléfono la entrada con Facebook (necesita una cuenta real de Facebook) — 🧑
+- [ ] Probar en el teléfono la entrada con Facebook (necesita una cuenta real de Facebook). En Expo Go con túnel salió «Cannot find native module 'ExpoAsset'» (falta saber si al tocar el botón o al volver de Facebook) — 🧑→🤖
 - [ ] Crear el negocio dentro de la app (hoy se crea en whasalia.com, en el navegador de la app) — 🤖
 - [ ] Antes de enviar a las tiendas: revisar que las páginas web que abre la app (registro, /welcome y lo que sigue) no lleven a planes ni pagos — 🤖
 - [ ] Entrar con Google en la app: IDs de cliente de iOS y Android en Google Cloud Console — 🧑→🤖
+- [ ] Probar en el teléfono la versión CRM de la app (filtros, chat, contacto, pedidos, agentes) con una cuenta de prueba en producción — 🧑
 - [ ] Cuenta de Expo / EAS, cuentas de Apple Developer y Google Play, y primera compilación para las tiendas — 🧑→🤖
 
 ---

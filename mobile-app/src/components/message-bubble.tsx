@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
-import { StyleSheet, View } from 'react-native';
+import * as WebBrowser from 'expo-web-browser';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { absoluteUrl, isOwnUrl } from '@/lib/api';
 import { clockTime } from '@/lib/format';
@@ -50,6 +51,11 @@ export function MessageBubble({ message, cookie }: { message: Message; cookie: s
   const media = message.content_type !== 'text' ? MEDIA_LABEL[message.content_type] : undefined;
   const showImage = (message.content_type === 'image' || message.content_type === 'sticker') && !!message.media_url;
   const text = message.content_text || (message.content_type === 'audio' ? message.transcript : null);
+  // The in-app browser has no session: only signed or external links open there.
+  const openable =
+    !!message.media_url &&
+    ['document', 'video', 'audio'].includes(message.content_type) &&
+    (!isOwnUrl(message.media_url) || message.media_url.includes('sig='));
 
   return (
     <View style={[styles.row, outgoing ? styles.right : styles.left]}>
@@ -85,14 +91,20 @@ export function MessageBubble({ message, cookie }: { message: Message; cookie: s
             accessibilityLabel="Imagen"
           />
         ) : media ? (
-          <View style={styles.media}>
+          <Pressable
+            disabled={!openable}
+            onPress={() => WebBrowser.openBrowserAsync(absoluteUrl(message.media_url!)).catch(() => null)}
+            accessibilityRole={openable ? 'link' : undefined}
+            style={styles.media}>
             <Ionicons name={media.icon} size={18} color={fg} />
-            <Text variant="label" color={fg}>
+            <Text variant="label" color={fg} style={openable ? styles.link : undefined}>
               {message.content_type === 'template' && message.template_name
                 ? `Plantilla: ${message.template_name}`
-                : media.label}
+                : openable
+                  ? `Abrir ${media.label.toLowerCase()}`
+                  : media.label}
             </Text>
-          </View>
+          </Pressable>
         ) : null}
 
         {text ? (
@@ -124,6 +136,7 @@ const styles = StyleSheet.create({
   tagText: { fontFamily: fonts.semibold, fontSize: 11 },
   image: { width: 220, height: 220, borderRadius: radius.lg },
   media: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  link: { textDecorationLine: 'underline' },
   meta: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 4 },
   time: { fontSize: 11, opacity: 0.85 },
   systemWrap: { alignItems: 'center', marginVertical: 6, paddingHorizontal: 24 },
