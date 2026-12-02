@@ -1,20 +1,26 @@
-import { useMutation, useQuery, useQueryClient, type QueryKey } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type QueryKey } from '@tanstack/react-query';
 
 import { api } from './api';
+import type { WidgetId } from './dashboard';
 import type {
   AiAgent,
+  BillingStatus,
+  ChannelSummary,
   ContactOrders,
   ContactPanel,
   ContactRecord,
   Conversation,
   CustomValues,
+  DashboardKpis,
   Deal,
   Directory,
   MeResponse,
   Message,
   MessageTemplate,
+  MetaUsage,
   Order,
   OrderDetail,
+  PipelineDeal,
   Pipelines,
   QuickReply,
   Tag,
@@ -44,6 +50,11 @@ export const keys = {
   order: (id: string) => ['orders', id] as const,
   pendingOrders: ['orders', 'pending-count'] as const,
   agents: ['agents'] as const,
+  tasks: (status: string, mine: boolean) => ['tasks', status, mine] as const,
+  contacts: (search: string) => ['contacts', search] as const,
+  dashboard: (ids: string) => ['dashboard', 'kpis', ids] as const,
+  dashboardLayout: ['dashboard', 'layout'] as const,
+  pipelineDeals: (id: string) => ['deals', id] as const,
 };
 
 const LONG = 5 * 60_000;
@@ -363,8 +374,8 @@ export function useMoveDeal(contactId: string) {
 
 export function useDealStatus(contactId: string) {
   return useAction(
-    ({ id, status, reason }: { id: string; status: 'won' | 'lost' | 'open'; reason?: string }) =>
-      api(`/api/deals/${id}/status`, { body: { status, reason } }),
+    ({ id, status, reason, note }: { id: string; status: 'won' | 'lost' | 'open'; reason?: string; note?: string }) =>
+      api(`/api/deals/${id}/status`, { body: { status, reason, note } }),
     () => [keys.contactDeals(contactId), keys.contactPanel(contactId)],
   );
 }
@@ -416,4 +427,186 @@ export function useToggleAgent() {
       qc.invalidateQueries({ queryKey: keys.directory });
     },
   });
+}
+
+export function useTasks(status: 'open' | 'done', mine: boolean) {
+  return useQuery({
+    queryKey: keys.tasks(status, mine),
+    queryFn: async () =>
+      (await api<{ tasks: Task[] }>(`/api/tasks?status=${status}${mine ? '&mine=1' : ''}&limit=300`)).tasks,
+  });
+}
+
+export type TaskInput = {
+  title: string;
+  description?: string;
+  due_at?: string | null;
+  priority?: 'low' | 'normal' | 'high' | 'urgent';
+  assignee_user_id?: string | null;
+  contact_id?: string;
+  conversation_id?: string;
+  deal_id?: string;
+};
+
+export function useSaveTask() {
+  return useAction(
+    ({ id, ...body }: TaskInput & { id?: string }) =>
+      id ? api(`/api/tasks/${id}`, { method: 'PATCH', body }) : api('/api/tasks', { body }),
+    () => [['tasks'], ['contact']],
+  );
+}
+
+export function useTaskDone() {
+  return useAction(
+    ({ id, result }: { id: string; result?: string }) => api(`/api/tasks/${id}/complete`, { body: { result } }),
+    () => [['tasks'], ['contact']],
+  );
+}
+
+export function useCancelTask() {
+  return useAction(
+    (id: string) => api(`/api/tasks/${id}`, { method: 'PATCH', body: { status: 'cancelled' } }),
+    () => [['tasks'], ['contact']],
+  );
+}
+
+// ---- Contacts -------------------------------------------------------------------
+
+const CONTACTS_PAGE = 30;
+
+/** Every contact of the business, newest first, 30 per page; `search` matches name, phone or email. */
+export function useContactList(search: string) {
+  return useInfiniteQuery({
+    queryKey: keys.contacts(search),
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) =>
+      api<{ contacts: ContactRecord[]; count: number; contact_tags: { contact_id: string; tag_id: string }[] }>(
+        `/api/contacts?page=${pageParam}&page_size=${CONTACTS_PAGE}${search ? `&search=${encodeURIComponent(search)}` : ''}`,
+      ),
+    getNextPageParam: (last, all) => (all.length * CONTACTS_PAGE < last.count ? all.length : undefined),
+  });
+}
+
+export function useCreateContact() {
+  return useAction(
+    (body: { phone: string; name?: string; email?: string; company?: string }) =>
+      api<{ contact: { id: string } }>('/api/crm/contacts', { body }),
+    () => [['contacts']],
+  );
+}
+
+export function useDeleteContact() {
+  return useAction(
+    (id: string) => api(`/api/contacts/${id}`, { method: 'DELETE' }),
+    () => [['contacts'], keys.conversations],
+  );
+}
+
+// ---- Dashboard ------------------------------------------------------------------
+
+const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+
+/** The member's dashboard widgets (same layout as the web; default until customized). */
+export function useDashboardLayout() {
+  return useQuery({
+    queryKey: keys.dashboardLayout,
+    queryFn: () => api<{ widgets: WidgetId[]; customized: boolean }>('/api/dashboard/layout'),
+  });
+}
+
+/** Save the layout; `null` goes back to the default. */
+export function useSaveDashboardLayout() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (widgets: WidgetId[] | null) =>
+      api<{ widgets: WidgetId[]; customized: boolean }>('/api/dashboard/layout', { method: 'PUT', body: { widgets } }),
+    onSuccess: (data) => qc.setQueryData(keys.dashboardLayout, data),
+  });
+}
+
+/** KPI widgets; the server drops the ones this member may not see (admin, module, industry). */
+export function useDashboard(ids: string[]) {
+  const joined = ids.join(',');
+  return useQuery({
+    queryKey: keys.dashboard(joined),
+    queryFn: async () =>
+      (await api<{ data: DashboardKpis }>(`/api/dashboard/widgets?ids=${joined}&tz=${encodeURIComponent(tz())}`)).data,
+    enabled: ids.length > 0,
+  });
+}
+
+/** One section of GET /api/dashboard (series, pipeline, response-time, activity). */
+export function useDashboardSection<T>(section: string, key: string, params: Record<string, string> = {}) {
+  const qs = new URLSearchParams({ section, tz: tz(), ...params }).toString();
+  return useQuery({
+    queryKey: ['dashboard', 'section', qs],
+    queryFn: async () => (await api<Record<string, T>>(`/api/dashboard?${qs}`))[key],
+  });
+}
+
+export function useBillingStatus(enabled = true) {
+  return useQuery({
+    queryKey: ['billing', 'status'],
+    queryFn: () => api<BillingStatus>('/api/billing/status'),
+    enabled,
+  });
+}
+
+export function useChannels() {
+  return useQuery({
+    queryKey: ['channels'],
+    queryFn: () =>
+      api<{ channels: ChannelSummary[]; features?: { tiktok?: boolean; tiktokConnect?: boolean } }>('/api/channels'),
+    staleTime: LONG,
+  });
+}
+
+export function useMetaUsage(enabled = true) {
+  return useQuery({ queryKey: ['meta-usage'], queryFn: () => api<MetaUsage>('/api/reports/meta-usage'), enabled });
+}
+
+// ---- Pipelines ------------------------------------------------------------------
+
+export function usePipelineDeals(pipelineId: string | null) {
+  return useQuery({
+    queryKey: keys.pipelineDeals(pipelineId ?? ''),
+    queryFn: async () => (await api<{ deals: PipelineDeal[] }>(`/api/pipelines/${pipelineId}/deals`)).deals,
+    enabled: !!pipelineId,
+  });
+}
+
+const dealKeys = (): QueryKey[] => [['deals'], ['contact']];
+
+export function useSaveDeal() {
+  return useAction(
+    ({
+      id,
+      ...body
+    }: {
+      id?: string;
+      pipeline_id: string;
+      stage_id: string;
+      title: string;
+      value?: number;
+      currency?: string;
+      contact_id?: string | null;
+      assigned_to?: string | null;
+      notes?: string | null;
+      expected_close_date?: string | null;
+      conversation_id?: string | null;
+    }) => (id ? api(`/api/crm/deals/${id}`, { method: 'PATCH', body }) : api('/api/crm/deals', { body })),
+    dealKeys,
+  );
+}
+
+export function useSetDealStatus() {
+  return useAction(
+    ({ id, status, reason, note }: { id: string; status: 'won' | 'lost' | 'open'; reason?: string; note?: string }) =>
+      api(`/api/deals/${id}/status`, { body: { status, reason, note } }),
+    dealKeys,
+  );
+}
+
+export function useDeleteDeal() {
+  return useAction((id: string) => api(`/api/crm/deals/${id}`, { method: 'DELETE' }), dealKeys);
 }

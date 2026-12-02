@@ -7,10 +7,39 @@ export interface WorkspaceSummary {
   name: string;
   industry: string | null;
   logo_url: string | null;
+  /** Only on the active business (full row from GET /api/workspaces). */
+  currency?: string | null;
+  country?: string | null;
+}
+
+export interface DateException {
+  date: string;
+  is_closed: boolean;
+  opening_time?: string | null;
+  closing_time?: string | null;
+  reason?: string | null;
+}
+
+/** The active business as GET /api/workspaces returns it (only the fields the app uses are typed). */
+export interface WorkspaceFull extends WorkspaceSummary {
+  description?: string | null;
+  business_type_detail?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  website?: string | null;
+  address?: string | null;
+  city?: string | null;
+  state?: string | null;
+  postal_code?: string | null;
+  google_map_link?: string | null;
+  timezone?: string | null;
+  locale?: string | null;
+  settings?: Record<string, unknown> | null;
+  date_exceptions?: DateException[] | null;
 }
 
 export interface WorkspacesResponse {
-  workspace: WorkspaceSummary & Record<string, unknown>;
+  workspace: WorkspaceFull;
   role: WorkspaceRole;
   memberships: { role: WorkspaceRole; workspace: WorkspaceSummary }[];
 }
@@ -279,4 +308,98 @@ export interface AiAgent {
   description: string | null;
   enabled: boolean;
   language: string | null;
+}
+
+// ---- Dashboard ----------------------------------------------------------------
+
+type Trend = { current: number; previous: number };
+
+/** GET /api/dashboard/widgets data; a key is missing when the member may not see that widget. */
+export interface DashboardKpis {
+  conversations_handled?: { total: number; ai: number; human: number; yesterday: number };
+  new_leads?: Trend;
+  active_conversations?: Trend;
+  unanswered?: { count: number; oldestSince: string | null };
+  messages_today?: { inbound: number; outbound: number; sentYesterday: number };
+  /** Minutes. */
+  first_response?: { thisWeekAvg: number | null; lastWeekAvg: number | null };
+  ai_today?: { replies: number; conversations: number; handovers: number; tokens: number };
+  open_deals?: { value: number; count: number; currency: string };
+  tasks_due?: { overdue: number; today: number; open: number };
+  bookings_today?: {
+    today: number;
+    upcoming: {
+      id: string;
+      date: string;
+      time: string;
+      customer_name: string | null;
+      service: string | null;
+      product: string | null;
+    }[];
+  };
+  orders_today?: { today: number; revenue: number; pending: number; currency: string };
+  hot_leads?: { hot: number; warm: number; qualifiedWeek: number };
+  channel_breakdown?: { type: string; inbound: number; conversations: number }[];
+}
+
+export interface SeriesPoint {
+  day: string;
+  incoming: number;
+  outgoing: number;
+}
+
+export interface PipelineDonut {
+  stages: { id: string; name: string; color: string; dealCount: number; totalValue: number }[];
+  totalValue: number;
+}
+
+export interface ResponseTime {
+  /** dow 0 = Monday … 6 = Sunday; minutes. */
+  buckets: { dow: number; avgMinutes: number | null; samples: number }[];
+  thisWeekAvg: number | null;
+  lastWeekAvg: number | null;
+}
+
+export interface BillingStatus {
+  balance: number;
+  reply_cost: number;
+  enforce?: boolean;
+  low?: boolean;
+  depleted?: boolean;
+  next_expiry: { at: string; credits: number; renews: boolean } | null;
+}
+
+export interface ChannelSummary {
+  id: string;
+  type: string;
+  name: string;
+  status: string;
+  display_handle?: string | null;
+}
+
+export interface MetaUsage {
+  freePerNumber: number;
+  numbers: { channelId: string; name: string; estimate: { freeUsed: number; billableService: number } }[];
+}
+
+export interface ActivityItem {
+  id: string;
+  kind: string;
+  text: string;
+  at: string;
+  href?: string;
+}
+
+// ---- Pipelines ----------------------------------------------------------------
+
+export interface PipelineDeal extends Deal {
+  assigned_to: string | null;
+  notes?: string | null;
+  won_at?: string | null;
+  lost_at?: string | null;
+  lost_reason?: string | null;
+  close_note?: string | null;
+  updated_at?: string | null;
+  contact: { id: string; name: string | null; phone: string | null } | null;
+  assignee: { id: string; full_name: string | null; email: string | null } | null;
 }

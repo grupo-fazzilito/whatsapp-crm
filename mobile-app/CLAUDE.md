@@ -27,6 +27,7 @@ Native app (iOS and Android) of **Whasalia**, the omnichannel CRM for selling on
 - `npm start` runs Metro through an Expo tunnel → scan the QR with Expo Go. The app talks to **production** (`https://whasalia.com`) by default, in development too: sign in only with test accounts, never with real customers' businesses. Production trusts the `exp://` origin of Expo Go (`trustedOrigins` in `../src/lib/auth/server.ts`).
 - Local web server instead: `EXPO_PUBLIC_API_URL=http://<LAN IP>:3001` in `mobile-app/.env.local` (gitignored) and `npm run start:lan` on the same Wi-Fi (or a public tunnel of port 3001 with `npm start`).
 - Requests send the cookie header by hand (`src/lib/api.ts`): Better Auth session + `ws_id` of the business chosen in the app. `credentials: 'omit'`, never the native cookie jar.
+- Push notifications (`src/lib/push.ts`): every in-app notification of the web (bell) plus new customer messages no AI answered (assigned person, else team, else everyone active) — server side in `../src/lib/push/`. Expo Go cannot receive push: use a development build (`npx eas-cli@latest build --profile development --platform ios|android`, profiles in `eas.json`), then `npx expo start --dev-client`.
 - Checks: `npm run typecheck`, `npm run lint`, `npm test` (node:test on pure helpers), `npx expo-doctor`.
 - Local test account (local database only, not in production): `app-movil@whasalia.invalid`, business «Tienda Prueba Móvil».
 

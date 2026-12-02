@@ -59,20 +59,24 @@ export function isOwnUrl(url: string): boolean {
   return !/^https?:\/\//.test(url) || url.startsWith(API_URL);
 }
 
+export type LocalFile = { uri: string; name: string; type: string };
+
 /**
- * Uploads a local file (camera / gallery / documents) to the private
- * `attachments` bucket → `{ path, url }` (url signed for 1 h, reachable by
- * Meta, so it can be sent as media).
+ * Uploads a local file to a storage bucket through POST /api/files/upload → `{ path, url }`.
+ * `folder` gets a random name inside the owner's prefix; `path` is an exact path (with `upsert`).
+ * attachments: private, url signed for 1 h. avatars / catalog: public url, images only.
  */
-export async function uploadAttachment(
-  file: { uri: string; name: string; type: string },
-  folder: string,
+export async function uploadFile(
+  file: LocalFile,
+  opts: { bucket: 'attachments' | 'avatars' | 'catalog'; folder?: string; path?: string; upsert?: boolean },
 ): Promise<{ path: string; url: string }> {
   const form = new FormData();
   // React Native's FormData accepts { uri, name, type } for files.
   form.append('file', file as unknown as Blob);
-  form.append('bucket', 'attachments');
-  form.append('folder', folder);
+  form.append('bucket', opts.bucket);
+  if (opts.folder) form.append('folder', opts.folder);
+  if (opts.path) form.append('path', opts.path);
+  if (opts.upsert) form.append('upsert', 'true');
   const res = await fetch(`${API_URL}/api/files/upload`, {
     method: 'POST',
     headers: { accept: 'application/json', cookie: await authCookieHeader() },
@@ -82,7 +86,33 @@ export async function uploadAttachment(
   const data = (await res.json().catch(() => null)) as { path?: string; url?: string; error?: string } | null;
   if (!res.ok || !data?.url || !data.path) {
     const code = data?.error ?? `HTTP ${res.status}`;
-    throw new ApiError(code === 'file_too_large' ? 'El archivo pesa más de 16 MB.' : code, res.status, data);
+    const msg =
+      code === 'file_too_large'
+        ? 'El archivo es demasiado pesado.'
+        : code === 'images_only'
+          ? 'Solo se aceptan imágenes.'
+          : code;
+    throw new ApiError(msg, res.status, data);
   }
   return { path: data.path, url: data.url };
+}
+
+/** Sample file of a WhatsApp template header (admins) → public url Meta can fetch. */
+export async function uploadTemplateMedia(file: LocalFile): Promise<string> {
+  const form = new FormData();
+  form.append('file', file as unknown as Blob);
+  const res = await fetch(`${API_URL}/api/whatsapp/templates/media`, {
+    method: 'POST',
+    headers: { accept: 'application/json', cookie: await authCookieHeader() },
+    body: form,
+    credentials: 'omit',
+  });
+  const data = (await res.json().catch(() => null)) as { url?: string; error?: string } | null;
+  if (!res.ok || !data?.url) throw new ApiError(data?.error ?? `HTTP ${res.status}`, res.status, data);
+  return data.url;
+}
+
+/** A chat attachment (private bucket, signed url reachable by Meta, so it can be sent as media). */
+export function uploadAttachment(file: LocalFile, folder: string): Promise<{ path: string; url: string }> {
+  return uploadFile(file, { bucket: 'attachments', folder });
 }
