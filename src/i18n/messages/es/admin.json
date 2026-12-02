@@ -96,6 +96,16 @@
           "body": "{name} · {email}",
           "label": "Reclamo o queja en el libro de reclamaciones"
         },
+        "payment_paid": {
+          "title": "Pago recibido",
+          "body": "{business} · {amount}",
+          "label": "Cobro del plan mensual (Culqi)"
+        },
+        "payment_failed": {
+          "title": "Cobro rechazado",
+          "body": "{business} · {amount}{error}",
+          "label": "Renovación del plan rechazada"
+        },
         "tokens_depleted": {
           "title": "Negocio sin tokens",
           "body": "{business}",

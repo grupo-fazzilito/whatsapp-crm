@@ -96,6 +96,16 @@
           "body": "{name} · {email}",
           "label": "Complaint in the complaints book"
         },
+        "payment_paid": {
+          "title": "Payment received",
+          "body": "{business} · {amount}",
+          "label": "Monthly plan charge (Culqi)"
+        },
+        "payment_failed": {
+          "title": "Charge declined",
+          "body": "{business} · {amount}{error}",
+          "label": "Plan renewal declined"
+        },
         "tokens_depleted": {
           "title": "Business out of tokens",
           "body": "{business}",
