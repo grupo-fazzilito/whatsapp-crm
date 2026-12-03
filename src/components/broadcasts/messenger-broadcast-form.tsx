@@ -13,6 +13,7 @@ import { PageHeader } from '@/components/business/shared';
 import { uploadFile } from '@/lib/storage/client';
 import { CARD_LIMITS, cardIssues, type MessengerCard } from '@/lib/messenger-marketing/model';
 import type { MessengerStatus } from '@/lib/messenger-marketing/server';
+import { NoTagsHint } from '@/components/tags/no-tags-hint';
 
 interface Tag {
   id: string;
@@ -172,7 +173,7 @@ export function MessengerBroadcastForm() {
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-muted-foreground">{t('mm.form.noTags')}</p>
+                <NoTagsHint />
               ))}
             {count && (
               <p className="text-sm" aria-live="polite">
