@@ -4,14 +4,38 @@ import { isPlatformAdmin } from '@/lib/admin/guard'
 import { getSessionUser } from '@/lib/auth/session'
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale } from '@/i18n/config'
 import { isMarketingPath, localizedPath, splitLocale } from '@/i18n/marketing-routes'
+import { buildCsp, generateNonce, reportingEndpoints } from '@/lib/security/csp'
 
 export async function proxy(request: NextRequest) {
-  return route(request)
+  const path = request.nextUrl.pathname
+  // API responses aren't documents: no CSP (file downloads set their own).
+  if (path.startsWith('/api/')) return route(request, new Headers(request.headers))
+
+  // Enforced CSP with a fresh nonce per request (Next.js nonce guide): the
+  // request header lets Next put the nonce on its scripts, the response
+  // header makes the browser enforce it. Plain files from public/ (*.html)
+  // can't carry a nonce and get the same-origin-scripts policy instead.
+  const dev = process.env.NODE_ENV === 'development'
+  const nonce = generateNonce()
+  const csp = isStaticFile(path) ? buildCsp({ kind: 'static', dev }) : buildCsp({ nonce, dev })
+  const headers = new Headers(request.headers)
+  headers.set('x-nonce', nonce)
+  headers.set('Content-Security-Policy', csp)
+  const res = await route(request, headers)
+  res.headers.set('Content-Security-Policy', csp)
+  res.headers.set('Reporting-Endpoints', reportingEndpoints())
+  return res
+}
+
+/** A plain HTML file from public/ (e.g. /webchat-demo.html), not a Next page. */
+export function isStaticFile(path: string): boolean {
+  return /\.html?$/i.test(path)
 }
 
 // Optimistic routing on the session cookie only. Every page/API still
 // validates the session itself (requireWorkspace / isPlatformAdmin).
-async function route(request: NextRequest): Promise<NextResponse> {
+// `headers` is the request's headers plus what the proxy adds (nonce, CSP).
+async function route(request: NextRequest, headers: Headers): Promise<NextResponse> {
   const path = request.nextUrl.pathname
 
   // Pages opened on www.<domain> or the *.up.railway.app address move to the
@@ -25,7 +49,6 @@ async function route(request: NextRequest): Promise<NextResponse> {
   // Public pages have one URL per language (/es/..., /en/...) for SEO.
   const localized = splitLocale(path)
   if (localized && isMarketingPath(localized.path || '/')) {
-    const headers = new Headers(request.headers)
     headers.set('x-locale', localized.locale)
     headers.set('x-marketing-path', localized.path)
     const res = NextResponse.next({ request: { headers } })
@@ -88,12 +111,8 @@ async function route(request: NextRequest): Promise<NextResponse> {
 
   // API routes learn their own path (requireWorkspace checks the agent's
   // sections with it). Always overwritten, so a client can't forge it.
-  if (path.startsWith('/api/')) {
-    const headers = new Headers(request.headers)
-    headers.set('x-pathname', path)
-    return NextResponse.next({ request: { headers } })
-  }
-  return NextResponse.next()
+  if (path.startsWith('/api/')) headers.set('x-pathname', path)
+  return NextResponse.next({ request: { headers } })
 }
 
 /** URL on the main domain (NEXT_PUBLIC_SITE_URL) for a page opened on an alternate host, else null. */

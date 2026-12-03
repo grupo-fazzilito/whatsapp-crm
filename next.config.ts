@@ -3,12 +3,9 @@ import type { NextConfig } from "next";
 /**
  * Baseline security headers applied to every response.
  *
- * CSP ships as `Content-Security-Policy-Report-Only` so the browser
- * surfaces violations in the console without blocking anything — once
- * we have confidence nothing legit trips it (two deploys, a pass on
- * every route), flip the key to `Content-Security-Policy` to enforce.
+ * The Content-Security-Policy is not here: it is enforced with a fresh
+ * nonce per request, so the proxy builds it (src/lib/security/csp.ts).
  *
- * The rest of the headers are straight blocks, safe to enforce today:
  *   - HSTS: only meaningful on HTTPS (no-op on http://localhost).
  *   - X-Content-Type-Options / X-Frame-Options / Referrer-Policy:
  *     baseline OWASP hardening, no behavioural cost.
@@ -28,33 +25,6 @@ const SECURITY_HEADERS = [
     key: "Permissions-Policy",
     // Our own pages may use the microphone: agents answer WhatsApp calls in the browser.
     value: "camera=(), microphone=(self), geolocation=(), payment=(), usb=()",
-  },
-  {
-    key: "Content-Security-Policy-Report-Only",
-    value: [
-      "default-src 'self'",
-      // Next.js needs 'unsafe-inline' for its inline hydration script
-      // and 'unsafe-eval' in dev + some production optimisations.
-      // Nonce-based CSP is a later project.
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.culqi.com https://checkout.culqi.com https://3ds.culqi.com https://www.googletagmanager.com",
-      // Tailwind + inline style attributes on lots of components.
-      "style-src 'self' 'unsafe-inline'",
-      // Avatars and catalog images (/api/files), contact avatars (arbitrary
-      // https URLs paste-able from the UI), OG images, data URLs for
-      // tiny inline assets.
-      "img-src 'self' data: blob: https:",
-      "font-src 'self' data:",
-      // Same-origin API, realtime (SSE) and files. All Meta API calls
-      // happen server-side, so graph.facebook.com does not belong here.
-      // Culqi Checkout talks to Culqi from the browser (card → token).
-      // Google Analytics (public site) sends its hits from the browser.
-      "connect-src 'self' https://*.culqi.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
-      // Culqi Checkout (cards → token) opens its own frames.
-      "frame-src 'self' https://*.culqi.com",
-      "frame-ancestors 'none'",
-      "base-uri 'self'",
-      "form-action 'self'",
-    ].join("; "),
   },
 ] as const;
 
