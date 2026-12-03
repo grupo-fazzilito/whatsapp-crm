@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
+import { tenantDb } from '@/lib/db/tenant'
+import { filterByInboxScope } from '@/lib/inbox/access'
 import { isUuid } from '@/lib/workspace/constants'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
 import { extractMentions, type MentionCandidate } from '@/lib/inbox/mentions'
@@ -68,6 +70,16 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const mentioned = [
     ...new Set([...requested.filter((uid) => memberIds.includes(uid)), ...extractMentions(text, candidates)]),
   ].filter((uid) => uid !== user.id)
+
+  // Only people whose inbox shows this conversation hear about the note.
+  if (mentioned.length) {
+    const [rows, conv] = await Promise.all([
+      tenantDb(workspace.id).workspace_members.findMany({ where: { status: 'active', user_id: { in: mentioned } }, select: { user_id: true, role: true, inbox_scope: true } }),
+      tenantDb(workspace.id).conversations.findFirst({ where: { id }, select: { assigned_agent_id: true, team_id: true } }),
+    ])
+    const allowed = new Set((conv ? await filterByInboxScope(workspace.id, rows, conv) : []).map((m) => m.user_id))
+    mentioned.splice(0, mentioned.length, ...mentioned.filter((uid) => allowed.has(uid)))
+  }
 
   if (mentioned.length) {
     const actor = names.get(user.id) || notificationText(workspace.locale, 'someone')

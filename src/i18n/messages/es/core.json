@@ -125,6 +125,17 @@
     "permissionsTitle": "Permisos de {name}",
     "seesAll": "Ve todo",
     "seesSome": "{count} secciones",
+    "inboxScope": {
+      "label": "Qué conversaciones ve en la Bandeja",
+      "all": "Todas las conversaciones",
+      "assigned": "Solo las asignadas a él/ella",
+      "teams": "Las de sus grupos (y las asignadas a él/ella)",
+      "hint": "También aplica a contadores, búsqueda, notificaciones, la app móvil y el Conector MCP. Los administradores siempre ven todas.",
+      "short": {
+        "assigned": "solo asignadas",
+        "teams": "sus grupos"
+      }
+    },
     "saved": "Permisos guardados",
     "settingsHint": "Puede crearlos y cambiarlos (sin esto, solo los usa). El Conector MCP permite conectar Claude, ChatGPT u otras apps con sus mismos permisos. Facturación, Miembros, Integraciones y Respaldo son solo de administradores."
   },

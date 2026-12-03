@@ -1,5 +1,6 @@
 import type { WorkspaceRole } from './constants'
 import type { SectionKey } from './sections'
+import type { InboxScope } from '@/lib/inbox/scope'
 
 export interface WorkspaceSettings {
   /** Label overrides on top of the industry preset, per locale. */
@@ -49,6 +50,8 @@ export interface WorkspaceMember {
   status: 'active' | 'disabled'
   /** Sections an agent may open (null = all). */
   sections?: SectionKey[] | null
+  /** What their inbox shows (owners/admins: always 'all'). */
+  inbox_scope?: InboxScope
   created_at: string
   profile?: { full_name: string | null; email: string; avatar_url: string | null } | null
 }

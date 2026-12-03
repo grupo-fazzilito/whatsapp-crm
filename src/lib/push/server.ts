@@ -2,6 +2,7 @@ import 'server-only'
 import { prisma } from '@/lib/db/prisma'
 import { isExpoPushToken, sendExpoPush, type PushMessage } from './expo'
 import { memberSees } from '@/lib/workspace/sections'
+import { filterByInboxScope } from '@/lib/inbox/access'
 
 // Push notifications to the mobile app. Two sources:
 // 1. Every in-app notification (the web's bell: assigned, transferred,
@@ -98,10 +99,11 @@ export async function inboundRecipients(workspaceId: string, conversationId: str
   if (conv.assigned_agent_id) return [conv.assigned_agent_id]
   const active = await prisma.workspace_members.findMany({
     where: { workspace_id: workspaceId, status: 'active' },
-    select: { user_id: true, role: true, sections: true },
+    select: { user_id: true, role: true, sections: true, inbox_scope: true },
   })
-  // Only people whose inbox is open.
-  const activeIds = new Set(active.filter((m) => memberSees(m, 'inbox')).map((m) => m.user_id))
+  // Only people whose inbox is open and shows this conversation.
+  const open = active.filter((m) => memberSees(m, 'inbox'))
+  const activeIds = new Set((await filterByInboxScope(workspaceId, open, conv)).map((m) => m.user_id))
   if (conv.team_id) {
     const team = await prisma.team_members.findMany({ where: { team_id: conv.team_id }, select: { user_id: true } })
     const ids = team.map((m) => m.user_id).filter((id) => activeIds.has(id))

@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
+import { tenantDb } from '@/lib/db/tenant'
+import { filterByInboxScope } from '@/lib/inbox/access'
 import { isUuid } from '@/lib/workspace/constants'
 import {
   activeMemberIds,
@@ -117,7 +119,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       },
     ])
   } else if (team) {
-    const receivers = await activeMemberIds(workspace.id, team.memberIds)
+    const rows = await tenantDb(workspace.id)
+      .workspace_members.findMany({ where: { status: 'active', user_id: { in: team.memberIds } }, select: { user_id: true, role: true, inbox_scope: true } })
+      .catch(() => [])
+    // Only those whose inbox shows the conversation now.
+    const receivers = (await filterByInboxScope(workspace.id, rows, { assigned_agent_id: null, team_id: team.id })).map((m) => m.user_id)
     await notify(
       receivers.map((uid) => ({
         workspaceId: workspace.id,

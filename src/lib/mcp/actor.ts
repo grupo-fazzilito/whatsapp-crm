@@ -4,6 +4,7 @@ import type { AppUser } from '@/lib/auth/session'
 import type { WorkspaceRole } from '@/lib/workspace/constants'
 import type { Workspace } from '@/lib/workspace/types'
 import type { SectionKey } from '@/lib/workspace/sections'
+import type { InboxAccess } from '@/lib/inbox/scope'
 
 // While an MCP tool runs, the app's own route handlers are called in-process
 // "as" the person who approved the connection, in the business they chose.
@@ -17,6 +18,8 @@ export interface McpActor {
   role: WorkspaceRole
   /** Panel sections the person may open (null = all). */
   sections: SectionKey[] | null
+  /** What the person's inbox shows (the connector sees the same). */
+  inbox: InboxAccess
 }
 
 const store = new AsyncLocalStorage<McpActor>()

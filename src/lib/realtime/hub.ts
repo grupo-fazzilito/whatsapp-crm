@@ -2,6 +2,8 @@ import 'server-only'
 import { Client } from 'pg'
 import { prisma } from '@/lib/db/prisma'
 import { REALTIME_TABLES, type RealtimeChange, type RealtimeTable } from './types'
+import { cachedMemberInboxAccess } from '@/lib/inbox/access'
+import { accessAllows } from '@/lib/inbox/scope'
 
 // One LISTEN connection per server process; changes fan out to the SSE
 // subscribers of the same workspace (see /api/realtime).
@@ -70,7 +72,40 @@ async function dispatch(raw: string) {
     }
     change = { table, eventType: n.op, new: row, old: { id: n.id } }
   }
-  for (const s of targets) if (audience(change, s)) s.send(change)
+  const scoped = await inboxScoped(change, targets)
+  for (const s of targets) {
+    if (!audience(change, s)) continue
+    const out = await scoped(s)
+    if (out) s.send(out)
+  }
+}
+
+/** Tables whose rows belong to one conversation (the member's inbox scope applies). */
+const CONVERSATION_TABLES = new Set<RealtimeTable>(['messages', 'conversation_tags', 'conversation_events', 'message_reactions', 'whatsapp_calls'])
+
+type Conv = { assigned_agent_id: string | null; team_id: string | null }
+
+/**
+ * Per subscriber: the change as their inbox may see it, or null. A
+ * conversation that leaves someone's inbox (reassigned) reaches them as a
+ * DELETE so their list drops it; its messages and the like never reach them.
+ */
+async function inboxScoped(change: RealtimeChange, targets: Subscriber[]): Promise<(s: Subscriber) => Promise<RealtimeChange | null>> {
+  if (change.eventType === 'DELETE') return async () => change
+  let conv: Conv | null | undefined
+  if (change.table === 'conversations') conv = change.new as unknown as Conv
+  else if (CONVERSATION_TABLES.has(change.table)) {
+    const convId = (change.new as { conversation_id?: string | null }).conversation_id
+    conv = convId ? await prisma.conversations.findUnique({ where: { id: convId }, select: { assigned_agent_id: true, team_id: true } }).catch(() => null) : null
+  } else return async () => change
+  if (!targets.length) return async () => null
+  return async (s) => {
+    const access = await cachedMemberInboxAccess(s.workspaceId, s.userId)
+    if (!access) return null
+    if (access.kind === 'all' || (conv && accessAllows(access, conv))) return change
+    if (change.table === 'conversations') return { table: 'conversations', eventType: 'DELETE', new: {}, old: { id: change.old.id } }
+    return null
+  }
 }
 
 async function connect(): Promise<void> {

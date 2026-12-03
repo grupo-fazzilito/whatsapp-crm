@@ -6,6 +6,7 @@ import { authenticateApiKey } from '@/lib/public-api/auth'
 import { bearerToken, parseApiKey } from '@/lib/public-api/keys'
 import type { McpActor } from './actor'
 import { effectiveSections, mayUseMcp } from '@/lib/workspace/sections'
+import { resolveInboxAccess } from '@/lib/inbox/access'
 import { verifyAccessToken } from './oauth'
 
 // Who is calling /api/mcp: an OAuth connection (Claude, ChatGPT...) or an
@@ -29,7 +30,7 @@ export type McpAuthResult = { ok: true; principal: McpPrincipal } | { ok: false;
 async function actorFor(userId: string, workspaceId: string): Promise<McpActor | null> {
   const [user, member, workspace] = await Promise.all([
     prisma.users.findUnique({ where: { id: userId }, select: { id: true, email: true, name: true, email_verified: true, banned: true } }).catch(() => null),
-    prisma.workspace_members.findFirst({ where: { user_id: userId, workspace_id: workspaceId, status: 'active' }, select: { role: true, sections: true } }).catch(() => null),
+    prisma.workspace_members.findFirst({ where: { user_id: userId, workspace_id: workspaceId, status: 'active' }, select: { role: true, sections: true, inbox_scope: true } }).catch(() => null),
     prisma.workspaces.findFirst({ where: { id: workspaceId } }).catch(() => null),
   ])
   if (!user || user.banned || !member || !workspace) return null
@@ -41,6 +42,7 @@ async function actorFor(userId: string, workspaceId: string): Promise<McpActor |
     workspace: workspace as unknown as Workspace,
     role,
     sections: effectiveSections(role, member.sections),
+    inbox: await resolveInboxAccess(workspaceId, userId, role, member.inbox_scope),
   }
 }
 

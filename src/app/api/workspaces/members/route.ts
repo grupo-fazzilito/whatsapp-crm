@@ -5,6 +5,7 @@ import type { TenantDb } from '@/lib/db/tenant'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { hasRole, isUuid, type WorkspaceRole } from '@/lib/workspace/constants'
 import { effectiveSections, normalizeSections, sectionsInvalid } from '@/lib/workspace/sections'
+import { effectiveInboxScope, isInboxScope } from '@/lib/inbox/scope'
 
 const ROLES: WorkspaceRole[] = ['owner', 'admin', 'agent']
 
@@ -15,7 +16,7 @@ export async function GET() {
   let members
   try {
     members = await g.ctx.db.workspace_members.findMany({
-      select: { id: true, workspace_id: true, user_id: true, role: true, status: true, sections: true, created_at: true },
+      select: { id: true, workspace_id: true, user_id: true, role: true, status: true, sections: true, inbox_scope: true, created_at: true },
       orderBy: { created_at: 'asc' },
     })
   } catch (err) {
@@ -35,6 +36,7 @@ export async function GET() {
     members: (members ?? []).map((m) => ({
       ...m,
       sections: effectiveSections(m.role as WorkspaceRole, m.sections),
+      inbox_scope: effectiveInboxScope(m.role, m.inbox_scope),
       profile: byUser.get(m.user_id) ?? null,
     })),
     me: { user_id: g.ctx.user.id, role: g.ctx.role },
@@ -48,10 +50,12 @@ async function ownerCount(db: TenantDb) {
 // PATCH {memberId, role?, status?, sections?} — admins manage agents; only
 // owners grant or revoke owner/admin. The last owner can't be demoted.
 // sections: the panel sections an agent may open (null or all = everything).
+// inbox_scope: what an agent's inbox shows ('all' | 'assigned' | 'teams').
 export async function PATCH(req: NextRequest) {
   const g = await requireWorkspace('admin')
   if (!g.ok) return g.response
-  const { memberId, role, status, sections } = await req.json().catch(() => ({}))
+  const { memberId, role, status, sections, inbox_scope } = await req.json().catch(() => ({}))
+  if (inbox_scope !== undefined && !isInboxScope(inbox_scope)) return NextResponse.json({ error: 'Invalid inbox scope' }, { status: 400 })
   if (!isUuid(memberId)) return NextResponse.json({ error: 'Invalid member' }, { status: 400 })
   if (role !== undefined && !ROLES.includes(role)) return NextResponse.json({ error: 'Invalid role' }, { status: 400 })
   if (status !== undefined && !['active', 'disabled'].includes(status)) {
@@ -84,6 +88,10 @@ export async function PATCH(req: NextRequest) {
         // Owners and admins see everything: their list is cleared.
         ...(sections !== undefined || (role && role !== 'agent')
           ? { sections: (role ?? target.role) === 'agent' ? (normalizeSections(sections) ?? Prisma.DbNull) : Prisma.DbNull }
+          : {}),
+        // Owners and admins always see every conversation.
+        ...(inbox_scope !== undefined || (role && role !== 'agent')
+          ? { inbox_scope: (role ?? target.role) === 'agent' ? (inbox_scope ?? undefined) : 'all' }
           : {}),
       },
     })

@@ -48,6 +48,7 @@ import { SummarySheet } from "./ai-assist/summary-sheet";
 import { MessageActions } from "./message-actions";
 import { MessageComposer } from "./message-composer";
 import { TemplatePicker } from "./template-picker";
+import { ContinueFromBanner, takePendingTemplate } from "./continue-from";
 import { buildReplyPreview } from "./reply-quote";
 import { ChannelBadge, type InboxChannel } from "./channel-badge";
 import type { InboxAgent } from "./use-inbox-directory";
@@ -388,6 +389,8 @@ export function MessageThread({
         const data = await getJson<{ messages: Message[] }>(`/api/inbox/conversations/${conversationId}/messages`);
         if (cancelled) return;
         onMessagesLoadedRef.current(data.messages ?? []);
+        // Arrived from «Continuar desde …» with the 24 h window closed: a template first.
+        if (takePendingTemplate(conversationId)) setTemplateModalOpen(true);
       } catch (error) {
         if (cancelled) return;
         console.error("Failed to fetch messages:", error);
@@ -1482,6 +1485,10 @@ export function MessageThread({
           </div>
         )}
       </div>
+
+      {channel?.type === "whatsapp" && (channel.removed || channel.status !== "connected") && (
+        <ContinueFromBanner key={conversation.id} conversationId={conversation.id} onOpenTemplatesHere={handleOpenTemplates} />
+      )}
 
       {/* Composer — none when the chat's account was removed: its customer ids
           belong to that account (WhatsApp chats keep sending from the current number). */}

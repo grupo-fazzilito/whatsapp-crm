@@ -45,7 +45,11 @@ export async function POST(request: Request, { params }: Params) {
     const v = body[k]
     return typeof v === 'string' && isUuid(v) ? v : null
   }
-  const { workspace, user } = guard.ctx
+  const { workspace, user, db } = guard.ctx
+  // Only a conversation this member's inbox shows.
+  if (!(await db.conversations.findFirst({ where: { id }, select: { id: true } }))) {
+    return NextResponse.json({ error: 'Conversation not found' }, { status: 404 })
+  }
   const r = await startBookingPicker({
     workspaceId: workspace.id,
     conversationId: id,

@@ -5,6 +5,7 @@ import { parseInboxSettings, pickRoundRobin, type AssignCandidate } from './assi
 import { notificationText, snippet } from './texts'
 import type { ConversationEventType, NotificationType } from './types'
 import { memberSees } from '@/lib/workspace/sections'
+import { filterByInboxScope } from './access'
 
 // Server-side inbox helpers (tenant client per workspace; profiles via the
 // platform client).
@@ -350,10 +351,10 @@ async function attentionRecipients(workspaceId: string, teamId: string | null): 
   const members = await quiet(
     tenantDb(workspaceId).workspace_members.findMany({
       where: { status: 'active', ...(team?.memberIds.length ? { user_id: { in: team.memberIds } } : {}) },
-      select: { user_id: true, available: true, role: true, sections: true },
+      select: { user_id: true, available: true, role: true, sections: true, inbox_scope: true },
     }),
     [],
-  ).then((rows) => rows.filter((m) => memberSees(m, 'inbox')))
+  ).then((rows) => filterByInboxScope(workspaceId, rows.filter((m) => memberSees(m, 'inbox')), { assigned_agent_id: null, team_id: team?.id ?? null }))
   const available = members.filter((m) => m.available !== false).map((m) => m.user_id)
   return available.length ? available : members.map((m) => m.user_id)
 }

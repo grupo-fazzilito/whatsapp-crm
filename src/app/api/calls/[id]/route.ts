@@ -26,6 +26,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (!guard.ok) return guard.response
   if (!isUuid(id)) return NextResponse.json({ error: 'not_found' }, { status: 404 })
   const ws = guard.ctx.workspace.id
+  // A member whose inbox is limited only reaches calls of conversations it shows.
+  if (guard.ctx.inbox.kind !== 'all') {
+    const visible = await guard.ctx.db.whatsapp_calls.findFirst({ where: { id }, select: { id: true } }).catch(() => null)
+    if (!visible) return NextResponse.json({ error: 'not_found' }, { status: 404 })
+  }
   const userId = guard.ctx.user.id
   const body = (await request.json().catch(() => null)) as { action?: string; sdp?: unknown } | null
   const channelOf = (channelId: string) => loadChannel(ws, channelId)
