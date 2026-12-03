@@ -50,6 +50,11 @@ export const TRIGGER_META: Record<AutomationTriggerType, TriggerMeta> = {
     i18nKey: 'followups.trigger.pill',
     pillClass: 'border-violet-500/30 bg-violet-500/10 text-violet-300',
   },
+  origin_touch: {
+    label: 'Origin',
+    i18nKey: 'origin.automation.pill',
+    pillClass: 'border-sky-500/30 bg-sky-500/10 text-sky-300',
+  },
 }
 
 export function triggerMeta(t: AutomationTriggerType | string): TriggerMeta {

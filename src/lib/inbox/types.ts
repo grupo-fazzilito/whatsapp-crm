@@ -16,6 +16,8 @@ export const EVENT_TYPES = [
   'ai_handover',
   /** What the AI agent (or an automatic fact) registered in the CRM. */
   'ai_crm',
+  /** The customer arrived from an ad, a post or a campaign link (migration 52). */
+  'origin',
 ] as const
 export type ConversationEventType = (typeof EVENT_TYPES)[number]
 

@@ -669,6 +669,14 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
       "rel": "whatsapp_calls"
     }
   },
+  "campaign_links": {
+    "last_click_at": "timestamp",
+    "created_at": "timestamp",
+    "updated_at": "timestamp"
+  },
+  "contact_touches": {
+    "created_at": "timestamp"
+  },
   "conversation_events": {
     "created_at": "timestamp",
     "conversations": {

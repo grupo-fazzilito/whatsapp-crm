@@ -69,6 +69,11 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [x] **Suscripciones en el panel de admin** (Panel de admin → Subscriptions): suscritos y gratis, ingreso mensual recurrente, pagos vencidos, ingresos por renovaciones (hoy, mañana, 7 días, resto del mes, mes siguiente), calendario de renovaciones, cancelaciones del mes (pidieron cancelar / terminaron, con motivo), tabla con filtros y CSV; en Clientes, filtro y columna de plan — 🤖 (2026-12-01)
 - [ ] Notificaciones del super admin **por correo** a support@whasalia.com (pago fallido, reclamo, ticket…), cuando MailerSend esté configurado — 🤖
 - [ ] Borrar la tabla `portfolio_items` (el «Showcase Portfolio» de plantilla se eliminó el 2026-10-22) tras comprobar en producción que no tiene datos que guardar — 🤖
+- [x] **Origen de clientes y Enlaces de campaña** (todos los planes): Meta informa el anuncio / publicación / enlace m.me o ig.me de cada chat (`referral` de WhatsApp, Messenger e Instagram) y se guarda cada llegada; Reportes → «Origen de clientes» (clientes nuevos por anuncio, publicación, enlace u orgánico, con pedidos, negocios e ingresos) y «Enlaces de campaña» (`/l/<código>` con QR, clics, chats, clientes y ventas); «Vino de…» en el contacto y en la bandeja, una línea en el chat por cada llegada y el disparador de automatización «Llega desde un anuncio o enlace» — 🤖 (2026-12-03, rama `feat/customer-origin`)
+- [ ] Meta para Origen de clientes: en la app de Meta → Webhooks, suscribir el campo `messaging_referrals` en los objetos **Page** e **Instagram** (los anuncios de clic a WhatsApp ya llegan en `messages`). Las páginas ya conectadas reciben el campo al reconectar el canal (Canales → reconectar) — 🧑
+- [ ] Filtro de audiencia por origen en Difusiones (anuncio, enlace de campaña, orgánico) — 🤖
+- [ ] TikTok: origen de los mensajes directos (la API oficial de TikTok no informa anuncio ni enlace del chat) — 🤖 (si TikTok lo agrega)
+- [ ] Exportar a CSV las tablas de Origen de clientes hoy pide plan de pago como el resto de reportes; decidir si se libera para el plan gratis — 🧑
 
 ## 5. Precios: Free Forever + tokens de IA
 

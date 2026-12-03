@@ -43,6 +43,7 @@ import type {
   KeywordMatchTriggerConfig,
 } from "@/types"
 import { cn } from "@/lib/utils"
+import { OriginTriggerConfig } from "@/components/origin/origin-trigger-config"
 import { useT } from "@/i18n/client"
 import type { Translator } from "@/i18n/translate"
 import {
@@ -140,15 +141,19 @@ const TRIGGER_OPTIONS: { value: AutomationTriggerType; label: string; hint: stri
   { value: "time_based", label: "Time-Based", hint: "On a recurring schedule" },
   // Label/hint come from i18n (followups.trigger.*).
   { value: "no_reply", label: "Customer didn't reply", hint: "" },
+  // Label/hint come from i18n (origin.automation.*).
+  { value: "origin_touch", label: "Arrives from an ad or link", hint: "" },
 ]
 
 function triggerLabel(type: AutomationTriggerType, t: Translator): string {
   if (type === "no_reply") return t("followups.trigger.label")
+  if (type === "origin_touch") return t("origin.automation.label")
   return translated(t, `automations.triggers.${type}.label`, TRIGGER_OPTIONS.find((o) => o.value === type)?.label ?? type)
 }
 
 function triggerHint(type: AutomationTriggerType, t: Translator): string {
   if (type === "no_reply") return t("followups.trigger.hint")
+  if (type === "origin_touch") return t("origin.automation.hint")
   return translated(t, `automations.triggers.${type}.hint`, TRIGGER_OPTIONS.find((o) => o.value === type)?.hint ?? "")
 }
 
@@ -443,6 +448,7 @@ function TriggerCard({
               />
             )}
             {type === "no_reply" && <NoReplyConfig config={config} onChange={onConfigChange} />}
+            {type === "origin_touch" && <OriginTriggerConfig config={config} onChange={onConfigChange} />}
             {type === "tag_added" && (
               <Input
                 placeholder={t("automations.builder.tagIdPlaceholder")}

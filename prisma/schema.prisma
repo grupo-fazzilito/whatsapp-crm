@@ -835,6 +835,48 @@ model contacts {
   @@index([workspace_id], map: "idx_contacts_workspace")
 }
 
+/// Named links a business shares; /l/<code> counts the click and opens the chat (migration 52).
+model campaign_links {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id  String    @db.Uuid
+  channel_id    String?   @db.Uuid
+  channel_type  String
+  name          String
+  code          String    @unique
+  message       String?
+  clicks        Int       @default(0)
+  last_click_at DateTime? @db.Timestamptz(6)
+  created_by    String?   @db.Uuid
+  created_at    DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@index([workspace_id, created_at(sort: Desc)], map: "idx_campaign_links_workspace")
+}
+
+/// Every arrival of a contact from an ad, a post or a campaign link (migration 52).
+model contact_touches {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id     String   @db.Uuid
+  contact_id       String   @db.Uuid
+  conversation_id  String?  @db.Uuid
+  channel_id       String?  @db.Uuid
+  channel_type     String
+  source_type      String
+  source_id        String?
+  ref              String?
+  campaign_link_id String?  @db.Uuid
+  headline         String?
+  body             String?
+  source_url       String?
+  media_url        String?
+  ctwa_clid        String?
+  raw              Json?
+  created_at       DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([workspace_id, contact_id, created_at], map: "idx_contact_touches_contact")
+  @@index([workspace_id, source_type, source_id], map: "idx_contact_touches_source")
+}
+
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model conversation_events {
   id                                         String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid

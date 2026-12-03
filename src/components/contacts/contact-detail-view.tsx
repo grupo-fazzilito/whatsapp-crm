@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { apiJson } from '@/lib/crm/api-client';
 import { useT } from '@/i18n/client';
 import { NoTagsHint } from '@/components/tags/no-tags-hint';
+import { ContactOrigin } from '@/components/origin/contact-origin';
 import { CustomFieldInput } from '@/components/crm/custom-field-input';
 import { toast } from 'sonner';
 import type { Contact, Tag, ContactTag, ContactNote, CustomField, ContactCustomValue, Deal } from '@/types';
@@ -426,6 +427,7 @@ export function ContactDetailView({
                     Save Changes
                   </Button>
                 </div>
+                <ContactOrigin key={contact.id} contactId={contact.id} full className="mt-5 border-t border-slate-700/50 pt-4" />
               </TabsContent>
 
               {/* Tags Tab */}

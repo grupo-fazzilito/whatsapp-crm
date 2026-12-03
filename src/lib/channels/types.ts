@@ -133,6 +133,8 @@ export type InboundEvent =
       replyToExternalId?: string | null
       /** WhatsApp: cart sent from the business's catalog (raw `order` object). */
       order?: unknown
+      /** The ad / post / link that opened this chat (Meta `referral`). */
+      referral?: InboundReferral | null
     }
   | {
       kind: 'status'
@@ -152,6 +154,14 @@ export type InboundEvent =
     }
 
   | {
+      /** Messenger / Instagram: the customer opened the chat from an ad or an m.me / ig.me link, before writing. */
+      kind: 'referral'
+      channelExternalId: string
+      from: Pick<InboundSender, 'externalId'>
+      referral: InboundReferral
+      timestamp: number
+    }
+  | {
       /** WhatsApp: the customer changed their number or BSUID; previous → current. */
       kind: 'identity_change'
       channelExternalId: string
@@ -159,6 +169,28 @@ export type InboundEvent =
       current: { phone: string | null; userId: string | null }
       timestamp: number
     }
+
+/**
+ * Where a chat came from, as Meta reports it: a Click-to-WhatsApp / Click-to-
+ * Messenger / Instagram ad, a boosted or organic post, or a link with `ref`.
+ */
+export interface InboundReferral {
+  /** 'other' = a link or entry point that isn't an ad or a post (ig.me / m.me with ref). */
+  sourceType: 'ad' | 'post' | 'other'
+  /** Ad id or post id. */
+  sourceId?: string | null
+  /** `ref` of an m.me / ig.me link (our campaign link code, when it's ours). */
+  ref?: string | null
+  headline?: string | null
+  body?: string | null
+  sourceUrl?: string | null
+  /** Image / thumbnail of the ad or post. */
+  mediaUrl?: string | null
+  /** WhatsApp Click-to-WhatsApp click id. */
+  ctwaClid?: string | null
+  /** Meta's object as received (kept for later reports). */
+  raw?: Record<string, unknown>
+}
 
 /** Who wrote: provider id on the channel, plus what else we learn about them. */
 export interface InboundSender {

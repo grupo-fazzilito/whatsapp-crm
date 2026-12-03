@@ -41,6 +41,8 @@ export interface AutomationContext {
   tag_id?: string
   /** Agent the conversation was assigned to, for conversation_assigned. */
   agent_id?: string
+  /** Where the customer arrived from, for origin_touch. */
+  origin?: { source_type: string; link_id: string | null; source_id: string | null }
   /**
    * Run started by the no_reply trigger ("seguimiento"). Its parked waits
    * are cancelled when the customer writes, and its sends never re-arm
@@ -591,6 +593,7 @@ async function quiet(op: Promise<unknown>): Promise<void> {
 }
 
 function triggerMatches(automation: Automation, ctx: AutomationContext | undefined): boolean {
+  if (automation.trigger_type === 'origin_touch') return originMatches(automation.trigger_config as Record<string, unknown>, ctx?.origin)
   if (automation.trigger_type !== 'keyword_match') return true
   const cfg = automation.trigger_config as KeywordMatchTriggerConfig
   if (!cfg?.keywords || cfg.keywords.length === 0) return false
@@ -601,6 +604,16 @@ function triggerMatches(automation: Automation, ctx: AutomationContext | undefin
     const k = cfg.case_sensitive ? raw : raw.toLowerCase()
     return cfg.match_type === 'exact' ? haystack === k : haystack.includes(k)
   })
+}
+
+/** origin_touch config { source?: 'any'|'ad'|'post'|'link', link_id?, ad_id? } against the arrival. */
+export function originMatches(cfg: Record<string, unknown> | null | undefined, origin: AutomationContext['origin']): boolean {
+  if (!origin) return false
+  const source = typeof cfg?.source === 'string' ? cfg.source : 'any'
+  if (source !== 'any' && source !== origin.source_type) return false
+  if (source === 'link' && typeof cfg?.link_id === 'string' && cfg.link_id && cfg.link_id !== origin.link_id) return false
+  if ((source === 'ad' || source === 'post') && typeof cfg?.ad_id === 'string' && cfg.ad_id.trim() && cfg.ad_id.trim() !== origin.source_id) return false
+  return true
 }
 
 async function evaluateCondition(cfg: ConditionStepConfig, args: ExecuteArgs): Promise<boolean> {

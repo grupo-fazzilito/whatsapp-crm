@@ -262,7 +262,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
       input: z.object({
         name: z.string().min(1).max(120),
         description: z.string().max(500).optional(),
-        trigger_type: z.enum(['new_message_received', 'first_inbound_message', 'keyword_match', 'new_contact_created', 'conversation_assigned', 'tag_added', 'time_based', 'no_reply']),
+        trigger_type: z.enum(['new_message_received', 'first_inbound_message', 'keyword_match', 'new_contact_created', 'conversation_assigned', 'tag_added', 'time_based', 'no_reply', 'origin_touch']),
         trigger_config: z.record(z.string(), z.unknown()).default({}),
         steps: z.array(stepSchema).max(50),
         is_active: z.boolean().default(false),

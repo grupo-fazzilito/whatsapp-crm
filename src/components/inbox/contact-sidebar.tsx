@@ -9,6 +9,7 @@ import { useI18n } from "@/i18n/client";
 import { es as esLocale, enUS } from "date-fns/locale";
 import { CHANNEL_TYPE_LABELS } from "@/lib/channels/capabilities";
 import { ChannelIcon } from "./channel-badge";
+import { ContactOrigin } from "@/components/origin/contact-origin";
 import Link from "next/link";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { formatMoney, moneyLocale } from "@/lib/workspace/countries";
@@ -634,6 +635,8 @@ export function ContactSidebar({
           {tab === "contact" ? (
             <div role="tabpanel" id="sidebar-panel-contact" aria-labelledby="sidebar-tab-contact" className="grid gap-4">
               <ContactDetails key={contact.id} contact={contact} onUpdated={(c) => onContactUpdated?.(c)} />
+
+              <ContactOrigin key={`origin-${contact.id}`} contactId={contact.id} titleClassName={cn(sectionTitle, "gap-2")} className="px-1" />
 
               {identities.length > 0 && (
                 <section aria-labelledby="sidebar-channels-title">
