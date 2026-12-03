@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -126,6 +127,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getLocale();
+  // Per-request CSP nonce set by the proxy (src/proxy.ts): inline scripts
+  // without it are blocked.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html
       lang={locale}
@@ -140,6 +144,7 @@ export default async function RootLayout({
             React never re-executes it on the client. */}
         <script
           id="theme-boot"
+          nonce={nonce}
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }}
           suppressHydrationWarning
