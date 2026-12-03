@@ -38,6 +38,7 @@ export function ServiceEditor({ service, categories, readOnly, onClose, onSaved 
     image_url: service?.image_url ?? '',
     show_in_store: service?.show_in_store ?? true,
     store_booking: service?.store_booking ?? ('schedule' as 'schedule' | 'later'),
+    pay_on_site: (service?.pay_on_site == null ? 'store' : service.pay_on_site ? 'on' : 'off') as 'store' | 'on' | 'off',
   });
   const [saving, setSaving] = useState(false);
   const set = <K extends keyof typeof draft>(k: K, v: (typeof draft)[K]) => setDraft((d) => ({ ...d, [k]: v }));
@@ -65,7 +66,12 @@ export function ServiceEditor({ service, categories, readOnly, onClose, onSaved 
       duration_minutes: duration,
       is_active: draft.is_active,
       ...(modules.orders
-        ? { image_url: draft.image_url || null, show_in_store: draft.show_in_store, store_booking: draft.store_booking }
+        ? {
+            image_url: draft.image_url || null,
+            show_in_store: draft.show_in_store,
+            store_booking: draft.store_booking,
+            pay_on_site: draft.pay_on_site === 'store' ? null : draft.pay_on_site === 'on',
+          }
         : {}),
     };
     try {
@@ -186,6 +192,22 @@ export function ServiceEditor({ service, categories, readOnly, onClose, onSaved 
                         </span>
                       </label>
                     ))}
+                  </div>
+                  <div className="grid gap-1.5">
+                    <label htmlFor="sv-pay-on-site" className="text-sm font-medium text-foreground">{t('business.services.store.payOnSite.label')}</label>
+                    <select
+                      id="sv-pay-on-site"
+                      className="h-9 rounded-md border border-input bg-background px-2.5 text-sm"
+                      disabled={readOnly}
+                      value={draft.pay_on_site}
+                      onChange={(e) => set('pay_on_site', e.target.value as 'store' | 'on' | 'off')}
+                      aria-describedby="sv-pay-on-site-hint"
+                    >
+                      {(['store', 'on', 'off'] as const).map((k) => (
+                        <option key={k} value={k}>{t(`business.services.store.payOnSite.${k}`)}</option>
+                      ))}
+                    </select>
+                    <p id="sv-pay-on-site-hint" className="text-xs text-muted-foreground">{t('business.services.store.payOnSite.hint')}</p>
                   </div>
                   <div className="grid gap-1.5">
                     <span className="text-sm font-medium text-foreground">{t('business.services.store.image')}</span>

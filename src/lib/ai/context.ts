@@ -19,6 +19,8 @@ export interface ServiceRow {
   duration_minutes: number | null
   category: string | null
   is_active: boolean
+  /** «Pagar en el local» for this service; null = the store setting. */
+  pay_on_site?: boolean | null
 }
 
 export interface StaffFull extends StaffRow {

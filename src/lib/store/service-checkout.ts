@@ -20,6 +20,15 @@ export type ServiceCheckoutError = 'service' | 'slot' | 'name' | 'phone' | 'emai
 /** Payment choice "pay at the business" (not a payment method row). */
 export const PAY_ON_SITE = 'on_site'
 
+/**
+ * «Pagar en el local» is offered for a paid service: the service's own
+ * choice (null = the store's). It is offered anyway when the business has
+ * no pay-now method (Yape, Plin, transfer): otherwise nobody could book.
+ */
+export function offersPayOnSite(storeDefault: boolean, serviceChoice: boolean | null | undefined, hasPayNow: boolean): boolean {
+  return !hasPayNow || (serviceChoice ?? storeDefault)
+}
+
 /** Methods paid before the appointment, with a proof (Yape, Plin, transfers). */
 export function isPayNowMethod(type: string): boolean {
   return type === 'qr' || type === 'bank_transfer'

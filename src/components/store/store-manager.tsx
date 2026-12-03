@@ -118,6 +118,7 @@ const card = 'space-y-4 rounded-xl border border-border bg-card p-5';
 
 function GeneralTab({ state, readOnly, onSaved, onGoShipping }: { state: StoreState; readOnly: boolean; onSaved: (s: StoreState) => void; onGoShipping: () => void }) {
   const t = useT();
+  const { modules } = useWorkspace();
   const [form, setForm] = useState(state.settings);
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
@@ -276,6 +277,19 @@ function GeneralTab({ state, readOnly, onSaved, onGoShipping }: { state: StoreSt
             <Textarea id="store-note" rows={2} maxLength={400} disabled={readOnly} value={form.checkout_note ?? ''} placeholder={t('store.checkoutNotePlaceholder')} onChange={(e) => setForm({ ...form, checkout_note: e.target.value })} />
           </div>
         </section>
+
+        {modules.services && (
+          <section className={card} aria-labelledby="store-services">
+            <h2 id="store-services" className="text-base font-semibold">{t('store.storeServices.title')}</h2>
+            <div className="flex items-start gap-3">
+              <Switch id="store-pay-on-site" checked={form.pay_on_site} disabled={readOnly} onCheckedChange={(v) => setForm({ ...form, pay_on_site: !!v })} aria-describedby="store-pay-on-site-hint" />
+              <div>
+                <Label htmlFor="store-pay-on-site">{t('store.storeServices.payOnSite')}</Label>
+                <p id="store-pay-on-site-hint" className="text-xs text-muted-foreground">{t('store.storeServices.payOnSiteHint')}</p>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className={card} aria-labelledby="store-stock">
           <div>

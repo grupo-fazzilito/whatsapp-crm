@@ -24,6 +24,8 @@ export interface StoreSettings {
   low_stock_threshold: number
   /** "Notify me" on sold-out products. */
   waitlist_enabled: boolean
+  /** Paid services may be paid at the business («Pagar en el local»); each service may override it. */
+  pay_on_site: boolean
   /** Secret part of the product feed URL Meta reads (null = no feed yet). */
   feed_token: string | null
 }
@@ -43,6 +45,7 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   stock_display: DEFAULT_STOCK_DISPLAY,
   low_stock_threshold: DEFAULT_LOW_THRESHOLD,
   waitlist_enabled: true,
+  pay_on_site: true,
   feed_token: null,
 }
 
@@ -67,6 +70,7 @@ export function storeSettings(raw: unknown): StoreSettings {
     stock_display: parseStockDisplay(r.stock_display) ?? DEFAULT_STOCK_DISPLAY,
     low_stock_threshold: parseThreshold(r.low_stock_threshold) ?? DEFAULT_LOW_THRESHOLD,
     waitlist_enabled: r.waitlist_enabled !== false,
+    pay_on_site: r.pay_on_site !== false,
     feed_token: typeof r.feed_token === 'string' && /^[A-Za-z0-9_-]{24,64}$/.test(r.feed_token) ? r.feed_token : null,
   }
 }

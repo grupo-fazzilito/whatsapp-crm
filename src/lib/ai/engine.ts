@@ -31,6 +31,8 @@ import { catalogFileName } from '@/lib/catalog/pdf/file-state'
 import { currentCatalogPdf } from '@/lib/catalog/pdf/server'
 import { publicUrl } from '@/lib/storage'
 import { siteUrl } from '@/lib/real-estate/listing/url'
+import { appendLink, parseShareLink, resolveShareLink } from './share-link'
+import { productInStore } from '@/lib/store/server'
 
 export const HANDOVER_PAUSE_MS = 12 * 60 * 60 * 1000
 const HISTORY_TURNS = 14
@@ -550,6 +552,8 @@ export async function runAgent(input: RunAgentInput): Promise<boolean> {
 
   // 8) Plain answer, then what the model asked the system to do:
   //    cart changes, product carousel/photos, cart summary or checkout.
+  const link = await sharedLink(ctx, out.share_link)
+  if (link) out.reply = appendLink(out.reply ?? '', link)
   if (out.reply?.trim()) await reply(input, agent, out.reply, false)
   const commerce: CommerceCtx = {
     workspace: ctx.workspace,
@@ -575,6 +579,14 @@ export async function runAgent(input: RunAgentInput): Promise<boolean> {
   }
   await log(input, agent, out.reply, out.intent ?? 'other', out.confidence ?? 0)
   return true
+}
+
+/** URL the model asked to share (store or product page), or null. */
+async function sharedLink(ctx: BusinessContext, raw: unknown): Promise<string | null> {
+  const req = parseShareLink(raw)
+  if (!req) return null
+  const r = await resolveShareLink(ctx.workspace, req, siteUrl(), productInStore)
+  return r?.url ?? null
 }
 
 const UUID_ANY = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i

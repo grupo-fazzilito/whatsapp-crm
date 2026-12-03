@@ -15,7 +15,8 @@ import type { WorkspaceSettings } from '@/lib/workspace/types'
 import { orderFees, storeSettings, storeStockRules, type StoreReadiness, type StoreSettings } from './settings'
 import { productStockRules, publicAvailable, stockLabel, type StockLabel } from './stock-display'
 import { orderWeight, quoteShipping, toShippingProfile, type ShippingProfile } from './shipping'
-import { addressLine, type CheckoutInput, type CheckoutItem } from './checkout'
+import { addressLine, type CheckoutAddress, type CheckoutInput, type CheckoutItem } from './checkout'
+import { findPlace } from '@/lib/peru/ubigeo'
 import { memberSees } from '@/lib/workspace/sections'
 
 const round2 = (n: number) => Math.round(n * 100) / 100
@@ -182,6 +183,13 @@ export async function loadStoreCatalog(ws: StoreWorkspace, productId?: string): 
   return { products, categories: (cats as StoreCategory[]).filter((c) => used.has(c.id)) }
 }
 
+/** The product as the store shows it (null when the store page would 404). */
+export async function productInStore(ws: Pick<StoreWorkspace, 'id' | 'currency'> & { settings: unknown }, productId: string): Promise<{ name: string } | null> {
+  if (!isUuid(productId)) return null
+  const { products } = await loadStoreCatalog({ ...ws, settings: (ws.settings ?? {}) as WorkspaceSettings } as StoreWorkspace, productId)
+  return products[0] ? { name: products[0].name } : null
+}
+
 // ------------------------------------------------------------
 // Checkout options
 // ------------------------------------------------------------
@@ -321,6 +329,16 @@ export async function contactFor(wsId: string, name: string, phone: string, emai
 }
 
 /**
+ * Peru: a district picked from the INEI list keeps its ubigeo and the
+ * official names (whatever the browser sent); an unknown ubigeo is dropped.
+ */
+export async function canonicalAddress(a: CheckoutAddress, country: string | null): Promise<CheckoutAddress> {
+  if (!a.ubigeo) return { ...a, ubigeo: null }
+  const place = country === 'PE' ? await findPlace(a.ubigeo) : null
+  return place ? { ...a, department: place.department, province: place.province, district: place.district, ubigeo: place.ubigeo } : { ...a, ubigeo: null }
+}
+
+/**
  * `completeToken`: the order came from the WhatsApp cart (checkout_pending)
  * and the customer now picks shipping and payment: that order is completed
  * instead of creating a new one.
@@ -356,6 +374,7 @@ export async function placeStoreOrder(store: PublicStore, input: CheckoutInput, 
 
   const fees = orderFees(store.store.fees, input.fee_ids, input.fulfillment)
   const onDelivery = profile?.type === 'on_delivery'
+  const address = input.address ? await canonicalAddress(input.address, ws.country) : null
   const contactId = await contactFor(ws.id, input.customer.name, input.customer.phone, input.customer.email)
   const token = existing?.public_token ?? crypto.randomBytes(18).toString('base64url')
   const total = round2(priced.subtotal + fee + fees.total)
@@ -367,9 +386,9 @@ export async function placeStoreOrder(store: PublicStore, input: CheckoutInput, 
       customer_phone: input.customer.phone,
       customer_email: input.customer.email,
       customer_document: input.customer.document,
-      address: input.address ? addressLine(input.address) : null,
-      address_reference: input.address?.reference ?? null,
-      shipping_address: input.address ? { ...input.address } : undefined,
+      address: address ? addressLine(address) : null,
+      address_reference: address?.reference ?? null,
+      shipping_address: address ? { ...address } : undefined,
       shipping_profile_id: profile?.id ?? null,
       shipping_name: profile?.name ?? null,
       weight_kg: priced.weightKg,

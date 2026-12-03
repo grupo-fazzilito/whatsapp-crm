@@ -302,6 +302,11 @@
       "whatsapp": "WhatsApp de la tienda",
       "whatsappHint": "Con código de país, ej. 51987654321. Si lo dejas vacío usamos el teléfono del negocio."
     },
+    "storeServices": {
+      "title": "Servicios",
+      "payOnSite": "Ofrecer «Pagar en el local» al reservar servicios",
+      "payOnSiteHint": "Apágalo para que el cliente pague al reservar (Yape, Plin o transferencia, con comprobante). Cada servicio puede cambiarlo en Servicios. Si no tienes ninguno de esos métodos de pago, se sigue ofreciendo para que puedan reservar."
+    },
     "pickup": {
       "title": "Recojo en tienda",
       "enable": "Permitir que el cliente recoja su pedido",

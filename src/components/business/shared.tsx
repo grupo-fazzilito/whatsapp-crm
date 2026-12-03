@@ -58,6 +58,8 @@ export interface Service {
   image_url?: string | null;
   show_in_store?: boolean;
   store_booking?: 'schedule' | 'later';
+  /** «Pagar en el local» for this service; null = the store's setting. */
+  pay_on_site?: boolean | null;
 }
 
 export interface Faq {

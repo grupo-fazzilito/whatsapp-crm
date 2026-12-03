@@ -11,7 +11,24 @@ import { CAPTURE_SCHEMA, LEAD_PROFILE_SCHEMA, qualifiesLeads, realEstateLeadSect
 import type { LeadFields } from '@/lib/real-estate/leads/types'
 import { catalogShare } from '@/lib/catalog/share'
 import { siteUrl } from '@/lib/real-estate/listing/url'
+import { SHARE_LINK_SCHEMA, shareLinkPrompt, type ShareLinkRequest } from './share-link'
 import { CRM_OUTPUT_SCHEMA, crmPromptSection, type CrmContext, type CrmOutput } from './crm-model'
+
+/**
+ * The business turned «Pagar en el local» off (store setting or per
+ * service): the agent must not offer paying at the business for those
+ * paid services. Empty when it's allowed everywhere.
+ */
+export function payOnSiteRule(ctx: Pick<BusinessContext, 'services' | 'workspace'>): string {
+  const store = (ctx.workspace.settings as { store?: { pay_on_site?: unknown } } | null)?.store
+  const storeDefault = store?.pay_on_site !== false
+  const paid = ctx.services.filter((s) => Number(s.price ?? 0) > 0)
+  const off = paid.filter((s) => !(s.pay_on_site ?? storeDefault))
+  if (!off.length) return ''
+  const rule = 'paid in advance when booking (Yape, Plin or bank transfer, with the payment receipt). Paying at the business is NOT available: never offer it or say they can pay when they arrive.'
+  if (off.length === paid.length) return `- Payment: every paid service is ${rule}`
+  return `- Payment: ${off.map((s) => `"${s.name}"`).join(', ')} ${off.length > 1 ? 'are' : 'is'} ${rule}`
+}
 
 export const AGENT_INTENTS = [
   'greeting',
@@ -65,6 +82,8 @@ export interface AgentOutput {
   show_product_ids?: string[]
   /** Send the catalog PDF after the reply (only when the prompt offers it). */
   send_catalog_pdf?: boolean
+  /** Store or product link the system appends to the reply (published store only). */
+  share_link?: ShareLinkRequest
   /** Cart changes requested in this turn (orders skill). */
   cart_ops?: { op: 'add' | 'set' | 'remove'; product_id: string; variant_name?: string; quantity?: number }[]
   /** What to show after the reply: the cart summary or the checkout. */
@@ -121,6 +140,7 @@ export const AGENT_OUTPUT_SCHEMA = {
     },
     show_product_ids: { type: 'ARRAY', items: { type: 'STRING' }, description: 'Product ids to show with photo (carousel)' },
     send_catalog_pdf: { type: 'BOOLEAN', description: 'true to send the whole catalog as a PDF (only when the CATALOG section says so)' },
+    share_link: SHARE_LINK_SCHEMA,
     cart_ops: {
       type: 'ARRAY',
       items: {
@@ -409,6 +429,7 @@ export function buildSystemPrompt(input: PromptInput): string {
           ? `- Customer's upcoming bookings: ${input.customerBookings.map((b) => `${b.booking_date} ${b.booking_time}${b.service_name ? ` ${b.service_name}` : ''}${b.staff_name ? ` with ${b.staff_name}` : ''}`).join('; ')}`
           : '',
         draft && Object.keys(draft).length ? `- Booking in progress: ${JSON.stringify(draft)}` : '',
+        modules.services ? payOnSiteRule(ctx) : '',
       ]
         .filter(Boolean)
         .join('\n'),
@@ -449,7 +470,7 @@ export function buildSystemPrompt(input: PromptInput): string {
     const share = catalogShare(ws, siteUrl(), cat.total > 0)
     if (share?.kind === 'store') {
       lines.push(
-        `- WHOLE CATALOG: when the customer asks for the catalog, the price list, a PDF or everything you sell, share this link to the online store: ${share.url} (there they can browse, order, and download or share the full catalog as a PDF). Paste the link exactly as written. For questions about specific products keep answering normally.`,
+        '- WHOLE CATALOG: when the customer asks for the catalog, the price list, a PDF or everything you sell, set share_link={kind:"store"} (the online store: there they can browse, order, and download or share the full catalog as a PDF). For questions about specific products keep answering normally.',
       )
     } else if (share?.kind === 'pdf') {
       lines.push(
@@ -473,6 +494,10 @@ export function buildSystemPrompt(input: PromptInput): string {
     }
     sections.push(lines.filter(Boolean).join('\n'))
   }
+
+  // Store / product links (published store only).
+  const links = shareLinkPrompt(ws, siteUrl(), (skills.has('catalog') || skills.has('orders')) && modules.products && ctx.catalog.total > 0)
+  if (links) sections.push(links)
 
   if (skills.has('orders') && modules.orders) {
     const cart = input.cart
