@@ -48,6 +48,7 @@
       "call_minute": "Minute of a call answered by the AI",
       "mcp_reply": "Message sent from the MCP connector (Claude, ChatGPT…)",
       "api_reply": "Message sent through the API",
+      "automation_message": "Flow a customer goes through (once, however many steps it has) or message sent by an automation",
       "usedThisMonth": "{n} used this month",
       "freeOnPlan": "Free with your plan"
     },

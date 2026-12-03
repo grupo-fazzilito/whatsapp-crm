@@ -61,6 +61,9 @@ interface Env {
   senderUserId?: string | null
   /** False while the picker is being started by a flow step (the step itself continues the run). */
   resumeFlow: boolean
+  /** Opened by a flow: part of that flow run, which pays 1 credit once (see flows/charge). */
+  automated?: boolean
+  flowRunId?: string | null
 }
 
 type StepResult = { status: 'waiting' } | { status: 'done'; outcome: PickerOutcome }
@@ -93,6 +96,8 @@ export async function startBookingPicker(input: StartPickerInput): Promise<Start
   }
   const env = await loadEnv(input.workspaceId, conv.id, conv.contact_id, { senderUserId: input.userId ?? null, resumeFlow: false })
   if (!env) return { status: 'error', reason: 'not_found' }
+  env.automated = input.origin === 'flow'
+  env.flowRunId = input.flow?.run_id ?? null
   if (!resolveIndustry(env.ctx.workspace.industry, env.ctx.workspace.settings).modules.bookings) return { status: 'error', reason: 'bookings_off' }
 
   const state: PickerState = {
@@ -142,6 +147,8 @@ export async function handleBookingPickerInbound(input: {
   }
   const env = await loadEnv(input.workspaceId, input.conversationId, input.contactId, { resumeFlow: true })
   if (!env) return false
+  env.automated = state.origin === 'flow'
+  env.flowRunId = state.flow?.run_id ?? null
 
   if (state.step === 'field') {
     if (tapped) {
@@ -488,6 +495,16 @@ async function send(env: Env, content: Parameters<typeof sendMessage>[0]['conten
   const userId = env.senderUserId
   // Only the first message comes from the team member who sent the schedule.
   env.senderUserId = null
+  // Opened by a flow: the run pays its single credit (already paid unless the picker is its first message).
+  const { flowRunCharged, chargeFlowRun } = await import('@/lib/flows/charge')
+  const toCharge = !!env.automated && !(await flowRunCharged(env.workspaceId, env.flowRunId))
+  if (toCharge) {
+    const { canSpend } = await import('@/lib/billing/credits')
+    if (!(await canSpend(env.workspaceId, 'automation_message'))) {
+      console.error('[picker] not sent: no credits')
+      return
+    }
+  }
   const result = await sendMessage({
     workspaceId: env.workspaceId,
     conversationId: env.conversationId,
@@ -496,6 +513,7 @@ async function send(env: Env, content: Parameters<typeof sendMessage>[0]['conten
     metadata: { source: 'booking_picker', ...metadata },
   })
   if (result.status === 'failed') console.error('[picker] send failed:', result.error)
+  else if (toCharge) await chargeFlowRun(env.workspaceId, env.flowRunId, env.conversationId)
 }
 
 function say(env: Env, text: string, metadata?: Record<string, unknown>) {

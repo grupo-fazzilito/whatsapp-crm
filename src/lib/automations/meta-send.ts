@@ -80,6 +80,13 @@ async function engineSend(
 
   // Lazy: messaging/send is server-only and the engine's pure helpers are
   // unit-tested outside Next.
+  // Every message an automation sends costs 1 credit (automation_message); without credits
+  // it is not sent. An AI follow-up is charged by its own action (followup) instead.
+  const charged = !ids.extra?.aiAgentId
+  const { canSpend, spend } = await import('@/lib/billing/credits')
+  if (charged && !(await canSpend(ids.workspaceId, 'automation_message'))) {
+    throw new Error('Sin créditos: revisa tu plan para que las automatizaciones sigan enviando mensajes')
+  }
   const { sendMessage } = await import('@/lib/messaging/send')
   const result = await sendMessage({
     workspaceId: ids.workspaceId,
@@ -95,5 +102,6 @@ async function engineSend(
   if (result.status === 'failed') {
     throw new Error(result.error || 'send failed')
   }
+  if (charged) await spend(ids.workspaceId, 'automation_message', { conversationId: ids.conversationId })
   return { whatsapp_message_id: result.externalId ?? '' }
 }
