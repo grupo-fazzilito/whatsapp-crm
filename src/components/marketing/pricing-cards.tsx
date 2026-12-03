@@ -17,6 +17,7 @@ const INTEGRATIONS: { name: string; slug: string }[] = [
   { name: "VTEX", slug: "vtex" },
   { name: "PrestaShop", slug: "prestashop" },
   { name: "Odoo", slug: "odoo" },
+  { name: "Zoho CRM", slug: "zoho-crm" },
   { name: "API", slug: "api" },
   { name: "MCP", slug: "mcp" },
 ];
