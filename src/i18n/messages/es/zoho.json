@@ -1,0 +1,120 @@
+{
+  "zoho": {
+    "title": "Zoho CRM",
+    "description": "Envía tus contactos, negocios y chats cerrados a Zoho CRM, y trae los cambios hechos en Zoho. Gratis en todos los planes.",
+    "notAvailable": "La conexión con Zoho CRM todavía no está activa en la plataforma.",
+    "how1": "Cada contacto nuevo de Whasalia se crea en Zoho como Lead, sin duplicar (se busca por correo y teléfono).",
+    "how2": "Tus negocios del embudo pasan a Deals de Zoho con la etapa que elijas.",
+    "how3": "Al cerrar un chat se agrega una nota en Zoho con el último mensaje o el resumen de la IA.",
+    "connect": "Conectar con Zoho",
+    "reconnect": "Reconectar",
+    "disconnect": "Desconectar",
+    "disconnectConfirm": "¿Desconectar Zoho CRM? Se detiene la sincronización; los datos ya enviados quedan en Zoho y en Whasalia.",
+    "connected": "Zoho CRM conectado.",
+    "invalid": "Zoho ya no acepta la conexión (el acceso fue revocado o venció). Vuelve a conectar para seguir sincronizando.",
+    "errors": {
+      "generic": "No se pudo completar con Zoho. Inténtalo de nuevo.",
+      "denied": "Cancelaste el permiso en Zoho.",
+      "save": "No se pudo guardar."
+    },
+    "org": "Organización",
+    "user": "Conectado por",
+    "dc": "Centro de datos",
+    "direction": {
+      "title": "Dirección de la sincronización",
+      "to_zoho": "De Whasalia a Zoho",
+      "from_zoho": "De Zoho a Whasalia",
+      "both": "En ambos sentidos",
+      "to_zohoHelp": "Contactos, etiquetas, negocios y chats cerrados van a Zoho.",
+      "from_zohoHelp": "Los Leads, Contactos y Deals que cambian en Zoho actualizan Whasalia.",
+      "bothHelp": "Los dos a la vez, sin repetir los cambios que acabamos de enviar."
+    },
+    "conversations": {
+      "title": "Conversaciones",
+      "none": "No enviar nada, solo los datos del contacto",
+      "last_message": "Una nota por cada chat cerrado con el último mensaje y el enlace al chat en Whasalia",
+      "ai_summary": "Una nota con el resumen hecho por la IA (cobra el crédito del resumen)",
+      "aiHelp": "Si el negocio no tiene créditos, se envía el último mensaje y la nota lo indica.",
+      "onlyOutbound": "Las conversaciones solo van de Whasalia a Zoho: elige «De Whasalia a Zoho» o «En ambos sentidos» para enviarlas."
+    },
+    "mapping": {
+      "title": "Campos del contacto",
+      "help": "Qué campo de Whasalia llena cada campo del Lead en Zoho. El apellido (Last_Name) es obligatorio en Zoho: si el contacto no tiene nombre se usa su teléfono.",
+      "local": "Campo en Whasalia",
+      "zoho": "Campo en Zoho",
+      "add": "Agregar campo",
+      "remove": "Quitar",
+      "pick": "Elige un campo",
+      "reload": "Actualizar campos de Zoho",
+      "custom": "Campos personalizados",
+      "reset": "Volver a los campos por defecto"
+    },
+    "sources": {
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "email": "Correo",
+      "company": "Empresa",
+      "origin": "Origen (anuncio, publicación, enlace de campaña u orgánico)",
+      "origin_detail": "Título del anuncio o nombre del enlace"
+    },
+    "stages": {
+      "title": "Etapas de los negocios",
+      "help": "A qué etapa de Deals en Zoho corresponde cada etapa de tu embudo. Si un contacto todavía es Lead en Zoho, al enviar su negocio se convierte en Contacto (en Zoho los negocios pertenecen a contactos).",
+      "auto": "Automática (la del mismo nombre)",
+      "noStages": "Actualiza los campos de Zoho para ver sus etapas."
+    },
+    "status": {
+      "title": "Estado",
+      "lastSync": "Última sincronización",
+      "never": "Todavía no",
+      "pending": "{n} cambios en cola",
+      "failed": "{n} con error",
+      "retry": "Reintentar",
+      "counters": "Enviados: {contacts} contactos · {deals} negocios · {notes} notas · Recibidos de Zoho: {inbound}",
+      "credits": "Créditos de API de Zoho usados hoy: {used} de {total}",
+      "dailyCredits": "Créditos de API por día de tu Zoho",
+      "dailyHelp": "Zoho Free da 5,000 cada 24 horas y 5 llamadas a la vez. «Sincronizar todo» usa como máximo el 80 % y sigue al día siguiente.",
+      "paused": "En pausa hasta {at} por el límite de Zoho.",
+      "notifications": "Cambios de Zoho: llegan al instante (canal activo hasta {at}).",
+      "notificationsOff": "Cambios de Zoho: se activan al elegir «De Zoho a Whasalia» o «En ambos sentidos».",
+      "lastErrors": "Últimos errores",
+      "syncAll": "Sincronizar todo",
+      "syncAllHelp": "Envía todos tus contactos y negocios existentes (y trae los de Zoho si recibes cambios). Se hace por partes y continúa solo si se interrumpe.",
+      "syncStarted": "Sincronización completa iniciada.",
+      "backfillRunning": "Sincronizando todo: {phase} ({n} en cola)",
+      "backfillDone": "Sincronización completa terminada el {at}.",
+      "phases": {
+        "contacts": "contactos",
+        "deals": "negocios",
+        "pull_Leads": "Leads de Zoho",
+        "pull_Contacts": "Contactos de Zoho",
+        "done": "listo"
+      }
+    },
+    "save": "Guardar",
+    "saved": "Configuración guardada.",
+    "admin": {
+      "title": "Zoho CRM",
+      "subtitle": "App de Zoho (api-console.zoho.com, «Server-based Applications») con la que cada negocio conecta su Zoho CRM.",
+      "configured": "Configurado",
+      "notConfigured": "Sin configurar",
+      "clientId": "Client ID",
+      "clientSecret": "Client Secret",
+      "replaceSecret": "Reemplazar Client Secret",
+      "secretPlaceholder": "Se guarda cifrado y no se vuelve a mostrar",
+      "save": "Guardar",
+      "saved": "Guardado",
+      "remove": "Quitar",
+      "removeConfirm": "¿Quitar la app de Zoho? Los negocios no podrán conectar ni sincronizar.",
+      "redirectUri": "Authorized Redirect URI",
+      "redirectHelp": "Pégala en la app de Zoho tal cual.",
+      "notifyUrl": "URL de notificaciones",
+      "notifyHelp": "Zoho envía aquí los cambios de Leads, Contactos y Deals; no hay que registrarla, Whasalia la activa por negocio.",
+      "setupTitle": "Cómo crear la app",
+      "setup1": "Entra a api-console.zoho.com → Add Client → Server-based Applications.",
+      "setup2": "Nombre: Whasalia; Homepage URL: la del sitio; Authorized Redirect URIs: la de abajo.",
+      "setup3": "En Settings de la app activa «Multi-DC» para que conecten cuentas de cualquier centro de datos (EU, IN, AU, JP, CA, SA…).",
+      "setup4": "Copia el Client ID y el Client Secret aquí y guarda."
+    }
+  }
+}

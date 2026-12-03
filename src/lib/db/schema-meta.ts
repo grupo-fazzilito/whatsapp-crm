@@ -2502,6 +2502,24 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
       "rel": "users"
     }
   },
+  "zoho_connections": {
+    "token_expires_at": "timestamp",
+    "channel_expires_at": "timestamp",
+    "last_sync_at": "timestamp",
+    "credits_day": "date",
+    "paused_until": "timestamp",
+    "processing_since": "timestamp",
+    "created_at": "timestamp",
+    "updated_at": "timestamp"
+  },
+  "zoho_links": {
+    "synced_at": "timestamp"
+  },
+  "zoho_queue": {
+    "next_attempt_at": "timestamp",
+    "created_at": "timestamp",
+    "updated_at": "timestamp"
+  },
   "push_devices": {
     "created_at": "timestamp",
     "last_seen_at": "timestamp",

@@ -10,6 +10,7 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { Switch } from '@/components/ui/switch';
 import { GoogleCalendarCard } from '@/components/integrations/google/google-calendar-card';
 import { CalendlyCard } from '@/components/integrations/calendly/calendly-card';
+import { ZohoCard } from '@/components/integrations/zoho/zoho-card';
 import { ApiKeysCard } from '@/components/integrations/api/api-keys-card';
 import { WebhooksCard } from '@/components/integrations/api/webhooks-card';
 import {
@@ -127,6 +128,8 @@ export function IntegrationsPanel() {
             <GoogleCalendarCard />
           ) : m === 'calendly' ? (
             <CalendlyCard />
+          ) : m === 'zoho_crm' ? (
+            <ZohoCard />
           ) : m === 'api_keys' ? (
             <ApiKeysCard />
           ) : m === 'webhooks' ? (

@@ -198,6 +198,9 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] **Tiendanube** y **Wix**: solo con app registrada en su portal de partners (OAuth) — 🧑🤖
 - [ ] Odoo: pasar a la API JSON-2 antes de que Odoo quite JSON-RPC (Odoo Online 21.1, invierno 2027; Odoo 22) — 🤖
 - [ ] Ideas: enviar pedidos también a PrestaShop/VTEX (requiere carrito/checkout de cada una), enviar a la tienda los cambios de estado hechos en Whasalia, la cotización de Odoo como PDF, pedidos de la tienda como disparador de automatizaciones — 🤖
+- [x] **Zoho CRM** (gratis en todos los planes; Configuración → Integraciones → «Zoho CRM»): conexión OAuth por centro de datos (US, EU, IN, AU, JP, CA, SA, UK, CN), dirección (De Whasalia a Zoho por defecto / De Zoho a Whasalia / ambos), contactos como Leads sin duplicar, etiquetas, negocios como Deals con etapa mapeada (un Lead con negocio se convierte en Contacto), nota por chat cerrado (último mensaje o resumen con IA que cobra el crédito; sin créditos manda el último mensaje), mapeo de campos y etapas, cambios de Zoho por Notification API, cola con reintentos y límite de 5,000 créditos/día, «Sincronizar todo» por partes; app de la plataforma en Superadmin → Ajustes → Integraciones (migración 57) — 🤖 2026-12-03, rama `feat/zoho-crm`
+- [ ] Registrar la app de Zoho: api-console.zoho.com → Add Client → **Server-based Applications**; Authorized Redirect URI `https://whasalia.com/api/integrations/zoho/callback`; en Settings de la app activar **Multi-DC**; poner Client ID y Client Secret en Superadmin → Ajustes → Integraciones → «Zoho CRM» — 🧑
+- [ ] Probar Zoho CRM con una cuenta real (Free y de pago; una cuenta de otro centro de datos, p. ej. EU): conectar, «Sincronizar todo», editar un Lead en Zoho y verlo en Whasalia, convertir un Lead con negocio, cerrar un chat con cada opción de nota, «Desconectar» — 🧑🤖
 
 ## 8c. Tienda online y venta en redes
 

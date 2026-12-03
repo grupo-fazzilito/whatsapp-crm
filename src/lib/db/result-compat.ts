@@ -579,6 +579,24 @@ export const resultCompat = Prisma.defineExtension({
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
     },
+    zoho_connections: {
+      token_expires_at: { needs: { token_expires_at: true }, compute: (r) => r.token_expires_at === null ? null : r.token_expires_at.toISOString() },
+      channel_expires_at: { needs: { channel_expires_at: true }, compute: (r) => r.channel_expires_at === null ? null : r.channel_expires_at.toISOString() },
+      last_sync_at: { needs: { last_sync_at: true }, compute: (r) => r.last_sync_at === null ? null : r.last_sync_at.toISOString() },
+      credits_day: { needs: { credits_day: true }, compute: (r) => r.credits_day === null ? null : r.credits_day.toISOString().slice(0, 10) },
+      paused_until: { needs: { paused_until: true }, compute: (r) => r.paused_until === null ? null : r.paused_until.toISOString() },
+      processing_since: { needs: { processing_since: true }, compute: (r) => r.processing_since === null ? null : r.processing_since.toISOString() },
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+      updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
+    },
+    zoho_links: {
+      synced_at: { needs: { synced_at: true }, compute: (r) => r.synced_at.toISOString() },
+    },
+    zoho_queue: {
+      next_attempt_at: { needs: { next_attempt_at: true }, compute: (r) => r.next_attempt_at.toISOString() },
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+      updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
+    },
     push_devices: {
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
       last_seen_at: { needs: { last_seen_at: true }, compute: (r) => r.last_seen_at.toISOString() },
