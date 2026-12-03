@@ -391,6 +391,7 @@ async function sendButtonsAndSuspend(
     workspaceId: run.workspace_id,
     conversationId: run.conversation_id!,
     contactId: run.contact_id!,
+    runId: run.id,
     bodyText: cfg.text,
     headerText: cfg.header_text,
     footerText: cfg.footer_text,
@@ -418,6 +419,7 @@ async function sendListAndSuspend(
     workspaceId: run.workspace_id,
     conversationId: run.conversation_id!,
     contactId: run.contact_id!,
+    runId: run.id,
     bodyText: cfg.text,
     buttonLabel: cfg.button_label,
     headerText: cfg.header_text,
@@ -446,6 +448,7 @@ function sendNumberedMenu(run: FlowRunRow, node: FlowNodeRow) {
     workspaceId: run.workspace_id,
     conversationId: run.conversation_id!,
     contactId: run.contact_id!,
+    runId: run.id,
     text: numberedMenuText({
       text: interpolateVars(cfg.text, run.vars),
       header: cfg.header_text,
@@ -721,6 +724,7 @@ async function advanceFromNodeKey(
           workspaceId: run.workspace_id,
           conversationId: run.conversation_id!,
           contactId: run.contact_id!,
+          runId: run.id,
           text: interpolateVars(cfg.text, run.vars),
         });
         await logEvent(db, run.id, "message_sent", node.node_key, {
@@ -747,6 +751,7 @@ async function advanceFromNodeKey(
           workspaceId: run.workspace_id,
           conversationId: run.conversation_id!,
           contactId: run.contact_id!,
+          runId: run.id,
           text: interpolateVars(cfg.prompt_text, run.vars),
         });
         await logEvent(db, run.id, "message_sent", node.node_key, {
@@ -866,6 +871,7 @@ async function advanceFromNodeKey(
             workspaceId: run.workspace_id,
             conversationId: run.conversation_id!,
             contactId: run.contact_id!,
+            runId: run.id,
             text: interpolateVars(cfg.text, run.vars),
           });
         } catch (err) {
@@ -1219,6 +1225,7 @@ async function handleReplyForActiveRun(
           workspaceId: run.workspace_id,
           conversationId: run.conversation_id!,
           contactId: run.contact_id!,
+          runId: run.id,
           text: interpolateVars(cfg.prompt_text, run.vars),
         });
       } catch (err) {

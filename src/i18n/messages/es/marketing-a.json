@@ -238,7 +238,7 @@
     },
     "costs": {
       "title": "¿Qué consume tokens?",
-      "subtitle": "Solo las acciones de IA, los comentarios respondidos automáticamente, los mensajes que envían tus flujos y automatizaciones, y los enviados desde el conector MCP o la API. Todo lo demás es gratis.",
+      "subtitle": "Solo las acciones de IA, los comentarios respondidos automáticamente, cada cliente que recorre un flujo (1 vez por recorrido, sin importar sus pasos), los mensajes de tus automatizaciones y los enviados desde el conector MCP o la API. Todo lo demás es gratis.",
       "action": "Acción",
       "cost": "Costo",
       "free": "Si te quedas sin tokens, tus agentes de IA, las respuestas a comentarios, los flujos y las automatizaciones se pausan, y los mensajes llegan a la bandeja para que tu equipo responda. Nada más se detiene."

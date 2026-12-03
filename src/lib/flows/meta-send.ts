@@ -16,6 +16,8 @@ interface EngineIds {
   workspaceId: string
   conversationId: string
   contactId: string
+  /** The flow run sending it: the run is charged once, whatever its number of messages. */
+  runId?: string
 }
 
 interface SendTextEngineArgs extends EngineIds {
@@ -113,10 +115,15 @@ async function engineSend(ids: EngineIds, content: OutboundContent): Promise<{ w
 
   // Lazy: messaging/send is server-only and the engine's pure helpers are
   // unit-tested outside Next.
-  // Every message a flow sends costs 1 credit (automation_message); without credits it is not sent.
-  const { canSpend, spend } = await import('@/lib/billing/credits')
-  if (!(await canSpend(ids.workspaceId, 'automation_message'))) {
-    throw new Error('Sin créditos: revisa tu plan para que los flujos sigan enviando mensajes')
+  // A flow costs 1 credit (automation_message) each time a customer goes through it, charged
+  // with its first message: the run's other messages are free. Without credits it doesn't start.
+  const { flowRunCharged, chargeFlowRun } = await import('./charge')
+  const toCharge = !(await flowRunCharged(ids.workspaceId, ids.runId))
+  if (toCharge) {
+    const { canSpend } = await import('@/lib/billing/credits')
+    if (!(await canSpend(ids.workspaceId, 'automation_message'))) {
+      throw new Error('Sin créditos: revisa tu plan para que los flujos sigan respondiendo')
+    }
   }
   const { sendMessage } = await import('@/lib/messaging/send')
   const result = await sendMessage({
@@ -129,6 +136,6 @@ async function engineSend(ids: EngineIds, content: OutboundContent): Promise<{ w
   if (result.status === 'failed') {
     throw new Error(result.error || 'send failed')
   }
-  await spend(ids.workspaceId, 'automation_message', { conversationId: ids.conversationId })
+  if (toCharge) await chargeFlowRun(ids.workspaceId, ids.runId, ids.conversationId)
   return { whatsapp_message_id: result.externalId ?? '' }
 }
