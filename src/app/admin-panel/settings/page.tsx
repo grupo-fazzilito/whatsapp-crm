@@ -8,6 +8,7 @@ import { AdminShell } from "../admin-shell";
 import { AiProvidersCard } from "./ai-providers-card";
 import { GoogleCalendarCard } from "./google-calendar-card";
 import { CalendlyCard } from "./calendly-card";
+import { ZohoAdminCard } from "./zoho-card";
 import { MetaWhatsAppCard } from "./meta-whatsapp-card";
 import { MetaPublishingCard } from "./meta-publishing-card";
 import { BillingCard } from "./billing-card";
@@ -127,6 +128,7 @@ export default function AdminSettingsPage() {
             <>
               <GoogleCalendarCard />
               <CalendlyCard />
+              <ZohoAdminCard />
             </>
           )}
           {tab === "support" && <SupportCard />}

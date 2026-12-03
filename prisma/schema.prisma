@@ -2932,6 +2932,70 @@ model business_integrations {
   @@unique([workspace_id, provider])
 }
 
+/// Zoho CRM connection of a workspace (migration 57). Tokens encrypted by the app.
+model zoho_connections {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id       String    @unique @db.Uuid
+  status             String    @default("active")
+  accounts_server    String
+  api_domain         String
+  location           String?
+  org_id             String?
+  org_name           String?
+  user_name          String?
+  user_email         String?
+  refresh_token      String
+  access_token       String?
+  token_expires_at   DateTime? @db.Timestamptz(6)
+  settings           Json      @default("{}")
+  meta               Json      @default("{}")
+  channel_id         String?   @unique
+  channel_token      String?
+  channel_expires_at DateTime? @db.Timestamptz(6)
+  backfill           Json?
+  stats              Json      @default("{}")
+  last_errors        Json      @default("[]")
+  last_error         String?
+  last_sync_at       DateTime? @db.Timestamptz(6)
+  credits_day        DateTime? @db.Date
+  credits_used       Int       @default(0)
+  paused_until       DateTime? @db.Timestamptz(6)
+  processing_since   DateTime? @db.Timestamptz(6)
+  connected_by       String?   @db.Uuid
+  created_at         DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime  @default(now()) @db.Timestamptz(6)
+}
+
+/// Whasalia contact/deal ↔ Zoho record.
+model zoho_links {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id String   @db.Uuid
+  entity       String
+  local_id     String   @db.Uuid
+  zoho_module  String
+  zoho_id      String
+  last_hash    String?
+  tags         String[] @default([])
+  synced_at    DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([workspace_id, entity, local_id])
+  @@index([workspace_id, zoho_module, zoho_id], map: "idx_zoho_links_zoho")
+}
+
+/// Zoho sync queue (outbound changes and inbound notifications) with retries.
+model zoho_queue {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id    String   @db.Uuid
+  kind            String
+  ref_id          String
+  status          String   @default("pending")
+  attempts        Int      @default(0)
+  next_attempt_at DateTime @default(now()) @db.Timestamptz(6)
+  last_error      String?
+  created_at      DateTime @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime @default(now()) @db.Timestamptz(6)
+}
+
 model push_devices {
   id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   user_id      String   @db.Uuid

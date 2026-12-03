@@ -1,0 +1,120 @@
+{
+  "zoho": {
+    "title": "Zoho CRM",
+    "description": "Send your contacts, deals and closed chats to Zoho CRM, and bring back the changes made in Zoho. Free on every plan.",
+    "notAvailable": "The Zoho CRM connection is not active on the platform yet.",
+    "how1": "Every new Whasalia contact is created in Zoho as a Lead, without duplicates (matched by email and phone).",
+    "how2": "Your pipeline deals become Zoho Deals with the stage you choose.",
+    "how3": "Closing a chat adds a note in Zoho with the last message or the AI summary.",
+    "connect": "Connect with Zoho",
+    "reconnect": "Reconnect",
+    "disconnect": "Disconnect",
+    "disconnectConfirm": "Disconnect Zoho CRM? The sync stops; data already sent stays in Zoho and in Whasalia.",
+    "connected": "Zoho CRM connected.",
+    "invalid": "Zoho no longer accepts the connection (access was revoked or expired). Reconnect to keep syncing.",
+    "errors": {
+      "generic": "Could not complete it with Zoho. Try again.",
+      "denied": "You cancelled the permission in Zoho.",
+      "save": "Could not save."
+    },
+    "org": "Organization",
+    "user": "Connected by",
+    "dc": "Data center",
+    "direction": {
+      "title": "Sync direction",
+      "to_zoho": "From Whasalia to Zoho",
+      "from_zoho": "From Zoho to Whasalia",
+      "both": "Both ways",
+      "to_zohoHelp": "Contacts, tags, deals and closed chats go to Zoho.",
+      "from_zohoHelp": "Leads, Contacts and Deals changed in Zoho update Whasalia.",
+      "bothHelp": "Both at once, without echoing the changes we just sent."
+    },
+    "conversations": {
+      "title": "Conversations",
+      "none": "Send nothing, only the contact data",
+      "last_message": "One note per closed chat with the last message and the link to the chat in Whasalia",
+      "ai_summary": "One note with the AI summary (charges the summary credit)",
+      "aiHelp": "If the business has no credits, the last message is sent and the note says so.",
+      "onlyOutbound": "Conversations only go from Whasalia to Zoho: choose «From Whasalia to Zoho» or «Both ways» to send them."
+    },
+    "mapping": {
+      "title": "Contact fields",
+      "help": "Which Whasalia field fills each Zoho Lead field. Last_Name is mandatory in Zoho: when a contact has no name its phone is used.",
+      "local": "Whasalia field",
+      "zoho": "Zoho field",
+      "add": "Add field",
+      "remove": "Remove",
+      "pick": "Choose a field",
+      "reload": "Reload Zoho fields",
+      "custom": "Custom fields",
+      "reset": "Back to the default fields"
+    },
+    "sources": {
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "company": "Company",
+      "origin": "Origin (ad, post, campaign link or organic)",
+      "origin_detail": "Ad headline or link name"
+    },
+    "stages": {
+      "title": "Deal stages",
+      "help": "Which Zoho Deal stage matches each stage of your pipeline. If a contact is still a Lead in Zoho, sending its deal converts it into a Contact (in Zoho, deals belong to contacts).",
+      "auto": "Automatic (same name)",
+      "noStages": "Reload the Zoho fields to see its stages."
+    },
+    "status": {
+      "title": "Status",
+      "lastSync": "Last sync",
+      "never": "Not yet",
+      "pending": "{n} changes queued",
+      "failed": "{n} failed",
+      "retry": "Retry",
+      "counters": "Sent: {contacts} contacts · {deals} deals · {notes} notes · Received from Zoho: {inbound}",
+      "credits": "Zoho API credits used today: {used} of {total}",
+      "dailyCredits": "API credits per day of your Zoho",
+      "dailyHelp": "Zoho Free gives 5,000 every 24 hours and 5 calls at once. «Sync everything» uses at most 80% and continues the next day.",
+      "paused": "Paused until {at} because of Zoho's limit.",
+      "notifications": "Zoho changes: arrive instantly (channel active until {at}).",
+      "notificationsOff": "Zoho changes: turned on when you choose «From Zoho to Whasalia» or «Both ways».",
+      "lastErrors": "Latest errors",
+      "syncAll": "Sync everything",
+      "syncAllHelp": "Sends all your existing contacts and deals (and brings Zoho's when you receive changes). It runs in parts and resumes by itself if interrupted.",
+      "syncStarted": "Full sync started.",
+      "backfillRunning": "Syncing everything: {phase} ({n} queued)",
+      "backfillDone": "Full sync finished on {at}.",
+      "phases": {
+        "contacts": "contacts",
+        "deals": "deals",
+        "pull_Leads": "Zoho Leads",
+        "pull_Contacts": "Zoho Contacts",
+        "done": "done"
+      }
+    },
+    "save": "Save",
+    "saved": "Settings saved.",
+    "admin": {
+      "title": "Zoho CRM",
+      "subtitle": "Zoho app (api-console.zoho.com, «Server-based Applications») every business connects its Zoho CRM with.",
+      "configured": "Configured",
+      "notConfigured": "Not configured",
+      "clientId": "Client ID",
+      "clientSecret": "Client Secret",
+      "replaceSecret": "Replace Client Secret",
+      "secretPlaceholder": "Stored encrypted and never shown again",
+      "save": "Save",
+      "saved": "Saved",
+      "remove": "Remove",
+      "removeConfirm": "Remove the Zoho app? Businesses won't be able to connect or sync.",
+      "redirectUri": "Authorized Redirect URI",
+      "redirectHelp": "Paste it in the Zoho app as is.",
+      "notifyUrl": "Notifications URL",
+      "notifyHelp": "Zoho sends Leads, Contacts and Deals changes here; no need to register it, Whasalia turns it on per business.",
+      "setupTitle": "How to create the app",
+      "setup1": "Go to api-console.zoho.com → Add Client → Server-based Applications.",
+      "setup2": "Name: Whasalia; Homepage URL: the site's; Authorized Redirect URIs: the one below.",
+      "setup3": "In the app's Settings turn on «Multi-DC» so accounts from every data center (EU, IN, AU, JP, CA, SA…) can connect.",
+      "setup4": "Copy the Client ID and Client Secret here and save."
+    }
+  }
+}

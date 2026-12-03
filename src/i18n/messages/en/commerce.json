@@ -6,6 +6,7 @@
       "groups": {
         "stores": "Online stores",
         "erp": "ERP",
+        "crm": "CRM",
         "calendar": "Calendar",
         "developers": "Developers"
       },
@@ -18,6 +19,7 @@
         "vtex": "VTEX",
         "prestashop": "PrestaShop",
         "odoo": "Odoo",
+        "zoho_crm": "Zoho CRM",
         "google_calendar": "Google Calendar",
         "calendly": "Calendly",
         "api_keys": "API keys",
@@ -28,6 +30,7 @@
         "vtex": "For large VTEX stores: catalog with price and stock, and orders.",
         "prestashop": "Products, stock and orders from your PrestaShop store.",
         "odoo": "Bring your products from Odoo and send Whasalia orders as quotations.",
+        "zoho_crm": "Your contacts, deals and closed chats in Zoho CRM, and Zoho changes back in Whasalia.",
         "google_calendar": "Sync appointments with Google Calendar.",
         "calendly": "Book with your Calendly account.",
         "api_keys": "Connect your systems with the REST API.",

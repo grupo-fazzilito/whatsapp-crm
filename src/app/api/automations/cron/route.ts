@@ -9,6 +9,7 @@ import { processPropertyMatchJobs } from '@/lib/real-estate/leads/alerts'
 import { processViewings } from '@/lib/real-estate/leads/visits'
 import { runGoogleCalendarCron } from '@/lib/integrations/google/sync'
 import { runCalendlyCron } from '@/lib/integrations/calendly/sync'
+import { runZohoCron } from '@/lib/integrations/zoho/sync'
 import { processWebhookDeliveries } from '@/lib/webhooks/deliver'
 import { processPlatformWebhookDeliveries } from '@/lib/webhooks/platform'
 import { runBillingCron } from '@/lib/billing/cron'
@@ -107,6 +108,14 @@ export async function GET(request: Request) {
     calendly = { error: err instanceof Error ? err.message : String(err) }
   }
 
+  // Zoho CRM: queue (retries, credits), backfill, Watch channel renewal.
+  let zoho: Awaited<ReturnType<typeof runZohoCron>> | { error: string }
+  try {
+    zoho = await runZohoCron()
+  } catch (err) {
+    zoho = { error: err instanceof Error ? err.message : String(err) }
+  }
+
   // Real estate: listing ↔ lead alerts, viewing stage sync + post-visit question.
   let realEstate: { matches: Awaited<ReturnType<typeof processPropertyMatchJobs>>; viewings: Awaited<ReturnType<typeof processViewings>> } | { error: string }
   try {
@@ -171,5 +180,5 @@ export async function GET(request: Request) {
     commerce = { error: err instanceof Error ? err.message : String(err) }
   }
 
-  return NextResponse.json({ processed, followups, abandonedCarts, taskReminders, googleCalendar, calendly, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, commerce })
+  return NextResponse.json({ processed, followups, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, commerce })
 }
