@@ -234,6 +234,13 @@ export default function InboxPage() {
         }
       }
 
+      // Left this member's inbox (reassigned outside their scope).
+      if (event.eventType === "DELETE" && event.old?.id) {
+        const goneId = event.old.id;
+        setConversations((prev) => prev.filter((c) => c.id !== goneId));
+        return;
+      }
+
       if (event.eventType === "UPDATE") {
         if (knownConvIdsRef.current.has(conv.id)) {
           // If this UPDATE is for the conv the user is currently viewing,

@@ -8,6 +8,8 @@ import { WORKSPACE_COOKIE, hasRole, isUuid, type WorkspaceRole } from './constan
 import type { Workspace } from './types'
 import { apiAllowed, effectiveSections, manageApiAllowed, settingApiAllowed, type SectionKey } from './sections'
 import { currentMcpActor } from '@/lib/mcp/actor'
+import { resolveInboxAccess, scopeTenantDb } from '@/lib/inbox/access'
+import { normalizeInboxScope, type InboxAccess, type InboxScope } from '@/lib/inbox/scope'
 
 export interface WorkspaceContext {
   user: AppUser
@@ -15,13 +17,17 @@ export interface WorkspaceContext {
   role: WorkspaceRole
   /** Panel sections this person may open (null = all; owners/admins always null). */
   sections: SectionKey[] | null
-  /** Prisma client confined to `workspace` (use this). */
+  /** What their inbox shows (owners/admins always all). */
+  inbox: InboxAccess
+  /** Prisma client confined to `workspace` and, for conversations, to `inbox` (use this). */
   db: TenantDb
 }
 
 export interface Membership {
   role: WorkspaceRole
   sections: SectionKey[] | null
+  /** Stored inbox scope of the membership. */
+  inboxScope: InboxScope
   workspace: Workspace
 }
 
@@ -30,7 +36,7 @@ export async function listMemberships(userId: string): Promise<Membership[]> {
   // Platform client: memberships of one user across workspaces.
   const data = await prisma.workspace_members.findMany({
     where: { user_id: userId, status: 'active' },
-    select: { role: true, sections: true, created_at: true, workspaces: true },
+    select: { role: true, sections: true, inbox_scope: true, created_at: true, workspaces: true },
     orderBy: { created_at: 'asc' },
   })
   return data
@@ -38,6 +44,7 @@ export async function listMemberships(userId: string): Promise<Membership[]> {
     .map((m) => ({
       role: m.role as WorkspaceRole,
       sections: effectiveSections(m.role as WorkspaceRole, m.sections),
+      inboxScope: normalizeInboxScope(m.inbox_scope),
       workspace: m.workspaces as unknown as Workspace,
     }))
 }
@@ -51,7 +58,16 @@ export async function getWorkspaceContext(): Promise<WorkspaceContext | null> {
   // Inside an MCP tool call: the business the connection was approved for
   // (membership and role checked by /api/mcp on every request).
   const actor = currentMcpActor()
-  if (actor) return { user: actor.user, workspace: actor.workspace, role: actor.role, sections: actor.sections, db: tenantDb(actor.workspace.id) }
+  if (actor) {
+    return {
+      user: actor.user,
+      workspace: actor.workspace,
+      role: actor.role,
+      sections: actor.sections,
+      inbox: actor.inbox,
+      db: scopeTenantDb(tenantDb(actor.workspace.id), actor.inbox),
+    }
+  }
 
   const user = await getSessionUser()
   if (!user) return null
@@ -64,12 +80,14 @@ export async function getWorkspaceContext(): Promise<WorkspaceContext | null> {
   const active =
     (isUuid(wanted) && memberships.find((m) => m.workspace.id === wanted)) || memberships[0]
 
+  const inbox = await resolveInboxAccess(active.workspace.id, user.id, active.role, active.inboxScope)
   return {
     user,
     workspace: active.workspace,
     role: active.role,
     sections: active.sections,
-    db: tenantDb(active.workspace.id),
+    inbox,
+    db: scopeTenantDb(tenantDb(active.workspace.id), inbox),
   }
 }
 

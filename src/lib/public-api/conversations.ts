@@ -1,5 +1,7 @@
 import 'server-only'
-import { tenantDb } from '@/lib/db/tenant'
+import { tenantDb as baseTenantDb } from '@/lib/db/tenant'
+import { currentMcpActor } from '@/lib/mcp/actor'
+import { scopeTenantDb } from '@/lib/inbox/access'
 import { sendMessage } from '@/lib/messaging/send'
 import { canSpend, spend } from '@/lib/billing/credits'
 import { CHANNEL_TYPES, type OutboundContent } from '@/lib/channels'
@@ -10,6 +12,17 @@ import { keysetPage, selectOf } from './keyset'
 import { parseIsoParam } from './pagination'
 import { MESSAGE_SELECT, serializeConversation, serializeMessage } from './serializers'
 import { isUuidLike, oneOf, queryEnum, queryUuid, str, strArray, httpUrl } from './validate'
+
+/**
+ * Tenant client for these reads: API keys see the whole workspace (admins
+ * create them); the MCP connector acts as a person and sees only what their
+ * inbox shows.
+ */
+function tenantDb(workspaceId: string) {
+  const actor = currentMcpActor()
+  const db = baseTenantDb(workspaceId)
+  return actor && actor.workspace.id === workspaceId ? scopeTenantDb(db, actor.inbox) : db
+}
 
 const STATUSES = ['open', 'pending', 'closed'] as const
 const MEDIA_TYPES = ['image', 'video', 'audio', 'document'] as const

@@ -125,6 +125,17 @@
     "permissionsTitle": "Permissions for {name}",
     "seesAll": "Sees everything",
     "seesSome": "{count} sections",
+    "inboxScope": {
+      "label": "Which conversations they see in the Inbox",
+      "all": "All conversations",
+      "assigned": "Only those assigned to them",
+      "teams": "Those of their teams (and the ones assigned to them)",
+      "hint": "Also applies to counters, search, notifications, the mobile app and the MCP connector. Admins always see them all.",
+      "short": {
+        "assigned": "assigned only",
+        "teams": "their teams"
+      }
+    },
     "saved": "Permissions saved",
     "settingsHint": "They can create and change them (without this, they only use them). The MCP connector lets them connect Claude, ChatGPT or other apps with their own permissions. Billing, Members, Integrations and Backup are for admins only."
   },

@@ -194,6 +194,14 @@
       "success": "Mensaje simulado",
       "failed": "La simulación falló: {reason}"
     },
+    "continueFrom": {
+      "hint": "Este número de WhatsApp ya no está conectado. Sigue hablando con el cliente desde un número conectado; este chat queda como historial.",
+      "button": "Continuar desde {number}",
+      "goTo": "Ir al chat en {number}",
+      "choose": "Número desde el que continuar",
+      "notVisible": "Ese chat está en la bandeja de otra persona.",
+      "failed": "No se pudo abrir el chat en ese número."
+    },
     "channel": {
       "unknown": "Canal desconocido",
       "removed": "cuenta desconectada",

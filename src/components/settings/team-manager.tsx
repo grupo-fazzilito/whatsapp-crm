@@ -14,6 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import type { SectionKey } from '@/lib/workspace/sections';
+import { INBOX_SCOPES, type InboxScope } from '@/lib/inbox/scope';
 import { SectionPicker, initialSections, sectionsPayload } from './section-picker';
 
 const selectClass =
@@ -34,6 +35,7 @@ export function TeamManager() {
   // Permissions dialog of an existing agent.
   const [editing, setEditing] = useState<WorkspaceMember | null>(null);
   const [editSections, setEditSections] = useState<Set<SectionKey>>(new Set());
+  const [editInboxScope, setEditInboxScope] = useState<InboxScope>('all');
   const [savingAccess, setSavingAccess] = useState(false);
   const [shareLink, setShareLink] = useState<string | null>(null);
 
@@ -107,6 +109,7 @@ export function TeamManager() {
 
   const openAccess = (m: WorkspaceMember) => {
     setEditSections(initialSections(m.sections, modules));
+    setEditInboxScope(m.inbox_scope ?? 'all');
     setEditing(m);
   };
 
@@ -122,7 +125,7 @@ export function TeamManager() {
       const res = await fetch('/api/workspaces/members', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ memberId: editing.id, sections: sectionsPayload(editSections, modules) }),
+        body: JSON.stringify({ memberId: editing.id, sections: sectionsPayload(editSections, modules), inbox_scope: editInboxScope }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -136,8 +139,9 @@ export function TeamManager() {
     }
   };
 
-  const accessLabel = (sections: SectionKey[] | null | undefined) =>
-    sections ? t('team.seesSome', { count: sections.length }) : t('team.seesAll');
+  const accessLabel = (sections: SectionKey[] | null | undefined, inboxScope?: InboxScope) =>
+    (sections ? t('team.seesSome', { count: sections.length }) : t('team.seesAll')) +
+    (inboxScope && inboxScope !== 'all' ? ` · ${t(`team.inboxScope.short.${inboxScope}`)}` : '');
 
   const removeMember = async (m: WorkspaceMember) => {
     const name = m.profile?.full_name || m.profile?.email || '';
@@ -226,7 +230,7 @@ export function TeamManager() {
                     <p className="truncate text-xs text-muted-foreground">
                       {m.profile?.email}
                       {m.status === 'disabled' && ` · ${t('team.disabled')}`}
-                      {m.role === 'agent' && ` · ${accessLabel(m.sections)}`}
+                      {m.role === 'agent' && ` · ${accessLabel(m.sections, m.inbox_scope)}`}
                     </p>
                   </div>
                   {canEdit ? (
@@ -354,6 +358,24 @@ export function TeamManager() {
               <DialogDescription>{t('team.access')}</DialogDescription>
             </DialogHeader>
             <SectionPicker value={editSections} onChange={setEditSections} />
+            {editSections.has('inbox') && (
+              <div className="grid gap-1.5">
+                <Label htmlFor="inbox-scope">{t('team.inboxScope.label')}</Label>
+                <select
+                  id="inbox-scope"
+                  className={selectClass}
+                  value={editInboxScope}
+                  onChange={(e) => setEditInboxScope(e.target.value as InboxScope)}
+                >
+                  {INBOX_SCOPES.map((s) => (
+                    <option key={s} value={s}>
+                      {t(`team.inboxScope.${s}`)}
+                    </option>
+                  ))}
+                </select>
+                <p className="text-xs text-muted-foreground">{t('team.inboxScope.hint')}</p>
+              </div>
+            )}
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setEditing(null)}>
                 {t('common.cancel')}

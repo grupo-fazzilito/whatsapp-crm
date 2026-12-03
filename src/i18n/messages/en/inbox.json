@@ -194,6 +194,14 @@
       "success": "Message simulated",
       "failed": "Simulation failed: {reason}"
     },
+    "continueFrom": {
+      "hint": "This WhatsApp number is no longer connected. Keep talking to the customer from a connected number; this chat stays as history.",
+      "button": "Continue from {number}",
+      "goTo": "Go to the chat on {number}",
+      "choose": "Number to continue from",
+      "notVisible": "That chat is in someone else's inbox.",
+      "failed": "Couldn't open the chat on that number."
+    },
     "channel": {
       "unknown": "Unknown channel",
       "removed": "account disconnected",
