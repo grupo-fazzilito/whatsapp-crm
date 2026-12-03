@@ -45,7 +45,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [x] Para que funcione con clientes reales: en la app de Meta agregar a la revisión `instagram_manage_comments`, `pages_read_engagement`, `pages_read_user_content` y `pages_manage_engagement` (video: comentar «precio» → respuesta pública + mensaje privado); si se usa una configuración de Facebook Login for Business, agregar esos permisos a la configuración — 🧑
 - [x] En la app de Meta → Webhooks: objeto **Instagram** suscrito al campo `comments` y objeto **Page** al campo `feed` — 🧑
 - [ ] Los negocios que ya conectaron Instagram/Facebook deben volver a conectar la cuenta para dar el permiso de comentarios — 🧑 (avisar)
-- [ ] Meta rechazó `pages_read_user_content` y `pages_manage_engagement` el 2026-11-18 (el video no mostraba la lectura en vivo ni el cambio de estado). Regrabar con el **Video 5** de `docs/meta-app-review.md` y volver a enviar solo esos dos permisos — 🧑
+- [ ] Meta rechazó `pages_read_user_content` y `pages_manage_engagement` el 2026-11-18 (el video no mostraba la lectura en vivo ni el cambio de estado). Regrabar con el **Video 5** de `docs/meta-app-review.md` y volver a enviar solo esos dos permisos — 🧑. **Reenviado (2026-12-03), esperando respuesta de Meta**
 - [x] **Visor de comentarios** (Automatizaciones → Comentarios → "Comentarios de tus publicaciones"): elegir cuenta y publicación, leer los comentarios en vivo, responder como la cuenta y ocultar/mostrar, con estado Sin responder / Respondido / Oculto. Facebook, Instagram y TikTok (también en modo de prueba). Sin tokens — 🤖 (2026-11-18, rama `feat/comment-viewer`)
 - [x] **Clientes de WhatsApp con nombre de usuario (BSUID)**: se reciben y se responden aunque Meta no comparta el teléfono; cambios de número o de BSUID unen al mismo contacto — 🤖 (2026-10-20, rama `feat/whatsapp-bsuid`)
 - [ ] Opcional: reservar el nombre de usuario de empresa de Whasalia en WhatsApp Manager (abierto desde el 29-jun-2026) — 🧑
@@ -70,10 +70,11 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] Notificaciones del super admin **por correo** a support@whasalia.com (pago fallido, reclamo, ticket…), cuando MailerSend esté configurado — 🤖
 - [ ] Borrar la tabla `portfolio_items` (el «Showcase Portfolio» de plantilla se eliminó el 2026-10-22) tras comprobar en producción que no tiene datos que guardar — 🤖
 - [x] **Origen de clientes y Enlaces de campaña** (todos los planes): Meta informa el anuncio / publicación / enlace m.me o ig.me de cada chat (`referral` de WhatsApp, Messenger e Instagram) y se guarda cada llegada; Reportes → «Origen de clientes» (clientes nuevos por anuncio, publicación, enlace u orgánico, con pedidos, negocios e ingresos) y «Enlaces de campaña» (`/l/<código>` con QR, clics, chats, clientes y ventas); «Vino de…» en el contacto y en la bandeja, una línea en el chat por cada llegada y el disparador de automatización «Llega desde un anuncio o enlace» — 🤖 (2026-12-03, rama `feat/customer-origin`)
-- [ ] Meta para Origen de clientes: en la app de Meta → Webhooks, suscribir el campo `messaging_referrals` en los objetos **Page** e **Instagram** (los anuncios de clic a WhatsApp ya llegan en `messages`). Las páginas ya conectadas reciben el campo al reconectar el canal (Canales → reconectar) — 🧑
+- [x] Meta para Origen de clientes: campo `messaging_referrals` activado en los webhooks de Instagram y Messenger (en el panel nuevo de Meta, los de Messenger son los de la Page) — 🧑 2026-12-03
 - [x] **Filtro de audiencia por origen en Difusiones** (WhatsApp y Messenger): «Por origen» = anuncio (cualquiera o uno), publicación, enlace de campaña (cualquiera o uno) u orgánico, por primera llegada o cualquier llegada, con el conteo antes de enviar — 🤖 2026-12-03, rama `feat/broadcast-audience`
+- [ ] **Cuando Meta apruebe la app:** reconectar una vez en Canales cada página e Instagram conectados antes del 2026-12-03 (así quedan suscritos a `messaging_referrals`) y probar el origen: escribir desde `m.me/<página>?ref=prueba`, `ig.me/m/<usuario>?ref=prueba` y un enlace de Reportes → «Enlaces de campaña», y desde un anuncio de clic a WhatsApp. Debe salir «Llegó desde…» en el chat y sumar en Reportes → «Origen de clientes» — 🧑🤖
 - [ ] TikTok: origen de los mensajes directos (la API oficial de TikTok no informa anuncio ni enlace del chat) — 🤖 (si TikTok lo agrega)
-- [ ] Exportar a CSV las tablas de Origen de clientes hoy pide plan de pago como el resto de reportes; decidir si se libera para el plan gratis — 🧑
+- [x] Exportar a CSV las tablas de Origen de clientes es solo del plan pago, como todas las exportaciones (decidido)
 
 ## 5. Precios: Free Forever + tokens de IA
 
@@ -113,7 +114,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
   7. Probar en beta → cambiar a Producción → «Activar comprobantes» — 🧑🤖
 - [x] **Canales repetidos (abuso de cuentas gratis)**: cada WhatsApp, Instagram, Facebook, TikTok o Telegram que se conecta queda registrado por negocio (se guarda aunque borren el canal o la cuenta). Admin panel → «Reused channels» lista los que están en más de una cuenta, con dueño, fecha, plan y créditos, y el botón «Quitar créditos» (solo cuentas gratis; al plan pago no se le quita nada). El dueño ve un aviso de abuso una vez la próxima vez que entra — 🤖 2026-12-02, rama `feat/channel-abuse-log` (migración 50)
 
-- [ ] **Planes especiales (admin → Special plans):** probar en Culqi de prueba la suscripción con el enlace oculto, el cambio «de inmediato» con la tarjeta guardada y una renovación; probar un plan por transferencia con su comprobante SUNAT cuando esté activo. Decidir si el plan estándar también debe seguir sin límite de créditos adicionales (hoy se detiene en el límite que pone el cliente).
+- [ ] **Planes especiales (admin → Special plans):** probar en Culqi de prueba la suscripción con el enlace oculto, el cambio «de inmediato» con la tarjeta guardada y una renovación; probar un plan por transferencia con su comprobante SUNAT cuando esté activo. (Decidido: el plan estándar se detiene en el límite de consumo adicional que pone el cliente; solo los planes especiales no tienen límite.) — 🧑🤖
 
 ## 6. Sitio y seguridad
 
