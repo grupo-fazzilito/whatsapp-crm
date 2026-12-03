@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import type { SubscriptionPricing } from '@/lib/billing/subscription-pricing';
 import { SubscriptionCard, type OverageView, type SubscriptionView } from './subscription-card';
 import type { BillingAccount } from './account-form';
+import type { SpecialPlanView } from '@/lib/billing/special-plans';
 
 interface Data {
   balance: number;
@@ -16,6 +17,9 @@ interface Data {
   subscription_ready: boolean;
   culqi_public_key?: string | null;
   account?: BillingAccount | null;
+  special_plan?: SpecialPlanView | null;
+  next_special_plan?: SpecialPlanView | null;
+  back_to_standard?: boolean;
 }
 
 /**
@@ -61,6 +65,9 @@ export function PlanDialog({ open, onOpenChange, onPaid }: { open: boolean; onOp
             culqiPublicKey={data.culqi_public_key ?? null}
             account={data.account ?? null}
             onAccountSaved={() => void load()}
+            special={data.special_plan ?? (data.next_special_plan?.payment === 'card' && !['active', 'trialing', 'past_due'].includes(data.subscription?.status ?? '') ? data.next_special_plan : null)}
+            nextPlan={['active', 'trialing', 'past_due'].includes(data.subscription?.status ?? '') ? (data.next_special_plan ?? null) : null}
+            backToStandard={!!data.back_to_standard}
             onChanged={() => {
               onPaid();
               onOpenChange(false);

@@ -66,7 +66,7 @@ export function InvoicingPanel() {
   const account = data.account;
 
   const rows: { label: string; value: React.ReactNode }[] = [
-    { label: t('invoicing.fields.plan'), value: active ? t('subscription.plan', { n: nf.format(sub!.tokens) }) : data.plan.name },
+    { label: t('invoicing.fields.plan'), value: active ? (data.special_plan ? `${data.special_plan.name} · ${t('subscription.plan', { n: nf.format(sub!.tokens) })}` : t('subscription.plan', { n: nf.format(sub!.tokens) })) : data.plan.name },
     {
       label: t('invoicing.fields.status'),
       value: <Badge variant="secondary" className={statusCls}>{status}</Badge>,
@@ -231,6 +231,9 @@ export function InvoicingPanel() {
                 culqiPublicKey={data.culqi_public_key ?? null}
                 account={account}
                 onAccountSaved={() => void load()}
+                special={data.special_plan ?? (!active && data.next_special_plan?.payment === 'card' ? data.next_special_plan : null)}
+                nextPlan={active ? (data.next_special_plan ?? null) : null}
+                backToStandard={!!data.back_to_standard}
               />
 
               <Card>

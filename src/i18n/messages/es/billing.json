@@ -1,4 +1,20 @@
 {
+  "specialPlan": {
+    "client": {
+      "next": "Desde tu próxima renovación pasas al plan «{name}» ({price} al mes).",
+      "backToStandard": "Desde tu próxima renovación vuelves al plan estándar.",
+      "manual": "Pagas este plan por transferencia, según tu contrato. Si tienes dudas sobre un pago, escríbenos.",
+      "unlimited": "Sin límite: la IA nunca se detiene. Si se acaban los créditos del mes, siguen créditos adicionales a {price} por cada {n}, que se cobran con el mes siguiente (solo lo que uses).",
+      "intro": "Plan especial para {business}. Este enlace es solo para ti.",
+      "invalid": "Este enlace no es válido o ya no está disponible. Pídele uno nuevo a Whasalia.",
+      "adminsOnly": "Solo el dueño o un administrador del negocio puede suscribirse a este plan.",
+      "alreadyOnPlan": "Tu negocio ya tiene un plan. Puedes pasarte a este plan especial ({price} al mes) desde tu próxima renovación; hasta entonces sigues con tu plan actual.",
+      "schedule": "Pasarme a este plan en mi próxima renovación",
+      "scheduled": "Listo: pasas a este plan en tu próxima renovación.",
+      "goBilling": "Ver Facturación",
+      "error": "No pudimos guardar el cambio. Inténtalo de nuevo."
+    }
+  },
   "billing": {
     "paidOnly": {
       "exports": "Exportar y descargar respaldos está incluido en el plan pago.",
@@ -232,6 +248,8 @@
     "resume": "Reanudar suscripción",
     "notReady": "Las suscripciones aún no están activas. Escríbenos y te ayudamos.",
     "errors": {
+      "invalid_plan": "Ese plan especial no está disponible.",
+      "manual_plan": "Tu plan especial se paga por transferencia: no hace falta tarjeta.",
       "generic": "No pudimos completar la operación. Inténtalo de nuevo.",
       "invalid_limit": "Elige un límite válido (en miles de créditos).",
       "gateway_not_configured": "Las suscripciones aún no están activas.",

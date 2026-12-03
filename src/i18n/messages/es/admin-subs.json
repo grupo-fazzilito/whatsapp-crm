@@ -42,7 +42,8 @@
       "none": "Nadie en este mes.",
       "reason": {
         "canceled": "Canceló",
-        "payment_failed": "Pago fallido"
+        "payment_failed": "Pago fallido",
+        "plan_change": "Cambio de plan"
       },
       "requestedOn": "Pidió el {date}",
       "endsOn": "Termina el {date}",

@@ -579,5 +579,15 @@ export const resultCompat = Prisma.defineExtension({
       first_seen_at: { needs: { first_seen_at: true }, compute: (r) => r.first_seen_at.toISOString() },
       last_seen_at: { needs: { last_seen_at: true }, compute: (r) => r.last_seen_at.toISOString() },
     },
+    special_plans: {
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+      updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
+    },
+    special_plan_dues: {
+      period_start: { needs: { period_start: true }, compute: (r) => r.period_start.toISOString() },
+      period_end: { needs: { period_end: true }, compute: (r) => r.period_end.toISOString() },
+      paid_at: { needs: { paid_at: true }, compute: (r) => r.paid_at === null ? null : r.paid_at.toISOString() },
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+    },
   },
 })

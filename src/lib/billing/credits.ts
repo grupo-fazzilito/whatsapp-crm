@@ -3,7 +3,7 @@ import { prisma } from '@/lib/db/prisma'
 import { tenantDb } from '@/lib/db/tenant'
 import { normalizeRaw } from '@/lib/db/compat'
 import { actionCost, type BillableAction } from './pricing'
-import { getBillingSettings } from './settings'
+import { workspaceBillingSettings } from './special-plan-store'
 import { emitPlatformEvent } from '@/lib/webhooks/platform'
 import { overageRoom, topUpOverage } from './overage'
 
@@ -71,7 +71,7 @@ export async function grantCredits(input: {
  */
 export async function canSpend(workspaceId: string, action: BillableAction): Promise<boolean> {
   try {
-    const settings = await getBillingSettings()
+    const settings = await workspaceBillingSettings(workspaceId)
     const cost = actionCost(action, settings)
     if (!settings.enforce || cost <= 0) return true
     if ((await creditBalance(workspaceId)) >= cost) return true
@@ -88,7 +88,7 @@ export async function canSpend(workspaceId: string, action: BillableAction): Pro
 /** Charges an action that already happened (`times` of them). Never throws. Returns the balance after. */
 export async function spend(workspaceId: string, action: BillableAction, opts: { conversationId?: string | null; times?: number; note?: string | null } = {}): Promise<number | null> {
   try {
-    const settings = await getBillingSettings()
+    const settings = await workspaceBillingSettings(workspaceId)
     const cost = actionCost(action, settings) * Math.max(1, Math.floor(opts.times ?? 1))
     if (cost <= 0) return null
     // The action already happened: top up first so a subscriber's extra credits pay it whole.

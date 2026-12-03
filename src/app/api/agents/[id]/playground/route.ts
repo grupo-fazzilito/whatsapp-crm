@@ -6,7 +6,7 @@ import { LlmUnavailableError, type ChatTurn } from '@/lib/ai/llm'
 import type { AiAgentRow, BookingDraft } from '@/lib/ai/types'
 import { canSpend, creditBalance, spend } from '@/lib/billing/credits'
 import { actionCost } from '@/lib/billing/pricing'
-import { getBillingSettings } from '@/lib/billing/settings'
+import { workspaceBillingSettings } from '@/lib/billing/special-plan-store'
 import { previewOutbound } from '@/lib/agents/preview'
 import { hasActiveSubscription } from '@/lib/billing/subscriptions'
 import { checkRateLimit, rateLimitResponse } from '@/lib/rate-limit'
@@ -107,7 +107,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     const result = await previewAgentTurn({ workspaceId: wsId, agent: agent as unknown as AiAgentRow, turns, draft, channelType: channel })
     const [messages, settings] = await Promise.all([
       previewOutbound({ workspace: guard.ctx.workspace, skills: agent.skills, reply: result.reply, showProductIds: result.showProductIds, catalogPdf: result.sendCatalogPdf }),
-      getBillingSettings(),
+      workspaceBillingSettings(wsId),
     ])
     const balanceAfter = free ? null : await spend(wsId, 'playground')
 

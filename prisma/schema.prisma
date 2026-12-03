@@ -2332,6 +2332,10 @@ model workspaces {
   date_exceptions               Json                            @default("[]")
   business_type_detail          String?
   plan_id                       String                          @default("free")
+  /// Special plan assigned by the platform admin (null: the standard plan).
+  special_plan_id               String?                         @db.Uuid
+  special_plans                 special_plans?                  @relation(fields: [special_plan_id], references: [id], onUpdate: NoAction)
+  special_plan_dues             special_plan_dues[]
   extra_accounts_since          DateTime?                       @db.Timestamptz(6)
   unlimited_accounts            Boolean                         @default(false)
   plan_changed_at               DateTime                        @default(now()) @db.Timestamptz(6)
@@ -2682,6 +2686,9 @@ model token_subscriptions {
   /// When the plan ended, and why: 'canceled' or 'payment_failed'.
   ended_at             DateTime?  @db.Timestamptz(6)
   end_reason           String?
+  /// The special plan this month is billed with (null: the standard plan).
+  special_plan_id      String?        @db.Uuid
+  special_plans        special_plans? @relation(fields: [special_plan_id], references: [id], onUpdate: NoAction)
   workspaces           workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([customer_id], map: "token_subscriptions_customer")
@@ -2901,4 +2908,46 @@ model channel_registrations {
 
   @@unique([type, external_id, workspace_id])
   @@index([type, external_id], map: "idx_channel_registrations_account")
+}
+
+/// Plans the platform admin makes for special clients. Never listed: hidden link or assignment.
+model special_plans {
+  id                  String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                String
+  price_cents         Int
+  credits             Int
+  step_tokens         Int                   @default(1000)
+  step_price_cents    Int                   @default(0)
+  action_costs        Json                  @default("{}")
+  payment             String                @default("card")
+  link_token          String                @unique
+  is_active           Boolean               @default(true)
+  notes               String?
+  created_at          DateTime              @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime              @default(now()) @db.Timestamptz(6)
+  workspaces          workspaces[]
+  token_subscriptions token_subscriptions[]
+  special_plan_dues   special_plan_dues[]
+}
+
+/// A month of a transfer-paid special plan: what it owes and when it was paid.
+model special_plan_dues {
+  id              String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id    String         @db.Uuid
+  special_plan_id String?        @db.Uuid
+  plan_name       String
+  period_start    DateTime       @db.Timestamptz(6)
+  period_end      DateTime       @db.Timestamptz(6)
+  credits         Int            @default(0)
+  plan_cents      Int            @default(0)
+  overage_credits Int            @default(0)
+  overage_cents   Int            @default(0)
+  paid_at         DateTime?      @db.Timestamptz(6)
+  paid_by         String?        @db.Uuid
+  invoice_id      String?
+  created_at      DateTime       @default(now()) @db.Timestamptz(6)
+  workspaces      workspaces     @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  special_plans   special_plans? @relation(fields: [special_plan_id], references: [id], onUpdate: NoAction)
+
+  @@index([workspace_id, period_start(sort: Desc)], map: "idx_special_plan_dues_ws")
 }

@@ -108,6 +108,8 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
   7. Probar en beta → cambiar a Producción → «Activar comprobantes» — 🧑🤖
 - [x] **Canales repetidos (abuso de cuentas gratis)**: cada WhatsApp, Instagram, Facebook, TikTok o Telegram que se conecta queda registrado por negocio (se guarda aunque borren el canal o la cuenta). Admin panel → «Reused channels» lista los que están en más de una cuenta, con dueño, fecha, plan y créditos, y el botón «Quitar créditos» (solo cuentas gratis; al plan pago no se le quita nada). El dueño ve un aviso de abuso una vez la próxima vez que entra — 🤖 2026-12-02, rama `feat/channel-abuse-log` (migración 50)
 
+- [ ] **Planes especiales (admin → Special plans):** probar en Culqi de prueba la suscripción con el enlace oculto, el cambio «de inmediato» con la tarjeta guardada y una renovación; probar un plan por transferencia con su comprobante SUNAT cuando esté activo. Decidir si el plan estándar también debe seguir sin límite de créditos adicionales (hoy se detiene en el límite que pone el cliente).
+
 ## 6. Sitio y seguridad
 
 - [x] Datos de Grupo Fazzilito E.I.R.L. (RUC, dirección) en pie de página, contacto y políticas; ley peruana; fuera "chatnexgen" — 🤖 (2026-10-12)

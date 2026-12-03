@@ -1,6 +1,6 @@
 import 'server-only'
 import { prisma } from '@/lib/db/prisma'
-import { getBillingSettings } from './settings'
+import { workspacePricing } from './special-plan-store'
 import { overageCentsFor, type SubscriptionPricing } from './subscription-pricing'
 
 // Extra credits for subscribers. When a subscribed business runs out of
@@ -47,7 +47,7 @@ async function currentPeriod(workspaceId: string, now: Date): Promise<Current | 
 export async function topUpOverage(workspaceId: string, needed: number, now = new Date()): Promise<{ added: number; first: boolean }> {
   const cur = await currentPeriod(workspaceId, now)
   if (!cur) return { added: 0, first: false }
-  const lot = (await getBillingSettings()).subscription.step_tokens
+  const lot = (await workspacePricing(workspaceId)).step_tokens
   const expires = new Date(cur.periodEnd.getTime() + GRACE_MS)
 
   return prisma.$transaction(async (tx) => {
@@ -97,10 +97,9 @@ async function usedInPeriod(workspaceId: string, periodEnd: Date): Promise<numbe
   return Math.max(0, Number(row?.used ?? 0))
 }
 
-/** The plan's prices (soles). */
-async function pricingOf(_workspaceId: string): Promise<SubscriptionPricing> {
-  void _workspaceId
-  return (await getBillingSettings()).subscription
+/** The prices of the plan the business is billed with (soles): a special plan has its own. */
+async function pricingOf(workspaceId: string): Promise<SubscriptionPricing> {
+  return workspacePricing(workspaceId)
 }
 
 /**

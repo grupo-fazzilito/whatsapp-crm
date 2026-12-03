@@ -1924,6 +1924,12 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "abuse_notice_seen_at": "timestamp",
     "created_at": "timestamp",
     "updated_at": "timestamp",
+    "special_plans": {
+      "rel": "special_plans"
+    },
+    "special_plan_dues": {
+      "rel": "special_plan_dues"
+    },
     "extra_accounts_since": "timestamp",
     "plan_changed_at": "timestamp",
     "plans": {
@@ -2354,6 +2360,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "started_at": "timestamp",
     "cancel_requested_at": "timestamp",
     "ended_at": "timestamp",
+    "special_plans": {
+      "rel": "special_plans"
+    },
     "workspaces": {
       "rel": "workspaces"
     }
@@ -2495,5 +2504,30 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
   "channel_registrations": {
     "first_seen_at": "timestamp",
     "last_seen_at": "timestamp"
+  },
+  "special_plans": {
+    "created_at": "timestamp",
+    "updated_at": "timestamp",
+    "workspaces": {
+      "rel": "workspaces"
+    },
+    "token_subscriptions": {
+      "rel": "token_subscriptions"
+    },
+    "special_plan_dues": {
+      "rel": "special_plan_dues"
+    }
+  },
+  "special_plan_dues": {
+    "period_start": "timestamp",
+    "period_end": "timestamp",
+    "paid_at": "timestamp",
+    "created_at": "timestamp",
+    "workspaces": {
+      "rel": "workspaces"
+    },
+    "special_plans": {
+      "rel": "special_plans"
+    }
   }
 }

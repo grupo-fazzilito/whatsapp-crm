@@ -7,6 +7,9 @@ import { closeOverage } from './overage'
 import { cardLabel, chargeCard, createCard, createCustomer, culqiConfig, CulqiError, needs3DS, type CulqiCard, type CulqiConfig, type Culqi3DSResult } from './culqi'
 import { defaultOverageLimit, planCents, validOverageLimit, type SubscriptionPricing } from './subscription-pricing'
 import { queueReceipt } from './sunat/receipts'
+import { assignedSpecialPlan, planByLink } from './special-plan-store'
+import { specialPricing, UNLIMITED_OVERAGE, type SpecialPlan } from './special-plans'
+import { startManualPeriod } from './manual-plans'
 
 // The credit plan charged with Culqi (Peru, soles). Culqi Checkout turns the
 // card into a token in the browser; we charge the token (the first month,
@@ -35,6 +38,8 @@ export type CulqiSubscribeError =
   | 'gateway_error'
   | 'not_subscribed'
   | 'needs_3ds'
+  | 'invalid_plan'
+  | 'manual_plan'
 
 /** On 'needs_3ds', `amountCents` is what the browser shows in Culqi3DS before sending the same request with the result. */
 type Result<T = object> = ({ ok: true } & T) | { ok: false; error: CulqiSubscribeError; detail?: string | null; amountCents?: number }
@@ -136,12 +141,25 @@ async function saveCard(cfg: CulqiConfig, customerId: string, tokenId: string): 
  * (3D Secure when the bank asks: 'needs_3ds', then the same call with its
  * result), save the card and give the credits. Also for a business whose plan ended.
  */
-export async function subscribeCulqi(input: { workspaceId: string; tokenId: unknown; overageLimit?: unknown } & CardPresent): Promise<Result> {
+export async function subscribeCulqi(input: { workspaceId: string; tokenId: unknown; overageLimit?: unknown; planToken?: unknown } & CardPresent): Promise<Result> {
   const cfg = culqiConfig()
   if (!cfg) return { ok: false, error: 'gateway_not_configured' }
   if (typeof input.tokenId !== 'string' || !/^tkn_(test|live)_[A-Za-z0-9]+$/.test(input.tokenId)) return { ok: false, error: 'invalid_token' }
-  const pricing = await planPricing()
-  const overageLimit = input.overageLimit === undefined || input.overageLimit === null ? defaultOverageLimit(pricing) : validOverageLimit(input.overageLimit, pricing)
+  // A special plan: from its hidden link, or the one the admin assigned to this business.
+  let special: SpecialPlan | null = null
+  if (input.planToken !== undefined && input.planToken !== null) {
+    special = await planByLink(input.planToken)
+    if (!special) return { ok: false, error: 'invalid_plan' }
+  } else {
+    special = await assignedSpecialPlan(input.workspaceId)
+    if (special?.payment === 'manual') return { ok: false, error: 'manual_plan' }
+  }
+  const pricing = special ? specialPricing(special) : await planPricing()
+  const overageLimit = special
+    ? UNLIMITED_OVERAGE
+    : input.overageLimit === undefined || input.overageLimit === null
+      ? defaultOverageLimit(pricing)
+      : validOverageLimit(input.overageLimit, pricing)
   if (!overageLimit) return { ok: false, error: 'invalid_limit' }
   const current = await prisma.token_subscriptions.findUnique({ where: { workspace_id: input.workspaceId } })
   if (current && ACTIVE.has(current.status)) return { ok: false, error: 'already_subscribed' }
@@ -157,7 +175,7 @@ export async function subscribeCulqi(input: { workspaceId: string; tokenId: unkn
   }
 
   const tokens = pricing.plan_tokens
-  const priceCents = planCents(pricing)
+  const priceCents = special ? special.price_cents : planCents(pricing)
   let charge
   try {
     charge = await chargeCard(cfg, {
@@ -165,7 +183,7 @@ export async function subscribeCulqi(input: { workspaceId: string; tokenId: unkn
       amountCents: priceCents,
       currency: 'PEN',
       email: who.email,
-      description: `Whasalia - plan ${tokens} creditos`,
+      description: special ? `Whasalia - ${special.name}` : `Whasalia - plan ${tokens} creditos`,
       metadata: { workspace_id: input.workspaceId, kind: 'subscription_create' },
       payer: who,
       deviceId: input.deviceId,
@@ -201,8 +219,11 @@ export async function subscribeCulqi(input: { workspaceId: string; tokenId: unkn
     cancel_requested_at: null,
     ended_at: null,
     end_reason: null,
+    special_plan_id: special?.id ?? null,
   }
   await prisma.token_subscriptions.upsert({ where: { workspace_id: input.workspaceId }, create: { workspace_id: input.workspaceId, ...data }, update: data })
+  // Subscribed through the link: the plan stays assigned for its renewals.
+  if (special) await prisma.workspaces.update({ where: { id: input.workspaceId }, data: { special_plan_id: special.id } })
   await applyPaidMonth({ workspaceId: input.workspaceId, chargeId: charge.id, reason: 'subscription_create', tokens, amountCents: priceCents, periodStart: now, periodEnd })
   return { ok: true }
 }
@@ -288,7 +309,7 @@ const NEEDS_3DS_ERROR = 'Tu banco pide verificar este pago (3D Secure). Paga aho
  * with a new card token ("Pay now"): 3D Secure can be asked, and the card is
  * saved once paid. Returns what happened.
  */
-async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, present?: { tokenId: string } & CardPresent): Promise<Renewal> {
+async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, present?: { tokenId: string } & CardPresent, opts: { closeAll?: boolean } = {}): Promise<Renewal> {
   // Claim it: two cron runs (or a card update) never charge twice; a failure waits RETRY_MS.
   const claimed = await prisma.token_subscriptions.updateMany({
     where: { workspace_id: workspaceId, provider: PROVIDER, OR: [{ renewing_at: null }, { renewing_at: { lt: new Date(now.getTime() - RETRY_MS) } }] },
@@ -304,15 +325,28 @@ async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, presen
     return { outcome: 'skipped' }
   }
 
+  // The plan of the next month: the one assigned to the business (a special plan), or the standard one.
+  const next = await assignedSpecialPlan(workspaceId)
+  // Moving to a transfer-paid plan: the card pays only the extra credits, then the plan goes on by transfer.
+  const toManual = next?.payment === 'manual' && !row.cancel_at_period_end
   // The extra credits of the month(s) that ended, not charged yet.
-  await closeOverage(workspaceId, { now, includeCurrent: row.cancel_at_period_end })
+  await closeOverage(workspaceId, { now, includeCurrent: row.cancel_at_period_end || toManual || opts.closeAll })
   const pending = await prisma.subscription_overage_periods.findMany({
     where: { workspace_id: workspaceId, invoice_id: null, amount_cents: { gt: 0 } },
     select: { period_end: true, credits_used: true, amount_cents: true },
   })
   const extraCents = pending.reduce((s, p) => s + p.amount_cents, 0)
   const extraCredits = pending.reduce((s, p) => s + p.credits_used, 0)
-  const planCents = row.cancel_at_period_end ? 0 : row.price_cents
+  const standard = (await getBillingSettings()).subscription
+  // A plan that now gives more credits (e.g. 1,000 → 2,000) applies to
+  // subscribers from their next month, at the price they pay; a special plan
+  // has its own; back from a special plan, the standard plan's current price.
+  const nextPlan = next
+    ? { tokens: next.credits, cents: next.price_cents, limit: UNLIMITED_OVERAGE, special: next.id }
+    : row.special_plan_id
+      ? { tokens: standard.plan_tokens, cents: Math.round(standard.base_price * 100), limit: defaultOverageLimit(standard), special: null }
+      : { tokens: Math.max(row.tokens, standard.plan_tokens), cents: row.price_cents, limit: row.overage_limit, special: null }
+  const planCents = row.cancel_at_period_end || toManual ? 0 : nextPlan.cents
   const total = planCents + extraCents
   const who = await payer(workspaceId)
   const email = who?.email ?? 'facturacion@whasalia.com'
@@ -327,7 +361,7 @@ async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, presen
         amountCents: total,
         currency: 'PEN',
         email,
-        description: planCents ? `Whasalia - plan${extraCredits ? ` + ${extraCredits} creditos adicionales` : ''}` : `Whasalia - ${extraCredits} creditos adicionales`,
+        description: planCents ? `Whasalia - ${next ? next.name : 'plan'}${extraCredits ? ` + ${extraCredits} creditos adicionales` : ''}` : `Whasalia - ${extraCredits} creditos adicionales`,
         metadata: { workspace_id: workspaceId, kind: planCents ? 'subscription_cycle' : 'final', extra_credits: String(extraCredits) },
         payer: who,
         deviceId: present?.deviceId,
@@ -372,6 +406,17 @@ async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, presen
     if (card) await prisma.token_subscriptions.updateMany({ where: { workspace_id: workspaceId }, data: { card_id: card.id, card_label: cardLabel(card) } })
   }
 
+  if (toManual) {
+    if (chargeId) {
+      await prisma.subscription_invoices.create({
+        data: { invoice_id: chargeId, workspace_id: workspaceId, reason: 'final', tokens: 0, amount_cents: total, currency: 'PEN', period_start: periodEnd, period_end: periodEnd },
+      })
+      void queueReceipt(chargeId)
+    }
+    await startManualPeriod(workspaceId, next!, periodEnd.getTime() > now.getTime() ? periodEnd : now, now)
+    return { outcome: 'renewed' }
+  }
+
   if (row.cancel_at_period_end) {
     if (chargeId) {
       await prisma.subscription_invoices.create({
@@ -384,15 +429,40 @@ async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, presen
   }
 
   const nextEnd = addMonth(periodEnd)
-  // A plan that now gives more credits (e.g. 1,000 → 2,000) applies to
-  // subscribers from their next month, at the price they pay.
-  const planTokens = Math.max(row.tokens, (await getBillingSettings()).subscription.plan_tokens)
+  const planTokens = nextPlan.tokens
   await prisma.token_subscriptions.updateMany({
     where: { workspace_id: workspaceId },
-    data: { status: 'active', current_period_end: nextEnd, renewing_at: null, last_error: null, updated_at: now, tokens: planTokens },
+    data: {
+      status: 'active',
+      current_period_end: nextEnd,
+      renewing_at: null,
+      last_error: null,
+      updated_at: now,
+      tokens: planTokens,
+      price_cents: nextPlan.cents,
+      overage_limit: nextPlan.limit,
+      special_plan_id: nextPlan.special,
+    },
   })
   await applyPaidMonth({ workspaceId, chargeId: chargeId!, reason: 'subscription_cycle', tokens: planTokens, amountCents: total, periodStart: periodEnd, periodEnd: nextEnd })
   return { outcome: 'renewed' }
+}
+
+/**
+ * The admin moved a card-paid business to another plan "now": its month ends
+ * here, the extra credits used so far are closed, and the saved card is
+ * charged the new plan plus that extra (a failed charge follows the usual
+ * retries and «Pay now»). Unused credits of the old plan go away.
+ */
+export async function switchCulqiNow(workspaceId: string, now = new Date()): Promise<Renewal> {
+  const cfg = culqiConfig()
+  if (!cfg) return { outcome: 'skipped', detail: 'gateway_not_configured' }
+  const done = await prisma.token_subscriptions.updateMany({
+    where: { workspace_id: workspaceId, provider: PROVIDER, status: { in: [...ACTIVE] }, cancel_at_period_end: false },
+    data: { current_period_end: now, renewing_at: null },
+  })
+  if (!done.count) return { outcome: 'skipped' }
+  return renewOne(cfg, workspaceId, now, undefined, { closeAll: true })
 }
 
 /** Billing cron: every Culqi plan whose month ended. */
