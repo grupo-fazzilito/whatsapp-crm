@@ -15,12 +15,7 @@ import {
 } from '@/components/ui/dialog';
 import { ArrowLeft, Send, Loader2, Users, Save } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
-
-interface AudienceConfig {
-  type: string;
-  tagIds?: string[];
-  csvContacts?: { phone: string; name?: string }[];
-}
+import { audiencePayload, audienceReady, type AudienceConfig } from '@/lib/broadcasts/audience-model';
 
 interface Step4Props {
   name: string;
@@ -54,20 +49,17 @@ export function Step4ScheduleSend({
     async function calculateReach() {
       setLoadingReach(true);
       try {
-        if (
-          audience.type === 'all' ||
-          (audience.type === 'tags' && audience.tagIds && audience.tagIds.length > 0)
-        ) {
-          // Reach before exclusions, as this summary always showed.
+        if (audience.type === 'csv') {
+          setEstimatedReach(audience.csvContacts?.length ?? 0);
+        } else if (audienceReady(audience)) {
+          // Same count as step 2: filters and exclusions applied.
           const res = await fetch('/api/broadcasts/audience', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ audience: { type: audience.type, tagIds: audience.tagIds } }),
+            body: JSON.stringify({ audience: audiencePayload(audience) }),
           }).catch(() => null);
           const body = res ? await res.json().catch(() => ({})) : {};
           setEstimatedReach(typeof body.count === 'number' ? body.count : 0);
-        } else if (audience.type === 'csv' && audience.csvContacts) {
-          setEstimatedReach(audience.csvContacts.length);
         } else {
           setEstimatedReach(0);
         }
@@ -86,7 +78,9 @@ export function Step4ScheduleSend({
         ? t('bc.s4.aud.tags', { n: audience.tagIds?.length ?? 0 })
         : audience.type === 'csv'
           ? t('bc.s4.aud.csv')
-          : t('bc.s4.aud.custom');
+          : audience.type === 'origin' && audience.origin
+            ? t('bc.origin.summary', { source: t(`bc.origin.sources.${audience.origin.source}`) })
+            : t('bc.s4.aud.custom');
 
   return (
     <div className="space-y-6">

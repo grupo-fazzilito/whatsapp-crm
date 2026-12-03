@@ -12,26 +12,21 @@ import {
   ArrowRight,
   ArrowLeft,
   X,
+  Megaphone,
 } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
 import { NoTagsHint } from '@/components/tags/no-tags-hint';
+import { CsvAudiencePanel } from './csv-audience-panel';
+import { OriginFilterPicker } from './origin-filter-picker';
+import {
+  audiencePayload,
+  audienceReady,
+  type AudienceConfig,
+  type AudienceType,
+  type CustomFieldOperator,
+} from '@/lib/broadcasts/audience-model';
 
-type AudienceType = 'all' | 'tags' | 'custom_field' | 'csv';
-type CustomFieldOperator = 'is' | 'is_not' | 'contains';
-
-interface CustomFieldFilter {
-  fieldId: string;
-  operator: CustomFieldOperator;
-  value: string;
-}
-
-interface AudienceConfig {
-  type: AudienceType;
-  tagIds?: string[];
-  customField?: CustomFieldFilter;
-  csvContacts?: { phone: string; name?: string }[];
-  excludeTagIds?: string[];
-}
+type CustomFieldFilter = NonNullable<AudienceConfig['customField']>;
 
 interface Step2Props {
   audience: AudienceConfig;
@@ -45,6 +40,7 @@ const audienceOptions: { type: AudienceType; key: string; icon: typeof Users }[]
   { type: 'all', key: 'all', icon: Users },
   { type: 'tags', key: 'tags', icon: Tags },
   { type: 'custom_field', key: 'field', icon: Filter },
+  { type: 'origin', key: 'origin', icon: Megaphone },
   { type: 'csv', key: 'csv', icon: Upload },
 ];
 
@@ -71,6 +67,15 @@ export function Step2SelectAudience({
   const [loadingFields, setLoadingFields] = useState(false);
   const [estimatedCount, setEstimatedCount] = useState<number | null>(null);
   const [loadingCount, setLoadingCount] = useState(false);
+  /** Free plan: recipients left this month (null: no limit). */
+  const [remaining, setRemaining] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetch('/api/broadcasts/quota', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((q: { remaining?: number | null } | null) => setRemaining(q?.remaining ?? null))
+      .catch(() => {});
+  }, []);
 
   // Tags are used both by the primary "Filter by Tags" audience type
   // AND by the exclude-list below — so always load once on mount.
@@ -112,24 +117,14 @@ export function Step2SelectAudience({
         setEstimatedCount(audience.csvContacts?.length ? audience.csvContacts.length : null);
         return;
       }
-      if (
-        (audience.type === 'tags' && !audience.tagIds?.length) ||
-        (audience.type === 'custom_field' && !(audience.customField?.fieldId && audience.customField.value))
-      ) {
+      if (!audienceReady(audience)) {
         setEstimatedCount(null);
         return;
       }
       const res = await fetch('/api/broadcasts/audience', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          audience: {
-            type: audience.type,
-            tagIds: audience.tagIds,
-            customField: audience.customField,
-            excludeTagIds: audience.excludeTagIds,
-          },
-        }),
+        body: JSON.stringify({ audience: audiencePayload(audience) }),
       }).catch(() => null);
       if (!res) return;
       const body = await res.json().catch(() => ({}));
@@ -137,13 +132,7 @@ export function Step2SelectAudience({
     } finally {
       setLoadingCount(false);
     }
-  }, [
-    audience.type,
-    audience.tagIds,
-    audience.customField,
-    audience.csvContacts,
-    audience.excludeTagIds,
-  ]);
+  }, [audience]);
 
   useEffect(() => {
     fetchEstimatedCount();
@@ -174,15 +163,10 @@ export function Step2SelectAudience({
     onUpdate({ ...audience, customField: { ...prev, ...patch } });
   }
 
-  const isValid =
-    audience.type === 'all' ||
-    (audience.type === 'tags' && audience.tagIds && audience.tagIds.length > 0) ||
-    (audience.type === 'custom_field' &&
-      !!audience.customField?.fieldId &&
-      audience.customField.value.length > 0) ||
-    (audience.type === 'csv' &&
-      audience.csvContacts &&
-      audience.csvContacts.length > 0);
+  // A CSV bigger than what's left of the free plan's month can't be sent.
+  const csvOverQuota =
+    audience.type === 'csv' && remaining !== null && (audience.csvContacts?.length ?? 0) > remaining;
+  const isValid = audienceReady(audience) && !csvOverQuota;
 
   return (
     <div className="space-y-6">
@@ -213,6 +197,12 @@ export function Step2SelectAudience({
                       : undefined,
                   csvContacts:
                     option.type === 'csv' ? audience.csvContacts : undefined,
+                  csvColumns:
+                    option.type === 'csv' ? audience.csvColumns : undefined,
+                  origin:
+                    option.type === 'origin'
+                      ? audience.origin ?? { source: 'ad', id: null, touch: 'first' }
+                      : undefined,
                 })
               }
               className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all ${
@@ -323,6 +313,21 @@ export function Step2SelectAudience({
             </div>
           )}
         </div>
+      )}
+
+      {audience.type === 'origin' && (
+        <div className="space-y-3 rounded-xl border border-border bg-card p-4">
+          <p className="text-sm font-medium text-foreground">{t('bc.origin.title')}</p>
+          <OriginFilterPicker value={audience.origin} onChange={(origin) => onUpdate({ ...audience, origin })} />
+        </div>
+      )}
+
+      {audience.type === 'csv' && (
+        <CsvAudiencePanel
+          rows={audience.csvContacts}
+          remaining={remaining}
+          onChange={(csvContacts, csvColumns) => onUpdate({ ...audience, csvContacts, csvColumns })}
+        />
       )}
 
       {/* Exclude list — applies regardless of audience type */}

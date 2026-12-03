@@ -14,6 +14,8 @@ import { uploadFile } from '@/lib/storage/client';
 import { CARD_LIMITS, cardIssues, type MessengerCard } from '@/lib/messenger-marketing/model';
 import type { MessengerStatus } from '@/lib/messenger-marketing/server';
 import { NoTagsHint } from '@/components/tags/no-tags-hint';
+import { OriginFilterPicker } from './origin-filter-picker';
+import type { OriginFilter } from '@/lib/broadcasts/audience-model';
 
 interface Tag {
   id: string;
@@ -34,7 +36,9 @@ export function MessengerBroadcastForm() {
   const [tags, setTags] = useState<Tag[]>([]);
   const [name, setName] = useState('');
   const [card, setCard] = useState<MessengerCard>({ title: '', subtitle: '', image_url: '', button_text: '', button_url: '' });
-  const [byTags, setByTags] = useState(false);
+  const [mode, setMode] = useState<'all' | 'tags' | 'origin'>('all');
+  const byTags = mode === 'tags';
+  const [origin, setOrigin] = useState<OriginFilter>({ source: 'ad', id: null, touch: 'first' });
   const [tagIds, setTagIds] = useState<string[]>([]);
   const [count, setCount] = useState<{ ready: number; too_soon: number } | null>(null);
   const [budget, setBudget] = useState('');
@@ -53,7 +57,8 @@ export function MessengerBroadcastForm() {
       .then((b: { tags?: Tag[] }) => setTags(b.tags ?? []));
   }, []);
 
-  const audienceKey = byTags ? tagIds.join(',') : '';
+  const originPayload = mode === 'origin' ? origin : null;
+  const audienceKey = `${byTags ? tagIds.join(',') : ''}|${JSON.stringify(originPayload)}`;
   useEffect(() => {
     if (byTags && !tagIds.length) {
        
@@ -61,12 +66,12 @@ export function MessengerBroadcastForm() {
       return;
     }
     const id = setTimeout(() => {
-      void fetch('/api/messenger-marketing/audience', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tag_ids: byTags ? tagIds : [] }) })
+      void fetch('/api/messenger-marketing/audience', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tag_ids: byTags ? tagIds : [], origin: originPayload }) })
         .then((r) => (r.ok ? r.json() : null))
         .then(setCount);
     }, 250);
     return () => clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- audienceKey covers tagIds
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- audienceKey covers tagIds and the origin filter
   }, [byTags, audienceKey]);
 
   const issues = useMemo(() => cardIssues(card), [card]);
@@ -91,7 +96,7 @@ export function MessengerBroadcastForm() {
     const res = await fetch('/api/messenger-marketing/broadcasts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, card, tag_ids: byTags ? tagIds : [], budget: budget || null, scheduled_at: when === 'schedule' ? new Date(at).toISOString() : null }),
+      body: JSON.stringify({ name, card, tag_ids: byTags ? tagIds : [], origin: originPayload, budget: budget || null, scheduled_at: when === 'schedule' ? new Date(at).toISOString() : null }),
     }).catch(() => null);
     const body = await res?.json().catch(() => ({}));
     setSaving(false);
@@ -155,10 +160,13 @@ export function MessengerBroadcastForm() {
             <legend className="text-sm font-semibold">{t('mm.form.audience')}</legend>
             <div className="flex flex-wrap gap-4 text-sm">
               <label className="flex items-center gap-2">
-                <input type="radio" name="mm-aud" className="size-4 accent-[var(--primary)]" checked={!byTags} onChange={() => setByTags(false)} /> {t('mm.form.allSubscribers')}
+                <input type="radio" name="mm-aud" className="size-4 accent-[var(--primary)]" checked={mode === 'all'} onChange={() => setMode('all')} /> {t('mm.form.allSubscribers')}
               </label>
               <label className="flex items-center gap-2">
-                <input type="radio" name="mm-aud" className="size-4 accent-[var(--primary)]" checked={byTags} onChange={() => setByTags(true)} /> {t('mm.form.byTags')}
+                <input type="radio" name="mm-aud" className="size-4 accent-[var(--primary)]" checked={byTags} onChange={() => setMode('tags')} /> {t('mm.form.byTags')}
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="radio" name="mm-aud" className="size-4 accent-[var(--primary)]" checked={mode === 'origin'} onChange={() => setMode('origin')} /> {t('bc.origin.byOrigin')}
               </label>
             </div>
             {byTags &&
@@ -175,6 +183,7 @@ export function MessengerBroadcastForm() {
               ) : (
                 <NoTagsHint />
               ))}
+            {mode === 'origin' && <OriginFilterPicker value={origin} onChange={setOrigin} />}
             {count && (
               <p className="text-sm" aria-live="polite">
                 {t('mm.form.count', { n: count.ready })}

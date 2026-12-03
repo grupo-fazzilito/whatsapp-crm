@@ -3,6 +3,9 @@ import { assertBroadcastQuota } from './free-limit'
 import type { Prisma } from '@/generated/prisma/client'
 import type { TenantDb } from '@/lib/db/tenant'
 import { isUuid } from '@/lib/workspace/constants'
+import { phonesMatch } from '@/lib/whatsapp/phone-utils'
+import { CSV_MAX_ROWS, parseOriginFilter, phoneKeys, type OriginFilter } from './audience-model'
+import { contactIdsWithOrigin } from './origin-audience'
 
 // Broadcast audiences and recipient bookkeeping for the broadcast wizard
 // (behind /api/broadcasts/{audience,prepare,[id]/progress}). Tenant client:
@@ -12,15 +15,16 @@ import { isUuid } from '@/lib/workspace/constants'
 export type CustomFieldOperator = 'is' | 'is_not' | 'contains'
 
 export interface AudienceInput {
-  type: 'all' | 'tags' | 'custom_field' | 'csv'
+  type: 'all' | 'tags' | 'custom_field' | 'csv' | 'origin'
   tagIds?: string[]
   customField?: { fieldId: string; operator: CustomFieldOperator; value: string }
   csvContacts?: { phone: string; name?: string }[]
+  origin?: OriginFilter
   excludeTagIds?: string[]
 }
 
 const MAX_IDS = 500
-const MAX_CSV = 50_000
+const MAX_CSV = CSV_MAX_ROWS
 const OPERATORS = ['is', 'is_not', 'contains']
 
 function uuidList(v: unknown): string[] | null {
@@ -33,7 +37,7 @@ function uuidList(v: unknown): string[] | null {
 export function parseAudience(raw: unknown): { ok: true; value: AudienceInput } | { ok: false; error: string } {
   if (!raw || typeof raw !== 'object') return { ok: false, error: 'audience is required' }
   const a = raw as Record<string, unknown>
-  if (!['all', 'tags', 'custom_field', 'csv'].includes(a.type as string)) return { ok: false, error: 'invalid audience type' }
+  if (!['all', 'tags', 'custom_field', 'csv', 'origin'].includes(a.type as string)) return { ok: false, error: 'invalid audience type' }
   const tagIds = uuidList(a.tagIds)
   const excludeTagIds = uuidList(a.excludeTagIds)
   if (!tagIds || !excludeTagIds) return { ok: false, error: 'invalid tag ids' }
@@ -58,6 +62,11 @@ export function parseAudience(raw: unknown): { ok: true; value: AudienceInput } 
     }
     value.csvContacts = rows
   }
+  if (value.type === 'origin') {
+    const origin = parseOriginFilter(a.origin)
+    if (!origin) return { ok: false, error: 'invalid origin filter' }
+    value.origin = origin
+  }
   return { ok: true, value }
 }
 
@@ -78,7 +87,7 @@ async function contactIdsWithField(db: TenantDb, f: NonNullable<AudienceInput['c
  * Estimated reach shown while the audience is being built (step 2). Null
  * while the audience is only partially configured.
  */
-export async function estimateAudience(db: TenantDb, a: AudienceInput): Promise<number | null> {
+export async function estimateAudience(db: TenantDb, a: AudienceInput, workspaceId?: string): Promise<number | null> {
   let baseIds: Set<string> | null = null // null = every contact
   if (a.type === 'all') {
     // counted below
@@ -86,6 +95,8 @@ export async function estimateAudience(db: TenantDb, a: AudienceInput): Promise<
     baseIds = new Set(await contactIdsWithTags(db, a.tagIds))
   } else if (a.type === 'custom_field' && a.customField?.fieldId && a.customField.value) {
     baseIds = new Set(await contactIdsWithField(db, a.customField))
+  } else if (a.type === 'origin' && a.origin && workspaceId) {
+    baseIds = new Set(await contactIdsWithOrigin(workspaceId, a.origin))
   } else if (a.type === 'csv' && a.csvContacts?.length) {
     return a.csvContacts.length
   } else {
@@ -97,16 +108,27 @@ export async function estimateAudience(db: TenantDb, a: AudienceInput): Promise<
   return exclude ? Math.max(0, total - exclude.size) : total
 }
 
-/** Finds CSV phones among the workspace contacts and creates the missing ones. */
+/**
+ * Finds the CSV phones among the workspace contacts (any format: "+51 987…",
+ * "51987…", same last 8 digits, like incoming chats are matched) and creates
+ * the missing ones, so replies land in the inbox on that contact.
+ */
 async function upsertCsvContacts(db: TenantDb, workspaceId: string, userId: string, csvRows: { phone: string; name?: string }[]) {
   const byPhoneInput = new Map<string, { phone: string; name?: string }>()
-  for (const r of csvRows) if (r.phone) byPhoneInput.set(r.phone, r)
+  for (const r of csvRows) if (r.phone && phoneKeys(r.phone).length) byPhoneInput.set(r.phone, r)
   const phones = [...byPhoneInput.keys()]
   if (!phones.length) return []
 
-  const existing = await db.contacts.findMany({ where: { phone: { in: phones } } })
+  const existing = await db.contacts.findMany({ where: { phone: { not: null } } })
+  const byKey = new Map<string, (typeof existing)[number]>()
+  for (const c of existing) for (const k of phoneKeys(c.phone)) if (!byKey.has(k)) byKey.set(k, c)
   const byPhone = new Map<string, (typeof existing)[number]>()
-  for (const c of existing) if (c.phone) byPhone.set(c.phone, c)
+  for (const p of phones) {
+    const hit = phoneKeys(p)
+      .map((k) => byKey.get(k))
+      .find((c) => c?.phone && phonesMatch(c.phone, p))
+    if (hit) byPhone.set(p, hit)
+  }
 
   const missing = phones.filter((p) => !byPhone.has(p))
   for (let i = 0; i < missing.length; i += 200) {
@@ -115,13 +137,17 @@ async function upsertCsvContacts(db: TenantDb, workspaceId: string, userId: stri
         workspace_id: workspaceId,
         user_id: userId,
         phone,
-        name: byPhoneInput.get(phone)?.name ?? null,
+        name: byPhoneInput.get(phone)?.name || null,
       })),
     })
     for (const c of created) if (c.phone) byPhone.set(c.phone, c)
   }
-  // Input order, so the send order roughly matches the CSV.
-  return phones.map((p) => byPhone.get(p)).filter((c): c is NonNullable<typeof c> => Boolean(c))
+  // Input order, so the send order roughly matches the CSV; two CSV phones
+  // matching one contact send once.
+  const seen = new Set<string>()
+  return phones
+    .map((p) => byPhone.get(p))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c) && !seen.has(c!.id) && (seen.add(c!.id), true))
 }
 
 /** Contacts a broadcast goes to (exclusions applied). */
@@ -135,6 +161,9 @@ export async function resolveAudience(db: TenantDb, workspaceId: string, userId:
   } else if (a.type === 'custom_field' && a.customField) {
     const ids = [...new Set(await contactIdsWithField(db, a.customField))]
     if (ids.length) contacts = await db.contacts.findMany({ where: { id: { in: ids } } })
+  } else if (a.type === 'origin' && a.origin) {
+    const ids = await contactIdsWithOrigin(workspaceId, a.origin)
+    for (let i = 0; i < ids.length; i += 5000) contacts.push(...(await db.contacts.findMany({ where: { id: { in: ids.slice(i, i + 5000) } } })))
   } else if (a.type === 'csv' && a.csvContacts) {
     contacts = await upsertCsvContacts(db, workspaceId, userId, a.csvContacts)
   }
@@ -183,6 +212,8 @@ export async function prepareBroadcast(db: TenantDb, workspaceId: string, userId
         type: input.audience.type,
         tagIds: input.audience.tagIds,
         customField: input.audience.customField,
+        origin: input.audience.origin,
+        csvRows: input.audience.type === 'csv' ? input.audience.csvContacts?.length : undefined,
         excludeTagIds: input.audience.excludeTagIds,
       } as Prisma.InputJsonValue,
       status: 'sending',

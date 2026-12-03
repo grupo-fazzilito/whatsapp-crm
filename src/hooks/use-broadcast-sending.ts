@@ -2,35 +2,22 @@
 
 import { useState } from 'react';
 import { Contact, MessageTemplate } from '@/types';
+import { audiencePayload, csvFieldIndex, csvFieldsFor, type AudienceConfig } from '@/lib/broadcasts/audience-model';
 
-export type CustomFieldOperator = 'is' | 'is_not' | 'contains';
-
-export interface CustomFieldFilter {
-  fieldId: string;
-  operator: CustomFieldOperator;
-  value: string;
-}
-
-export interface AudienceConfig {
-  type: 'all' | 'tags' | 'custom_field' | 'csv';
-  tagIds?: string[];
-  customField?: CustomFieldFilter;
-  csvContacts?: { phone: string; name?: string }[];
-  /** Contacts carrying any of these tags are subtracted from the result. */
-  excludeTagIds?: string[];
-}
+export type { AudienceConfig, CustomFieldOperator } from '@/lib/broadcasts/audience-model';
 
 /**
  * Variable mapping — each template placeholder (by key, usually "1",
  * "2", …) is resolved at send time. `field` maps to a built-in contact
  * field (name/phone/email/company); `custom_field` maps to a
  * contact_custom_values.value row keyed by the custom_fields.id stored
- * in `value`.
+ * in `value`; `csv` maps to a column of the uploaded CSV (header in `value`).
  */
 export type VariableMapping =
   | { type: 'static'; value: string }
   | { type: 'field'; value: string }
-  | { type: 'custom_field'; value: string };
+  | { type: 'custom_field'; value: string }
+  | { type: 'csv'; value: string };
 
 interface BroadcastPayload {
   name: string;
@@ -76,6 +63,7 @@ export function resolveVariables(
   variables: Record<string, VariableMapping>,
   contact: Contact,
   customValues?: Map<string, string>,
+  csvFields?: Record<string, string>,
 ): string[] {
   // Keys are typically "1","2",... — numeric-aware sort keeps
   // {{1}} before {{10}}.
@@ -100,6 +88,8 @@ export function resolveVariables(
       return fieldMap[v.value] ?? '';
     }
 
+    if (v.type === 'csv') return csvFields?.[v.value] ?? '';
+
     // custom_field
     return customValues?.get(v.value) ?? '';
   });
@@ -109,6 +99,7 @@ function resolveMappingValue(
   mapping: VariableMapping | undefined,
   contact: Contact,
   customValues?: Map<string, string>,
+  csvFields?: Record<string, string>,
 ): string {
   if (!mapping) return '';
   if (mapping.type === 'static') return mapping.value;
@@ -124,6 +115,7 @@ function resolveMappingValue(
   if (mapping.type === 'custom_field') {
     return customValues?.get(mapping.value) ?? '';
   }
+  if (mapping.type === 'csv') return csvFields?.[mapping.value] ?? '';
   return '';
 }
 
@@ -132,6 +124,7 @@ export function resolveTemplateComponents(
   variables: Record<string, VariableMapping>,
   contact: Contact,
   customValues?: Map<string, string>,
+  csvFields?: Record<string, string>,
 ): any[] {
   const components: any[] = [];
 
@@ -142,7 +135,7 @@ export function resolveTemplateComponents(
       const headerParams = matches.map((m) => {
         const key = `header_${m.replace(/^\{\{|\}\}$/g, '')}`;
         const mapping = variables[key];
-        const val = resolveMappingValue(mapping, contact, customValues);
+        const val = resolveMappingValue(mapping, contact, customValues, csvFields);
         return { type: 'text', text: val };
       });
       components.push({
@@ -171,7 +164,7 @@ export function resolveTemplateComponents(
       const numStr = m.replace(/^\{\{|\}\}$/g, '');
       const key = `body_${numStr}`;
       const mapping = variables[key] ?? variables[numStr];
-      const val = resolveMappingValue(mapping, contact, customValues);
+      const val = resolveMappingValue(mapping, contact, customValues, csvFields);
       return { type: 'text', text: val };
     });
     components.push({
@@ -192,7 +185,7 @@ export function resolveTemplateComponents(
           const btnParams = btnMatches.map((m: string) => {
             const key = `button_${btnIndex}_${m.replace(/^\{\{|\}\}$/g, '')}`;
             const mapping = variables[key];
-            const val = resolveMappingValue(mapping, contact, customValues);
+            const val = resolveMappingValue(mapping, contact, customValues, csvFields);
             return { type: 'text', text: val };
           });
           components.push({
@@ -263,13 +256,7 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
         template_name: payload.template.name,
         template_language: payload.template.language ?? 'en_US',
         variables: payload.variables,
-        audience: {
-          type: payload.audience.type,
-          tagIds: payload.audience.tagIds,
-          customField: payload.audience.customField,
-          csvContacts: payload.audience.csvContacts,
-          excludeTagIds: payload.audience.excludeTagIds,
-        },
+        audience: audiencePayload(payload.audience),
       });
       const broadcast = prepared.broadcast;
       const recipients = prepared.recipients ?? [];
@@ -278,6 +265,9 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
       const customValueIndex: CustomValueIndex = new Map(
         Object.entries(prepared.custom_values ?? {}).map(([contactId, values]) => [contactId, new Map(Object.entries(values))]),
       );
+
+      // CSV columns used as template variables, found by the contact's phone.
+      const csvIndex = csvFieldIndex(payload.audience.type === 'csv' ? payload.audience.csvContacts : undefined);
 
       let failedCount = 0;
       const totalRecipients = recipients.length;
@@ -296,6 +286,7 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
                   payload.variables,
                   r.contact,
                   customValueIndex.get(r.contact.id),
+                  csvFieldsFor(csvIndex, r.contact.phone),
                 )
               : [],
           }));

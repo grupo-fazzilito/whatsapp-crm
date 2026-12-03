@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useWorkspace } from '@/hooks/use-workspace';
 import type { TemplateVariable, VariableSource } from '@/lib/templates/model';
 import { Contact, CustomField, MessageTemplate } from '@/types';
@@ -15,8 +15,9 @@ import {
 } from '@/components/ui/select';
 import { ArrowLeft, ArrowRight, Eye, Loader2, FileText } from 'lucide-react';
 import { useT } from '@/i18n/client';
+import type { CsvRecipient } from '@/lib/broadcasts/audience-model';
 
-type VariableType = 'static' | 'field' | 'custom_field';
+type VariableType = 'static' | 'field' | 'custom_field' | 'csv';
 
 interface VariableMapping {
   type: VariableType;
@@ -29,6 +30,10 @@ interface Step3Props {
   onUpdate: (variables: Record<string, VariableMapping>) => void;
   onNext: () => void;
   onBack: () => void;
+  /** Extra columns of the uploaded CSV (CSV audiences only): usable as variables. */
+  csvColumns?: string[];
+  /** First CSV row, for the preview. */
+  csvSample?: CsvRecipient;
 }
 
 const contactFields = ['name', 'phone', 'email', 'company'] as const;
@@ -61,8 +66,16 @@ export function Step3Personalize({
   onUpdate,
   onNext,
   onBack,
+  csvColumns,
+  csvSample,
 }: Step3Props) {
   const t = useT();
+  const csvCols = useMemo(() => csvColumns ?? [], [csvColumns]);
+  /** A mapping with no value, or to a CSV column this audience doesn't have. */
+  const unset = useCallback(
+    (m: VariableMapping | undefined) => !m || !m.value?.trim() || (m.type === 'csv' && !csvCols.includes(m.value)),
+    [csvCols],
+  );
   const [customFields, setCustomFields] = useState<CustomField[]>([]);
   const [loadingFields, setLoadingFields] = useState(true);
   const [firstContact, setFirstContact] = useState<Contact | null>(null);
@@ -219,27 +232,27 @@ export function Step3Personalize({
       const num = p.replace(/^\{\{|\}\}$/g, '');
       const key = `header_${num}`;
       const mapping = variables[key];
-      if (!mapping || !mapping.value?.trim()) missing.push(t('bc.s3.missingHeader', { p }));
+      if (unset(mapping)) missing.push(t('bc.s3.missingHeader', { p }));
     }
 
     for (const p of bodyPlaceholders) {
       const num = p.replace(/^\{\{|\}\}$/g, '');
       const key = `body_${num}`;
       const mapping = variables[key] ?? variables[num]; 
-      if (!mapping || !mapping.value?.trim()) missing.push(t('bc.s3.missingBody', { p }));
+      if (unset(mapping)) missing.push(t('bc.s3.missingBody', { p }));
     }
 
     for (const btn of buttonPlaceholders) {
       const num = btn.placeholder.replace(/^\{\{|\}\}$/g, '');
       const key = `button_${btn.buttonIndex}_${num}`;
       const mapping = variables[key];
-      if (!mapping || !mapping.value?.trim()) {
+      if (unset(mapping)) {
         missing.push(t('bc.s3.missingButton', { button: btn.buttonText, p: btn.placeholder }));
       }
     }
 
     return missing;
-  }, [headerPlaceholders, bodyPlaceholders, buttonPlaceholders, variables, t]);
+  }, [headerPlaceholders, bodyPlaceholders, buttonPlaceholders, variables, t, unset]);
 
   function updateVariable(key: string, patch: Partial<VariableMapping>) {
     const current = variables[key] ?? { type: 'static' as VariableType, value: '' };
@@ -268,12 +281,18 @@ export function Step3Personalize({
     if (mapping.type === 'custom_field') {
       return customValues.get(mapping.value) ?? '';
     }
+    if (mapping.type === 'csv') return csvSample?.fields?.[mapping.value] ?? '';
     return '';
   }
 
+  // CSV audiences: the preview uses the first row of the file.
+  const previewContact: Contact | null = csvSample
+    ? { ...SAMPLE_CONTACT, id: 'csv', name: csvSample.name ?? '', phone: csvSample.phone, email: '', company: '' }
+    : firstContact;
+
   const previewText = useMemo(() => {
-    const contact = firstContact ?? SAMPLE_CONTACT;
-    const customValues = firstContact
+    const contact = previewContact ?? SAMPLE_CONTACT;
+    const customValues = firstContact && !csvSample
       ? firstContactCustomValues
       : new Map<string, string>();
 
@@ -286,12 +305,13 @@ export function Step3Personalize({
       text = text.replaceAll(placeholder, replacement);
     }
     return text;
-  }, [template.body_text, bodyPlaceholders, variables, firstContact, firstContactCustomValues]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- previewContact derives from csvSample / firstContact
+  }, [template.body_text, bodyPlaceholders, variables, firstContact, firstContactCustomValues, csvSample]);
 
   const previewHeaderText = useMemo(() => {
     if (template.header_type !== 'text' || !template.header_content) return null;
-    const contact = firstContact ?? SAMPLE_CONTACT;
-    const customValues = firstContact
+    const contact = previewContact ?? SAMPLE_CONTACT;
+    const customValues = firstContact && !csvSample
       ? firstContactCustomValues
       : new Map<string, string>();
 
@@ -304,10 +324,11 @@ export function Step3Personalize({
       text = text.replaceAll(placeholder, replacement);
     }
     return text;
-  }, [template.header_type, template.header_content, headerPlaceholders, variables, firstContact, firstContactCustomValues]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- previewContact derives from csvSample / firstContact
+  }, [template.header_type, template.header_content, headerPlaceholders, variables, firstContact, firstContactCustomValues, csvSample]);
 
-  const previewLabel = firstContact
-    ? firstContact.name || firstContact.phone
+  const previewLabel = previewContact
+    ? previewContact.name || previewContact.phone
     : t('bc.s3.sampleData');
 
   function renderPlaceholderRow(placeholder: string, key: string, labelPrefix?: string) {
@@ -348,6 +369,7 @@ export function Step3Personalize({
                 <SelectItem value="static">{t('bc.s3.static')}</SelectItem>
                 <SelectItem value="field">{t('bc.s3.contactField')}</SelectItem>
                 <SelectItem value="custom_field">{t('bc.s3.customField')}</SelectItem>
+                {csvCols.length > 0 && <SelectItem value="csv">{t('bc.csv.column')}</SelectItem>}
               </SelectContent>
             </Select>
           </div>
@@ -365,6 +387,22 @@ export function Step3Personalize({
                 placeholder={t('bc.s3.enterValue')}
                 className="border-border bg-muted text-foreground placeholder:text-muted-foreground"
               />
+            ) : mapping.type === 'csv' ? (
+              <Select
+                value={mapping.value || undefined}
+                onValueChange={(val) => updateVariable(key, { value: val || '' })}
+              >
+                <SelectTrigger className="w-full border-border bg-muted text-foreground">
+                  <SelectValue placeholder={t('bc.csv.pickColumn')} />
+                </SelectTrigger>
+                <SelectContent className="border-border bg-muted">
+                  {csvCols.map((c) => (
+                    <SelectItem key={c} value={c}>
+                      {c}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             ) : mapping.type === 'field' ? (
               <Select
                 value={mapping.value || undefined}
@@ -513,7 +551,7 @@ export function Step3Personalize({
                 if ((btn.type === 'URL' || btn.type === 'url') && btnUrl) {
                   const matches = btnUrl.match(/\{\{(\d+)\}\}/g);
                   if (matches) {
-                    const contact = firstContact ?? SAMPLE_CONTACT;
+                    const contact = previewContact ?? SAMPLE_CONTACT;
                     const customValues = firstContact
                       ? firstContactCustomValues
                       : new Map<string, string>();

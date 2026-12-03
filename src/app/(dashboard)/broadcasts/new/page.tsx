@@ -11,6 +11,8 @@ import { Step4ScheduleSend } from '@/components/broadcasts/step4-schedule-send';
 import { useBroadcastSending } from '@/hooks/use-broadcast-sending';
 import { Check } from 'lucide-react';
 import { useT } from '@/i18n/client';
+import type { AudienceConfig } from '@/lib/broadcasts/audience-model';
+import type { VariableMapping } from '@/hooks/use-broadcast-sending';
 
 const steps = ['template', 'audience', 'personalize', 'send'] as const;
 
@@ -21,20 +23,8 @@ export default function NewBroadcastPage() {
 
   const [currentStep, setCurrentStep] = useState(0);
   const [template, setTemplate] = useState<MessageTemplate | null>(null);
-  const [audience, setAudience] = useState<{
-    type: 'all' | 'tags' | 'custom_field' | 'csv';
-    tagIds?: string[];
-    customField?: {
-      fieldId: string;
-      operator: 'is' | 'is_not' | 'contains';
-      value: string;
-    };
-    csvContacts?: { phone: string; name?: string }[];
-    excludeTagIds?: string[];
-  }>({ type: 'all' });
-  const [variables, setVariables] = useState<
-    Record<string, { type: 'static' | 'field' | 'custom_field'; value: string }>
-  >({});
+  const [audience, setAudience] = useState<AudienceConfig>({ type: 'all' });
+  const [variables, setVariables] = useState<Record<string, VariableMapping>>({});
   const [name, setName] = useState('');
 
   async function handleSend() {
@@ -44,13 +34,7 @@ export default function NewBroadcastPage() {
       const broadcastId = await createAndSendBroadcast({
         name,
         template,
-        audience: {
-          type: audience.type,
-          tagIds: audience.tagIds,
-          customField: audience.customField,
-          csvContacts: audience.csvContacts,
-          excludeTagIds: audience.excludeTagIds,
-        },
+        audience,
         variables,
       });
       router.push(`/broadcasts/${broadcastId}`);
@@ -94,6 +78,7 @@ export default function NewBroadcastPage() {
         audience_filter: {
           type: audience.type,
           tagIds: audience.tagIds,
+          origin: audience.type === 'origin' ? audience.origin : undefined,
         },
       }),
     });
@@ -187,6 +172,8 @@ export default function NewBroadcastPage() {
               template={template}
               variables={variables}
               onUpdate={setVariables}
+              csvColumns={audience.type === 'csv' ? audience.csvColumns : undefined}
+              csvSample={audience.type === 'csv' ? audience.csvContacts?.[0] : undefined}
               onNext={() => setCurrentStep(3)}
               onBack={() => setCurrentStep(1)}
             />
