@@ -74,7 +74,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] **Cuando Meta apruebe la app:** reconectar una vez en Canales cada página e Instagram conectados antes del 2026-12-03 (así quedan suscritos a `messaging_referrals`) y probar el origen: escribir desde `m.me/<página>?ref=prueba`, `ig.me/m/<usuario>?ref=prueba` y un enlace de Reportes → «Enlaces de campaña», y desde un anuncio de clic a WhatsApp. Debe salir «Llegó desde…» en el chat y sumar en Reportes → «Origen de clientes» — 🧑🤖
 - [ ] Filtro de audiencia por origen en Difusiones (anuncio, enlace de campaña, orgánico) — 🤖
 - [ ] TikTok: origen de los mensajes directos (la API oficial de TikTok no informa anuncio ni enlace del chat) — 🤖 (si TikTok lo agrega)
-- [ ] Exportar a CSV las tablas de Origen de clientes hoy pide plan de pago como el resto de reportes; decidir si se libera para el plan gratis — 🧑
+- [x] Exportar a CSV las tablas de Origen de clientes es solo del plan pago, como todas las exportaciones (decidido)
 
 ## 5. Precios: Free Forever + tokens de IA
 
@@ -114,7 +114,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
   7. Probar en beta → cambiar a Producción → «Activar comprobantes» — 🧑🤖
 - [x] **Canales repetidos (abuso de cuentas gratis)**: cada WhatsApp, Instagram, Facebook, TikTok o Telegram que se conecta queda registrado por negocio (se guarda aunque borren el canal o la cuenta). Admin panel → «Reused channels» lista los que están en más de una cuenta, con dueño, fecha, plan y créditos, y el botón «Quitar créditos» (solo cuentas gratis; al plan pago no se le quita nada). El dueño ve un aviso de abuso una vez la próxima vez que entra — 🤖 2026-12-02, rama `feat/channel-abuse-log` (migración 50)
 
-- [ ] **Planes especiales (admin → Special plans):** probar en Culqi de prueba la suscripción con el enlace oculto, el cambio «de inmediato» con la tarjeta guardada y una renovación; probar un plan por transferencia con su comprobante SUNAT cuando esté activo. Decidir si el plan estándar también debe seguir sin límite de créditos adicionales (hoy se detiene en el límite que pone el cliente).
+- [ ] **Planes especiales (admin → Special plans):** probar en Culqi de prueba la suscripción con el enlace oculto, el cambio «de inmediato» con la tarjeta guardada y una renovación; probar un plan por transferencia con su comprobante SUNAT cuando esté activo. (Decidido: el plan estándar se detiene en el límite de consumo adicional que pone el cliente; solo los planes especiales no tienen límite.) — 🧑🤖
 
 ## 6. Sitio y seguridad
 
