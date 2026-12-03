@@ -9,7 +9,8 @@ import { createBookingFromDraft } from '@/lib/ai/bookings'
 import { contactFor, loadCheckoutOptions, notifyTeam, type PublicStore, type StoreWorkspace } from './server'
 import { uploadObject } from '@/lib/storage'
 import { encodePath } from '@/lib/storage/paths'
-import { isPayNowMethod, type ServiceCheckoutInput } from './service-checkout'
+import { isPayNowMethod, offersPayOnSite, type ServiceCheckoutInput } from './service-checkout'
+import { storeSettings } from './settings'
 import { storeTexts } from './texts'
 
 // Services of the online store: listed from the Services module, bought one
@@ -33,6 +34,8 @@ export interface StoreService {
   duration_minutes: number
   image_url: string | null
   booking: 'schedule' | 'later'
+  /** «Pagar en el local» allowed (service choice, else the store's); see offersPayOnSite. */
+  pay_on_site: boolean
   /** People who do it (empty = no choice to make). */
   staff: { id: string; name: string }[]
 }
@@ -75,6 +78,7 @@ export async function loadStoreServices(ws: StoreWorkspace, serviceId?: string):
     duration_minutes: s.duration_minutes ?? 30,
     image_url: s.image_url && /^https?:\/\//.test(s.image_url) ? s.image_url : null,
     booking: s.store_booking === 'later' || ctx?.calendly?.[s.id] ? 'later' : 'schedule',
+    pay_on_site: s.pay_on_site ?? storeSettings(ws.settings?.store).pay_on_site,
     staff: ctx ? staffFor(ctx, s.id, on.staff).map((x) => ({ id: x.id, name: x.name })) : [],
   }))
 }
@@ -147,9 +151,11 @@ export async function placeServiceOrder(store: PublicStore, input: ServiceChecko
 
   const total = round2(service.price)
   let payment: { id: string; name: string } | null = null
+  const { payments } = total > 0 ? await loadCheckoutOptions(ws.id) : { payments: [] }
+  const onSiteOffered = offersPayOnSite(service.pay_on_site, null, payments.some((p) => isPayNowMethod(p.type)))
+  if (total > 0 && input.pay_on_site && !onSiteOffered) return { ok: false, error: 'payment' }
   const onSite = total > 0 && input.pay_on_site
   if (total > 0 && !onSite) {
-    const { payments } = await loadCheckoutOptions(ws.id)
     payment = payments.find((p) => p.id === input.payment_method_id && isPayNowMethod(p.type)) ?? null
     if (!payment) return { ok: false, error: 'payment' }
     if (!proof) return { ok: false, error: 'proof' }

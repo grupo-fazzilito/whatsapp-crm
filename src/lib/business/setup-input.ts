@@ -113,6 +113,8 @@ const SERVICE_FIELDS: Record<string, (v: unknown) => unknown> = {
     if (v !== 'schedule' && v !== 'later') throw new InputError('Invalid store_booking')
     return v
   },
+  // «Pagar en el local»: null = the store's setting.
+  pay_on_site: (v) => (v === null ? null : bool(v, 'pay_on_site')),
 }
 
 export function parseService(body: Body, partial: boolean): Row {

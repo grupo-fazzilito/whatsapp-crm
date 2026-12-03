@@ -11,6 +11,8 @@ export interface CheckoutAddress {
   department: string
   province: string
   district: string
+  /** INEI ubigeo of the district (6 digits), when picked from the Peru list. */
+  ubigeo?: string | null
   line: string
   reference: string | null
 }
@@ -99,6 +101,7 @@ export function parseCheckoutInput(body: Record<string, unknown> | null, dialCod
       department: text(a.department, 80),
       province: text(a.province, 80),
       district: text(a.district, 80),
+      ubigeo: typeof a.ubigeo === 'string' && /^\d{6}$/.test(a.ubigeo) ? a.ubigeo : null,
       line: text(a.line, 200),
       reference: text(a.reference, 200) || null,
     }

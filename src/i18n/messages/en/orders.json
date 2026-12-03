@@ -302,6 +302,11 @@
       "whatsapp": "Store WhatsApp",
       "whatsappHint": "With country code, e.g. 51987654321. Empty = the business phone."
     },
+    "storeServices": {
+      "title": "Services",
+      "payOnSite": "Offer \"Pay at the business\" when booking services",
+      "payOnSiteHint": "Turn it off so customers pay when booking (Yape, Plin or transfer, with a receipt). Each service can change it under Services. If you have none of those payment methods, it is still offered so customers can book."
+    },
     "pickup": {
       "title": "Store pickup",
       "enable": "Let customers pick up their order",

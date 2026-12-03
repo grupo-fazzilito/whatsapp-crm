@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { CalendarCheck, ImageUp, Loader2, Store } from 'lucide-react';
 import type { StorePaymentMethod } from '@/lib/store/server';
 import type { StoreService, StoreServiceField } from '@/lib/store/services';
-import { isPayNowMethod, PAY_ON_SITE, PROOF_MAX_BYTES } from '@/lib/store/service-checkout';
+import { isPayNowMethod, offersPayOnSite, PAY_ON_SITE, PROOF_MAX_BYTES } from '@/lib/store/service-checkout';
 import { fill } from '@/lib/store/texts';
 import { useStore } from '../../cart';
 
@@ -37,6 +37,8 @@ export function ServiceBooking({ service, preview, dialCode, payments, fields }:
   const [values, setValues] = useState<Record<string, string>>({});
   // Paid now with a proof (Yape, Plin, transfer), or at the business.
   const payNow = payments.filter((p) => isPayNowMethod(p.type));
+  // The business may turn «Pagar en el local» off (store or service setting).
+  const onSite = offersPayOnSite(service.pay_on_site, null, payNow.length > 0);
   const [paymentId, setPaymentId] = useState(payNow[0]?.id ?? PAY_ON_SITE);
   const [proof, setProof] = useState<File | null>(null);
   const [proofPreview, setProofPreview] = useState<string | null>(null);
@@ -253,7 +255,7 @@ export function ServiceBooking({ service, preview, dialCode, payments, fields }:
       {needsPayment && (
         <fieldset className="min-w-0 space-y-2 border-t border-slate-100 pt-4">
           <legend className="mb-2 text-sm font-semibold">{t.payment}</legend>
-          {[...payNow.map((p) => ({ id: p.id, name: p.name, hint: null as string | null })), { id: PAY_ON_SITE, name: t.payOnSite, hint: t.payOnSiteHint }].map((p) => (
+          {[...payNow.map((p) => ({ id: p.id, name: p.name, hint: null as string | null })), ...(onSite ? [{ id: PAY_ON_SITE, name: t.payOnSite, hint: t.payOnSiteHint }] : [])].map((p) => (
             <label key={p.id} className="flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 hover:bg-slate-50" style={paymentId === p.id ? { borderColor: config.accent, boxShadow: `inset 0 0 0 1px ${config.accent}` } : { borderColor: '#e2e8f0' }}>
               <input type="radio" name="sv-pay" checked={paymentId === p.id} onChange={() => setPaymentId(p.id)} className="size-4" style={{ accentColor: config.accent }} />
               <span className="min-w-0 flex-1">

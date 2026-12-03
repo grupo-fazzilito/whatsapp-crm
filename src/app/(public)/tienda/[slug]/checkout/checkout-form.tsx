@@ -10,6 +10,7 @@ import { orderFees, type StoreFee } from '@/lib/store/settings';
 import { fill } from '@/lib/store/texts';
 import type { PendingCheckout } from '@/lib/meta-catalog/orders';
 import { LineImage, useStore, type CartLine } from '../cart';
+import { PeruLocation } from './peru-location';
 
 interface ShippingOption {
   id: string;
@@ -22,6 +23,8 @@ interface ShippingOption {
 interface Props {
   preview: boolean;
   dialCode: string;
+  /** Peru: departamento / provincia / distrito come from the INEI list. */
+  peru?: boolean;
   pickup: { address: string } | null;
   note: string | null;
   shipping: ShippingOption[];
@@ -45,7 +48,7 @@ const field = 'h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 te
 const label = 'mb-1.5 block text-sm font-medium text-slate-800';
 const card = 'space-y-4 rounded-2xl bg-white p-5 ring-1 ring-slate-200';
 
-export function CheckoutForm({ preview, dialCode, pickup, note, shipping, payments, fees, fromWhatsApp = null, expired = false }: Props) {
+export function CheckoutForm({ preview, dialCode, peru = false, pickup, note, shipping, payments, fees, fromWhatsApp = null, expired = false }: Props) {
   const store = useStore();
   const { t, money, config, clear } = store;
   const waLines = useMemo<CartLine[] | null>(() => (fromWhatsApp ? fromWhatsApp.lines.map((l) => ({ ...l, max: null })) : null), [fromWhatsApp]);
@@ -61,7 +64,7 @@ export function CheckoutForm({ preview, dialCode, pickup, note, shipping, paymen
   const [doc, setDoc] = useState('');
   const [fulfillment, setFulfillment] = useState<'delivery' | 'pickup'>(shipping.length ? 'delivery' : 'pickup');
   const [profileId, setProfileId] = useState<string>(shipping[0]?.id ?? '');
-  const [address, setAddress] = useState({ department: '', province: '', district: '', line: '', reference: '' });
+  const [address, setAddress] = useState({ department: '', province: '', district: '', ubigeo: '', line: '', reference: '' });
   const [paymentId, setPaymentId] = useState(payments[0]?.id ?? '');
   const [notes, setNotes] = useState('');
   const [pickedFees, setPickedFees] = useState<string[]>([]);
@@ -234,20 +237,32 @@ export function CheckoutForm({ preview, dialCode, pickup, note, shipping, paymen
               <legend className="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
                 <MapPin className="size-4" aria-hidden /> {t.address}
               </legend>
-              <div className="grid gap-4 sm:grid-cols-3">
-                <div>
-                  <label htmlFor="co-dep" className={label}>{t.department}</label>
-                  <input id="co-dep" className={field} required autoComplete="address-level1" maxLength={80} value={address.department} onChange={(e) => setAddress({ ...address, department: e.target.value })} aria-invalid={invalid('address')} />
+              {peru ? (
+                <PeruLocation
+                  value={address}
+                  onChange={(p) => setAddress((a) => ({ ...a, ...p }))}
+                  t={t.peruLocation}
+                  field={field}
+                  label={label}
+                  invalid={invalid('address')}
+                  accent={config.accent}
+                />
+              ) : (
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <div>
+                    <label htmlFor="co-dep" className={label}>{t.department}</label>
+                    <input id="co-dep" className={field} required autoComplete="address-level1" maxLength={80} value={address.department} onChange={(e) => setAddress({ ...address, department: e.target.value })} aria-invalid={invalid('address')} />
+                  </div>
+                  <div>
+                    <label htmlFor="co-prov" className={label}>{t.province}</label>
+                    <input id="co-prov" className={field} autoComplete="address-level2" maxLength={80} value={address.province} onChange={(e) => setAddress({ ...address, province: e.target.value })} />
+                  </div>
+                  <div>
+                    <label htmlFor="co-dist" className={label}>{t.district}</label>
+                    <input id="co-dist" className={field} required autoComplete="address-level3" maxLength={80} value={address.district} onChange={(e) => setAddress({ ...address, district: e.target.value })} aria-invalid={invalid('address')} />
+                  </div>
                 </div>
-                <div>
-                  <label htmlFor="co-prov" className={label}>{t.province}</label>
-                  <input id="co-prov" className={field} autoComplete="address-level2" maxLength={80} value={address.province} onChange={(e) => setAddress({ ...address, province: e.target.value })} />
-                </div>
-                <div>
-                  <label htmlFor="co-dist" className={label}>{t.district}</label>
-                  <input id="co-dist" className={field} required autoComplete="address-level3" maxLength={80} value={address.district} onChange={(e) => setAddress({ ...address, district: e.target.value })} aria-invalid={invalid('address')} />
-                </div>
-              </div>
+              )}
               <div>
                 <label htmlFor="co-line" className={label}>{t.line}</label>
                 <input id="co-line" className={field} required autoComplete="street-address" maxLength={200} value={address.line} onChange={(e) => setAddress({ ...address, line: e.target.value })} aria-invalid={invalid('address')} />

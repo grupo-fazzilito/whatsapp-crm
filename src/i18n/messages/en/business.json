@@ -268,7 +268,14 @@
         "laterHint": "The customer pays for or reserves the service and the date is agreed in the chat.",
         "image": "Photo",
         "upload": "Upload photo",
-        "removeImage": "Remove"
+        "removeImage": "Remove",
+        "payOnSite": {
+          "label": "Pay at the business",
+          "store": "Use the store setting (Online store → General)",
+          "on": "Allow",
+          "off": "Don't allow: paid when booking",
+          "hint": "If you have no Yape, Plin or transfer set up, \"Pay at the business\" is still offered so customers can book."
+        }
       }
     },
     "faqs": {

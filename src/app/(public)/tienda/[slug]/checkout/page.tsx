@@ -28,6 +28,7 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
     <CheckoutForm
       preview={s.preview}
       dialCode={s.dialCode}
+      peru={s.workspace.country === 'PE'}
       pickup={s.store.pickup_enabled ? { address: s.store.pickup_address ?? s.workspace.name } : null}
       note={s.store.checkout_note}
       fees={s.store.fees}

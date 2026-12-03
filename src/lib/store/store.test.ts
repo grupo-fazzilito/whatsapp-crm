@@ -60,6 +60,13 @@ describe('checkout input', () => {
     if (r.ok) expect(addressLine(r.input.address!)).toBe('Av. Larco 123, Miraflores, Lima, Lima')
   })
 
+  it('keeps a valid ubigeo from the Peru picker and drops anything else', () => {
+    const withUbigeo = (ubigeo: unknown) => parseCheckoutInput({ ...base, address: { ...base.address, ubigeo } }, '+51')
+    expect(withUbigeo('150122')).toMatchObject({ ok: true, input: { address: { ubigeo: '150122' } } })
+    expect(withUbigeo('15012x')).toMatchObject({ ok: true, input: { address: { ubigeo: null } } })
+    expect(parseCheckoutInput(base, '+51')).toMatchObject({ ok: true, input: { address: { ubigeo: null } } })
+  })
+
   it('reports the first wrong field', () => {
     expect(parseCheckoutInput({ ...base, items: [] }, '+51')).toEqual({ ok: false, error: 'items' })
     expect(parseCheckoutInput({ ...base, customer: { ...base.customer, phone: '12' } }, '+51')).toEqual({ ok: false, error: 'phone' })
@@ -136,6 +143,18 @@ describe('service checkout', () => {
     expect(proofImageType(new TextEncoder().encode('RIFF\0\0\0\0WEBPVP8 '))).toBe('image/webp')
     expect(proofImageType(new TextEncoder().encode('%PDF-1.7 not an image'))).toBeNull()
     expect(proofImageType(new TextEncoder().encode('<svg onload=alert(1)>'))).toBeNull()
+  })
+
+  it('«Pagar en el local» follows the service, else the store, and stays when nothing else is possible', async () => {
+    const { offersPayOnSite } = await import('./service-checkout')
+    expect(storeSettings({}).pay_on_site).toBe(true)
+    expect(storeSettings({ pay_on_site: false }).pay_on_site).toBe(false)
+    expect(offersPayOnSite(true, null, true)).toBe(true)
+    expect(offersPayOnSite(false, null, true)).toBe(false)
+    expect(offersPayOnSite(false, true, true)).toBe(true)
+    expect(offersPayOnSite(true, false, true)).toBe(false)
+    // No Yape / Plin / transfer: paying at the business is the only way to book.
+    expect(offersPayOnSite(false, false, false)).toBe(true)
   })
 })
 
