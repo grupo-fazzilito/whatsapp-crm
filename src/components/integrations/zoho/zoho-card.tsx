@@ -92,7 +92,8 @@ export function ZohoCard() {
     const result = params.get('zoho');
     if (!result) return;
     if (result === 'connected') toast.success(t('zoho.connected'));
-    else toast.error(t(params.get('reason') === 'denied' ? 'zoho.errors.denied' : 'zoho.errors.generic'));
+    else if (params.get('reason') === 'denied') toast.error(t('zoho.errors.denied'), { duration: 20000 });
+    else toast.error(t('zoho.errors.generic'));
     const next = new URLSearchParams(params.toString());
     next.delete('zoho');
     next.delete('reason');
