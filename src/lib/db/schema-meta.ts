@@ -564,6 +564,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     },
     "workspaces": {
       "rel": "workspaces"
+    },
+    "conversations": {
+      "rel": "conversations"
     }
   },
   "contact_notes": {
@@ -722,6 +725,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "resolved_at": "timestamp",
     "last_customer_message_at": "timestamp",
     "ai_summary_at": "timestamp",
+    "contact_identities": {
+      "rel": "contact_identities"
+    },
     "ai_chat_logs": {
       "rel": "ai_chat_logs"
     },

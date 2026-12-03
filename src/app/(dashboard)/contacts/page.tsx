@@ -39,10 +39,15 @@ import {
   Users,
   ChevronLeft,
   ChevronRight,
+  GitMerge,
 } from 'lucide-react';
 import { ContactForm } from '@/components/contacts/contact-form';
 import { ContactDetailView } from '@/components/contacts/contact-detail-view';
 import { ImportModal } from '@/components/contacts/import-modal';
+import { MergeContactDialog } from '@/components/contacts/merge-contact-dialog';
+import { useWorkspace } from '@/hooks/use-workspace';
+import { useT } from '@/i18n/client';
+import { mayMergeContacts } from '@/lib/crm/merge-shared';
 
 const PAGE_SIZE = 25;
 
@@ -51,6 +56,10 @@ interface ContactWithTags extends Contact {
 }
 
 export default function ContactsPage() {
+  const t = useT();
+  const { role, sections } = useWorkspace();
+  const canMerge = mayMergeContacts(role, sections);
+  const [mergeTarget, setMergeTarget] = useState<Contact | null>(null);
   const [contacts, setContacts] = useState<ContactWithTags[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -352,6 +361,18 @@ export default function ContactsPage() {
                           <Pencil className="size-4" />
                           Edit
                         </DropdownMenuItem>
+                        {canMerge && (
+                          <DropdownMenuItem
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setMergeTarget(contact);
+                            }}
+                            className="text-slate-300 focus:bg-slate-800 focus:text-white"
+                          >
+                            <GitMerge className="size-4" />
+                            {t('crm.contactMerge.action')}
+                          </DropdownMenuItem>
+                        )}
                         <DropdownMenuSeparator className="bg-slate-700" />
                         <DropdownMenuItem
                           variant="destructive"
@@ -424,6 +445,14 @@ export default function ContactsPage() {
         onOpenChange={setDetailOpen}
         contactId={detailContactId}
         onUpdated={fetchContacts}
+      />
+
+      {/* «Unir con otro contacto» */}
+      <MergeContactDialog
+        open={!!mergeTarget}
+        onOpenChange={(o) => !o && setMergeTarget(null)}
+        target={mergeTarget ? { id: mergeTarget.id, name: mergeTarget.name ?? null } : null}
+        onMerged={fetchContacts}
       />
 
       {/* Import Modal */}

@@ -3,7 +3,8 @@ import { requireWorkspace } from '@/lib/workspace/context'
 
 /**
  * GET /api/crm/contacts/search?q=&sort=recent|name&limit= — any member.
- * Name / phone substring (empty q: no filter). → { contacts: [{ id, name, phone }] }
+ * Name / phone / email / account handle substring (empty q: no filter).
+ * → { contacts: [{ id, name, phone, email }] }
  */
 export async function GET(request: Request) {
   const guard = await requireWorkspace('agent')
@@ -13,8 +14,17 @@ export async function GET(request: Request) {
   const limit = Math.min(Math.max(Number(sp.get('limit')) || 8, 1), 50)
   try {
     const contacts = await guard.ctx.db.contacts.findMany({
-      select: { id: true, name: true, phone: true },
-      where: q ? { OR: [{ name: { contains: q, mode: 'insensitive' } }, { phone: { contains: q, mode: 'insensitive' } }] } : {},
+      select: { id: true, name: true, phone: true, email: true },
+      where: q
+        ? {
+            OR: [
+              { name: { contains: q, mode: 'insensitive' } },
+              { phone: { contains: q, mode: 'insensitive' } },
+              { email: { contains: q, mode: 'insensitive' } },
+              { contact_identities: { some: { OR: [{ handle: { contains: q, mode: 'insensitive' } }, { external_id: q }] } } },
+            ],
+          }
+        : {},
       orderBy: sp.get('sort') === 'name' ? { name: 'asc' } : { updated_at: 'desc' },
       take: limit,
     })

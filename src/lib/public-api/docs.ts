@@ -129,6 +129,21 @@ export const API_RESOURCES: DocResource[] = [
           { name: 'company', type: 'string | null', desc: { es: 'Empresa.', en: 'Company.' } },
         ],
       },
+      {
+        id: 'contacts-merge',
+        method: 'POST',
+        path: '/contacts/{id}/merge',
+        scope: 'contacts',
+        summary: {
+          es: 'Une otro contacto del mismo cliente con este: conversaciones (una por cuenta), cuentas, etiquetas, campos, notas, negocios, pedidos y citas pasan a {id}, y el otro se elimina.',
+          en: 'Merges another contact of the same customer into this one: conversations (one per account), accounts, tags, fields, notes, deals, orders and bookings move to {id}, and the other one is deleted.',
+        },
+        body: [
+          { name: 'source_id', type: 'uuid', required: true, desc: { es: 'El contacto que se une y se elimina.', en: 'The contact merged in and deleted.' } },
+          { name: 'fields', type: 'object', desc: { es: "Por dato (name, phone, email, company, avatar_url): 'source' o 'target'. Por defecto el de {id} (o el del otro si {id} no lo tiene).", en: "Per field (name, phone, email, company, avatar_url): 'source' or 'target'. Default: {id}'s (or the other's when {id} has none)." } },
+          { name: 'custom_values', type: 'object', desc: { es: "custom_field_id → 'source' o 'target' cuando ambos tienen valor. Por defecto 'target'.", en: "custom_field_id → 'source' or 'target' when both have a value. Default 'target'." } },
+        ],
+      },
       { id: 'tags-list', method: 'GET', path: '/tags', scope: 'contacts', summary: { es: 'Todas las etiquetas del negocio.', en: 'All the business’s tags.' } },
       { id: 'contact-tags-list', method: 'GET', path: '/contacts/{id}/tags', scope: 'contacts', summary: { es: 'Las etiquetas de un contacto.', en: 'A contact’s tags.' } },
       {

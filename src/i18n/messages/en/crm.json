@@ -339,6 +339,33 @@
       "lostMonthTip": "Deals marked as lost since the first day of the month.",
       "howCalculated": "How {label} is calculated"
     },
+    "contactMerge": {
+      "action": "Merge with another contact",
+      "title": "Merge with another contact",
+      "description": "Pick the other contact of this same customer (for example, the one who wrote from another account). All their history moves to «{name}» and the other contact is deleted.",
+      "searchPlaceholder": "Search by name, phone, email or username",
+      "noResults": "No contacts found",
+      "pick": "Tap the value you want to keep for each field.",
+      "keep": "This contact (stays)",
+      "mergedInto": "The other one (deleted)",
+      "field": {
+        "name": "Name",
+        "phone": "Phone",
+        "email": "Email",
+        "company": "Company",
+        "avatar_url": "Photo"
+      },
+      "accounts": "Accounts",
+      "empty": "—",
+      "customFields": "Custom fields with different values",
+      "summary": "{chats} conversations, {tags} new tags and {accounts} accounts of «{name}» move to this contact, along with their notes, deals, orders, bookings and tasks. Each conversation stays separate per account.",
+      "back": "Back",
+      "cancel": "Cancel",
+      "confirm": "Merge contacts",
+      "success": "Contacts merged",
+      "error": "Could not merge the contacts",
+      "event": "{actor} merged this contact with «{name}»"
+    },
     "customFields": {
       "tab": "Custom fields",
       "title": "Custom fields",

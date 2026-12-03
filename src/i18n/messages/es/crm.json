@@ -339,6 +339,33 @@
       "lostMonthTip": "Negocios marcados como perdidos desde el primer día del mes.",
       "howCalculated": "Cómo se calcula {label}"
     },
+    "contactMerge": {
+      "action": "Unir con otro contacto",
+      "title": "Unir con otro contacto",
+      "description": "Elige el otro contacto de este mismo cliente (por ejemplo, el que escribió desde otra cuenta). Todo su historial pasa a «{name}» y el otro contacto se elimina.",
+      "searchPlaceholder": "Buscar por nombre, teléfono, correo o usuario",
+      "noResults": "No se encontraron contactos",
+      "pick": "Toca el valor que quieres conservar en cada dato.",
+      "keep": "Este contacto (se queda)",
+      "mergedInto": "El otro (se elimina)",
+      "field": {
+        "name": "Nombre",
+        "phone": "Teléfono",
+        "email": "Correo",
+        "company": "Empresa",
+        "avatar_url": "Foto"
+      },
+      "accounts": "Cuentas",
+      "empty": "—",
+      "customFields": "Campos personalizados con valores distintos",
+      "summary": "{chats} conversaciones, {tags} etiquetas nuevas y {accounts} cuentas de «{name}» pasan a este contacto, junto con sus notas, negocios, pedidos, citas y tareas. Cada conversación sigue separada por cuenta.",
+      "back": "Atrás",
+      "cancel": "Cancelar",
+      "confirm": "Unir contactos",
+      "success": "Contactos unidos",
+      "error": "No se pudieron unir los contactos",
+      "event": "{actor} unió este contacto con «{name}»"
+    },
     "customFields": {
       "tab": "Campos personalizados",
       "title": "Campos personalizados",

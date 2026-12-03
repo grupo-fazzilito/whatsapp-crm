@@ -265,13 +265,33 @@ async function applyIdentityChange(channel: LoadedChannel, ev: Extract<InboundEv
 /** Networks whose customer ids belong to one account (page / profile). */
 const SCOPED_IDS = new Set(['instagram', 'messenger', 'tiktok'])
 
-export async function findOrCreateConversation(channel: LoadedChannel, contactId: string) {
+/**
+ * The contact's chat on this channel. A merged contact may have one chat per
+ * account of the same network, each pinned to its identity: `senderIds` (the
+ * sender's external ids) picks the chat of the account that wrote.
+ */
+export async function findOrCreateConversation(channel: LoadedChannel, contactId: string, senderIds?: string[]) {
   const db = tenantDb(channel.workspace_id)
   const existing = await db.conversations.findFirst({
     where: { contact_id: contactId, channel_id: channel.id },
     orderBy: { created_at: 'asc' },
   })
-  if (existing) return existing
+  let pinTo: string | null = null
+  if (existing?.contact_identity_id && senderIds?.length) {
+    const own = await db.contact_identities.findMany({
+      where: { contact_id: contactId, channel_type: channel.type, external_id: { in: senderIds } },
+      select: { id: true },
+    })
+    const ownIds = own.map((i) => i.id)
+    const all = await db.conversations.findMany({
+      where: { contact_id: contactId, channel_id: channel.id },
+      orderBy: { created_at: 'asc' },
+    })
+    const match = all.find((c) => c.contact_identity_id && ownIds.includes(c.contact_identity_id)) ?? all.find((c) => !c.contact_identity_id)
+    if (match) return match
+    pinTo = ownIds[0] ?? null
+    if (!pinTo) return existing
+  } else if (existing) return existing
 
   // The customer's chat from before the channel was deleted. Instagram,
   // Messenger and TikTok ids belong to one account, so the identity that
@@ -291,7 +311,7 @@ export async function findOrCreateConversation(channel: LoadedChannel, contactId
 
   try {
     return await db.conversations.create({
-      data: { workspace_id: channel.workspace_id, contact_id: contactId, channel_id: channel.id },
+      data: { workspace_id: channel.workspace_id, contact_id: contactId, channel_id: channel.id, contact_identity_id: pinTo },
     })
   } catch (error) {
     console.error('[ingest] conversation insert failed:', error instanceof Error ? error.message : error)
@@ -398,7 +418,7 @@ export async function ingestMessage(channel: LoadedChannel, ev: MessageEvent): P
 
   const contact = await findOrCreateContact(channel, ev.from)
   if (!contact) return null
-  const conversation = await findOrCreateConversation(channel, contact.id)
+  const conversation = await findOrCreateConversation(channel, contact.id, [ev.from.externalId, ev.from.userId].filter((k): k is string => !!k))
   if (!conversation) return null
 
   // Providers retry webhooks: the provider message id makes this idempotent.

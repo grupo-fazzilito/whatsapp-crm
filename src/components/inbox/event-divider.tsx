@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ExternalLink,
   Flag,
+  GitMerge,
   Hand,
   Megaphone,
   Phone,
@@ -38,6 +39,7 @@ const ICONS = {
   call: Phone,
   ai_handover: Hand,
   ai_crm: Sparkles,
+  contact_merged: GitMerge,
 } as const;
 
 /** Sentence for a timeline event, e.g. "Ana transfirió a Luis: motivo…". */
@@ -102,6 +104,9 @@ export function describeEvent(e: ConversationEvent, t: T, nameOf: (userId: strin
           : data.status === "rejected"
             ? t("inboxpro.events.callRejected")
             : t("inboxpro.events.callMissed");
+      break;
+    case "contact_merged":
+      text = t("crm.contactMerge.event", { actor, name: String(data.source_name ?? "—") });
       break;
     case "origin":
       text = originSentence(data as unknown as OriginEventData, t);
