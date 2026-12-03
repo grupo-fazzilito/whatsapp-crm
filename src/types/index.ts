@@ -361,7 +361,9 @@ export type AutomationTriggerType =
   | 'conversation_assigned'
   | 'tag_added'
   | 'time_based'
-  | 'no_reply';
+  | 'no_reply'
+  /** The customer arrived from an ad, a post or a campaign link (migration 52). */
+  | 'origin_touch';
 
 export type AutomationStepType =
   | 'send_message'

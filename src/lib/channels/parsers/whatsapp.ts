@@ -1,5 +1,6 @@
 import { normalizePhone } from '@/lib/whatsapp/phone-utils'
-import type { InboundEvent, InboundSender } from '../types'
+import type { InboundEvent, InboundReferral, InboundSender } from '../types'
+import { withReferral } from './meta-messaging'
 
 interface WaMedia {
   id: string
@@ -35,10 +36,48 @@ export interface WaMessage {
   /** Cart sent from the business's WhatsApp catalog. */
   order?: { catalog_id?: string; text?: string; product_items?: { product_retailer_id?: string; quantity?: number; item_price?: number; currency?: string }[] }
   context?: { id: string }
+  /** Click-to-WhatsApp ad or Facebook / Instagram post the customer tapped to write. */
+  referral?: WaReferral
   /** History sync only: delivery state on the phone (READ, DELIVERED, PLAYED...). */
   history_context?: { status?: string }
   /** type 'system': the customer changed their number or BSUID. `from` is then the old number. */
   system?: { type?: string; wa_id?: string; user_id?: string; previous_user_id?: string }
+}
+
+export interface WaReferral {
+  source_url?: string
+  source_id?: string
+  source_type?: string
+  headline?: string
+  body?: string
+  media_type?: string
+  image_url?: string
+  video_url?: string
+  thumbnail_url?: string
+  ctwa_clid?: string
+  welcome_message?: { text?: string }
+}
+
+const str = (v: unknown, max = 500): string | null => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null)
+
+/** WhatsApp `messages[].referral` → normalized origin (null when absent / empty). */
+export function waReferral(r: WaReferral | undefined | null): InboundReferral | null {
+  if (!r || typeof r !== 'object') return null
+  const type = r.source_type === 'ad' ? 'ad' : r.source_type === 'post' ? 'post' : null
+  const sourceId = str(r.source_id, 100)
+  const sourceUrl = str(r.source_url, 1000)
+  if (!type && !sourceId && !sourceUrl && !r.ctwa_clid) return null
+  return {
+    sourceType: type ?? (r.ctwa_clid ? 'ad' : 'other'),
+    sourceId,
+    ref: null,
+    headline: str(r.headline),
+    body: str(r.body, 1000),
+    sourceUrl,
+    mediaUrl: str(r.thumbnail_url, 2000) ?? str(r.image_url, 2000) ?? str(r.video_url, 2000),
+    ctwaClid: str(r.ctwa_clid, 500),
+    raw: r as Record<string, unknown>,
+  }
 }
 
 /** Who wrote: `wa_id` (phone) only when Meta can share it; `user_id` (BSUID) always. */
@@ -148,6 +187,7 @@ export function parseWhatsAppWebhook(body: WaWebhookBody): InboundEvent[] {
           replyToExternalId: m.context?.id ?? null,
           ...content,
           ...(m.type === 'order' && m.order ? { order: m.order } : {}),
+          ...withReferral(waReferral(m.referral)),
         })
       }
     }

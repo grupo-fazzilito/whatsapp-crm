@@ -4,8 +4,10 @@ import { format } from "date-fns";
 import {
   ArrowRightLeft,
   CheckCircle2,
+  ExternalLink,
   Flag,
   Hand,
+  Megaphone,
   Phone,
   PhoneMissed,
   RotateCcw,
@@ -18,6 +20,9 @@ import { useI18n } from "@/i18n/client";
 import type { ConversationEvent } from "@/lib/inbox/types";
 import { priorityOf } from "@/lib/inbox/priority";
 import { formatDuration } from "@/lib/calls/model";
+import { CHANNEL_TYPE_LABELS } from "@/lib/channels/capabilities";
+import type { ChannelType } from "@/lib/channels/types";
+import { safeUrl, type OriginEventData } from "@/lib/origin/model";
 
 type T = ReturnType<typeof useI18n>["t"];
 
@@ -98,10 +103,75 @@ export function describeEvent(e: ConversationEvent, t: T, nameOf: (userId: strin
             ? t("inboxpro.events.callRejected")
             : t("inboxpro.events.callMissed");
       break;
+    case "origin":
+      text = originSentence(data as unknown as OriginEventData, t);
+      break;
     default:
       text = actor;
   }
   return e.note ? `${text}: ${e.note}` : text;
+}
+
+/** "Llegó desde el anuncio «Promo 2x1» · Instagram". */
+export function originSentence(d: OriginEventData, t: T): string {
+  const channel = CHANNEL_TYPE_LABELS[d.channel_type as ChannelType] ?? d.channel_type;
+  if (d.source_type === "link") {
+    return d.link_name ? t("origin.event.link", { title: d.link_name, channel }) : t("origin.event.linkDeleted", { channel });
+  }
+  const title = d.headline || d.body?.slice(0, 80) || (d.source_type === "other" ? d.ref : null);
+  const kind = d.source_type === "ad" || d.source_type === "post" ? d.source_type : "other";
+  return title ? t(`origin.event.${kind}`, { title, channel }) : t(`origin.event.${kind}NoTitle`, { channel });
+}
+
+/** Timeline card of an arrival: sentence, the ad's image and text, and a link to it. */
+function OriginEvent({ event }: { event: ConversationEvent }) {
+  const { t } = useI18n();
+  const d = (event.data ?? {}) as unknown as OriginEventData;
+  const text = originSentence(d, t);
+  const time = format(new Date(event.created_at), "HH:mm");
+  const image = safeUrl(d.media_url);
+  const href = safeUrl(d.source_url);
+  const body = d.body && d.body !== d.headline ? d.body : null;
+  const rich = !!(image || body || href || (d.source_type === "ad" && d.source_id));
+  return (
+    <div className="flex justify-center py-1" role="note" aria-label={`${text} (${time})`}>
+      <div className="w-full max-w-[85%] rounded-xl border border-sky-500/30 bg-sky-500/5 px-3 py-2 text-[11px] text-slate-300 sm:max-w-md">
+        <div className="flex items-start gap-1.5">
+          <Megaphone className="mt-0.5 h-3 w-3 shrink-0 text-sky-400" aria-hidden="true" />
+          <span className="min-w-0 flex-1 break-words font-medium text-slate-200">{text}</span>
+          <span className="shrink-0 text-[10px] text-slate-400" aria-hidden="true">{time}</span>
+        </div>
+        {rich && (
+          <div className="mt-2 flex gap-2">
+            {image && (
+              // Meta's CDN image (may expire); hidden when it no longer loads.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={image}
+                alt={t("origin.event.imageAlt")}
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="h-14 w-14 shrink-0 rounded-md object-cover"
+                onError={(e) => (e.currentTarget.style.display = "none")}
+              />
+            )}
+            <div className="min-w-0 flex-1 space-y-1">
+              {body && <p className="line-clamp-3 whitespace-pre-wrap text-slate-400">{body}</p>}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-400">
+                {href && (
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sky-300 hover:underline">
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    {t("origin.event.open")}
+                  </a>
+                )}
+                {(d.source_type === "ad" || d.source_type === "post") && d.source_id && <span>{t("origin.event.adId", { id: d.source_id })}</span>}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 }
 
 interface EventDividerProps {
@@ -113,8 +183,9 @@ interface EventDividerProps {
 /** Small centred divider in the thread for an ownership / state change. */
 export function EventDivider({ event, nameOf, teamName }: EventDividerProps) {
   const { t } = useI18n();
+  if (event.type === "origin") return <OriginEvent event={event} />;
   const missedCall = event.type === "call" && (event.data as Record<string, unknown> | null)?.status !== "completed";
-  const Icon = missedCall ? PhoneMissed : ICONS[event.type] ?? ArrowRightLeft;
+  const Icon = missedCall ? PhoneMissed : ICONS[event.type as keyof typeof ICONS] ?? ArrowRightLeft;
   const text = describeEvent(event, t, nameOf, teamName);
   const time = format(new Date(event.created_at), "HH:mm");
   return (

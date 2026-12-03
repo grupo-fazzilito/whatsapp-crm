@@ -19,9 +19,11 @@ import { VizStyles } from './charts';
 import { AiSection, AttentionSection, SalesSection, TeamSection, VolumeSection } from './sections';
 import { ReportSettingsDialog } from './settings-dialog';
 import { MetaUsageSection } from './meta-usage';
+import { OriginSection } from './origin-section';
+import { CampaignLinksSection } from './campaign-links';
 
 const PRESET_OPTIONS: Exclude<Preset, 'custom'>[] = ['today', '7d', '30d', 'month'];
-type Tab = 'attention' | 'volume' | 'team' | 'ai' | 'sales' | 'meta';
+type Tab = 'attention' | 'volume' | 'team' | 'ai' | 'sales' | 'origin' | 'links' | 'meta';
 const KNOWN_ERRORS = new Set(['invalid_range', 'invalid_filter', 'Forbidden', 'Unauthorized']);
 
 export function ReportsView() {
@@ -116,7 +118,12 @@ export function ReportsView() {
   const showAi = !personal && !!data?.ai;
   const showSales = !personal && !!data?.sales;
   const showMeta = !personal && isAdmin;
-  const activeTab: Tab = (tab === 'ai' && !showAi) || (tab === 'sales' && !showSales) || (tab === 'meta' && !showMeta) ? 'attention' : tab;
+  // Customer origin and campaign links: every plan, for admins (business data).
+  const showOrigin = !personal && isAdmin;
+  const activeTab: Tab =
+    (tab === 'ai' && !showAi) || (tab === 'sales' && !showSales) || (tab === 'meta' && !showMeta) || ((tab === 'origin' || tab === 'links') && !showOrigin)
+      ? 'attention'
+      : tab;
 
   const rangeText = data
     ? `${new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${data.range.fromDate}T00:00:00Z`))} – ${new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${data.range.toDate}T00:00:00Z`))}`
@@ -129,6 +136,7 @@ export function ReportsView() {
     section('team', personal ? t('reports.tabs.me') : t('reports.tabs.team')),
     ...(showAi ? [section('ai', t('reports.tabs.ai'))] : []),
     ...(showSales ? [section('sales', t('reports.tabs.sales'))] : []),
+    ...(showOrigin ? [section('origin', t('origin.tab')), section('links', t('origin.linksTab'))] : []),
     ...(showMeta ? [section('meta', t('metaUsage.tab'))] : []),
   ];
 
@@ -282,6 +290,16 @@ export function ReportsView() {
             {showSales && (
               <TabsContent value="sales" className="mt-4">
                 <SalesSection data={data} />
+              </TabsContent>
+            )}
+            {showOrigin && query !== null && (
+              <TabsContent value="origin" className="mt-4">
+                <OriginSection query={query} data={data} />
+              </TabsContent>
+            )}
+            {showOrigin && (
+              <TabsContent value="links" className="mt-4">
+                <CampaignLinksSection currency={data.settings.currency} country={data.settings.country} />
               </TabsContent>
             )}
             {showMeta && (

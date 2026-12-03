@@ -25,6 +25,7 @@ import { autoAssignConversation, recordEvent } from '@/lib/inbox/server'
 import { pushInboundMessage } from '@/lib/push/server'
 import { handleVisitAction, isVisitAction } from '@/lib/real-estate/leads/visits'
 import { inboundMediaText } from '@/lib/ai/assist/service'
+import { recordTouches } from '@/lib/origin/server'
 
 type MessageEvent = Extract<InboundEvent, { kind: 'message' }>
 
@@ -465,6 +466,18 @@ export async function ingestMessage(channel: LoadedChannel, ev: MessageEvent): P
 
   await flagBroadcastReply(ws, contact.id)
 
+  // "Origen de clientes": the ad / post / campaign link that brought them.
+  const arrivals = await recordTouches(channel, {
+    contactId: contact.id,
+    conversationId: conversation.id,
+    referral: ev.referral ?? null,
+    text: ev.text,
+    at: new Date(ev.timestamp),
+  }).catch((err) => {
+    console.error('[ingest] origin touch failed:', err instanceof Error ? err.message : err)
+    return []
+  })
+
   // "Seguimientos": the customer answered — drop pending follow-ups and
   // parked waits of follow-up runs for this conversation.
   await cancelFollowupsForInbound(ws, conversation.id).catch((err) =>
@@ -630,6 +643,15 @@ export async function ingestMessage(channel: LoadedChannel, ev: MessageEvent): P
       context: { message_text: text, conversation_id: conversation.id },
     }).catch((err) => console.error('[ingest] automation dispatch failed:', err))
   }
+  // "Llega desde un anuncio o enlace": once per arrival (ad, post, campaign link).
+  for (const a of arrivals) {
+    runAutomationsForTrigger({
+      workspaceId: ws,
+      triggerType: 'origin_touch',
+      contactId: contact.id,
+      context: { message_text: text, conversation_id: conversation.id, origin: { source_type: a.source_type, link_id: a.link_id, source_id: a.source_id } },
+    }).catch((err) => console.error('[ingest] origin automation failed:', err))
+  }
 
   return outcome
 }
@@ -681,6 +703,20 @@ async function handleCommerce(
   return handleCheckoutText(ctx, ev.text!)
 }
 
+/**
+ * Messenger / Instagram: the person opened the chat from an ad or an m.me /
+ * ig.me link and hasn't written yet. The contact is kept with where they
+ * came from; their chat starts with their first message.
+ */
+async function applyReferral(channel: LoadedChannel, ev: Extract<InboundEvent, { kind: 'referral' }>) {
+  const contact = await findOrCreateContact(channel, ev.from)
+  if (!contact) return
+  const conversation = await tenantDb(channel.workspace_id)
+    .conversations.findFirst({ where: { contact_id: contact.id, channel_id: channel.id }, select: { id: true } })
+    .catch(() => null)
+  await recordTouches(channel, { contactId: contact.id, conversationId: conversation?.id ?? null, referral: ev.referral, at: new Date(ev.timestamp) })
+}
+
 /** Entry point for every webhook / web-chat post. */
 export async function ingestEvents(channel: LoadedChannel, events: InboundEvent[]): Promise<void> {
   // Statuses first: a batch can carry a status for a message we sent
@@ -697,6 +733,7 @@ export async function ingestEvents(channel: LoadedChannel, events: InboundEvent[
       if (ev.kind === 'reaction') await applyReaction(channel, ev)
       else if (ev.kind === 'message') await ingestMessage(channel, ev)
       else if (ev.kind === 'identity_change') await applyIdentityChange(channel, ev)
+      else if (ev.kind === 'referral') await applyReferral(channel, ev)
     } catch (err) {
       console.error(`[ingest] ${ev.kind} failed:`, err)
     }

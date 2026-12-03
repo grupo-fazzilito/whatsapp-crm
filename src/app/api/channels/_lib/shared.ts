@@ -71,7 +71,8 @@ export async function graphGet<T>(path: string, accessToken: string): Promise<T>
 }
 
 // messaging_optins: subscriptions to the business's marketing messages on Messenger.
-const PAGE_MESSAGE_FIELDS = 'messages,messaging_postbacks,message_reactions,message_deliveries,messaging_optins'
+// messaging_referrals: the ad or m.me / ig.me link (?ref=) a person opened the chat from.
+const PAGE_MESSAGE_FIELDS = 'messages,messaging_postbacks,message_reactions,message_deliveries,messaging_optins,messaging_referrals'
 
 async function subscribePageFields(pageId: string, pageToken: string, fields: string): Promise<string | null> {
   try {
