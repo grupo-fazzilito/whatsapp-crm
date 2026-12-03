@@ -19,6 +19,7 @@ import { CopyField } from '@/components/channels/copy-field';
 import { ShippingProfiles } from './shipping-profiles';
 import { SlugEditor } from './slug-editor';
 import { WhatsAppCatalog } from './whatsapp-catalog';
+import { CatalogPdfSection } from './catalog-pdf-section';
 import { STOCK_DISPLAYS, type StockDisplay } from '@/lib/store/stock-display';
 import { WaitlistTemplateNotice } from '@/components/waitlist/template-notice';
 
@@ -30,24 +31,29 @@ export interface StoreState {
   url: string;
 }
 
-const TABS = ['general', 'shipping', 'whatsapp'] as const;
+const TABS = ['general', 'shipping', 'catalog', 'whatsapp'] as const;
 type Tab = (typeof TABS)[number];
 
 export function StoreManager() {
   const t = useT();
-  const { can } = useWorkspace();
+  const { can, sees } = useWorkspace();
   const readOnly = !can('admin');
+  // Agents with Products but not Orders only get the Catalog tab (the PDF catalog).
+  const storeOpen = sees('orders');
+  const tabs: readonly Tab[] = storeOpen ? TABS : ['catalog'];
   const [state, setState] = useState<StoreState | null>(null);
   const [tab, setTab] = useState<Tab>(() => {
     if (typeof window === 'undefined') return 'general';
     const q = new URLSearchParams(window.location.search).get('tab');
     return (TABS as readonly string[]).includes(q ?? '') ? (q as Tab) : 'general';
   });
+  const current: Tab = tabs.includes(tab) ? tab : tabs[0];
 
   const load = useCallback(async () => {
+    if (!storeOpen) return;
     const res = await fetch('/api/store/settings', { cache: 'no-store' }).catch(() => null);
     if (res?.ok) setState((await res.json()) as StoreState);
-  }, []);
+  }, [storeOpen]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- initial load
@@ -55,7 +61,7 @@ export function StoreManager() {
   }, [load]);
 
   const onTab = (v: unknown) => {
-    const next = (TABS as readonly string[]).includes(String(v)) ? (v as Tab) : 'general';
+    const next = (tabs as readonly string[]).includes(String(v)) ? (v as Tab) : tabs[0];
     setTab(next);
     const url = new URL(window.location.href);
     url.searchParams.set('tab', next);
@@ -66,26 +72,35 @@ export function StoreManager() {
     <div className="space-y-6">
       <PageHeader title={t('store.title')} description={t('store.description')} />
       {readOnly && <Notice>{t('store.readOnly')}</Notice>}
-      {!state ? (
+      {storeOpen && !state ? (
         <LoadingBlock />
       ) : (
-        <Tabs value={tab} onValueChange={onTab}>
+        <Tabs value={current} onValueChange={onTab}>
           <TabsList>
-            {TABS.map((k) => (
+            {tabs.map((k) => (
               <TabsTrigger key={k} value={k} className="px-3">
                 {t(`store.tabs.${k}`)}
               </TabsTrigger>
             ))}
           </TabsList>
-          <TabsContent value="general" className="pt-2">
-            <GeneralTab state={state} readOnly={readOnly} onSaved={setState} onGoShipping={() => onTab('shipping')} />
+          {state && (
+            <>
+              <TabsContent value="general" className="pt-2">
+                <GeneralTab state={state} readOnly={readOnly} onSaved={setState} onGoShipping={() => onTab('shipping')} />
+              </TabsContent>
+              <TabsContent value="shipping" className="pt-2">
+                <ShippingProfiles readOnly={readOnly} missingWeight={state.missing_weight} onChanged={load} />
+              </TabsContent>
+            </>
+          )}
+          <TabsContent value="catalog" className="pt-2">
+            <CatalogPdfSection readOnly={readOnly} />
           </TabsContent>
-          <TabsContent value="shipping" className="pt-2">
-            <ShippingProfiles readOnly={readOnly} missingWeight={state.missing_weight} onChanged={load} />
-          </TabsContent>
-          <TabsContent value="whatsapp" className="pt-2">
-            <WhatsAppCatalog readOnly={readOnly} storeEnabled={state.settings.enabled} />
-          </TabsContent>
+          {state && (
+            <TabsContent value="whatsapp" className="pt-2">
+              <WhatsAppCatalog readOnly={readOnly} storeEnabled={state.settings.enabled} />
+            </TabsContent>
+          )}
         </Tabs>
       )}
     </div>

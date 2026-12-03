@@ -105,6 +105,9 @@ const PAGE_SECTIONS: [string, SectionKey][] = [
   ['/business/setup', 'business_setup'],
 ]
 
+// Pages a second section may also open (the store's Catalog tab: PDF catalog).
+const PAGE_ALSO: [string, SectionKey][] = [['/store', 'catalog']]
+
 const under = (path: string, prefix: string) => path === prefix || path.startsWith(prefix + '/')
 
 /** The section a panel page belongs to, or null (always open). */
@@ -115,6 +118,7 @@ export function sectionOfPage(path: string): SectionKey | null {
 export function pageAllowed(sections: SectionKey[] | null | undefined, path: string, role?: WorkspaceRole | null): boolean {
   const s = sectionOfPage(path)
   if (!s) return true
+  if (PAGE_ALSO.some(([p, also]) => under(path, p) && canSee(sections, also))) return true
   return isManage(s) ? canManage(role, sections, s) : canSee(sections, s)
 }
 

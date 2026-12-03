@@ -62,6 +62,9 @@ describe('member sections', () => {
     expect(pageAllowed([...onlyInbox], '/settings')).toBe(true)
     expect(pageAllowed([...onlyInbox], '/support')).toBe(true)
     expect(pageAllowed(null, '/orders')).toBe(true)
+    // The store's Catalog tab (PDF catalog) is open to the catalog section too.
+    expect(pageAllowed(['catalog'], '/store')).toBe(true)
+    expect(pageAllowed(['inbox'], '/store')).toBe(false)
   })
 
   it('lands on the first open section', () => {
