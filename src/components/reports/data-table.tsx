@@ -1,8 +1,9 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Download } from 'lucide-react';
+import { Download, Lock } from 'lucide-react';
 import { useT } from '@/i18n/client';
+import { usePaidOnlyToast, usePaidPlan } from '@/hooks/use-paid-plan';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { toCsv, type CsvCell } from '@/lib/reports/csv';
@@ -76,7 +77,10 @@ export function DataTable<R>({
   rowKey: (row: R, i: number) => string;
 }) {
   const t = useT();
+  const paid = usePaidPlan();
+  const paidOnlyToast = usePaidOnlyToast();
   const exportCsv = () => {
+    if (paid === false) return paidOnlyToast();
     const header = columns.map((c) => c.label);
     const data = rows.map((r) =>
       columns.map((c) => {
@@ -89,7 +93,7 @@ export function DataTable<R>({
   };
   const exportButton = (
     <Button type="button" variant="outline" size="sm" onClick={exportCsv} disabled={rows.length === 0}>
-      <Download className="size-3.5" aria-hidden />
+      {paid === false ? <Lock className="size-3.5" aria-hidden /> : <Download className="size-3.5" aria-hidden />}
       {t('reports.exportCsv')}
       <span className="sr-only">: {caption}</span>
     </Button>

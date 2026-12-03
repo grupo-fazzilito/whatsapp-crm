@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { prisma } from '@/lib/db/prisma'
 import { checkRateLimit } from '@/lib/rate-limit'
+import { paidOnly } from '@/lib/billing/paid-only'
 import { zonedTimeToUtc } from '@/lib/bookings/reminders'
 import { backupZipStream } from '@/lib/backup/datasets'
 import { localDay, zipFileName } from '@/lib/backup/datasets-format'
@@ -19,6 +20,8 @@ export async function GET(request: Request) {
   const guard = await requireWorkspace('admin')
   if (!guard.ok) return guard.response
   const ws = guard.ctx.workspace.id
+  const locked = await paidOnly(ws)
+  if (locked) return locked
   const parsed = parseBackupParams(new URL(request.url).searchParams)
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 })
   const p = parsed.params

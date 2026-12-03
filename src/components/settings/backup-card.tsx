@@ -2,9 +2,11 @@
 
 import { useId, useState } from 'react';
 import { toast } from 'sonner';
-import { DatabaseBackup, Download, Loader2 } from 'lucide-react';
+import Link from 'next/link';
+import { DatabaseBackup, Download, Loader2, Lock } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { PLAN_LINK, usePaidPlan } from '@/hooks/use-paid-plan';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -20,6 +22,7 @@ export function BackupCard() {
   const [to, setTo] = useState('');
   const [internal, setInternal] = useState(false);
   const [busy, setBusy] = useState(false);
+  const paid = usePaidPlan();
   const withConversations = chosen.has('conversations');
   const badRange = withConversations && !!from && !!to && from > to;
   const none = chosen.size === 0;
@@ -120,7 +123,14 @@ export function BackupCard() {
             </div>
           </fieldset>
         ) : null}
-        <Button onClick={() => void download()} disabled={busy || badRange || none}>
+        {paid === false && (
+          <div className="flex flex-wrap items-center gap-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+            <Lock className="size-4 shrink-0" aria-hidden />
+            <span className="flex-1">{t('billing.paidOnly.exports')}</span>
+            <Link href={PLAN_LINK} className={buttonVariants({ size: 'sm' })}>{t('billing.paidOnly.subscribe')}</Link>
+          </div>
+        )}
+        <Button onClick={() => void download()} disabled={busy || badRange || none || paid !== true}>
           {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Download className="size-4" aria-hidden />}
           {busy ? t('backup.downloading') : t('backup.download')}
         </Button>

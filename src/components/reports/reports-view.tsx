@@ -1,10 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, CalendarRange, FileDown, Loader2, RefreshCw, Settings2 } from 'lucide-react';
+import { AlertTriangle, CalendarRange, FileDown, Loader2, Lock, RefreshCw, Settings2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useI18n } from '@/i18n/client';
 import { useWorkspace } from '@/hooks/use-workspace';
+import { usePaidOnlyToast, usePaidPlan } from '@/hooks/use-paid-plan';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -78,13 +79,17 @@ export function ReportsView() {
 
   // PDF: built in the background; a notification brings the download link.
   const [pdfBusy, setPdfBusy] = useState(false);
+  const paid = usePaidPlan();
+  const paidOnlyToast = usePaidOnlyToast();
   const requestPdf = async () => {
     if (query === null || pdfBusy) return;
+    if (paid === false) return paidOnlyToast();
     setPdfBusy(true);
     try {
       const body: Record<string, string> = { ...Object.fromEntries(new URLSearchParams(query)), lang: locale };
       const res = await fetch('/api/reports/exports', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      if (res.status === 429) toast.error(t('reports.pdf.tooMany'));
+      if (res.status === 402) paidOnlyToast();
+      else if (res.status === 429) toast.error(t('reports.pdf.tooMany'));
       else if (!res.ok) toast.error(t('reports.pdf.failedToStart'));
       else toast.success(t('reports.pdf.queued'));
     } catch {
@@ -140,7 +145,7 @@ export function ReportsView() {
               {t('reports.refresh')}
             </Button>
             <Button type="button" size="sm" onClick={() => void requestPdf()} disabled={pdfBusy || query === null}>
-              {pdfBusy ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : <FileDown className="size-3.5" aria-hidden />}
+              {pdfBusy ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : paid === false ? <Lock className="size-3.5" aria-hidden /> : <FileDown className="size-3.5" aria-hidden />}
               {t('reports.pdf.button')}
             </Button>
             {isAdmin && (

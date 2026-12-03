@@ -1,5 +1,10 @@
 {
   "billing": {
+    "paidOnly": {
+      "exports": "Exportar y descargar respaldos está incluido en el plan pago.",
+      "subscribe": "Suscribirse",
+      "locked": "Plan pago"
+    },
     "tab": "Tokens",
     "title": "Tokens de IA",
     "subtitle": "Tus agentes de IA y las respuestas a comentarios gastan créditos. El plan mensual te da créditos nuevos cada mes.",
