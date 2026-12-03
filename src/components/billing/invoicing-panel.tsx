@@ -1,10 +1,13 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { ExternalLink, FileDown, Loader2, Receipt } from 'lucide-react';
 import { useI18n } from '@/i18n/client';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { formatSoles } from '@/lib/billing/plans';
 import { formatPlanCents, planCents } from '@/lib/billing/subscription-pricing';
 import { SubscriptionCard } from './subscription-card';
@@ -16,13 +19,15 @@ const ACTIVE = new Set(['active', 'trialing', 'past_due']);
 
 
 /**
- * Settings → Billing: the plan with every date and amount, the billing
- * details, the subscribe / card / cancel buttons (same as in Tokens), and
- * every charge made.
+ * Settings → Billing: every charge made first; the plan with every date and
+ * amount, the subscribe / card / cancel buttons (same as in Tokens) and the
+ * billing details open in a dialog from the link beside the title.
  */
 export function InvoicingPanel() {
   const { t, locale } = useI18n();
   const { data, loading, load } = useBillingData();
+  // ?plan=1 (the subscribe links across the app) opens the plan dialog straight away.
+  const [planOpen, setPlanOpen] = useState(useSearchParams().get('plan') === '1');
   const tag = locale === 'en' ? 'en-US' : 'es-PE';
   const nf = new Intl.NumberFormat(tag);
   const date = (iso: string, withTime = false) =>
@@ -76,7 +81,7 @@ export function InvoicingPanel() {
       value: (
         <span>
           {t('invoicing.credits', { n: nf.format(data.balance) })}{' '}
-          <Link href="/settings?tab=billing" className="text-xs font-medium text-primary hover:underline">
+          <Link href="/settings?tab=billing" onClick={() => setPlanOpen(false)} className="text-xs font-medium text-primary hover:underline">
             {t('invoicing.seeUsage')}
           </Link>
         </span>
@@ -109,60 +114,24 @@ export function InvoicingPanel() {
 
   return (
     <div className="space-y-6">
-      {/* Plan summary: every date and amount */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Receipt className="size-5 text-primary" aria-hidden /> {t('invoicing.title')}
-          </CardTitle>
-          <CardDescription>{t('invoicing.description')}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <dl className="grid gap-x-8 sm:grid-cols-2">
-            {rows.map((r) => (
-              <div key={r.label} className="flex items-baseline justify-between gap-4 border-b border-slate-100 py-2.5 text-sm dark:border-slate-800/60">
-                <dt className="text-slate-500 dark:text-slate-400">{r.label}</dt>
-                <dd className="text-right font-medium text-slate-900 dark:text-white">{r.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </CardContent>
-      </Card>
-
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Subscribe / pay now / change card / cancel: the same card as in Tokens */}
-        <SubscriptionCard
-          pricing={pricing}
-          subscription={sub}
-          overage={data.overage}
-          ready={data.subscription_ready}
-          onChanged={() => void load()}
-          culqiPublicKey={data.culqi_public_key ?? null}
-          account={account}
-          onAccountSaved={() => void load()}
-        />
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('billing.account.title')}</CardTitle>
-            <CardDescription>{t('billing.account.description')}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {/* Remounts with what was saved in the subscribe dialog. */}
-            <AccountForm key={JSON.stringify(account)} initial={account} onSaved={() => void load()} />
-            {account?.doc_number && (
-              <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                {t('invoicing.receiptTo', { doc: `${DOC_TYPES[account.doc_type as keyof typeof DOC_TYPES]?.label ?? ''} ${account.doc_number}`, name: account.legal_name ?? '' })}
-              </p>
-            )}
-          </CardContent>
-        </Card>
-      </div>
-
       {/* Every charge of the plan: date, month paid, detail and total */}
       <Card>
         <CardHeader>
-          <CardTitle>{t('billing.invoices.title')}</CardTitle>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <CardTitle className="flex items-center gap-2">
+              <Receipt className="size-5 text-primary" aria-hidden /> {t('billing.invoices.title')}
+            </CardTitle>
+            <div className="flex items-center gap-2">
+              <Badge variant="secondary" className={statusCls}>{status}</Badge>
+              <button
+                type="button"
+                onClick={() => setPlanOpen(true)}
+                className="rounded-md text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+              >
+                {t('invoicing.title')}
+              </button>
+            </div>
+          </div>
           <CardDescription>{t('invoicing.invoicesHelp')}</CardDescription>
         </CardHeader>
         <CardContent>
@@ -235,6 +204,54 @@ export function InvoicingPanel() {
         </CardContent>
       </Card>
 
+      {/* The plan with its dates and amounts, subscribe / card / cancel and the billing details */}
+      <Dialog open={planOpen} onOpenChange={setPlanOpen}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-4xl">
+          <DialogHeader>
+            <DialogTitle>{t('invoicing.title')}</DialogTitle>
+            <DialogDescription>{t('invoicing.description')}</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-6">
+            <dl className="grid gap-x-8 sm:grid-cols-2">
+              {rows.map((r) => (
+                <div key={r.label} className="flex items-baseline justify-between gap-4 border-b border-slate-100 py-2.5 text-sm dark:border-slate-800/60">
+                  <dt className="text-slate-500 dark:text-slate-400">{r.label}</dt>
+                  <dd className="text-right font-medium text-slate-900 dark:text-white">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="grid gap-6 lg:grid-cols-2">
+              {/* Subscribe / pay now / change card / cancel: the same card as in Tokens */}
+              <SubscriptionCard
+                pricing={pricing}
+                subscription={sub}
+                overage={data.overage}
+                ready={data.subscription_ready}
+                onChanged={() => void load()}
+                culqiPublicKey={data.culqi_public_key ?? null}
+                account={account}
+                onAccountSaved={() => void load()}
+              />
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>{t('billing.account.title')}</CardTitle>
+                  <CardDescription>{t('billing.account.description')}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {/* Remounts with what was saved in the subscribe dialog. */}
+                  <AccountForm key={JSON.stringify(account)} initial={account} onSaved={() => void load()} />
+                  {account?.doc_number && (
+                    <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                      {t('invoicing.receiptTo', { doc: `${DOC_TYPES[account.doc_type as keyof typeof DOC_TYPES]?.label ?? ''} ${account.doc_number}`, name: account.legal_name ?? '' })}
+                    </p>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

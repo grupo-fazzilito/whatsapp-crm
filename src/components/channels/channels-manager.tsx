@@ -159,7 +159,7 @@ export function ChannelsManager() {
                 ? t('channels.plan.banner', { date: new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'es-PE', { dateStyle: 'long' }).format(new Date(accounts.disconnect_on)) })
                 : t('channels.plan.bannerSoon')}
           </p>
-          <Link href="/settings?tab=billing" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
+          <Link href="/settings?tab=invoicing&plan=1" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
             {t('channels.plan.subscribe')}
           </Link>
         </div>

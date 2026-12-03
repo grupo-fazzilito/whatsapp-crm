@@ -77,7 +77,7 @@ export function CreditsCard({ className }: { className?: string }) {
           )}
         </>
       )}
-      <Link href="/settings?tab=billing" className={cn(buttonVariants({ size: 'sm', variant: warn ? 'default' : 'outline' }), 'mt-4 w-full')}>
+      <Link href="/settings?tab=invoicing&plan=1" className={cn(buttonVariants({ size: 'sm', variant: warn ? 'default' : 'outline' }), 'mt-4 w-full')}>
         <Plus className="size-4" aria-hidden />
         {t('billing.dashboard.seePlan')}
       </Link>

@@ -132,7 +132,7 @@ function CommentPlanNote({ billing }: { billing: CommentBilling }) {
       )}
     >
       <p>{out ? t("comments.plan.out") : t("comments.plan.metered", { cost: billing.cost, credits: billing.credits })}</p>
-      <Link href="/settings?tab=billing" className={cn(buttonVariants({ size: "sm", variant: out ? "default" : "outline" }))}>
+      <Link href="/settings?tab=invoicing&plan=1" className={cn(buttonVariants({ size: "sm", variant: out ? "default" : "outline" }))}>
         {t("comments.plan.subscribe")}
       </Link>
     </div>

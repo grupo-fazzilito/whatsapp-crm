@@ -42,7 +42,7 @@ export function BroadcastQuota() {
           <Send className="size-4 text-primary" aria-hidden />
           {t('bc.limit.usage', { used: nf.format(q.used), limit: nf.format(q.limit) })}
         </p>
-        <Link href="/settings?tab=invoicing" className="text-sm font-medium text-primary hover:underline">
+        <Link href="/settings?tab=invoicing&plan=1" className="text-sm font-medium text-primary hover:underline">
           {t('bc.limit.upgrade')}
         </Link>
       </div>
