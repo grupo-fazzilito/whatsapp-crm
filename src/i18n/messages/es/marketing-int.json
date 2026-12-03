@@ -12,7 +12,7 @@
       "more": "Ver integración",
       "docs": "Ver documentación",
       "sectionTitle": "Integraciones",
-      "sectionSubtitle": "Conecta tus canales, tu agenda, tu tienda y tu ERP con Whasalia."
+      "sectionSubtitle": "Conecta tus canales, tu agenda, tu tienda, tu ERP y tu CRM con Whasalia."
     },
     "whatsapp": {
       "name": "WhatsApp Business",
@@ -233,6 +233,26 @@
       "a2": "Sí, si tu plan incluye la API externa (plan Personalizado). Con Odoo instalado funciona en cualquier plan.",
       "q3": "¿Se duplican los clientes?",
       "a3": "No, antes de crear uno se busca por teléfono o correo."
+    },
+    "zoho": {
+      "name": "Zoho CRM",
+      "metaTitle": "Zoho CRM + WhatsApp: integración gratis con IA | Whasalia",
+      "metaDesc": "Integra Zoho CRM con Whasalia gratis: contactos de WhatsApp como Leads, negocios como Deals y una nota en Zoho por cada chat cerrado. En uno o ambos sentidos.",
+      "h1": "Conecta Zoho CRM con WhatsApp",
+      "intro": "Cada cliente que te escribe por WhatsApp, Instagram, Messenger o tu web llega a Zoho CRM como Lead, con su origen, sus etiquetas y sus negocios. Gratis en todos los planes.",
+      "f1": "Contactos nuevos creados en Zoho como Leads, sin duplicar (se busca por correo y teléfono).",
+      "f2": "Negocios del embudo enviados como Deals, con la etapa de Zoho que elijas para cada etapa.",
+      "f3": "Al cerrar un chat, una nota en Zoho: nada, el último mensaje con enlace al chat, o el resumen de la IA.",
+      "f4": "Sincronización de Whasalia a Zoho, de Zoho a Whasalia o en ambos sentidos; tú eliges.",
+      "s1": "En Whasalia, Integraciones → Zoho CRM → Conectar con Zoho e inicia sesión con tu cuenta de Zoho.",
+      "s2": "Elige la dirección de la sincronización y qué se envía de cada conversación.",
+      "s3": "Revisa qué campo de Whasalia llena cada campo del Lead y las etapas de tus negocios, y guarda.",
+      "q1": "¿Cuesta algo?",
+      "a1": "No, la integración es gratis en todos los planes, también en el gratis. Solo la nota con el resumen de la IA usa el crédito del resumen; sin créditos se envía el último mensaje.",
+      "q2": "¿Funciona con la edición gratis de Zoho CRM?",
+      "a2": "Sí. Tu cuenta de Zoho necesita tener Zoho CRM activado (se activa gratis en crm.zoho.com). Funciona con todos los centros de datos de Zoho.",
+      "q3": "¿Se envía el origen del cliente?",
+      "a3": "Sí. Puedes llenar un campo del Lead (por ejemplo, Fuente de Lead) con el origen: el anuncio, la publicación o el enlace de campaña del que vino, u orgánico."
     },
     "mcp": {
       "name": "Conector MCP (Claude, ChatGPT, Cursor)",

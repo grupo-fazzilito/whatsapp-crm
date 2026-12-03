@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Boxes, CalendarCheck, CalendarClock, Check, Code2, Camera, Globe, MessageCircle, MessagesSquare, PlugZap, Send, ShieldCheck, ShoppingCart, Sparkles } from "lucide-react";
+import { ArrowRight, Boxes, CalendarCheck, CalendarClock, Check, Code2, Camera, Contact, Globe, MessageCircle, MessagesSquare, PlugZap, Send, ShieldCheck, ShoppingCart, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/marketing/spotlight-card";
 import { useI18n, useLocalePath } from "@/i18n/client";
 
@@ -17,6 +17,7 @@ const ITEMS = [
   { key: "webchat", icon: Globe, category: "channels" },
   { key: "calendly", icon: CalendarClock, category: "schedule" },
   { key: "odoo", icon: Boxes, category: "erp" },
+  { key: "zoho", icon: Contact, category: "crm" },
   { key: "woocommerce", icon: ShoppingCart, category: "stores" },
   { key: "vtex", icon: ShoppingCart, category: "stores" },
   { key: "prestashop", icon: ShoppingCart, category: "stores" },
@@ -25,7 +26,7 @@ const ITEMS = [
 ] as const;
 
 /** Item key → its page under /integrations/<slug>. */
-const SLUG: Record<string, string> = { webchat: 'web-chat' };
+const SLUG: Record<string, string> = { webchat: "web-chat", zoho: "zoho-crm" };
 
 export default function IntegrationsPage() {
   const { t } = useI18n();

@@ -12,7 +12,7 @@
       "more": "See integration",
       "docs": "See the docs",
       "sectionTitle": "Integrations",
-      "sectionSubtitle": "Connect your channels, calendar, store and ERP with Whasalia."
+      "sectionSubtitle": "Connect your channels, calendar, store, ERP and CRM with Whasalia."
     },
     "whatsapp": {
       "name": "WhatsApp Business",
@@ -233,6 +233,26 @@
       "a2": "Yes, if your plan includes the external API (Custom plan). Self-hosted Odoo works on any plan.",
       "q3": "Are customers duplicated?",
       "a3": "No, they're looked up by phone or email before creating one."
+    },
+    "zoho": {
+      "name": "Zoho CRM",
+      "metaTitle": "Zoho CRM + WhatsApp: free AI integration | Whasalia",
+      "metaDesc": "Connect Zoho CRM with Whasalia for free: WhatsApp contacts as Leads, deals as Deals and a note in Zoho for every closed chat. One way or both ways.",
+      "h1": "Connect Zoho CRM with WhatsApp",
+      "intro": "Every customer who writes to you on WhatsApp, Instagram, Messenger or your website reaches Zoho CRM as a Lead, with their origin, tags and deals. Free on every plan.",
+      "f1": "New contacts created in Zoho as Leads, without duplicates (matched by email and phone).",
+      "f2": "Pipeline deals sent as Deals, with the Zoho stage you choose for each stage.",
+      "f3": "When a chat closes, a note in Zoho: nothing, the last message with a link to the chat, or the AI summary.",
+      "f4": "Sync from Whasalia to Zoho, from Zoho to Whasalia or both ways; you choose.",
+      "s1": "In Whasalia, Integrations → Zoho CRM → Connect with Zoho and sign in with your Zoho account.",
+      "s2": "Choose the sync direction and what is sent from each conversation.",
+      "s3": "Check which Whasalia field fills each Lead field and the stages of your deals, then save.",
+      "q1": "Does it cost anything?",
+      "a1": "No, the integration is free on every plan, including the free one. Only the note with the AI summary uses the summary credit; without credits the last message is sent.",
+      "q2": "Does it work with the free edition of Zoho CRM?",
+      "a2": "Yes. Your Zoho account needs Zoho CRM enabled (free at crm.zoho.com). It works with every Zoho data center.",
+      "q3": "Is the customer origin sent?",
+      "a3": "Yes. You can fill a Lead field (for example, Lead Source) with the origin: the ad, the post or the campaign link they came from, or organic."
     },
     "mcp": {
       "name": "MCP connector (Claude, ChatGPT, Cursor)",

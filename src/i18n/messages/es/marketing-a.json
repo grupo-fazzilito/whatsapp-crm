@@ -47,7 +47,7 @@
       },
       "integrations": {
         "name": "Integraciones y API",
-        "desc": "Google Calendar y Calendly para tus citas; WooCommerce, VTEX, PrestaShop y Odoo para tu catálogo y pedidos; conector MCP para Claude y ChatGPT; y una API REST con webhooks para n8n, Make, Zapier o tu propio sistema."
+        "desc": "Google Calendar y Calendly para tus citas; WooCommerce, VTEX, PrestaShop y Odoo para tu catálogo y pedidos; Zoho CRM para tus contactos y negocios; conector MCP para Claude y ChatGPT; y una API REST con webhooks para n8n, Make, Zapier o tu propio sistema."
       },
       "reports": {
         "name": "Reportes",
@@ -102,7 +102,8 @@
       "schedule": "Agenda",
       "dev": "Desarrolladores",
       "erp": "ERP",
-      "stores": "Tiendas online"
+      "stores": "Tiendas online",
+      "crm": "CRM"
     },
     "google": {
       "tag": "Integración opcional para citas y reservas",
@@ -157,6 +158,10 @@
       "odoo": {
         "name": "Odoo",
         "desc": "Trae tus productos con precio y stock desde Odoo y envía los pedidos de Whasalia como cotizaciones."
+      },
+      "zoho": {
+        "name": "Zoho CRM",
+        "desc": "Contactos como Leads, negocios como Deals y una nota por cada chat cerrado, en uno o ambos sentidos. Gratis."
       },
       "woocommerce": {
         "name": "WooCommerce",

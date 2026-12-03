@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Boxes, CalendarCheck, CalendarClock, Camera, Check, Code2, Globe, MessageCircle, MessagesSquare, PlugZap, Send, ShoppingCart, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Boxes, CalendarCheck, CalendarClock, Camera, Check, Code2, Contact, Globe, MessageCircle, MessagesSquare, PlugZap, Send, ShoppingCart, type LucideIcon } from 'lucide-react';
 import { LOCALES, isLocale } from '@/i18n/config';
 import { createTranslator } from '@/i18n/translate';
 import { languageAlternates, localizedPath } from '@/i18n/marketing-routes';
@@ -21,6 +21,7 @@ const ICONS: Record<string, LucideIcon> = {
   vtex: ShoppingCart,
   prestashop: ShoppingCart,
   odoo: Boxes,
+  zoho: Contact,
   mcp: PlugZap,
   api: Code2,
 };

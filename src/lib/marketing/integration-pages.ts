@@ -1,7 +1,7 @@
 // Public page of each integration (/[lang]/integrations/[slug]), for SEO.
 // Texts live in i18n under mktIntPages.<key>. Pure.
 
-export type IntegrationPageCategory = 'channels' | 'schedule' | 'stores' | 'erp' | 'dev'
+export type IntegrationPageCategory = 'channels' | 'schedule' | 'stores' | 'erp' | 'crm' | 'dev'
 
 export interface IntegrationPage {
   slug: string
@@ -23,6 +23,7 @@ export const INTEGRATION_PAGES: IntegrationPage[] = [
   { slug: 'vtex', key: 'vtex', category: 'stores', related: ['woocommerce', 'whatsapp', 'api'] },
   { slug: 'prestashop', key: 'prestashop', category: 'stores', related: ['woocommerce', 'whatsapp', 'odoo'] },
   { slug: 'odoo', key: 'odoo', category: 'erp', related: ['woocommerce', 'whatsapp', 'api'] },
+  { slug: 'zoho-crm', key: 'zoho', category: 'crm', related: ['whatsapp', 'odoo', 'api'] },
   { slug: 'mcp', key: 'mcp', category: 'dev', related: ['api', 'whatsapp', 'odoo'] },
   { slug: 'api', key: 'api', category: 'dev', related: ['mcp', 'woocommerce', 'odoo'] },
 ]
