@@ -14,7 +14,7 @@
     "invalid": "Zoho ya no acepta la conexión (el acceso fue revocado o venció). Vuelve a conectar para seguir sincronizando.",
     "errors": {
       "generic": "No se pudo completar con Zoho. Inténtalo de nuevo.",
-      "denied": "Cancelaste el permiso en Zoho.",
+      "denied": "No se dio el permiso en Zoho. Si Zoho decía que no tienes acceso a CRM, tu cuenta de Zoho no tiene Zoho CRM activado: actívalo en crm.zoho.com (la edición gratis sirve) o entra con la cuenta que tiene el CRM, y conecta de nuevo.",
       "save": "No se pudo guardar."
     },
     "org": "Organización",

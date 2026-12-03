@@ -14,7 +14,7 @@
     "invalid": "Zoho no longer accepts the connection (access was revoked or expired). Reconnect to keep syncing.",
     "errors": {
       "generic": "Could not complete it with Zoho. Try again.",
-      "denied": "You cancelled the permission in Zoho.",
+      "denied": "The permission was not given in Zoho. If Zoho said you don't have access to CRM, your Zoho account doesn't have Zoho CRM turned on: start it at crm.zoho.com (the free edition works) or sign in with the account that has the CRM, then connect again.",
       "save": "Could not save."
     },
     "org": "Organization",
