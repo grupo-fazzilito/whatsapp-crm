@@ -3,6 +3,8 @@ import { nextExpiryView } from '@/lib/billing/next-expiry'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { creditBalance } from '@/lib/billing/credits'
 import { getBillingSettings } from '@/lib/billing/settings'
+import { assignedSpecialPlan, billedSpecialPlan } from '@/lib/billing/special-plan-store'
+import { mergeCosts, planView, specialPricing } from '@/lib/billing/special-plans'
 import { workspacePlan } from '@/lib/billing/plan-store'
 import { getTokenSubscription } from '@/lib/billing/subscriptions'
 import { overageUsage, subscriptionInvoices } from '@/lib/billing/overage'
@@ -26,6 +28,7 @@ export async function GET() {
   monthStart.setUTCDate(1)
   monthStart.setUTCHours(0, 0, 0, 0)
 
+  const [billed, assigned] = await Promise.all([billedSpecialPlan(ws).catch(() => null), assignedSpecialPlan(ws).catch(() => null)])
   const [subscription, overage, invoices, plan, balance, settings, account, lots, ledger, usage] = await Promise.all([
     getTokenSubscription(ws).catch(() => null),
     overageUsage(ws).catch(() => null),
@@ -51,7 +54,7 @@ export async function GET() {
     settings: {
       currency: 'PEN',
       expiry_months: settings.expiry_months,
-      action_costs: settings.action_costs,
+      action_costs: mergeCosts(settings.action_costs, billed?.action_costs),
       low_credit_threshold: settings.low_credit_threshold,
       enforce: settings.enforce,
     },
@@ -61,7 +64,13 @@ export async function GET() {
     overage,
     /** Paid subscription invoices, newest first, with the extra credits each one carried. */
     invoices,
-    subscription_pricing: settings.subscription,
+    // The plan the business pays (a special one has its own prices), or the one it may subscribe to.
+    subscription_pricing: billed ? specialPricing(billed) : assigned?.payment === 'card' ? specialPricing(assigned) : settings.subscription,
+    /** Its special plan this month, and the one assigned for the next renewal (or to subscribe to). */
+    special_plan: billed ? planView(billed) : null,
+    next_special_plan: assigned && assigned.id !== billed?.id ? planView(assigned) : null,
+    /** Back to the standard plan at the next renewal. */
+    back_to_standard: !!billed && !assigned,
     subscription_ready: !!culqiConfig(),
     /** Culqi Checkout runs in the browser with the public key (never the secret one). */
     culqi_public_key: culqiConfig()?.publicKey ?? null,

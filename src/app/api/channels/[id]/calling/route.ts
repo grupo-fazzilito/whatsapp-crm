@@ -5,7 +5,7 @@ import { isUuid } from '@/lib/workspace/constants'
 import { setCalling, setCallAi } from '@/lib/calls/server'
 import { aiCallBlock } from '@/lib/calls/ai'
 import { readCallAi } from '@/lib/calls/ai-config'
-import { getBillingSettings } from '@/lib/billing/settings'
+import { workspaceBillingSettings } from '@/lib/billing/special-plan-store'
 import { actionCost } from '@/lib/billing/pricing'
 import { bad } from '../../_lib/shared'
 
@@ -48,7 +48,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const [block, agents, billing] = await Promise.all([
     aiCallBlock(found.channel.workspace_id, ai),
     found.ctx.db.ai_agents.findMany({ select: { id: true, name: true, enabled: true }, orderBy: { created_at: 'asc' } }),
-    getBillingSettings(),
+    workspaceBillingSettings(found.channel.workspace_id),
   ])
   return NextResponse.json({ ai, block, agents, minute_cost: actionCost('call_minute', billing) })
 }

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { creditBalance } from '@/lib/billing/credits'
 import { actionCost } from '@/lib/billing/pricing'
-import { getBillingSettings } from '@/lib/billing/settings'
+import { workspaceBillingSettings } from '@/lib/billing/special-plan-store'
 import { nextExpiryView } from '@/lib/billing/next-expiry'
 import { getTokenSubscription, hasActiveSubscription } from '@/lib/billing/subscriptions'
 
@@ -13,7 +13,7 @@ export async function GET() {
   const ws = guard.ctx.workspace.id
   const [balance, settings, next, sub, paid] = await Promise.all([
     creditBalance(ws),
-    getBillingSettings(),
+    workspaceBillingSettings(ws),
     guard.ctx.db.credit_lots
       .findFirst({ where: { credits_remaining: { gt: 0 }, expires_at: { gt: new Date() } }, select: { credits_remaining: true, expires_at: true, source: true }, orderBy: { expires_at: 'asc' } })
       .then((data) => ({ data }), () => ({ data: null })),

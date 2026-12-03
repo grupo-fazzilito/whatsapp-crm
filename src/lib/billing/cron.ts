@@ -4,6 +4,7 @@ import { normalizeRaw } from '@/lib/db/compat'
 import { closeStaleOverage } from './overage'
 import { enforceAccountLimits } from './accounts'
 import { renewCulqiSubscriptions } from './culqi-subscriptions'
+import { renewManualSubscriptions } from './manual-plans'
 import { runSunatReceipts } from './sunat/receipts'
 
 /**
@@ -22,6 +23,11 @@ export async function runBillingCron(): Promise<{ expiredLots: number }> {
     await renewCulqiSubscriptions()
   } catch (err) {
     console.error('[billing] culqi renewals failed:', err instanceof Error ? err.message : err)
+  }
+  try {
+    await renewManualSubscriptions()
+  } catch (err) {
+    console.error('[billing] transfer-paid renewals failed:', err instanceof Error ? err.message : err)
   }
   try {
     await runSunatReceipts()

@@ -1,4 +1,108 @@
 {
+  "specialPlans": {
+    "title": "Planes especiales",
+    "subtitle": "Planes para clientes con contrato (cuentas virales, volúmenes grandes). No aparecen en ningún lado: el cliente se suscribe con su enlace oculto (tarjeta) o se lo asignas tú (transferencia). La IA nunca se detiene en estos planes: los créditos adicionales no tienen límite y se cobran con el mes siguiente.",
+    "new": "Nuevo plan",
+    "edit": "Editar plan",
+    "editShort": "Editar",
+    "save": "Guardar plan",
+    "saved": "Plan guardado. Los cambios aplican a cada cliente desde su próximo mes.",
+    "list": "Planes",
+    "none": "Aún no hay planes especiales.",
+    "standard": "Plan estándar",
+    "inactive": "desactivado",
+    "summary": "{price} al mes · {n} créditos",
+    "extra": "Adicionales: {price} por cada {n}",
+    "clientsN": "{n} clientes",
+    "link": "Enlace oculto",
+    "copy": "Copiar enlace",
+    "copied": "Copiado",
+    "regenerate": "Nuevo enlace",
+    "regenerateConfirm": "El enlace actual dejará de funcionar. ¿Crear uno nuevo?",
+    "manualHint": "Se paga por transferencia: asígnalo a un cliente abajo y registra cada pago en «Transferencias».",
+    "counts": {
+      "title": "Negocios por plan",
+      "free": "Gratis"
+    },
+    "fields": {
+      "name": "Nombre",
+      "price": "Precio mensual (S/, con IGV)",
+      "credits": "Créditos al mes",
+      "stepPrice": "Precio de créditos adicionales (S/, con IGV)",
+      "stepTokens": "…por cada (créditos)",
+      "payment": "Forma de pago",
+      "costs": "Créditos por acción (vacío = el mismo de la plataforma; 0 = gratis)",
+      "notes": "Notas internas (contrato, contacto)",
+      "active": "Activo (el enlace funciona y se puede asignar)",
+      "unlimitedHint": "Sin límite de créditos adicionales: la IA nunca se detiene. Se cobra solo lo que se use, prorrateado."
+    },
+    "payment": {
+      "card": "Tarjeta (Culqi, cobro mensual automático)",
+      "manual": "Transferencia (registras cada pago)"
+    },
+    "assign": {
+      "title": "Asignar un plan a un negocio",
+      "hint": "Elige el negocio, el plan (o vuelve al estándar) y desde cuándo aplica.",
+      "business": "Negocio",
+      "search": "Busca por nombre o correo del dueño",
+      "plan": "Plan",
+      "when": "Aplicar",
+      "now": "De inmediato",
+      "renewal": "En la próxima renovación",
+      "nowHint": "De inmediato: con tarjeta se cobra ya el nuevo plan (más los adicionales usados) a la tarjeta guardada y empieza un mes nuevo; los créditos que quedaban del plan anterior se van. Por transferencia, empieza un mes nuevo ahora.",
+      "renewalHint": "En la próxima renovación: sigue con su plan hasta la fecha de cobro y ahí cambia. Si no tiene plan, se suscribe desde Facturación o con el enlace (por transferencia empieza ya).",
+      "submit": "Asignar",
+      "confirmNow": "¿Pasar a «{name}» al plan «{plan}» de inmediato?",
+      "confirmRenewal": "¿Pasar a «{name}» al plan «{plan}» en su próxima renovación?",
+      "outcome": {
+        "assigned": "Listo: el cambio aplica en su próxima renovación.",
+        "started": "Listo: el plan por transferencia empezó hoy y se le dieron los créditos del mes. Registra el pago en «Transferencias».",
+        "switched": "Listo: el nuevo plan empezó hoy.",
+        "wait_subscribe": "Plan asignado. El cliente lo verá en Facturación y se suscribe con su tarjeta (o mándale el enlace).",
+        "ended_wait_subscribe": "El plan por transferencia terminó. El cliente debe suscribirse con su tarjeta desde Facturación.",
+        "charge_failed": "Plan cambiado, pero la tarjeta rechazó el cobro: se reintenta cada día y el cliente puede usar «Pagar ahora»."
+      }
+    },
+    "clients": {
+      "title": "Clientes con plan especial",
+      "none": "Ningún negocio tiene un plan especial.",
+      "business": "Negocio",
+      "now": "Plan actual",
+      "next": "Plan asignado",
+      "payment": "Pago",
+      "renews": "Próximo cobro",
+      "actions": "Acciones",
+      "waiting": "Esperando suscripción",
+      "pastDue": "Cobro fallido",
+      "end": "Terminar plan",
+      "endConfirm": "¿Terminar ya el plan por transferencia de «{name}»? Los adicionales usados quedan por cobrar y el negocio vuelve al plan gratis.",
+      "ended": "Plan terminado."
+    },
+    "dues": {
+      "title": "Transferencias",
+      "hint": "Lo que debe cada mes de los planes por transferencia (plan + adicionales del mes anterior). Al registrar el pago se agrega a sus facturas y se emite su comprobante SUNAT (cuando está activo).",
+      "none": "Aún no hay cobros por transferencia.",
+      "period": "Periodo",
+      "amount": "Monto",
+      "status": "Estado",
+      "record": "Registrar pago",
+      "confirm": "¿Registrar el pago de {amount} de «{name}»?",
+      "paid": "Pago registrado.",
+      "paidOn": "Pagado el {date}",
+      "final": "Adicionales al terminar",
+      "extra": "Incluye {n} créditos adicionales ({price})"
+    },
+    "errors": {
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "invalid_name": "Ponle un nombre al plan.",
+      "invalid_price": "El precio debe ser al menos S/ 0.50.",
+      "invalid_credits": "Los créditos al mes deben ser un número entero mayor que 0.",
+      "invalid_extra": "Revisa el precio de los créditos adicionales.",
+      "invalid_payment": "Elige la forma de pago.",
+      "not_found": "No se encontró.",
+      "inactive_plan": "Ese plan está desactivado."
+    }
+  },
   "admin": {
     "settings": {
       "title": "Configuración de la plataforma",

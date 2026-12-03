@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { setCulqiCancel, subscribeCulqi, updateCulqiCard } from '@/lib/billing/culqi-subscriptions'
+import { planByLink } from '@/lib/billing/special-plan-store'
+import { prisma } from '@/lib/db/prisma'
 import { checkRateLimit } from '@/lib/rate-limit'
 import { parse3DS, parseDeviceId } from '@/lib/billing/culqi'
 
@@ -14,6 +16,8 @@ const STATUS: Record<string, number> = {
   gateway_error: 502,
   not_subscribed: 409,
   needs_3ds: 402,
+  invalid_plan: 404,
+  manual_plan: 409,
 }
 
 /**
@@ -30,7 +34,7 @@ export async function POST(request: Request) {
   const guard = await requireWorkspace('admin')
   if (!guard.ok) return guard.response
   const ws = guard.ctx.workspace.id
-  const body = (await request.json().catch(() => null)) as { action?: string; token_id?: unknown; overage_limit?: unknown; device_id?: unknown; authentication_3ds?: unknown } | null
+  const body = (await request.json().catch(() => null)) as { action?: string; token_id?: unknown; overage_limit?: unknown; plan_token?: unknown; device_id?: unknown; authentication_3ds?: unknown } | null
   if (!body) return NextResponse.json({ error: 'invalid_body' }, { status: 400 })
 
   if (body.action === 'subscribe' || body.action === 'card') {
@@ -39,11 +43,19 @@ export async function POST(request: Request) {
     if (!limited.success) return NextResponse.json({ error: 'too_many_attempts' }, { status: 429 })
   }
 
+  // A special plan's hidden link, for a business already on a plan: it moves to it at its next renewal.
+  if (body.action === 'plan_link') {
+    const plan = await planByLink(body.plan_token)
+    if (!plan) return NextResponse.json({ error: 'invalid_plan' }, { status: 404 })
+    await prisma.workspaces.update({ where: { id: ws }, data: { special_plan_id: plan.id } })
+    return NextResponse.json({ ok: true })
+  }
+
   const present = { deviceId: parseDeviceId(body.device_id), authentication3DS: parse3DS(body.authentication_3ds) }
   if (body.authentication_3ds != null && !present.authentication3DS) return NextResponse.json({ error: 'invalid_body' }, { status: 400 })
   const r =
     body.action === 'subscribe'
-      ? await subscribeCulqi({ workspaceId: ws, tokenId: body.token_id, overageLimit: body.overage_limit, ...present })
+      ? await subscribeCulqi({ workspaceId: ws, tokenId: body.token_id, overageLimit: body.overage_limit, planToken: body.plan_token, ...present })
       : body.action === 'card'
         ? await updateCulqiCard(ws, body.token_id, new Date(), present)
         : body.action === 'cancel' || body.action === 'resume'

@@ -9,7 +9,7 @@ import { TiktokError, replyToTiktokComment } from '@/lib/tiktok/api'
 import { TIKTOK_REPLY_MAX } from '@/lib/tiktok/model'
 import { canSpend, creditBalance, spend } from '@/lib/billing/credits'
 import { actionCost } from '@/lib/billing/pricing'
-import { getBillingSettings } from '@/lib/billing/settings'
+import { workspaceBillingSettings } from '@/lib/billing/special-plan-store'
 import { hasActiveSubscription } from '@/lib/billing/subscriptions'
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e))
@@ -170,7 +170,7 @@ export const COMMENT_CHANNEL_TYPES = ['instagram', 'messenger', 'tiktok'] as con
 /** Instagram, Facebook and TikTok accounts of the workspace (the ones rules can apply to). */
 /** What answering a comment costs this workspace, its balance, and whether the plan tops it up. */
 export async function commentBilling(workspaceId: string): Promise<{ subscribed: boolean; cost: number; credits: number }> {
-  const [subscribed, settings, credits] = await Promise.all([hasActiveSubscription(workspaceId), getBillingSettings(), creditBalance(workspaceId)])
+  const [subscribed, settings, credits] = await Promise.all([hasActiveSubscription(workspaceId), workspaceBillingSettings(workspaceId), creditBalance(workspaceId)])
   return { subscribed, cost: actionCost('comment_reply', settings), credits }
 }
 

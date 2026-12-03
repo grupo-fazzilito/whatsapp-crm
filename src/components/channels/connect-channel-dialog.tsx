@@ -147,7 +147,7 @@ export function ConnectChannelDialog({ open, onOpenChange, features, agents, onC
             {usedTypes.length > 0 && (
               <p className="rounded-md bg-muted/50 p-2.5 text-xs text-muted-foreground">
                 {t('channels.plan.dialogNote')}{' '}
-                <Link href="/settings?tab=billing" className="font-medium text-primary underline underline-offset-2">
+                <Link href="/settings?tab=invoicing&plan=1" className="font-medium text-primary underline underline-offset-2">
                   {t('channels.plan.subscribe')}
                 </Link>
               </p>

@@ -1,4 +1,108 @@
 {
+  "specialPlans": {
+    "title": "Special plans",
+    "subtitle": "Plans for clients with a contract (viral accounts, large volumes). Never listed anywhere: the client subscribes with its hidden link (card) or you assign it (bank transfer). The AI never stops on these plans: extra credits have no limit and are billed with the next month.",
+    "new": "New plan",
+    "edit": "Edit plan",
+    "editShort": "Edit",
+    "save": "Save plan",
+    "saved": "Plan saved. Changes apply to each client from its next month.",
+    "list": "Plans",
+    "none": "No special plans yet.",
+    "standard": "Standard plan",
+    "inactive": "disabled",
+    "summary": "{price} a month · {n} credits",
+    "extra": "Extra: {price} per {n}",
+    "clientsN": "{n} clients",
+    "link": "Hidden link",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "regenerate": "New link",
+    "regenerateConfirm": "The current link will stop working. Create a new one?",
+    "manualHint": "Paid by bank transfer: assign it to a client below and record each payment under «Transfers».",
+    "counts": {
+      "title": "Businesses per plan",
+      "free": "Free"
+    },
+    "fields": {
+      "name": "Name",
+      "price": "Monthly price (S/, IGV included)",
+      "credits": "Credits a month",
+      "stepPrice": "Extra credits price (S/, IGV included)",
+      "stepTokens": "…per (credits)",
+      "payment": "Payment",
+      "costs": "Credits per action (empty = the platform's; 0 = free)",
+      "notes": "Internal notes (contract, contact)",
+      "active": "Active (the link works and it can be assigned)",
+      "unlimitedHint": "No limit on extra credits: the AI never stops. Only what is used is billed, prorated."
+    },
+    "payment": {
+      "card": "Card (Culqi, charged monthly)",
+      "manual": "Bank transfer (you record each payment)"
+    },
+    "assign": {
+      "title": "Assign a plan to a business",
+      "hint": "Pick the business, the plan (or back to standard) and when it applies.",
+      "business": "Business",
+      "search": "Search by name or owner email",
+      "plan": "Plan",
+      "when": "Apply",
+      "now": "Right away",
+      "renewal": "At the next renewal",
+      "nowHint": "Right away: by card, the saved card is charged the new plan now (plus the extra credits used) and a new month starts; the old plan's remaining credits go away. By transfer, a new month starts now.",
+      "renewalHint": "At the next renewal: it keeps its plan until the billing date and changes then. With no plan, it subscribes from Billing or the link (by transfer it starts now).",
+      "submit": "Assign",
+      "confirmNow": "Move «{name}» to «{plan}» right away?",
+      "confirmRenewal": "Move «{name}» to «{plan}» at its next renewal?",
+      "outcome": {
+        "assigned": "Done: the change applies at its next renewal.",
+        "started": "Done: the transfer plan started today with the month's credits. Record the payment under «Transfers».",
+        "switched": "Done: the new plan started today.",
+        "wait_subscribe": "Plan assigned. The client sees it in Billing and subscribes with a card (or send them the link).",
+        "ended_wait_subscribe": "The transfer plan ended. The client must subscribe with a card from Billing.",
+        "charge_failed": "Plan changed, but the card declined the charge: it retries daily and the client can use «Pay now»."
+      }
+    },
+    "clients": {
+      "title": "Clients on special plans",
+      "none": "No business has a special plan.",
+      "business": "Business",
+      "now": "Current plan",
+      "next": "Assigned plan",
+      "payment": "Payment",
+      "renews": "Next charge",
+      "actions": "Actions",
+      "waiting": "Waiting to subscribe",
+      "pastDue": "Charge failed",
+      "end": "End plan",
+      "endConfirm": "End «{name}»'s transfer plan now? Extra credits used stay owed and the business goes back to the free plan.",
+      "ended": "Plan ended."
+    },
+    "dues": {
+      "title": "Transfers",
+      "hint": "What each month of the transfer plans owes (plan + the previous month's extra credits). Recording the payment adds it to their invoices and issues its SUNAT receipt (when on).",
+      "none": "No transfer charges yet.",
+      "period": "Period",
+      "amount": "Amount",
+      "status": "Status",
+      "record": "Record payment",
+      "confirm": "Record the payment of {amount} from «{name}»?",
+      "paid": "Payment recorded.",
+      "paidOn": "Paid on {date}",
+      "final": "Extra at the end",
+      "extra": "Includes {n} extra credits ({price})"
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "invalid_name": "Give the plan a name.",
+      "invalid_price": "The price must be at least S/ 0.50.",
+      "invalid_credits": "Credits a month must be a whole number above 0.",
+      "invalid_extra": "Check the extra credits price.",
+      "invalid_payment": "Pick the payment.",
+      "not_found": "Not found.",
+      "inactive_plan": "That plan is disabled."
+    }
+  },
   "admin": {
     "settings": {
       "title": "Platform settings",

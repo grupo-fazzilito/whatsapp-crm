@@ -1,6 +1,7 @@
 import 'server-only'
 import { prisma } from '@/lib/db/prisma'
 import { getBillingSettings } from './settings'
+import { billedSpecialPlan } from './special-plan-store'
 import { validOverageLimit } from './subscription-pricing'
 
 // The monthly plan (Peru, Culqi, soles): plan_tokens credits a month plus
@@ -67,6 +68,8 @@ export async function hasActiveSubscription(workspaceId: string, now = new Date(
 
 /** Changes the most extra credits a subscriber may use a month (from now on, this period included). */
 export async function setOverageLimit(workspaceId: string, raw: unknown): Promise<{ ok: true; overage_limit: number } | { ok: false; error: 'invalid_limit' | 'not_subscribed' }> {
+  // Special plans have no limit: the AI never stops.
+  if (await billedSpecialPlan(workspaceId)) return { ok: false, error: 'invalid_limit' }
   const limit = validOverageLimit(raw, (await getBillingSettings()).subscription)
   if (!limit) return { ok: false, error: 'invalid_limit' }
   const done = await prisma.token_subscriptions.updateMany({ where: { workspace_id: workspaceId }, data: { overage_limit: limit, updated_at: new Date() } })

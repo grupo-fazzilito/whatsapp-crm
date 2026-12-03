@@ -1,4 +1,20 @@
 {
+  "specialPlan": {
+    "client": {
+      "next": "From your next renewal you move to the «{name}» plan ({price} a month).",
+      "backToStandard": "From your next renewal you go back to the standard plan.",
+      "manual": "You pay this plan by bank transfer, as agreed in your contract. Write to us with any question about a payment.",
+      "unlimited": "No limit: the AI never stops. When the month's credits run out, extra credits follow at {price} per {n}, billed with the next month (only what you use).",
+      "intro": "Special plan for {business}. This link is just for you.",
+      "invalid": "This link is not valid or no longer available. Ask Whasalia for a new one.",
+      "adminsOnly": "Only the business's owner or an admin can subscribe to this plan.",
+      "alreadyOnPlan": "Your business already has a plan. You can move to this special plan ({price} a month) from your next renewal; until then you keep your current plan.",
+      "schedule": "Move me to this plan at my next renewal",
+      "scheduled": "Done: you move to this plan at your next renewal.",
+      "goBilling": "Go to Billing",
+      "error": "We couldn't save the change. Try again."
+    }
+  },
   "billing": {
     "paidOnly": {
       "exports": "Exports and backups are included in the paid plan.",
@@ -232,6 +248,8 @@
     "resume": "Resume subscription",
     "notReady": "Subscriptions aren't available yet. Write to us and we'll help.",
     "errors": {
+      "invalid_plan": "That special plan is not available.",
+      "manual_plan": "Your special plan is paid by bank transfer: no card needed.",
       "generic": "We couldn't complete that. Please try again.",
       "invalid_limit": "Pick a valid limit (in thousands of credits).",
       "gateway_not_configured": "Subscriptions aren't available yet.",

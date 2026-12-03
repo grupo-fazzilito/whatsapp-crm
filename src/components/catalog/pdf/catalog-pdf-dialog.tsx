@@ -262,7 +262,7 @@ export function CatalogPdfDialog({ open, onOpenChange }: { open: boolean; onOpen
                 {setup?.branded && (
                   <p>
                     {t('catalogPdf.branded')}{' '}
-                    <Link href="/settings?tab=billing" className="text-primary font-medium underline underline-offset-2">
+                    <Link href="/settings?tab=invoicing&plan=1" className="text-primary font-medium underline underline-offset-2">
                       {t('catalogPdf.brandedLink')}
                     </Link>
                   </p>

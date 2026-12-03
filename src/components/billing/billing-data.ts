@@ -5,6 +5,7 @@ import type { BillableAction } from '@/lib/billing/pricing';
 import type { SubscriptionPricing } from '@/lib/billing/subscription-pricing';
 import type { OverageView, SubscriptionView } from './subscription-card';
 import type { BillingAccount } from './account-form';
+import type { SpecialPlanView } from '@/lib/billing/special-plans';
 
 // What GET /api/billing returns, shared by Settings → Tokens and Settings → Billing.
 
@@ -50,6 +51,9 @@ export interface BillingData {
   overage: OverageView | null;
   invoices: InvoiceRow[];
   subscription_pricing: SubscriptionPricing;
+  special_plan?: SpecialPlanView | null;
+  next_special_plan?: SpecialPlanView | null;
+  back_to_standard?: boolean;
   subscription_ready: boolean;
   culqi_public_key?: string | null;
   account: BillingAccount | null;

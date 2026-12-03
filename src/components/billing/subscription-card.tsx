@@ -17,6 +17,7 @@ import { useWorkspace } from '@/hooks/use-workspace';
 import { useAuth } from '@/hooks/use-auth';
 import { wizardDue } from '@/lib/workspace/onboarding';
 import { endCheckout, startCheckout } from '@/lib/billing/checkout-mode';
+import type { SpecialPlanView } from '@/lib/billing/special-plans';
 
 export interface SubscriptionView {
   tokens: number;
@@ -29,6 +30,8 @@ export interface SubscriptionView {
   card_label?: string | null;
   last_error?: string | null;
   started_at?: string | null;
+  /** 'culqi' (card) or 'manual' (transfer, special plans). */
+  provider?: string;
 }
 
 export interface OverageView {
@@ -54,6 +57,10 @@ export function SubscriptionCard({
   culqiPublicKey = null,
   account = null,
   onAccountSaved,
+  special = null,
+  nextPlan = null,
+  backToStandard = false,
+  planToken = null,
 }: {
   pricing: SubscriptionPricing;
   subscription: SubscriptionView | null;
@@ -65,6 +72,13 @@ export function SubscriptionCard({
   /** Culqi needs the billing details (document, address, city, phone): asked in a dialog on «Subscribe» when missing. */
   account?: BillingAccount | null;
   onAccountSaved?: () => void;
+  /** The special plan it pays (or may subscribe to): its name, no limit on extra credits. */
+  special?: SpecialPlanView | null;
+  /** The special plan it moves to at the next renewal. */
+  nextPlan?: SpecialPlanView | null;
+  backToStandard?: boolean;
+  /** Subscribing from a special plan's hidden link. */
+  planToken?: string | null;
 }) {
   const { t, locale } = useI18n();
   const active = !!subscription && ACTIVE.has(subscription.status);
@@ -88,7 +102,11 @@ export function SubscriptionCard({
   const nf = new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-PE');
   // Date and time: the charge happens at that exact moment.
   const date = (iso: string) => new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'es-PE', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
-  const price = money(planCents(pricing));
+  const price = money(special ? special.price_cents : planCents(pricing));
+  // Special plans: transfer-paid ones have no card actions; none has a limit on extra credits.
+  const manual = subscription?.provider === 'manual' || (!active && special?.payment === 'manual');
+  const unlimited = !!special;
+  const extraPrice = money(Math.round(pricing.step_price * 100));
 
   const fail = async (res: Response) => {
     const body = (await res.json().catch(() => ({}))) as { error?: string };
@@ -116,7 +134,7 @@ export function SubscriptionCard({
         return;
       }
       try {
-        token = await culqiCardToken({ publicKey: culqiPublicKey, amountCents: planCents(pricing), email, title: 'Whasalia' });
+        token = await culqiCardToken({ publicKey: culqiPublicKey, amountCents: special ? special.price_cents : planCents(pricing), email, title: 'Whasalia' });
       } catch (err) {
         toast.error(err instanceof Error && err.message !== 'culqi_error' && err.message !== 'culqi_script' ? err.message : t('subscription.errors.generic'));
         return;
@@ -128,7 +146,7 @@ export function SubscriptionCard({
       fetch('/api/billing/culqi', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action, token_id: token, overage_limit: limit, device_id: deviceId, authentication_3ds }),
+        body: JSON.stringify({ action, token_id: token, overage_limit: unlimited ? null : limit, device_id: deviceId, authentication_3ds, ...(planToken && action === 'subscribe' ? { plan_token: planToken } : {}) }),
       });
     let res = await send(null);
     let body = (await res.clone().json().catch(() => ({}))) as { error?: string; detail?: string | null; amount_cents?: number | null };
@@ -157,7 +175,7 @@ export function SubscriptionCard({
     }
     // A charge went through: the first payment of the plan, or a pending one paid with a new card.
     if (action === 'subscribe' || (action === 'card' && subscription?.status === 'past_due'))
-      trackPurchase({ value: planCents(pricing) / 100, currency: pricing.currency, item: 'whasalia_monthly' });
+      trackPurchase({ value: (special ? special.price_cents : planCents(pricing)) / 100, currency: pricing.currency, item: 'whasalia_monthly' });
     if (action === 'subscribe') setPaidNotice(true);
     else toast.success(t(`subscription.culqi.done.${action === 'card' && subscription?.status === 'past_due' ? 'paid' : action}`));
     onChanged();
@@ -210,6 +228,7 @@ export function SubscriptionCard({
       <CardContent className="space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-border p-3">
           <div>
+            {special && <p className="text-xs font-semibold uppercase tracking-wide text-primary">{special.name}</p>}
             <p className="text-sm font-medium text-foreground">{t('subscription.plan', { n: nf.format(pricing.plan_tokens) })}</p>
             <p className="text-xs text-muted-foreground">{t('subscription.planIncludes')}</p>
           </div>
@@ -245,19 +264,31 @@ export function SubscriptionCard({
           </div>
         )}
 
-        {!ready ? (
+        {(nextPlan || backToStandard) && active && (
+          <p className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm text-foreground">
+            {nextPlan ? t('specialPlan.client.next', { name: nextPlan.name, price: money(nextPlan.price_cents) }) : t('specialPlan.client.backToStandard')}
+          </p>
+        )}
+
+        {manual ? (
+          <p className="text-sm text-muted-foreground">{t('specialPlan.client.manual')}</p>
+        ) : !ready ? (
           <p className="text-sm text-muted-foreground">{t('subscription.notReady')}</p>
         ) : (
           <>
-            <OverageLimit pricing={pricing} value={limit} onChange={setLimit} disabled={!isAdmin || !!busy} />
+            {unlimited ? (
+              <p className="text-sm text-muted-foreground">{t('specialPlan.client.unlimited', { price: extraPrice, n: nf.format(pricing.step_tokens) })}</p>
+            ) : (
+              <OverageLimit pricing={pricing} value={limit} onChange={setLimit} disabled={!isAdmin || !!busy} />
+            )}
             {isAdmin && (
               <div className="flex flex-wrap gap-2">
                 {active ? (
                   <>
-                    <Button onClick={() => void saveLimit()} disabled={!!busy || limit === savedLimit}>
+                    {!unlimited && <Button onClick={() => void saveLimit()} disabled={!!busy || limit === savedLimit}>
                       {busy === 'limit' ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Save className="size-4" aria-hidden />}
                       {t('subscription.overage.save')}
-                    </Button>
+                    </Button>}
                     {subscription!.cancel_at_period_end && (
                       <Button variant="outline" onClick={() => void go()} disabled={!!busy}>
                         {busy === 'subscribe' ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <CreditCard className="size-4" aria-hidden />}
