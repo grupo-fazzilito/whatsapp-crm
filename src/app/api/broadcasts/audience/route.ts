@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   const parsed = parseAudience(body?.audience)
   if (!parsed.ok) return NextResponse.json({ count: null })
   try {
-    return NextResponse.json({ count: await estimateAudience(guard.ctx.db, parsed.value) })
+    return NextResponse.json({ count: await estimateAudience(guard.ctx.db, parsed.value, guard.ctx.workspace.id) })
   } catch (err) {
     console.error('[broadcasts] audience estimate failed:', err instanceof Error ? err.message : err)
     return NextResponse.json({ error: 'Failed to estimate audience' }, { status: 500 })

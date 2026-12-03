@@ -69,6 +69,8 @@
       "tagsDesc": "Target contacts with specific tags",
       "field": "Custom field",
       "fieldDesc": "Filter by a custom field value",
+      "origin": "By origin",
+      "originDesc": "By where they came from: ad, post, campaign link or organic",
       "csv": "Upload CSV",
       "csvDesc": "Upload a list of phone numbers",
       "pickTags": "Select tags",
@@ -147,6 +149,64 @@
       "confirmText": "You are about to send this broadcast to {n} contacts using the {template} template. This action cannot be undone.",
       "cancel": "Cancel",
       "confirm": "Confirm & send"
+    },
+    "csv": {
+      "title": "Phone number list",
+      "help": "Upload a CSV file with a phone column (phone, mobile or whatsapp) and, optionally, name and other columns. Numbers without a country code are taken as Peruvian (+51). Up to {max} rows.",
+      "example": "Download example",
+      "exampleFile": "broadcast-example.csv",
+      "pick": "Choose CSV file",
+      "clear": "Remove",
+      "pasteLabel": "Or paste the numbers (one per line, or comma-separated columns)",
+      "pastePlaceholder": "987654321, Ana Pérez\n+51 912 345 678, Luis Rojas",
+      "consent": "Only send to people who agreed to get your messages on WhatsApp. Numbers not in your contacts are added as contacts, so their replies land in the inbox.",
+      "tooMany": "The file has {n} rows; the maximum is {max}. Split it into several broadcasts.",
+      "empty": "No rows with data were found.",
+      "tooBig": "The file is larger than {mb} MB.",
+      "readError": "The file could not be read.",
+      "valid": "{n} valid",
+      "invalid": "{n} with errors",
+      "duplicates": "{n} duplicates removed",
+      "previewCaption": "First valid rows",
+      "phone": "Phone",
+      "name": "Name",
+      "more": "and {n} more",
+      "columnsHint": "Columns you can use as variables in step 3: {list}.",
+      "invalidTitle": "Rows with errors",
+      "line": "Row {n}",
+      "reason": {
+        "missing_phone": "no phone",
+        "invalid_phone": "invalid number"
+      },
+      "overQuota": "The list has {n} numbers and the free plan has {remaining} sends left this month.",
+      "loaded": "{n} numbers loaded.",
+      "column": "CSV column",
+      "pickColumn": "Pick a column…"
+    },
+    "origin": {
+      "title": "Customer origin",
+      "byOrigin": "By origin",
+      "source": "Came from",
+      "sources": {
+        "ad": "An ad",
+        "post": "A post",
+        "link": "A campaign link",
+        "organic": "Organic (no ad or link)"
+      },
+      "whichAd": "Ad",
+      "whichLink": "Campaign link",
+      "anyAd": "Any ad",
+      "anyLink": "Any link",
+      "adOption": "{label} ({n})",
+      "noAds": "Nobody has arrived from an ad yet.",
+      "noLinks": "You have no campaign links. Create them in Reports → Campaign links.",
+      "when": "Count",
+      "touch": {
+        "first": "First arrival",
+        "any": "Any arrival"
+      },
+      "organicHint": "Contacts who never arrived from an ad, a post or a link.",
+      "summary": "Origin: {source}"
     },
     "detail": {
       "loadError": "Failed to load broadcast",

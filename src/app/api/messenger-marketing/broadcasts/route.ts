@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { isUuid } from '@/lib/workspace/constants'
+import { parseOriginFilter } from '@/lib/broadcasts/audience-model'
 import { cardIssues, parseCard } from '@/lib/messenger-marketing/model'
 import { createMessengerBroadcast } from '@/lib/messenger-marketing/server'
 
 /**
- * POST { name, card, tag_ids?, budget?, scheduled_at? } (admins) → { id, recipients }.
+ * POST { name, card, tag_ids?, origin?, budget?, scheduled_at? } (admins) → { id, recipients }.
  * Sends a Messenger card to every subscriber that can get one now (Meta: one every 12 h).
  */
 export async function POST(request: Request) {
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
     scheduledAt = new Date(String(body.scheduled_at))
     if (Number.isNaN(scheduledAt.getTime()) || scheduledAt.getTime() > Date.now() + 30 * 86_400_000) return NextResponse.json({ error: 'invalid_date' }, { status: 400 })
   }
-  const r = await createMessengerBroadcast(guard.ctx.workspace.id, guard.ctx.user.id, { name, card, audience: { tagIds }, budget: budget === null ? null : Math.round(budget * 100) / 100, scheduledAt })
+  const r = await createMessengerBroadcast(guard.ctx.workspace.id, guard.ctx.user.id, { name, card, audience: { tagIds, origin: parseOriginFilter(body?.origin) }, budget: budget === null ? null : Math.round(budget * 100) / 100, scheduledAt })
   if (!r.ok && r.error === 'broadcast_limit') return NextResponse.json({ error: r.error, ...r.quota }, { status: 402 })
   if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.error === 'empty' ? 400 : 409 })
   return NextResponse.json({ id: r.id, recipients: r.recipients }, { status: 201 })

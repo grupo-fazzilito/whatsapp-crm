@@ -1,5 +1,7 @@
 import 'server-only'
 import { broadcastQuota, type BroadcastQuota } from '@/lib/broadcasts/free-limit'
+import type { OriginFilter } from '@/lib/broadcasts/audience-model'
+import { contactIdsWithOrigin } from '@/lib/broadcasts/origin-audience'
 import { after } from 'next/server'
 import type { Prisma } from '@/generated/prisma/client'
 import { prisma } from '@/lib/db/prisma'
@@ -257,6 +259,8 @@ export async function inviteFromConversation(workspaceId: string, conversationId
 // ------------------------------------------------------------------
 export interface MessengerAudience {
   tagIds: string[]
+  /** "Origen" filter: only subscribers whose contact came from it (combined with the tags). */
+  origin?: OriginFilter | null
 }
 
 async function audienceRows(workspaceId: string, channelId: string, a: MessengerAudience) {
@@ -265,6 +269,10 @@ async function audienceRows(workspaceId: string, channelId: string, a: Messenger
   let contactIds: string[] | null = null
   if (a.tagIds.length) {
     contactIds = [...new Set((await db.contact_tags.findMany({ where: { tag_id: { in: a.tagIds } }, select: { contact_id: true } })).map((r) => r.contact_id))]
+  }
+  if (a.origin) {
+    const fromOrigin = new Set(await contactIdsWithOrigin(workspaceId, a.origin))
+    contactIds = contactIds ? contactIds.filter((id) => fromOrigin.has(id)) : [...fromOrigin]
   }
   const rows = await db.messenger_subscribers.findMany({
     where: { channel_id: channelId, ...readyWhere(now), ...(contactIds ? { contact_id: { in: contactIds } } : {}) },
@@ -308,7 +316,7 @@ export async function createMessengerBroadcast(
       template_name: 'messenger_card',
       template_language: '',
       message: input.card as unknown as Prisma.InputJsonValue,
-      audience_filter: { channel: 'messenger', tagIds: input.audience.tagIds } as Prisma.InputJsonValue,
+      audience_filter: { channel: 'messenger', tagIds: input.audience.tagIds, origin: input.audience.origin ?? undefined } as Prisma.InputJsonValue,
       budget: input.budget,
       channel_id: conn.channel_id,
       scheduled_at: scheduled ?? new Date(),

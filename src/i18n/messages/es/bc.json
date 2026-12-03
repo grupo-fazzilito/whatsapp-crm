@@ -69,6 +69,8 @@
       "tagsDesc": "Contactos con ciertas etiquetas",
       "field": "Campo personalizado",
       "fieldDesc": "Filtrar por el valor de un campo personalizado",
+      "origin": "Por origen",
+      "originDesc": "Según de dónde llegó: anuncio, publicación, enlace de campaña u orgánico",
       "csv": "Subir CSV",
       "csvDesc": "Subir una lista de números de teléfono",
       "pickTags": "Elige las etiquetas",
@@ -147,6 +149,64 @@
       "confirmText": "Vas a enviar esta difusión a {n} contactos con la plantilla {template}. No se puede deshacer.",
       "cancel": "Cancelar",
       "confirm": "Confirmar y enviar"
+    },
+    "csv": {
+      "title": "Lista de números",
+      "help": "Sube un archivo CSV con una columna de teléfono (teléfono, celular o whatsapp) y, si quieres, nombre y otras columnas. Los números sin código de país se toman como de Perú (+51). Máximo {max} filas.",
+      "example": "Descargar ejemplo",
+      "exampleFile": "ejemplo-difusion.csv",
+      "pick": "Elegir archivo CSV",
+      "clear": "Quitar",
+      "pasteLabel": "O pega los números (uno por línea, o columnas separadas por coma)",
+      "pastePlaceholder": "987654321, Ana Pérez\n+51 912 345 678, Luis Rojas",
+      "consent": "Envía solo a personas que aceptaron recibir tus mensajes por WhatsApp. Los números que no están en tus contactos se agregan como contactos, así sus respuestas llegan a la bandeja.",
+      "tooMany": "El archivo tiene {n} filas; el máximo es {max}. Divídelo en varias difusiones.",
+      "empty": "No se encontraron filas con datos.",
+      "tooBig": "El archivo pesa más de {mb} MB.",
+      "readError": "No se pudo leer el archivo.",
+      "valid": "{n} válidos",
+      "invalid": "{n} con error",
+      "duplicates": "{n} repetidos quitados",
+      "previewCaption": "Primeras filas válidas",
+      "phone": "Teléfono",
+      "name": "Nombre",
+      "more": "y {n} más",
+      "columnsHint": "Columnas que puedes usar como variables en el paso 3: {list}.",
+      "invalidTitle": "Filas con error",
+      "line": "Fila {n}",
+      "reason": {
+        "missing_phone": "sin teléfono",
+        "invalid_phone": "número no válido"
+      },
+      "overQuota": "La lista tiene {n} números y en el plan gratis te quedan {remaining} envíos este mes.",
+      "loaded": "{n} números cargados.",
+      "column": "Columna del CSV",
+      "pickColumn": "Elige una columna…"
+    },
+    "origin": {
+      "title": "Origen del cliente",
+      "byOrigin": "Por origen",
+      "source": "Llegó desde",
+      "sources": {
+        "ad": "Un anuncio",
+        "post": "Una publicación",
+        "link": "Un enlace de campaña",
+        "organic": "Orgánico (sin anuncio ni enlace)"
+      },
+      "whichAd": "Anuncio",
+      "whichLink": "Enlace de campaña",
+      "anyAd": "Cualquier anuncio",
+      "anyLink": "Cualquier enlace",
+      "adOption": "{label} ({n})",
+      "noAds": "Aún no llegó nadie desde un anuncio.",
+      "noLinks": "No tienes enlaces de campaña. Créalos en Reportes → Enlaces de campaña.",
+      "when": "Contar",
+      "touch": {
+        "first": "Primera llegada",
+        "any": "Cualquier llegada"
+      },
+      "organicHint": "Contactos que nunca llegaron desde un anuncio, una publicación o un enlace.",
+      "summary": "Origen: {source}"
     },
     "detail": {
       "loadError": "No se pudo cargar la difusión",
