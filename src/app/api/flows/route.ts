@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import type { Prisma } from '@/generated/prisma/client'
 import { getFlowTemplate } from '@/lib/flows/templates'
+import { getLocale } from '@/i18n/server'
 
 /**
  * GET /api/flows — list the caller's flows.
@@ -62,7 +63,7 @@ export async function POST(request: Request) {
 
   // -------- Template clone path --------
   if (body.template_slug) {
-    const template = getFlowTemplate(body.template_slug)
+    const template = getFlowTemplate(body.template_slug, await getLocale())
     if (!template) {
       return NextResponse.json(
         { error: `Unknown template_slug "${body.template_slug}"` },

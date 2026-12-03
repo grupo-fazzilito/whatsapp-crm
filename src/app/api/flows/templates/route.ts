@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { listFlowTemplates } from '@/lib/flows/templates'
+import { getLocale } from '@/i18n/server'
 
 /**
  * GET /api/flows/templates
@@ -17,7 +18,7 @@ export async function GET() {
   if (!guard.ok) return guard.response
   // Shallow shape so the client gallery doesn't have to know about
   // the full node tree.
-  const templates = listFlowTemplates().map((t) => ({
+  const templates = listFlowTemplates(await getLocale()).map((t) => ({
     slug: t.slug,
     name: t.name,
     description: t.description,
