@@ -61,6 +61,8 @@ interface Env {
   senderUserId?: string | null
   /** False while the picker is being started by a flow step (the step itself continues the run). */
   resumeFlow: boolean
+  /** Opened by a flow: each message it sends costs 1 credit (automation_message). */
+  automated?: boolean
 }
 
 type StepResult = { status: 'waiting' } | { status: 'done'; outcome: PickerOutcome }
@@ -93,6 +95,7 @@ export async function startBookingPicker(input: StartPickerInput): Promise<Start
   }
   const env = await loadEnv(input.workspaceId, conv.id, conv.contact_id, { senderUserId: input.userId ?? null, resumeFlow: false })
   if (!env) return { status: 'error', reason: 'not_found' }
+  env.automated = input.origin === 'flow'
   if (!resolveIndustry(env.ctx.workspace.industry, env.ctx.workspace.settings).modules.bookings) return { status: 'error', reason: 'bookings_off' }
 
   const state: PickerState = {
@@ -142,6 +145,7 @@ export async function handleBookingPickerInbound(input: {
   }
   const env = await loadEnv(input.workspaceId, input.conversationId, input.contactId, { resumeFlow: true })
   if (!env) return false
+  env.automated = state.origin === 'flow'
 
   if (state.step === 'field') {
     if (tapped) {
@@ -488,6 +492,11 @@ async function send(env: Env, content: Parameters<typeof sendMessage>[0]['conten
   const userId = env.senderUserId
   // Only the first message comes from the team member who sent the schedule.
   env.senderUserId = null
+  const { canSpend, spend } = await import('@/lib/billing/credits')
+  if (env.automated && !(await canSpend(env.workspaceId, 'automation_message'))) {
+    console.error('[picker] not sent: no credits')
+    return
+  }
   const result = await sendMessage({
     workspaceId: env.workspaceId,
     conversationId: env.conversationId,
@@ -496,6 +505,7 @@ async function send(env: Env, content: Parameters<typeof sendMessage>[0]['conten
     metadata: { source: 'booking_picker', ...metadata },
   })
   if (result.status === 'failed') console.error('[picker] send failed:', result.error)
+  else if (env.automated) await spend(env.workspaceId, 'automation_message', { conversationId: env.conversationId })
 }
 
 function say(env: Env, text: string, metadata?: Record<string, unknown>) {

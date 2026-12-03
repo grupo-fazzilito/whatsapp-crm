@@ -113,6 +113,11 @@ async function engineSend(ids: EngineIds, content: OutboundContent): Promise<{ w
 
   // Lazy: messaging/send is server-only and the engine's pure helpers are
   // unit-tested outside Next.
+  // Every message a flow sends costs 1 credit (automation_message); without credits it is not sent.
+  const { canSpend, spend } = await import('@/lib/billing/credits')
+  if (!(await canSpend(ids.workspaceId, 'automation_message'))) {
+    throw new Error('Sin créditos: revisa tu plan para que los flujos sigan enviando mensajes')
+  }
   const { sendMessage } = await import('@/lib/messaging/send')
   const result = await sendMessage({
     workspaceId: ids.workspaceId,
@@ -124,5 +129,6 @@ async function engineSend(ids: EngineIds, content: OutboundContent): Promise<{ w
   if (result.status === 'failed') {
     throw new Error(result.error || 'send failed')
   }
+  await spend(ids.workspaceId, 'automation_message', { conversationId: ids.conversationId })
   return { whatsapp_message_id: result.externalId ?? '' }
 }

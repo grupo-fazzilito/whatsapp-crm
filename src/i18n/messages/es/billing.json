@@ -48,6 +48,7 @@
       "call_minute": "Minuto de llamada atendida por la IA",
       "mcp_reply": "Mensaje enviado desde el conector MCP (Claude, ChatGPT…)",
       "api_reply": "Mensaje enviado por la API",
+      "automation_message": "Mensaje enviado por un flujo o una automatización",
       "usedThisMonth": "{n} usados este mes",
       "freeOnPlan": "Gratis con tu plan"
     },

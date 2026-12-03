@@ -238,10 +238,10 @@
     },
     "costs": {
       "title": "What uses tokens?",
-      "subtitle": "Only AI actions, automatically answered comments and messages sent from the MCP connector or the API. Everything else is free.",
+      "subtitle": "Only AI actions, automatically answered comments, messages sent by your flows and automations, and messages sent from the MCP connector or the API. Everything else is free.",
       "action": "Action",
       "cost": "Cost",
-      "free": "If you run out of tokens, your AI agents and comment replies pause and messages go to the inbox for your team to answer. Nothing else stops."
+      "free": "If you run out of tokens, your AI agents, comment replies, flows and automations pause and messages go to the inbox for your team to answer. Nothing else stops."
     },
     "metaFees": "WhatsApp template messages are charged by Meta directly to your WhatsApp Business account, at its official rates. Whasalia adds no markup.",
     "region": {
