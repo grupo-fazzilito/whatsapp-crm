@@ -447,6 +447,8 @@ export const resultCompat = Prisma.defineExtension({
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
     },
     workspaces: {
+      abuse_notice_at: { needs: { abuse_notice_at: true }, compute: (r) => r.abuse_notice_at === null ? null : r.abuse_notice_at.toISOString() },
+      abuse_notice_seen_at: { needs: { abuse_notice_seen_at: true }, compute: (r) => r.abuse_notice_seen_at === null ? null : r.abuse_notice_seen_at.toISOString() },
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at === null ? null : r.created_at.toISOString() },
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at === null ? null : r.updated_at.toISOString() },
       extra_accounts_since: { needs: { extra_accounts_since: true }, compute: (r) => r.extra_accounts_since === null ? null : r.extra_accounts_since.toISOString() },
@@ -571,6 +573,10 @@ export const resultCompat = Prisma.defineExtension({
     },
     push_devices: {
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+      last_seen_at: { needs: { last_seen_at: true }, compute: (r) => r.last_seen_at.toISOString() },
+    },
+    channel_registrations: {
+      first_seen_at: { needs: { first_seen_at: true }, compute: (r) => r.first_seen_at.toISOString() },
       last_seen_at: { needs: { last_seen_at: true }, compute: (r) => r.last_seen_at.toISOString() },
     },
   },

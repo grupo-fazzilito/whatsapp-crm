@@ -1920,6 +1920,8 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "messenger_subscribers": {
       "rel": "messenger_subscribers"
     },
+    "abuse_notice_at": "timestamp",
+    "abuse_notice_seen_at": "timestamp",
     "created_at": "timestamp",
     "updated_at": "timestamp",
     "extra_accounts_since": "timestamp",
@@ -2489,5 +2491,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "users": {
       "rel": "users"
     }
+  },
+  "channel_registrations": {
+    "first_seen_at": "timestamp",
+    "last_seen_at": "timestamp"
   }
 }

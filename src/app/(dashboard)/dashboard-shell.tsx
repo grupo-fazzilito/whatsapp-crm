@@ -9,6 +9,7 @@ import { SectionNav } from "@/components/layout/section-tabs";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Header } from "@/components/layout/header";
 import { CreditsBanner } from "@/components/billing/credits-banner";
+import { AbuseNotice } from "@/components/billing/abuse-notice";
 import { TourProvider } from "@/components/tour/guided-tour";
 import { SetupHelpOffer } from "@/components/support/setup-help-dialog";
 import { SetupWizardProvider } from "@/components/onboarding/setup-wizard";
@@ -85,6 +86,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header onOpenSidebar={() => setSidebarOpen(true)} />
         <CreditsBanner />
+        <AbuseNotice />
         <SetupHelpOffer />
         {/* Thinner horizontal padding on mobile so cards have room to breathe. */}
         {/* relative: absolutely positioned children (sr-only labels in tables and
