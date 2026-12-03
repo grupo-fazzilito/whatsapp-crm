@@ -250,7 +250,8 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] Probar el catálogo PDF con un catálogo real grande (cientos de productos con fotos): tiempo de generación y peso del archivo — 🧑
 - [ ] Borrar las tablas sin uso `portal_connections`, `portal_feeds`, `portal_import_runs` y el ajuste `mercadolibre` (se dejaron por si tenían datos; revisar en producción antes) — 🤖
 
-- [ ] Revisar las 5 actualizaciones de dependabot pendientes — 🤖
+- [x] Revisar las actualizaciones de dependabot: @base-ui/react 1.9.0, better-auth 1.7.12, @prisma/adapter-pg 7.10.1 y shadcn 4.23 aplicadas — 🤖 2026-12-03, rama `chore/deps-dec`
+- [ ] @types/node 26 (dependabot): esperar a que el servidor use Node 26; con Node 24 los tipos permitirían usar funciones que no existen — 🤖
 
 ## 10. App móvil (Expo, carpeta `mobile-app/`)
 
