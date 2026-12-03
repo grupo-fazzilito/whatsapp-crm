@@ -70,8 +70,16 @@ function dbContentType(content: OutboundContent): string {
  * coming in webhooks), which is only used for customers who never
  * shared their number.
  */
-async function resolveRecipient(channel: LoadedChannel, contactId: string): Promise<string | null> {
+async function resolveRecipient(channel: LoadedChannel, contactId: string, identityId?: string | null): Promise<string | null> {
   const db = tenantDb(channel.workspace_id)
+  // A merged contact's chat pinned to one of their accounts on this network.
+  if (identityId) {
+    const pinned = await db.contact_identities.findFirst({
+      where: { id: identityId, contact_id: contactId, channel_type: channel.type },
+      select: { external_id: true },
+    })
+    if (pinned) return pinned.external_id
+  }
   const identities = await db.contact_identities.findMany({
     where: { contact_id: contactId, channel_type: channel.type },
     select: { external_id: true },
@@ -124,7 +132,7 @@ export async function sendMessage(input: SendMessageInput): Promise<SendMessageR
   const db = tenantDb(workspaceId)
 
   const conversation = await db.conversations
-    .findFirst({ where: { id: conversationId }, select: { id: true, contact_id: true, channel_id: true, channel_type: true } })
+    .findFirst({ where: { id: conversationId }, select: { id: true, contact_id: true, channel_id: true, channel_type: true, contact_identity_id: true } })
     .catch(() => null)
   if (!conversation) throw new Error('Conversation not found')
 
@@ -148,7 +156,7 @@ export async function sendMessage(input: SendMessageInput): Promise<SendMessageR
     if ((channel.settings as Record<string, unknown> | null)?.plan_disabled === true) {
       throw new ChannelSendError('This account was disconnected: the free plan allows 1 account per service', 'not_configured')
     }
-    const recipient = await resolveRecipient(channel, conversation.contact_id)
+    const recipient = await resolveRecipient(channel, conversation.contact_id, conversation.contact_identity_id)
     if (!recipient) throw new ChannelSendError(`Contact has no ${channel.type} identity`, 'unsupported')
     const outbound = channel.type === 'whatsapp' && content.type === 'template' ? await withTemplateCategory(channel, content) : content
     const result = await getAdapter(channel.type).send({ channel, recipient, replyToExternalId }, outbound)
@@ -202,7 +210,8 @@ export async function sendMessage(input: SendMessageInput): Promise<SendMessageR
 
     // WhatsApp may have accepted a different variant of the number;
     // remember it so the next send goes straight through.
-    if (channel?.type === 'whatsapp' && usedRecipient && !isBsuid(usedRecipient)) {
+    // (Not for a chat pinned to one of a merged contact's numbers.)
+    if (channel?.type === 'whatsapp' && usedRecipient && !isBsuid(usedRecipient) && !conversation.contact_identity_id) {
       await db.contacts
         .updateMany({
           where: { id: conversation.contact_id, phone: { not: `+${usedRecipient}` } },
@@ -241,7 +250,7 @@ export async function sendReaction(input: {
   const msg = await tenantDb(input.workspaceId)
     .messages.findFirst({
       where: { id: input.messageId, conversation_id: input.conversationId },
-      select: { message_id: true, conversations: { select: { contact_id: true, channel_id: true, channel_type: true } } },
+      select: { message_id: true, conversations: { select: { contact_id: true, channel_id: true, channel_type: true, contact_identity_id: true } } },
     })
     .catch(() => null)
   const conv = msg?.conversations ?? null
@@ -250,7 +259,7 @@ export async function sendReaction(input: {
   if (!channel) return
   const adapter = getAdapter(channel.type)
   if (!adapter.sendReaction) return
-  const recipient = await resolveRecipient(channel, conv.contact_id)
+  const recipient = await resolveRecipient(channel, conv.contact_id, conv.contact_identity_id)
   if (!recipient) return
   await adapter.sendReaction({ channel, recipient }, msg.message_id, input.emoji)
 }

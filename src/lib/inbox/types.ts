@@ -18,6 +18,8 @@ export const EVENT_TYPES = [
   'ai_crm',
   /** The customer arrived from an ad, a post or a campaign link (migration 52). */
   'origin',
+  /** Another contact (same customer, other account) was merged into this one (migration 54). */
+  'contact_merged',
 ] as const
 export type ConversationEventType = (typeof EVENT_TYPES)[number]
 

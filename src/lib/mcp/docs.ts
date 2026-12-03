@@ -65,6 +65,7 @@ export const MCP_TOOL_GROUPS: McpToolGroup[] = [
       { name: 'update_contact', role: 'agent', desc: { es: 'Cambia nombre, teléfono, correo o empresa.', en: 'Changes name, phone, email or company.' } },
       { name: 'tag_contact', role: 'agent', desc: { es: 'Agrega una etiqueta (la crea si no existe).', en: 'Adds a tag (creates it if missing).' } },
       { name: 'untag_contact', role: 'agent', desc: { es: 'Quita una etiqueta.', en: 'Removes a tag.' } },
+      { name: 'merge_contacts', role: 'agent', desc: { es: 'Une dos contactos del mismo cliente (todo pasa al que se queda; el otro se elimina).', en: 'Merges two contacts of the same customer (everything moves to the one that stays; the other is deleted).' } },
       { name: 'create_quick_reply', role: 'agent', desc: { es: 'Crea una respuesta rápida (compartida solo si eres administrador).', en: 'Creates a quick reply (shared only if you are an admin).' } },
     ],
   },

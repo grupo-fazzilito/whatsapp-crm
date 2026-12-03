@@ -7,6 +7,9 @@ import { useT } from '@/i18n/client';
 import { NoTagsHint } from '@/components/tags/no-tags-hint';
 import { ContactOrigin } from '@/components/origin/contact-origin';
 import { CustomFieldInput } from '@/components/crm/custom-field-input';
+import { MergeContactDialog } from '@/components/contacts/merge-contact-dialog';
+import { useWorkspace } from '@/hooks/use-workspace';
+import { mayMergeContacts } from '@/lib/crm/merge-shared';
 import { toast } from 'sonner';
 import type { Contact, Tag, ContactTag, ContactNote, CustomField, ContactCustomValue, Deal } from '@/types';
 import {
@@ -36,6 +39,7 @@ import {
   Save,
   X,
   DollarSign,
+  GitMerge,
 } from 'lucide-react';
 
 interface ContactDetailViewProps {
@@ -52,6 +56,9 @@ export function ContactDetailView({
   onUpdated,
 }: ContactDetailViewProps) {
   const t = useT();
+  const { role, sections } = useWorkspace();
+  const canMerge = mayMergeContacts(role, sections);
+  const [mergeOpen, setMergeOpen] = useState(false);
   const [contact, setContact] = useState<Contact | null>(null);
   const [loading, setLoading] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
@@ -426,6 +433,17 @@ export function ContactDetailView({
                     )}
                     Save Changes
                   </Button>
+                  {canMerge && (
+                    <Button
+                      variant="outline"
+                      onClick={() => setMergeOpen(true)}
+                      className="border-slate-700 text-slate-300 hover:bg-slate-800 w-full"
+                      size="sm"
+                    >
+                      <GitMerge className="size-3.5" />
+                      {t('crm.contactMerge.action')}
+                    </Button>
+                  )}
                 </div>
                 <ContactOrigin key={contact.id} contactId={contact.id} full className="mt-5 border-t border-slate-700/50 pt-4" />
               </TabsContent>
@@ -638,6 +656,19 @@ export function ContactDetailView({
           </div>
         )}
       </SheetContent>
+      <MergeContactDialog
+        open={mergeOpen}
+        onOpenChange={setMergeOpen}
+        target={contact ? { id: contact.id, name: contact.name ?? null } : null}
+        onMerged={() => {
+          fetchContact();
+          fetchTags();
+          fetchNotes();
+          fetchCustomFields();
+          fetchDeals();
+          onUpdated();
+        }}
+      />
     </Sheet>
   );
 }

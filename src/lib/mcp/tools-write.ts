@@ -6,6 +6,7 @@ import { sendConversationMessage } from '@/lib/public-api/conversations'
 import { addTag, createContact, removeTag, updateContact } from '@/lib/public-api/contacts'
 import { createDeal, createTask, updateDeal } from '@/lib/public-api/crm'
 import { TASK_PRIORITIES } from '@/lib/crm/tasks'
+import { MergeError, mergeContacts } from '@/lib/crm/merge'
 import { POST as agentsPOST } from '@/app/api/agents/route'
 import { PATCH as agentPATCH } from '@/app/api/agents/[id]/route'
 import { POST as faqsPOST } from '@/app/api/business/faqs/route'
@@ -161,6 +162,32 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     await logActivity(p, { tool: 'untag_contact', summary: 'Etiqueta quitada', targetType: 'contact', targetId: a.contact_id })
     return { ok: true }
   })
+
+  defineTool(server, p,
+    'merge_contacts',
+    {
+      title: 'Merge two contacts',
+      description:
+        "The same customer as two contacts (e.g. wrote from another Instagram account): moves everything of source_contact_id (chats, one per account; accounts, tags, custom fields, notes, deals, orders, bookings, tasks) to contact_id and deletes the source. Can't be undone. Fields default to contact_id's value (or the source's when contact_id has none).",
+      write: true,
+      input: z.object({
+        contact_id: id.describe('The contact that stays.'),
+        source_contact_id: id.describe('The contact merged in and deleted.'),
+        fields: z.object({ name: z.enum(['source', 'target']).optional(), phone: z.enum(['source', 'target']).optional(), email: z.enum(['source', 'target']).optional(), company: z.enum(['source', 'target']).optional(), avatar_url: z.enum(['source', 'target']).optional() }).optional().describe("Which contact each field is taken from."),
+        custom_values: z.record(id, z.enum(['source', 'target'])).optional().describe("custom_field_id → which value wins when both have one (default 'target')."),
+      }),
+    },
+    async ({ contact_id, source_contact_id, fields, custom_values }) => {
+      try {
+        const r = await mergeContacts(ws.id, { targetId: contact_id, sourceId: source_contact_id, choices: { fields, custom_values }, actorUserId: p.actor.user.id })
+        await logActivity(p, { tool: 'merge_contacts', summary: `Contacto unido: ${source_contact_id} → ${r.contact.name ?? contact_id}`, targetType: 'contact', targetId: contact_id })
+        return r
+      } catch (err) {
+        if (err instanceof MergeError) throw new ToolError(err.code === 'not_found' ? 'Contact not found.' : 'Pick two different contacts.')
+        throw err
+      }
+    },
+  )
 
   // ---------------- AI agents & knowledge ----------------
 

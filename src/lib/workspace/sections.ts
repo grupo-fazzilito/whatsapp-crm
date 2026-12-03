@@ -233,6 +233,7 @@ const TOOL_SECTIONS: Record<string, SectionKey> = {
   update_contact: 'contacts',
   tag_contact: 'contacts',
   untag_contact: 'contacts',
+  merge_contacts: 'contacts',
   list_bookings: 'bookings',
   list_orders: 'orders',
   list_products: 'catalog',
