@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
-import { getTemplate } from '@/lib/automations/templates'
+import { getTemplate, localizedTemplate, templateLabels } from '@/lib/automations/templates'
+import { getT } from '@/i18n/server'
 import { insertSteps, type BuilderStepInput } from '@/lib/automations/steps-tree'
 import {
   partitionIssues,
@@ -44,10 +45,13 @@ export async function POST(request: Request) {
   let effectiveTriggerConfig = trigger_config
 
   if (template && (!steps || steps.length === 0)) {
-    const t = getTemplate(template)
-    if (t) {
-      effectiveName = effectiveName ?? t.name
-      effectiveDescription = effectiveDescription ?? t.description
+    // Cloned in the language the person is using (the messages too).
+    const tr = getTemplate(template) ? await getT() : null
+    const t = tr ? localizedTemplate(template, tr) : null
+    if (t && tr) {
+      const labels = templateLabels(t.slug, tr)
+      effectiveName = effectiveName ?? labels.name
+      effectiveDescription = effectiveDescription ?? labels.description
       effectiveTriggerType = effectiveTriggerType ?? t.trigger_type
       effectiveTriggerConfig = effectiveTriggerConfig ?? t.trigger_config
       effectiveSteps = t.steps as unknown as BuilderStepInput[]
