@@ -63,6 +63,10 @@ export const DOCS_UI = {
     all: 'Todos',
     cta: 'Crear cuenta gratis',
     ctaNote: 'Plan gratis para siempre, sin tarjeta.',
+    articlesNav: 'Artículos de ayuda',
+    sidebarSearch: 'Buscar en la ayuda…',
+    prev: 'Anterior',
+    next: 'Siguiente',
     searchLabel: 'Buscar en la ayuda y el glosario',
     searchPlaceholder: 'Busca una palabra o función: coexistencia, créditos, etiquetas…',
     noResults: 'No encontramos nada con esas palabras. Prueba con otra palabra o con menos palabras.',
@@ -90,6 +94,10 @@ export const DOCS_UI = {
     all: 'All',
     cta: 'Create a free account',
     ctaNote: 'Free forever plan, no card needed.',
+    articlesNav: 'Help articles',
+    sidebarSearch: 'Search the help center…',
+    prev: 'Previous',
+    next: 'Next',
     searchLabel: 'Search the help center and glossary',
     searchPlaceholder: 'Search a word or feature: coexistence, credits, tags…',
     noResults: 'Nothing matches those words. Try another word or fewer words.',
@@ -133,4 +141,9 @@ export function searchIndex(locale: AppLocale): SearchDoc[] {
     return { kind: 'article', url: `/${locale}${HELP_BASE_PATH}/${a.slug}`, title: t.title, short: t.summary, body }
   })
   return [...terms, ...articles]
+}
+
+/** Help articles in reading order: by category, then as listed. */
+export function orderedHelp(): HelpArticle[] {
+  return DOC_CATEGORIES.flatMap((c) => HELP_ARTICLES.filter((a) => a.category === c))
 }
