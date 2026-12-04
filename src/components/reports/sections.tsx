@@ -111,6 +111,18 @@ export function AttentionSection({ data }: { data: ReportPayload }) {
         </ReportCard>
       )}
 
+      <ReportCard title={t('reports.closeReasons.title')} description={t('reports.closeReasons.description')}>
+        {a.closeReasons.length ? (
+          <BarList
+            ariaLabel={t('reports.closeReasons.title')}
+            rows={a.closeReasons.map((r) => ({ label: r.reason ?? t('reports.closeReasons.none'), value: r.count }))}
+            formatValue={f.n}
+          />
+        ) : (
+          <p className="text-sm text-muted-foreground">{t('reports.closeReasons.empty')}</p>
+        )}
+      </ReportCard>
+
       <ReportCard title={t('reports.attention.waitingTitle')} description={t('reports.attention.waitingDescription')}>
         <DataTable
           caption={t('reports.attention.waitingTitle')}

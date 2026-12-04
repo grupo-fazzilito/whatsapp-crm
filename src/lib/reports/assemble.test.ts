@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assembleReport, type AssembleInput } from './assemble'
+import { assembleReport, countCloseReasons, type AssembleInput } from './assemble'
 import { resolveRange } from './range'
 
 const NOW = new Date('2026-10-08T15:00:00Z')
@@ -103,5 +103,19 @@ describe('assembleReport', () => {
 
   it('no sales block when neither module is on', () => {
     expect(assembleReport(input({ modules: { orders: false, bookings: false } })).sales).toBeNull()
+  })
+})
+
+describe('close reasons', () => {
+  it('counts closes inside the window, most used first, "no reason" last', () => {
+    const w = { from: 1000, to: 2000 }
+    const c = (at: number, reason: string | null) => ({ conversationId: 'c', at, by: null, reason })
+    expect(
+      countCloseReasons([c(1100, null), c(1200, 'Venta'), c(1300, 'Venta'), c(1400, 'Spam'), c(1500, null), c(1600, null), c(900, 'Venta'), c(2000, 'Spam')], w),
+    ).toEqual([
+      { reason: 'Venta', count: 2 },
+      { reason: 'Spam', count: 1 },
+      { reason: null, count: 3 },
+    ])
   })
 })

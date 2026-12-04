@@ -237,6 +237,8 @@ export interface Closure {
   at: number
   /** Who resolved it (user id), when known. */
   by: string | null
+  /** Why ("Venta cerrada"…), when one was chosen. */
+  reason?: string | null
 }
 
 export interface ResolutionSummary {

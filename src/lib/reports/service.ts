@@ -118,18 +118,22 @@ async function paged<T>(build: (skip: number, take: number) => PromiseLike<T[]>)
 async function loadClosures(db: TenantDb, from: Date, to: Date): Promise<{ closures: Closure[]; basis: ResolutionBasis }> {
   const ev = await paged((skip, take) =>
     db.conversation_events.findMany({
-      select: { conversation_id: true, created_at: true, from_user: true },
+      select: { conversation_id: true, created_at: true, from_user: true, data: true },
       where: { type: 'resolved', created_at: { gte: from, lt: to } },
       orderBy: { created_at: 'asc' },
       skip,
       take,
     }),
   )
-  const closures: Closure[] = ev.map((e) => ({ conversationId: e.conversation_id, at: Date.parse(e.created_at as string), by: e.from_user }))
+  const reasonOf = (d: unknown) => {
+    const r = (d as { reason?: unknown } | null)?.reason
+    return typeof r === 'string' && r ? r : null
+  }
+  const closures: Closure[] = ev.map((e) => ({ conversationId: e.conversation_id, at: Date.parse(e.created_at as string), by: e.from_user, reason: reasonOf(e.data) }))
 
   const rs = await paged((skip, take) =>
     db.conversations.findMany({
-      select: { id: true, resolved_at: true, resolved_by: true },
+      select: { id: true, resolved_at: true, resolved_by: true, close_reason: true },
       where: { resolved_at: { gte: from, lt: to } },
       orderBy: { resolved_at: 'asc' },
       skip,
@@ -142,7 +146,7 @@ async function loadClosures(db: TenantDb, from: Date, to: Date): Promise<{ closu
   for (const r of rs) {
     const at = Date.parse(r.resolved_at as string)
     if ((known.get(r.id) ?? []).some((x) => Math.abs(x - at) < 60_000)) continue
-    closures.push({ conversationId: r.id, at, by: r.resolved_by })
+    closures.push({ conversationId: r.id, at, by: r.resolved_by, reason: r.close_reason ?? null })
     added++
   }
   const basis: ResolutionBasis = added > 0 ? 'mixed' : 'events'

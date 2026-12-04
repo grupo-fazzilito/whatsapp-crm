@@ -393,6 +393,12 @@
       },
       "tooMany": "Ya tienes reportes en preparación. Espera a que terminen.",
       "stillWorking": "Tu PDF aún se está preparando. Te avisaremos cuando esté listo."
+    },
+    "closeReasons": {
+      "title": "Motivos de cierre",
+      "description": "Por qué se resolvieron las conversaciones del periodo.",
+      "none": "Sin motivo",
+      "empty": "No se resolvieron conversaciones en este periodo."
     }
   }
 }

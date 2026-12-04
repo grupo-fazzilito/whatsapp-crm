@@ -393,6 +393,12 @@
       },
       "tooMany": "You already have reports being prepared. Wait for them to finish.",
       "stillWorking": "Your PDF is still being prepared. You'll be notified when it's ready."
+    },
+    "closeReasons": {
+      "title": "Close reasons",
+      "description": "Why the period's conversations were resolved.",
+      "none": "No reason",
+      "empty": "No conversations were resolved in this period."
     }
   }
 }

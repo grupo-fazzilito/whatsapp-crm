@@ -51,6 +51,7 @@ import { MessageComposer } from "./message-composer";
 import { AccessRequests, LockedPanel, PresenceLine, useCollisions } from "./collisions";
 import { ThreadSearch } from "./thread-search";
 import { SnoozeButton, useSnoozeLabel } from "./snooze";
+import { ResolveMenu } from "./close-reasons";
 import { TemplatePicker } from "./template-picker";
 import { ContinueFromBanner, takePendingTemplate } from "./continue-from";
 import { buildReplyPreview } from "./reply-quote";
@@ -742,6 +743,14 @@ export function MessageThread({
     if (ok) toast.success(resolving ? t("inboxpro.header.resolved") : t("inboxpro.header.reopened"));
   }, [conversation, patchConversation, t]);
 
+  const handleResolve = useCallback(
+    async (reason: string | null) => {
+      const ok = await patchConversation({ status: "closed", close_reason: reason });
+      if (ok) toast.success(t("inboxpro.header.resolved"));
+    },
+    [patchConversation, t],
+  );
+
   const handleTagLinksChange = useCallback(
     (convId: string, links: ConversationTagLink[]) => {
       onConversationPatch(convId, { conversation_tags: links });
@@ -1274,7 +1283,10 @@ export function MessageThread({
             />
           )}
 
-          {/* Resolve / reopen */}
+          {/* Resolve (with a close reason, see ./close-reasons.tsx) / reopen */}
+          {!isResolved ? (
+            <ResolveMenu onResolve={handleResolve} />
+          ) : (
           <button
             type="button"
             onClick={() => void handleResolveToggle()}
@@ -1297,6 +1309,7 @@ export function MessageThread({
               {isResolved ? t("inboxpro.header.reopen") : t("inboxpro.header.resolve")}
             </span>
           </button>
+          )}
         </div>
       </div>
 

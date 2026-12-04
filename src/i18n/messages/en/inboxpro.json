@@ -365,6 +365,18 @@
       "woken": "The conversation is back in the inbox",
       "failed": "Couldn't snooze",
       "banner": "Snoozed until {when}. It comes back earlier if the customer writes."
+    },
+    "closeReasons": {
+      "title": "Close reasons",
+      "description": "When resolving a conversation, pick why. Reportes shows how often each reason was used.",
+      "pick": "Why is it resolved?",
+      "none": "Resolve without a reason",
+      "add": "Add",
+      "placeholder": "New reason, e.g. \"Order delivered\"",
+      "remove": "Remove \"{reason}\"",
+      "emptyList": "No reasons: conversations are resolved without picking one.",
+      "saved": "Reasons saved",
+      "failed": "Couldn't save the reasons"
     }
   }
 }

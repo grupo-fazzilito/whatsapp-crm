@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { CircleCheck, CircleSlash, Loader2, Pencil, Plus, Shuffle, Trash2, Users } from 'lucide-react';
+import { CircleCheck, CircleSlash, ListChecks, Loader2, Pencil, Plus, Shuffle, Trash2, Users } from 'lucide-react';
+import { CloseReasonsEditor } from '@/components/inbox/close-reasons';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { useAuth } from '@/hooks/use-auth';
 import { useI18n } from '@/i18n/client';
@@ -213,6 +214,20 @@ export function TeamsManager() {
           </div>
           <p className="text-xs text-muted-foreground sm:col-span-2">{t('inboxpro.teams.autoAssign.help')}</p>
           {!isAdmin && <p className="text-xs text-muted-foreground sm:col-span-2">{t('inboxpro.teams.adminOnly')}</p>}
+        </CardContent>
+      </Card>
+
+      {/* Close reasons (see components/inbox/close-reasons.tsx) */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <ListChecks className="size-4 text-primary" aria-hidden="true" />
+            {t('inboxpro.closeReasons.title')}
+          </CardTitle>
+          <CardDescription>{t('inboxpro.closeReasons.description')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <CloseReasonsEditor canEdit={isAdmin} />
         </CardContent>
       </Card>
 

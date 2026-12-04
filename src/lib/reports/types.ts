@@ -99,6 +99,8 @@ export interface ReportPayload {
     withinSla: number
     slaRate: number | null
     resolution: { basis: ResolutionBasis; resolved: number; measured: number; medianMs: number | null; p90Ms: number | null }
+    /** Closes in the range by reason (null = closed without one), most used first. */
+    closeReasons: { reason: string | null; count: number }[]
     unansweredNow: { count: number; oldestSince: string | null; waiting: WaitingConversation[] }
   }
   volume: {
