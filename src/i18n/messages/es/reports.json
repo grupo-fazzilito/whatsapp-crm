@@ -262,15 +262,12 @@
       "replies": "Respuestas de la IA",
       "handoverRate": "Tasa de derivación a personas",
       "handoverSub": "{count} conversaciones derivadas",
-      "costUsd": "Costo interno de IA (USD)",
-      "costLocal": "Costo interno de IA ({currency})",
       "calls": "{count} llamadas al modelo",
-      "rate": "Tipo de cambio: {rate} {currency} por USD",
-      "noRate": "Configura el tipo de cambio en Ajustes del reporte.",
       "byAgentTitle": "Por agente de IA",
-      "internalCost": "Costo interno: lo que cuesta el modelo de IA a la plataforma, no lo que paga tu cliente.",
       "noAgent": "Sin agente (seguimientos, pruebas)",
-      "deletedAgent": "Agente eliminado"
+      "deletedAgent": "Agente eliminado",
+      "tokens": "Tokens de IA usados",
+      "tokensNote": "Tokens: el volumen de texto que leyó y escribió la IA. Tú no pagas por tokens: cada respuesta usa créditos."
     },
     "sales": {
       "orders": "Pedidos",
@@ -306,20 +303,19 @@
       "handovers": "Derivaciones",
       "handoverRate": "Tasa de derivación",
       "calls": "Llamadas",
-      "costUsd": "Costo USD",
-      "costLocal": "Costo {currency}",
       "status": "Estado",
       "count": "Cantidad",
-      "total": "Total"
+      "total": "Total",
+      "tokens": "Tokens"
     },
     "settings": {
       "button": "Ajustes",
       "title": "Ajustes de reportes",
-      "description": "Meta de tiempo de respuesta y tipo de cambio para el costo interno de IA.",
+      "description": "Meta de tiempo de respuesta y tipo de cambio para los costos estimados de WhatsApp.",
       "sla": "Meta de primera respuesta (minutos)",
       "slaHint": "Entre {min} y {max} minutos. Por defecto 15.",
       "usdRate": "Tipo de cambio ({currency} por 1 USD)",
-      "usdRateHint": "Convierte el costo de IA (en USD) a {currency}. Déjalo vacío para usar el valor por defecto.",
+      "usdRateHint": "Convierte a {currency} los costos estimados de WhatsApp (en USD). Déjalo vacío para usar el valor por defecto.",
       "save": "Guardar",
       "cancel": "Cancelar",
       "saved": "Ajustes guardados"
@@ -381,9 +377,9 @@
           "how": "Una buena señal es que la IA resuelva sola la mayoría de las consultas simples y que las derivadas lleguen rápido a una persona. Revisa la primera respuesta mediana de cada agente para detectar demoras."
         },
         "ai": {
-          "short": "Lo que hizo la IA, cuántas veces pasó a una persona y su costo.",
-          "intro": "Esta sección resume el trabajo de tus agentes de IA: cuántas respuestas enviaron, en cuántas conversaciones participaron, qué porcentaje derivaron a una persona y el costo interno del modelo de IA.",
-          "how": "Una tasa de derivación alta puede indicar que a la IA le falta información: completa las preguntas frecuentes, el catálogo o las instrucciones del agente. El costo interno es referencial; tú pagas con créditos."
+          "short": "Lo que hizo la IA, cuántas veces pasó a una persona y cuántos tokens usó.",
+          "intro": "Esta sección resume el trabajo de tus agentes de IA: cuántas respuestas enviaron, en cuántas conversaciones participaron, qué porcentaje derivaron a una persona y cuántos tokens usaron.",
+          "how": "Una tasa de derivación alta puede indicar que a la IA le falta información: completa las preguntas frecuentes, el catálogo o las instrucciones del agente. Los tokens miden cuánto texto procesó la IA; tú pagas con créditos."
         },
         "sales": {
           "short": "Pedidos, ventas, reservas y cuántas conversaciones terminan en compra.",

@@ -615,5 +615,12 @@ export const resultCompat = Prisma.defineExtension({
       paid_at: { needs: { paid_at: true }, compute: (r) => r.paid_at === null ? null : r.paid_at.toISOString() },
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
     },
+    conversation_presence: {
+      updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
+    },
+    conversation_access: {
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+      decided_at: { needs: { decided_at: true }, compute: (r) => r.decided_at === null ? null : r.decided_at.toISOString() },
+    },
   },
 })

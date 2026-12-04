@@ -261,14 +261,15 @@
       "adminOnly": "Solo los administradores pueden cambiar esta configuración.",
       "autoAssign": {
         "title": "Asignación automática",
-        "description": "Reparte las conversaciones nuevas entre las personas disponibles.",
+        "description": "Reparte las conversaciones nuevas y las que la IA pasa a una persona entre quienes están disponibles: por turnos, o a quien tenga menos conversaciones abiertas.",
         "mode": "Modo",
         "off": "Desactivada",
         "round_robin": "Por turnos (round robin)",
         "defaultTeam": "Grupo que recibe las conversaciones",
         "allMembers": "Todos los miembros",
         "help": "Se asigna cuando una conversación nueva recibe su primer mensaje y ningún agente de IA la atiende, o cuando la IA la pasa a una persona. Primero recibe quien lleva más tiempo sin una asignación.",
-        "saved": "Asignación automática actualizada"
+        "saved": "Asignación automática actualizada",
+        "least_open": "Al que tenga menos conversaciones abiertas"
       },
       "availability": {
         "title": "Disponibilidad",
@@ -293,6 +294,27 @@
       "team": "Equipo: {team}",
       "aiPaused": "IA en pausa hasta las {time}: atiende una persona",
       "aiActive": "{name} responde automáticamente"
+    },
+    "collisions": {
+      "viewing": "{names} está viendo",
+      "viewingMany": "{names} están viendo",
+      "typing": "{name} está escribiendo…",
+      "alsoTyping": "{name} también está escribiendo. Pónganse de acuerdo para no responder dos veces.",
+      "lockedTitle": "{name} está atendiendo este chat",
+      "lockedHint": "Puedes dejar una nota interna sin pedir acceso.",
+      "request": "Pedir acceso para escribir",
+      "requested": "Solicitud enviada. Esperando a {name}…",
+      "denied": "{name} rechazó tu solicitud.",
+      "enter": "Entrar sin pedir",
+      "requestFailed": "No se pudo enviar la solicitud",
+      "granted": "Puedes escribir: {name} te dio acceso.",
+      "entered": "Entraste al chat. Avisamos a {name}.",
+      "asks": "{name} quiere escribir en este chat",
+      "allow": "Permitir",
+      "deny": "Rechazar",
+      "decideFailed": "No se pudo responder la solicitud",
+      "locked": "Este chat lo atiende otra persona. Pide acceso para escribir.",
+      "someone": "Alguien"
     },
     "search": {
       "open": "Buscar en esta conversación",

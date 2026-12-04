@@ -11,7 +11,7 @@ import {
   slashQuery,
 } from './quick-replies'
 import { extractMentions, filterMentionCandidates, mentionQuery, splitMentions } from './mentions'
-import { parseInboxSettings, pickRoundRobin } from './assignment'
+import { parseInboxSettings, pickLeastOpen, pickRoundRobin } from './assignment'
 import { DEFAULT_FILTERS, filterAndSort, matchesFilters, sortConversations, type FilterableConversation } from './filters'
 import { isPriority, priorityOf, priorityRank } from './priority'
 import { notificationText, snippet } from './texts'
@@ -176,7 +176,23 @@ describe('round robin', () => {
     ).toBe('m')
   })
 
+  it('least open: fewest open conversations among the available, ties by turn', () => {
+    const c = [
+      { user_id: 'ana', available: true, last_assigned_at: null },
+      { user_id: 'luis', available: true, last_assigned_at: '2026-10-08T10:00:00Z' },
+      { user_id: 'eva', available: true, last_assigned_at: '2026-10-08T09:00:00Z' },
+      { user_id: 'out', available: false, last_assigned_at: null },
+    ]
+    const open = new Map([['ana', 15], ['luis', 2], ['eva', 2]])
+    expect(pickLeastOpen(c, open)).toBe('eva')
+    expect(pickLeastOpen(c, open, ['eva'])).toBe('luis')
+    // Nobody with chats counts as zero.
+    expect(pickLeastOpen(c, new Map([['ana', 1]]))).toBe('eva')
+    expect(pickLeastOpen(c.filter((x) => !x.available), open)).toBeNull()
+  })
+
   it('reads settings.inbox with defaults', () => {
+    expect(parseInboxSettings({ inbox: { auto_assign: 'least_open' } }).auto_assign).toBe('least_open')
     expect(parseInboxSettings(null)).toEqual({ auto_assign: 'off', default_team_id: null })
     expect(parseInboxSettings({ inbox: { auto_assign: 'round_robin', default_team_id: WS } })).toEqual({
       auto_assign: 'round_robin',

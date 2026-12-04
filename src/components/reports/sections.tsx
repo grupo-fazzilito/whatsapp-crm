@@ -361,20 +361,14 @@ export function AiSection({ data }: { data: ReportPayload }) {
   const totalHandovers = ai.agents.reduce((s, r) => s + r.handovers, 0);
   const totalConvs = ai.agents.reduce((s, r) => s + r.conversations, 0);
   const name = (r: AiAgentRow) => (r.aiAgentId ? r.name || t('reports.ai.deletedAgent') : t('reports.ai.noAgent'));
-  const rate = data.settings.usdRate;
   return (
     <div className="flex flex-col gap-4">
       <Grid>
         <StatTile label={t('reports.ai.replies')} value={f.n(totalReplies)} />
         <StatTile label={t('reports.ai.handoverRate')} value={f.pct(totalConvs ? totalHandovers / totalConvs : null)} sub={t('reports.ai.handoverSub', { count: f.n(totalHandovers) })} />
-        <StatTile label={t('reports.ai.costUsd')} value={f.usd(ai.totalCostUsd)} sub={t('reports.ai.calls', { count: f.n(ai.calls) })} />
-        <StatTile
-          label={t('reports.ai.costLocal', { currency: data.settings.currency })}
-          value={ai.totalCostLocal !== null ? f.money(ai.totalCostLocal) : '—'}
-          sub={rate !== null ? t('reports.ai.rate', { rate: String(rate), currency: data.settings.currency }) : t('reports.ai.noRate')}
-        />
+        <StatTile label={t('reports.ai.tokens')} value={f.n(ai.totalTokens)} sub={t('reports.ai.calls', { count: f.n(ai.calls) })} />
       </Grid>
-      <ReportCard title={t('reports.ai.byAgentTitle')} description={t('reports.ai.internalCost')}>
+      <ReportCard title={t('reports.ai.byAgentTitle')} description={t('reports.ai.tokensNote')}>
         <BarList ariaLabel={t('reports.ai.byAgentTitle')} rows={ai.agents.filter((r) => r.aiAgentId).map((r) => ({ label: name(r), value: r.replies }))} color={S_BOT} formatValue={f.n} />
         <DataTable<AiAgentRow>
           caption={t('reports.ai.byAgentTitle')}
@@ -389,14 +383,7 @@ export function AiSection({ data }: { data: ReportPayload }) {
             { key: 'handovers', label: t('reports.cols.handovers'), align: 'right', render: (r) => f.n(r.handovers), csv: (r) => r.handovers },
             { key: 'handoverRate', label: t('reports.cols.handoverRate'), align: 'right', render: (r) => f.pct(r.handoverRate), csv: (r) => (r.handoverRate === null ? null : Math.round(r.handoverRate * 1000) / 10) },
             { key: 'calls', label: t('reports.cols.calls'), align: 'right', render: (r) => f.n(r.calls), csv: (r) => r.calls },
-            { key: 'usd', label: t('reports.cols.costUsd'), align: 'right', render: (r) => f.usd(r.costUsd), csv: (r) => r.costUsd },
-            {
-              key: 'local',
-              label: t('reports.cols.costLocal', { currency: data.settings.currency }),
-              align: 'right',
-              render: (r) => (r.costLocal !== null ? f.money(r.costLocal) : '—'),
-              csv: (r) => (r.costLocal === null ? null : Math.round(r.costLocal * 10000) / 10000),
-            },
+            { key: 'tokens', label: t('reports.cols.tokens'), align: 'right', render: (r) => f.n(r.tokens), csv: (r) => r.tokens },
           ]}
         />
       </ReportCard>

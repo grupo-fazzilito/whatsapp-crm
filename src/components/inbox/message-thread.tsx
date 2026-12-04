@@ -48,6 +48,7 @@ import { MessageBubble } from "./message-bubble";
 import { SummarySheet } from "./ai-assist/summary-sheet";
 import { MessageActions } from "./message-actions";
 import { MessageComposer } from "./message-composer";
+import { AccessRequests, LockedPanel, PresenceLine, useCollisions } from "./collisions";
 import { ThreadSearch } from "./thread-search";
 import { TemplatePicker } from "./template-picker";
 import { ContinueFromBanner, takePendingTemplate } from "./continue-from";
@@ -551,6 +552,10 @@ export function MessageThread({
    * POST /api/whatsapp/send (channel-agnostic despite the path) and keep
    * the optimistic bubble in sync. Returns true when the provider took it.
    */
+  // Who else is here, and whether I may write (see ./collisions.tsx).
+  const collisions = useCollisions({ workspaceId, conversationId: conversation?.id ?? "", userId: user?.id });
+  const refreshCollisions = collisions.refresh;
+
   const postSend = useCallback(
     async (tempId: string, body: Record<string, unknown>): Promise<boolean> => {
       try {
@@ -563,7 +568,9 @@ export function MessageThread({
         const payload = await res.json().catch(() => ({}));
 
         if (!res.ok || payload?.status === "failed") {
-          const reason = payload?.error || `HTTP ${res.status}`;
+          // Someone else took the chat while I was typing: show the lock.
+          if (res.status === 423) void refreshCollisions();
+          const reason = res.status === 423 ? t("inboxpro.collisions.locked") : payload?.error || `HTTP ${res.status}`;
           console.error("Failed to send message:", reason);
           toast.error(t("inbox.thread.sendFailed", { reason }));
           // Mark the optimistic bubble as failed so the user sees what happened
@@ -584,7 +591,7 @@ export function MessageThread({
         return false;
       }
     },
-    [onUpdateMessage, t],
+    [onUpdateMessage, refreshCollisions, t],
   );
 
   const handleSend = useCallback(
@@ -1524,8 +1531,17 @@ export function MessageThread({
           <p className="mt-0.5 text-xs">{t("inbox.channel.removedHint")}</p>
         </div>
       ) : (
+      <>
+      <AccessRequests conversationId={conversation.id} snap={collisions.snap} onChanged={refreshCollisions} />
+      <PresenceLine snap={collisions.snap} />
       <MessageComposer
         conversationId={conversation.id}
+        lockedSlot={
+          collisions.snap?.state === "locked" ? (
+            <LockedPanel conversationId={conversation.id} snap={collisions.snap} onChanged={refreshCollisions} />
+          ) : undefined
+        }
+        onTyping={collisions.reportTyping}
         sessionExpired={sessionInfo.expired}
         capabilities={capabilities}
         onSend={handleSend}
@@ -1539,6 +1555,7 @@ export function MessageThread({
         quickReplyVars={quickReplyVars}
         onSendQuickAttachments={handleSendQuickAttachments}
       />
+      </>
       )}
 
       <SummarySheet

@@ -43,7 +43,7 @@ function input(over: Partial<AssembleInput> = {}): AssembleInput {
       orders_by_status: [{ status: 'cancelled', count: 1, total: 20 }, { status: 'pending', count: 2, total: 30 }],
       bookings_by_status: [],
       conversion: { active_conversations: 4, with_order: 1 },
-      ai_cost: [{ ai_agent_id: 'ai1', calls: 2, cost_usd: 0.02 }, { ai_agent_id: null, calls: 1, cost_usd: 0.01 }],
+      ai_cost: [{ ai_agent_id: 'ai1', calls: 2, input_tokens: 900, output_tokens: 100 }, { ai_agent_id: null, calls: 1, input_tokens: 40, output_tokens: 10 }],
       handovers: [{ ai_agent_id: 'ai1', count: 2, conversations: 1 }],
       handover_conversations: 1,
     },
@@ -86,13 +86,13 @@ describe('assembleReport', () => {
     expect(r.sales).toBeNull()
   })
 
-  it('AI rows include cost without an agent and local conversion', () => {
+  it('AI rows count tokens (never money), including usage without an agent', () => {
     const ai = assembleReport(input()).ai!
-    expect(ai.totalCostUsd).toBeCloseTo(0.03)
-    expect(ai.totalCostLocal).toBeCloseTo(0.1125)
+    expect(ai.totalTokens).toBe(1050)
+    expect(JSON.stringify(ai)).not.toMatch(/cost/i)
     const s = ai.agents.find((x) => x.aiAgentId === 'ai1')!
     expect(s).toMatchObject({ name: 'Sofía', replies: 1, handovers: 1, handoverRate: 1, calls: 2 })
-    expect(ai.agents.find((x) => x.aiAgentId === null)?.costUsd).toBe(0.01)
+    expect(ai.agents.find((x) => x.aiAgentId === null)?.tokens).toBe(50)
   })
 
   it('orders sorted by lifecycle; revenue excludes cancelled', () => {
