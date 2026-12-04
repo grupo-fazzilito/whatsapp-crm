@@ -259,14 +259,15 @@
       "csvMinutes": "En el CSV los tiempos están en minutos."
     },
     "ai": {
-      "replies": "Respuestas de la IA",
+      "replies": "Mensajes enviados por la IA",
       "handoverRate": "Tasa de derivación a personas",
       "handoverSub": "{count} conversaciones derivadas",
       "byAgentTitle": "Por agente de IA",
       "noAgent": "Sin agente (seguimientos, pruebas)",
       "deletedAgent": "Agente eliminado",
       "credits": "Créditos usados por la IA",
-      "creditsTotal": "{count} créditos usados en total por la cuenta"
+      "creditsTotal": "{count} créditos usados en total por la cuenta",
+      "repliesSub": "Saludos, menús y fotos de productos no usan créditos"
     },
     "sales": {
       "orders": "Pedidos",
@@ -377,7 +378,7 @@
         "ai": {
           "short": "Lo que hizo la IA, cuántas veces pasó a una persona y cuántos créditos usó.",
           "intro": "Esta sección resume el trabajo de tus agentes de IA: cuántas respuestas enviaron, en cuántas conversaciones participaron, qué porcentaje derivaron a una persona y cuántos créditos de tu cuenta usaron.",
-          "how": "Una tasa de derivación alta puede indicar que a la IA le falta información: completa las preguntas frecuentes, el catálogo o las instrucciones del agente. Los créditos son los de tu cuenta en el periodo."
+          "how": "Una tasa de derivación alta puede indicar que a la IA le falta información: completa las preguntas frecuentes, el catálogo o las instrucciones del agente. Los mensajes enviados incluyen saludos, menús de bienvenida, fotos de productos y avisos fuera de horario, que no usan créditos; cada respuesta que la IA redacta usa 1 crédito, aunque llegue en varios mensajes."
         },
         "sales": {
           "short": "Pedidos, ventas, reservas y cuántas conversaciones terminan en compra.",

@@ -341,7 +341,7 @@ export function ReportDocument({ report: r, meta, businessName, t, numLocale, si
       {/* 4. AI */}
       {r.ai &&
         cover('ai', [
-          { label: t('reports.ai.replies'), value: n(r.ai.agents.reduce((x, g) => x + g.replies, 0)) },
+          { label: t('reports.ai.replies'), value: n(r.ai.agents.reduce((x, g) => x + g.replies, 0)), sub: t('reports.ai.repliesSub') },
           {
             label: t('reports.ai.handoverRate'),
             value: pct(r.ai.agents.reduce((x, g) => x + g.conversations, 0) ? r.ai.agents.reduce((x, g) => x + g.handovers, 0) / r.ai.agents.reduce((x, g) => x + g.conversations, 0) : null),

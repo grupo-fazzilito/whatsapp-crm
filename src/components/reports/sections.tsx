@@ -364,7 +364,7 @@ export function AiSection({ data }: { data: ReportPayload }) {
   return (
     <div className="flex flex-col gap-4">
       <Grid>
-        <StatTile label={t('reports.ai.replies')} value={f.n(totalReplies)} />
+        <StatTile label={t('reports.ai.replies')} value={f.n(totalReplies)} sub={t('reports.ai.repliesSub')} />
         <StatTile label={t('reports.ai.handoverRate')} value={f.pct(totalConvs ? totalHandovers / totalConvs : null)} sub={t('reports.ai.handoverSub', { count: f.n(totalHandovers) })} />
         <StatTile label={t('reports.ai.credits')} value={f.n(ai.credits.ai)} sub={t('reports.ai.creditsTotal', { count: f.n(ai.credits.total) })} />
       </Grid>

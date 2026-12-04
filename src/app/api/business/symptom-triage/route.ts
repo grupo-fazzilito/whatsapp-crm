@@ -3,6 +3,7 @@ import { requireWorkspace } from '@/lib/workspace/context'
 import { isUuid } from '@/lib/workspace/constants'
 import { resolveIndustry } from '@/lib/industries'
 import { completeJson, LlmUnavailableError, parseJsonLoose } from '@/lib/ai/llm'
+import { canSpend, spend } from '@/lib/billing/credits'
 
 /**
  * POST /api/business/symptom-triage — {symptoms, contactId?, intakeId?}
@@ -79,6 +80,9 @@ RULES:
 
 Answer with JSON: {"urgency": "emergency"|"urgent"|"routine"|"self_care", "recommended_specialist": string|null, "recommended_staff_id": string|null, "suggested_action": string, "care_advice": string, "should_escalate": boolean}`
 
+  // Every AI answer costs a credit, like a reply.
+  if (!(await canSpend(ws.id, 'reply'))) return NextResponse.json({ error: 'no_credits' }, { status: 402 })
+
   let result: TriageResult
   try {
     const raw = await completeJson({
@@ -99,6 +103,7 @@ Answer with JSON: {"urgency": "emergency"|"urgent"|"routine"|"self_care", "recom
       care_advice: typeof parsed.care_advice === 'string' ? parsed.care_advice : '',
       should_escalate: !!parsed.should_escalate || parsed.urgency === 'emergency',
     }
+    await spend(ws.id, 'reply', { note: 'triage' })
   } catch (err) {
     if (err instanceof LlmUnavailableError) {
       return NextResponse.json({ error: 'IA no disponible: un administrador de la plataforma debe configurar un proveedor de IA (Panel de administración → Configuración).' }, { status: 503 })
