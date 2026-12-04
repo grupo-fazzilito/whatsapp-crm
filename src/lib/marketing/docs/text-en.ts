@@ -251,7 +251,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     term: "Roles",
     short: "Owner, Admin and Agent: they define what each person can do in Whasalia.",
     body: [
-      "A role groups permissions. Whasalia has three: Owner (who created the business), Admin and Agent.",
+      "A role groups permissions. Whasalia has three: Owner, Admin and Agent. Whoever creates the business becomes its owner, and there can be more than one.",
       "Agents answer chats; admins also set up the business, connect channels, see every conversation and manage Billing, Members, Integrations and Backup. For each agent you choose which sections they see, which conversations they see in the inbox and whether they can see customers' phone and email.",
       "Users are unlimited on every plan and there's no per-seat charge, so you can invite your whole team with the right role.",
     ],
@@ -279,7 +279,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "Which conversations an agent sees in the inbox: all of them, only those assigned to them, or those of their groups.",
     body: [
       "Inbox scope limits what each agent sees, so they focus on their own work or to protect information.",
-      "In Whasalia it's set in Settings → Members → Permissions, under “Which conversations they see in the Inbox”: All conversations, Only those assigned to them, or Those of their teams (and the ones assigned to them). It also applies to counters, search, notifications, the mobile app and the MCP connector.",
+      "In Whasalia it's set in Settings → Members → Permissions, under “Which conversations they see in the Inbox”: All conversations, Only those assigned to them, or Those of their teams (and the ones assigned to them). It also applies to counters, search, notifications and the MCP connector. It's chosen once the person has joined the business, not when inviting them.",
       "Admins always see every conversation.",
     ],
   },
@@ -722,6 +722,61 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
       "This way you can check or update your CRM from your usual AI assistant. Each message sent to a customer from the connector uses 1 credit.",
     ],
   },
+  // Settings and permissions
+  propietario: {
+    term: "Owner",
+    short: "The highest role in a Whasalia business: they can do everything, including managing admins and other owners.",
+    body: [
+      "The owner is the person responsible for the business in Whasalia. Whoever creates the business becomes its owner, and there can be more than one.",
+      "Only an owner can invite admins, change the role of an admin or another owner, make new owners and remove admins or owners from the business. They do it in Settings → Members, with each person's role selector. A business always needs at least one owner: the last one can't be removed or have their role changed.",
+      "Like admins, the owner sees the whole dashboard, every conversation and customers' full data.",
+    ],
+  },
+  "permisos-de-configuracion": {
+    term: "Settings permissions",
+    short: "Permissions given to an agent one by one to change templates, tags, fields, groups or the business setup, or to use the MCP connector.",
+    body: [
+      "An agent uses what the business has already set up, but doesn't change it. Settings permissions open specific parts of that setup to them.",
+      "In Whasalia they're in the “Settings” group of “What they can see”, when inviting an agent or in Settings → Members → Permissions: “WhatsApp templates”, “Tags”, “Custom fields”, “Groups”, “Business setup” and “MCP connector (Claude, ChatGPT…)”. With each one, the agent can create and change that very thing; without it, they only use it.",
+      "They're never included in “Everything”: they're ticked one by one. Credits, Billing, Integrations, Backup and Members stay admin-only.",
+    ],
+  },
+  "nombres-personalizados": {
+    term: "Custom names",
+    short: "What your business calls its team, services, bookings and customers, for example Appointments or Patients.",
+    body: [
+      "Every industry has its own words: a clinic sees patients, a restaurant takes reservations and a barbershop books appointments.",
+      "In Whasalia you change them in Settings → Business setup → Industry & modules, under “Custom names”: Team, Service, Booking and Customer, each in singular and plural. If you leave one empty, the suggested name for your business type is used.",
+      "This way your team sees its usual vocabulary in the dashboard, for example in the side menu.",
+    ],
+  },
+  "fechas-especiales": {
+    term: "Special dates",
+    short: "Holidays, closures or days with different hours than usual, so the schedule and the AI respect them.",
+    body: [
+      "The weekly schedule doesn't cover everything: holidays, a stock-taking day or a day you open later.",
+      "In Whasalia you add them in Settings → Business setup → Hours, under “Special dates”: choose the date, whether it's “Closed all day” or open with other hours, and an optional reason, for example “Public holiday”.",
+      "Your AI agents take them into account: they don't offer appointments when you're closed and, if that day has other hours, they only offer those.",
+    ],
+  },
+  "negocio-workspace": {
+    term: "Business (workspace)",
+    short: "Each business in your account has its own channels, contacts, team, settings, plan and credits.",
+    body: [
+      "With a single Whasalia account you can run more than one business, for example two branches or two brands.",
+      "In Whasalia you switch business by pressing its name at the top of the side menu, and create another one with “Create business”. Each business has its own channels, contacts, team and settings, and also its own plan and credits. Whoever creates it becomes its owner.",
+      "This way one business's customers and conversations never mix with another's.",
+    ],
+  },
+  "respuesta-rapida-compartida": {
+    term: "Shared quick reply",
+    short: "A quick reply an admin makes available to the whole team.",
+    body: [
+      "Quick replies can be personal or shared. A personal one is only seen and used by whoever created it; a shared one is used by the whole team.",
+      "In Whasalia, when creating or editing a reply in Settings → Quick replies, an admin ticks “Share with the whole team”. In the list each one says “Shared” or “Personal”. Only admins can share replies and change or delete shared ones.",
+      "They make everyone answer the usual questions the same way: opening hours, payment methods or the shop's address.",
+    ],
+  },
 }
 
 export const HELP_EN: Record<string, HelpText> = {
@@ -735,7 +790,13 @@ export const HELP_EN: Record<string, HelpText> = {
           "Go to whasalia.com and press “Sign up free”.",
           "Enter your full name, business name, business type, country, email and a password.",
           "Press the button to send the code and type the 6-digit code that arrives in your email.",
-          "Done: you're in the dashboard. If you see “Continue with Google”, you can also sign up with your Google account and then fill in your business details.",
+          "Done: you're in the dashboard. If you see “Continue with Google” or “Continue with Facebook”, you can also sign up with that account and then fill in your business details.",
+        ],
+      },
+      {
+        heading: "The “Set up your business” wizard",
+        paragraphs: [
+          "Once you're in, the “Set up your business” wizard opens and asks for the essentials step by step: your business, contact, hours, what you sell, frequent questions and your AI agent. If you'd rather do it later, press “I'll set it up later” and pick it up from the Dashboard with “Continue setup”.",
         ],
       },
       {
@@ -830,6 +891,14 @@ export const HELP_EN: Record<string, HelpText> = {
         paragraphs: [
           "You can send free-form messages up to 24 hours after the customer's last message. In the conversation you see how much time is left.",
           "When the window expires, the reply box shows “Window expired: use a template”. Press “Send template”, choose an approved template and fill in its variables. Templates are created in Settings → Templates and Meta reviews them before approving them. They also let you write to a customer first and send broadcasts.",
+        ],
+      },
+      {
+        heading: "Pause or resume the channel",
+        paragraphs: [
+          "If you need to stop serving a channel for a while without deleting it, an admin opens its card menu in Channels and presses “Pause”. It works the same on every channel.",
+          "While the channel is “Paused”, Whasalia ignores whatever arrives on it (messages, comments and calls), doesn't answer (no AI, flows or automations) and nothing can be sent from the inbox on that channel. The card explains this with a notice. What arrived during the pause doesn't show up in the inbox later.",
+          "To serve it again, press “Resume” in the same menu.",
         ],
       },
       {
@@ -1107,8 +1176,8 @@ export const HELP_EN: Record<string, HelpText> = {
       {
         heading: "Roles",
         bullets: [
-          "Owner: who created the business.",
-          "Admin: sets up the business, connects channels, sees the whole dashboard and every conversation, and manages Billing, Members, Integrations and Backup.",
+          "Owner: can do everything. Whoever creates the business becomes its owner, and there can be more than one. Only an owner invites admins, changes the role of admins and owners, and removes them from the business.",
+          "Admin: sets up the business, connects channels, sees the whole dashboard and every conversation, manages Credits, Billing, Integrations and Backup, and invites and removes agents.",
           "Agent: answers chats and only sees the sections you give them.",
         ],
       },
@@ -1116,18 +1185,36 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Invite a person",
         steps: [
           "Go to Settings → Members and press “Invite”.",
-          "Enter the person's email and choose the role.",
-          "If they're an Agent, tick the sections they can see and decide whether they can see customers' phone and email.",
+          "Enter the person's email and choose the role: Agent or, if you're an owner, also Admin.",
+          "If they're an Agent, tick under “What they can see” the sections they can open (or “Everything”) and decide whether they can see customers' phone and email.",
           "Send the invitation. They get an email with the link to join.",
+        ],
+        paragraphs: [
+          "Until it's accepted, the invitation shows in “Pending invitations”, on the same tab, with its expiry date. Which conversations they see in the Inbox is chosen later, in “Permissions”, once the person has joined.",
         ],
       },
       {
         heading: "Change an agent's permissions",
         paragraphs: ["In Settings → Members, press “Permissions” next to the person. You can change:"],
         bullets: [
-          "What they can see: the dashboard sections (Inbox, Contacts, Pipelines, Tasks, Reports, Broadcasts, Channels, WhatsApp templates, Tags, Groups, MCP connector and others). Their profile and Support are always available. For templates, tags and fields, having the section lets them create and change them; without it, they only use them.",
-          "Which conversations they see in the Inbox: All conversations, Only those assigned to them, or Those of their teams (and the ones assigned to them). It also applies to counters, search, notifications, the mobile app and the MCP connector.",
+          "What they can see: the dashboard sections, grouped into Main, Business, Tools and Settings. “Everything” ticks every section to see, but no settings permission (WhatsApp templates, Tags, Custom fields, Groups, Business setup and MCP connector): those are given one by one. With one of them the agent can create and change that very thing; without it, they only use it. Their profile and Support are always available.",
+          "Which conversations they see in the Inbox: All conversations, Only those assigned to them, or Those of their teams (and the ones assigned to them). It also applies to counters, search, notifications and the MCP connector.",
           "See customers' phone and email: on by default. When off, the person sees that data masked (for example +51 9•• ••• 678 and a•••@gmail.com) in the inbox, contacts, orders and Marian, and can't change it. They can still answer chats. It's enforced on the server.",
+        ],
+      },
+      {
+        heading: "Seeing isn't always changing",
+        paragraphs: [
+          "In AI agents, Automations and flows, Broadcasts, Channels, Catalog and Posts, an agent with the section sees everything, but creating or changing is for admins. The details are in the permissions table by role.",
+        ],
+      },
+      {
+        heading: "Change someone's role or remove them",
+        bullets: [
+          "In Settings → Members, each person's selector changes their role. An admin only manages agents; an owner can make people owners, admins or agents.",
+          "When you remove someone from the business, the conversations assigned to them become unassigned, so none is left unattended.",
+          "Anyone can leave with “Leave business”, except owners.",
+          "A business always needs at least one owner: the last one can't be removed or have their role changed.",
         ],
       },
       {
@@ -1659,7 +1746,16 @@ export const HELP_EN: Record<string, HelpText> = {
           "Enter your card in Culqi's secure window and pay. The plan is active right away and you get your receipt by email.",
         ],
         paragraphs: [
-          "In Settings → Billing you see your plan, available credits, the next charge and your invoices with their receipt, and with “Your plan and billing” you change the card or the extra usage limit, or cancel. “See usage” shows what each action costs and your movements.",
+          "The plan and the credits belong to each business: if you run several, each one has its own.",
+        ],
+      },
+      {
+        heading: "Where you see your plan and credits",
+        paragraphs: ["They're two Settings tabs, for admins only:"],
+        bullets: [
+          "Settings → Credits: your “Available credits”, “What each action costs” in credits and your credits' “Activity”.",
+          "Settings → Billing: the “Invoices” for each monthly charge, with their receipt.",
+          "On either tab, the “Your plan and billing” link opens your plan's details: status, available credits, next billing date, estimated next charge and card. There you also change the card with “Change card”, adjust the “Monthly extra usage limit”, edit your “Billing details” or cancel with “Cancel plan”.",
         ],
       },
       {
@@ -1711,6 +1807,384 @@ export const HELP_EN: Record<string, HelpText> = {
           "Each team member connects their own. Agents see this option only if an admin gives them the MCP connector section.",
           "You can disconnect an app at any time.",
           "Each message sent to a customer from the connector uses 1 credit.",
+        ],
+      },
+    ],
+  },
+  "que-puede-hacer-cada-rol": {
+    title: "What each role can do: permissions table",
+    summary: "What the owner, admins and agents can do in Whasalia, and what changes when you give an agent a section or a settings permission.",
+    sections: [
+      {
+        heading: "The three roles",
+        bullets: [
+          "Owner: can do everything. They're the only ones who invite admins, change the role of admins and owners, and remove them from the business. There can be more than one.",
+          "Admin: sees the whole dashboard, every conversation and customers' full data. Sets up the business, connects channels, manages Credits, Billing, Integrations and Backup, and invites and removes agents.",
+          "Agent: answers chats and only sees the sections ticked for them, with the conversations and contact data they're allowed to see.",
+        ],
+      },
+      {
+        heading: "The sections an agent can see",
+        paragraphs: ["In Settings → Members → Permissions, “What they can see” groups the sections like this:"],
+        bullets: [
+          "Main: Home (the Dashboard), Inbox, Contacts, Pipelines and Tasks.",
+          "Business, depending on your modules: Bookings (also opens the professionals), Catalog (also the services) and Orders and store (also the online store and the waitlist).",
+          "Tools: AI agents (with FAQs and the AI log), Automations and flows (with comments and reminders), Posts, Broadcasts, Channels and Reports.",
+          "Settings: the settings permissions, explained below.",
+        ],
+      },
+      {
+        heading: "What “Everything” means",
+        paragraphs: [
+          "“Everything” ticks every section to see, including any added in the future, but no settings permission. Their profile and Support are always available.",
+          "If an agent opens a page they don't have, Whasalia takes them to their first open section. The block is also enforced on the server, not only in the menu.",
+        ],
+      },
+      {
+        heading: "Seeing is not changing",
+        paragraphs: ["In these sections the agent sees everything, but changes are for admins. You'll see notices like “Only admins can create or change agents.”:"],
+        bullets: [
+          "AI agents and FAQs.",
+          "Automations, flows, comment replies and reminders.",
+          "Broadcasts.",
+          "Channels: connecting, editing, pausing or deleting a channel, its welcome menu and its calls.",
+          "Catalog, services, professionals and the store settings.",
+          "Posts.",
+          "Pipelines: creating or changing pipelines, stages and loss reasons. Deals can be created and moved by any agent with the section.",
+          "Reports: the agent sees “My performance”; business-wide reports and their settings are for admins.",
+        ],
+      },
+      {
+        heading: "What an agent with the section can do",
+        bullets: [
+          "Contacts: create, edit, import from CSV, merge and delete.",
+          "Deals and tasks.",
+          "Orders: create, change the status and mark as paid.",
+          "Bookings: create and edit.",
+          "Create their own quick replies, which are personal.",
+          "Use templates, tags and shared quick replies.",
+        ],
+      },
+      {
+        heading: "Settings permissions",
+        paragraphs: [
+          "In the “Settings” group of “What they can see” you can give an agent, one by one: WhatsApp templates, Tags, Custom fields, Groups, Business setup and MCP connector (Claude, ChatGPT…). With each one they can create and change that very thing, like an admin; without it, they only use it.",
+          "With “Groups” they also manage auto-assignment. With “Business setup” they change the business profile, modules and hours and, if you have them, the payment methods and lead routing.",
+          "Credits, Billing, Integrations, Backup and Members are always admin-only.",
+        ],
+      },
+      {
+        heading: "Who manages the team",
+        bullets: [
+          "Inviting agents and changing their permissions: owners and admins.",
+          "Inviting admins, changing the role of an admin or owner and removing them: only an owner.",
+          "Sharing quick replies with the whole team: admins only.",
+        ],
+      },
+      {
+        heading: "Marian and the MCP connector",
+        paragraphs: [
+          "Marian and the MCP connector work with the same permissions as the person using them: they don't open sections that person doesn't have, they respect the conversations they can see, and they show contact data masked if it's masked for them.",
+        ],
+      },
+    ],
+  },
+  "tu-perfil-contrasena-y-sesiones": {
+    title: "Your profile, password, sessions and language",
+    summary: "Change your photo, name, email and password, sign out of all your devices, and choose the language, the theme and whether you're available.",
+    sections: [
+      {
+        heading: "Your profile",
+        paragraphs: ["Go to Settings → Profile, or press “Profile” in your photo's menu. There you change:"],
+        bullets: [
+          "Your photo: “Upload photo” or “Change photo”, as PNG, JPG, WebP or GIF up to 2 MB. “Remove” deletes it.",
+          "“Display name”: how your team sees you. Your photo and name appear in the header, the side menu and anywhere your teammates see you.",
+          "“Email”: if you change it, check both your current and your new inbox. Both must confirm before the change applies.",
+          "Under “Account details” you see your role, when you joined and your user ID.",
+        ],
+      },
+      {
+        heading: "Change your password",
+        steps: [
+          "In Settings → Profile, go to “Password”.",
+          "Enter your “Current password”, the “New password” (at least 8 characters) and “Confirm new password”.",
+          "Press “Update password”. You stay signed in on this device.",
+        ],
+      },
+      {
+        heading: "If you forgot your password",
+        steps: [
+          "On the sign-in screen, press “Forgot password?”.",
+          "Enter your email and press the button to send the code.",
+          "Type the 6-digit code you get by email and create your new password.",
+        ],
+        paragraphs: ["If the sign-in screen shows “Continue with Google” or “Continue with Facebook”, you can also sign in with that account."],
+      },
+      {
+        heading: "Sign out of all your devices",
+        paragraphs: [
+          "In Settings → Profile → “Active sessions”, press “Sign out of all devices” and confirm. You're signed out on every device where you signed in, including this one, and you'll have to sign in again. Use it if you lost a laptop or shared your password.",
+        ],
+      },
+      {
+        heading: "My Google Calendar",
+        paragraphs: [
+          "If your business uses the Professionals and schedule module with one Google Calendar per professional, Settings → Profile shows “My Google Calendar”. If your user is linked to a professional, you connect your calendar there: your bookings arrive as events and your busy times aren't offered to customers. If you're not linked, ask an admin to link you.",
+        ],
+      },
+      {
+        heading: "Language, theme and availability",
+        bullets: [
+          "Language: choose Spanish or English in the top bar or in your photo's menu.",
+          "Theme: switch between light and dark mode from the top bar.",
+          "“Available”: it's in your photo's menu. On, you get conversations through auto-assignment; off, you don't get automatic conversations.",
+        ],
+      },
+    ],
+  },
+  "configuracion-del-negocio": {
+    title: "Set up your business details, hours and modules",
+    summary: "Fill in your business details, choose its modules, what things are called and your hours, so your team and your AI agents work with real information.",
+    sections: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Go to Settings → Business setup. Admins see it, and so do agents with the “Business setup” permission. It has the Profile, Industry & modules and Hours tabs. Orders & payments shows up if you use the Orders module, and Lead routing for real estate businesses.",
+          "Your AI agents use this information to answer, so it's worth keeping it complete and up to date.",
+        ],
+      },
+      {
+        heading: "Profile",
+        bullets: [
+          "“Business name” and “Specialty”, for example Classic barbershop or Dental care.",
+          "“Description (used by the AI)”: what your business does, what sets it apart, its key policies and payment methods. Be clear and specific: your AI agents read this text.",
+          "“Contact & location”: phone, email, website, “Google Maps link”, address, city, state or province, postal code and country.",
+          "“Region”: the currency of your prices, the time zone for scheduling and the business's main language.",
+        ],
+      },
+      {
+        heading: "Industry & modules",
+        bullets: [
+          "“Business type”: sets the names your team sees, the available modules and how the AI behaves.",
+          "“Modules”: Appointments & bookings, Professionals and schedule, Services, Products, Orders and Symptom triage. Choosing the business type turns on the recommended ones (marked “Recommended”), and you can turn on any other, for example if your restaurant also takes appointments.",
+          "Capacity per time slot: for bookings not assigned to a team member, you choose how many are accepted at the same time, for example the tables available.",
+          "“Custom names”: what your business calls the team, services, bookings and customers, in singular and plural. If you leave one empty, the suggested name is used.",
+        ],
+      },
+      {
+        heading: "Hours",
+        bullets: [
+          "“Opening hours”: mark each day as open or closed, with its opening and closing time, and add a “Break” if you need one. It uses the business's time zone.",
+          "“Special dates”: holidays, closures or different hours on a specific date. Choose the date, “Closed all day” or other hours, and an optional reason.",
+          "“Booking length and start times”, with the bookings module: the “Booking length (no service)” and how often “Bookings start”: every 15, 30 or 60 minutes. If the booking is for a service, that service's length is used. “How does it work?” shows examples. Changes apply to new bookings.",
+        ],
+      },
+      {
+        heading: "Orders & payments",
+        paragraphs: [
+          "With the Orders module, this tab sets the “Enabled fulfillment options”, the “Delivery fee”, the “Minimum order”, whether to “Message the customer when the status changes” on their order, and your “Payment methods”.",
+        ],
+      },
+      {
+        heading: "The “Set up your business” wizard",
+        paragraphs: [
+          "In a new business, admins see the “Set up your business” wizard, which asks for the essentials step by step: Your business, Contact, Hours, What you sell, Questions, Your agent and Done. Each step explains how your AI agent uses it.",
+          "If you press “I'll set it up later”, you can pick it up again from the Dashboard, in the “Get your account running” list, with “Continue setup”. Everything you save there can be changed later in Business setup.",
+        ],
+      },
+    ],
+  },
+  "etiquetas-y-campos-personalizados": {
+    title: "Tags and custom fields",
+    summary: "Sort your customers with colored tags, which the AI can also add, and keep your own data on each contact with custom fields.",
+    sections: [
+      {
+        heading: "Create a tag",
+        steps: [
+          "Go to Settings → Tags and press “New tag”.",
+          "Enter the “Name” and pick a “Color”.",
+          "Optional: under “When the AI adds it”, describe when the AI agent should add it, for example “the customer asks about braces”.",
+          "Save the tag.",
+        ],
+      },
+      {
+        heading: "When the AI adds it",
+        paragraphs: [
+          "If you tell the AI when to use each tag, the agent adds it on its own. If you leave “When the AI adds it” empty, it only adds it when the name makes it very clear. Each tag the AI adds uses credits.",
+        ],
+      },
+      {
+        heading: "Where tags are used",
+        bullets: [
+          "In the inbox, to filter conversations by “Tags”.",
+          "In broadcasts, to send to contacts with certain tags or to exclude them.",
+          "If you delete a tag, it's removed from every contact. It can't be undone.",
+        ],
+      },
+      {
+        heading: "Create a custom field",
+        steps: [
+          "Go to Settings → Custom fields and press “Add field”.",
+          "Enter the “Field name”, for example Birthday or District.",
+          "Choose the “Type”: Text, Number, Date, List of options or Yes / No. For a list, enter the “Options”, one per line.",
+          "Press “Save”.",
+        ],
+        paragraphs: [
+          "Fields show up in the chat's CRM tab and on the contact's profile, where your team fills them in. If you delete a field, its value is erased from every contact.",
+        ],
+      },
+      {
+        heading: "Who can create them",
+        paragraphs: [
+          "In Settings, tags and fields are created and changed by admins and by agents with the “Tags” or “Custom fields” permission. The rest of the team uses them: they tag chats and fill in contacts' fields.",
+        ],
+      },
+    ],
+  },
+  "respuestas-rapidas": {
+    title: "Quick replies with shortcuts, variables and files",
+    summary: "Save the messages you write most with a shortcut, insert them by typing / in the chat and share them with your team.",
+    sections: [
+      {
+        heading: "Create a quick reply",
+        steps: [
+          "Go to Settings → Quick replies and press “New reply”.",
+          "Enter the “Shortcut”: lowercase letters, numbers, - and _, for example hours.",
+          "Enter a “Title” and the “Message”.",
+          "Optional: under “Attachments”, add up to 5 files.",
+          "Press “Save”.",
+        ],
+        paragraphs: ["If you don't have any yet, you can start from the /saludo, /horario and /pago examples with “Use this example”."],
+      },
+      {
+        heading: "Variables",
+        paragraphs: [
+          "In the message you can use {nombre}, {negocio}, {agente} and {fecha}. When you insert the reply they're replaced with the customer's name, your business's name, your name and today's date. If the customer has no name, the variable is dropped: “Hola {nombre}, …” becomes “Hola, …”.",
+        ],
+      },
+      {
+        heading: "Use them in the chat",
+        paragraphs: [
+          "In the inbox, type / in the message box and pick the reply, or keep typing its shortcut. The text stays in the box so you can review it before sending. If the channel doesn't support files, only the text is inserted.",
+        ],
+      },
+      {
+        heading: "Personal and shared",
+        bullets: [
+          "Each member creates their own replies, which only they see: they say “Personal”.",
+          "Admins can tick “Share with the whole team” so everyone can use it: it says “Shared”. Replies an admin creates come shared.",
+          "A shared reply can only be changed or deleted by admins; a personal one, by whoever created it.",
+        ],
+      },
+      {
+        heading: "Quick replies and templates",
+        paragraphs: [
+          "Quick replies don't need Meta's approval. On WhatsApp, outside the 24-hour window you need an approved template.",
+        ],
+      },
+    ],
+  },
+  "respaldo-de-datos": {
+    title: "Download a backup of your data",
+    summary: "Download a ZIP file with your conversations, contacts, products, automations and templates as CSV, to keep a copy outside Whasalia.",
+    sections: [
+      {
+        heading: "Before you start",
+        bullets: [
+          "Only admins see Settings → Backup.",
+          "Downloading backups is part of the monthly plan. On the free plan you'll see a notice to subscribe.",
+        ],
+      },
+      {
+        heading: "Steps",
+        steps: [
+          "Go to Settings → Backup.",
+          "Under “What to include”, tick what you want: Conversations, Contacts, Products, Automations or WhatsApp templates.",
+          "Optional: choose a range with “From” and “To”. If you leave the dates empty, you download the whole history. Dates use your business's time zone.",
+          "If you include conversations, decide whether to “Include the team's internal notes”.",
+          "Press “Download backup”.",
+        ],
+      },
+      {
+        heading: "What you get",
+        bullets: [
+          "A ZIP file with CSV files that open in Excel or Google Sheets.",
+          "In conversations, files (photos, audio, documents) are included as links. Opening them requires being signed in to Whasalia.",
+          "If you download several backups in a short time, you'll have to wait a while before the next one.",
+        ],
+      },
+    ],
+  },
+  "varios-negocios": {
+    title: "Run several businesses with one account",
+    summary: "Use a single account for several businesses, each with its own channels, contacts, team, settings, plan and credits.",
+    sections: [
+      {
+        heading: "Switch business",
+        paragraphs: [
+          "Press your business's name at the top of the side menu. You'll see the list of businesses you belong to: pick one and the dashboard switches to it.",
+        ],
+      },
+      {
+        heading: "Create another business",
+        steps: [
+          "Press your business's name at the top of the side menu and choose “Create business”.",
+          "Enter the “Business name” and choose the “Business type” and “Country”.",
+          "Press “Create”. Whasalia takes you to the new business and you become its owner.",
+        ],
+      },
+      {
+        heading: "What each business has",
+        bullets: [
+          "Its own channels, contacts, conversations and team.",
+          "Its own settings: details, hours, modules, AI agents and automations.",
+          "Its own plan and its own credits.",
+          "Your role can differ in each one: for example, owner in one and agent in another.",
+        ],
+      },
+      {
+        heading: "Join someone else's business",
+        paragraphs: [
+          "If someone invites you to their business, accept the invitation from the link in the email. That business is added to your list and you can move between them without signing out.",
+        ],
+      },
+    ],
+  },
+  "soporte-y-visita-guiada": {
+    title: "Get help: tickets, chat and guided tour",
+    summary: "Create a ticket for the Whasalia team, follow their replies in Support, chat live or replay the dashboard's guided tour.",
+    sections: [
+      {
+        heading: "Create a ticket",
+        steps: [
+          "Press the “Help and support” icon in the top bar and choose “Create ticket”.",
+          "Enter the “Subject” and choose the “Category” (Technical issue, Payments and credits, WhatsApp and channels, AI agents, Account and users or Other) and the “Priority” (Low, Normal or High).",
+          "Under “Description”, explain what's happening, what you expected and the steps to reproduce it. If it helps, use “Attach files”.",
+          "Press “Send ticket”. We'll reply there and by email.",
+        ],
+      },
+      {
+        heading: "Follow your tickets",
+        paragraphs: [
+          "“Help and support” → “My tickets” opens the Support page, with your tickets and the conversation with the support team. There you reply, create another one with “New ticket” or close it with “Close ticket”. Each ticket has a status:",
+        ],
+        bullets: [
+          "Open: the support team has received it.",
+          "In progress: the team is working on it.",
+          "Waiting for you: the team needs something from you.",
+          "Closed: if you reply, it reopens.",
+        ],
+      },
+      {
+        heading: "Live chat",
+        paragraphs: [
+          "“Live chat”, in the same menu, opens a chat with the Whasalia team. If it isn't available at that moment, create a ticket.",
+        ],
+      },
+      {
+        heading: "Guided tour",
+        paragraphs: [
+          "The guided tour shows you in a minute where everything is in the dashboard. To replay it whenever you like, press the compass icon (“Guided tour”) in the top bar.",
         ],
       },
     ],
