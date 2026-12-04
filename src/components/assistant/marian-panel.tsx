@@ -18,7 +18,9 @@ export const MARIAN_AVATAR = "/images/marian.svg";
 
 interface PendingAction {
   token: string;
+  /** One line per change. */
   summary: string;
+  count: number;
 }
 
 interface Line {
@@ -163,8 +165,10 @@ export function MarianPanel({ open, onOpenChange }: { open: boolean; onOpenChang
       let content: string;
       if (res.status === 400) content = t("assistant.errors.expired");
       else if (res.status === 403) content = t("assistant.errors.forbidden");
-      else if (!res.ok || !data.ok) content = data?.result ? `${t("assistant.errors.generic")}\n${data.result}` : t("assistant.errors.generic");
-      else content = t("assistant.done");
+      else if (!res.ok || !data.ok) {
+        const head = data?.done ? t("assistant.partlyDone", { done: String(data.done), total: String(data.total) }) : t("assistant.errors.generic");
+        content = data?.result ? `${head}\n${data.result}` : head;
+      } else content = data?.total > 1 ? t("assistant.doneMany", { n: String(data.total) }) : t("assistant.done");
       setLines((l) => [...l, { role: "assistant", content }]);
     } catch {
       setLines((l) => [...l, { role: "assistant", content: t("assistant.errors.generic"), error: "generic" }]);
@@ -221,7 +225,7 @@ export function MarianPanel({ open, onOpenChange }: { open: boolean; onOpenChang
               ))}
               {l.pending && (
                 <div className="mt-2 rounded-lg border border-emerald-300/60 bg-white/70 p-2.5 text-xs dark:border-emerald-700/50 dark:bg-slate-900/50">
-                  <p className="font-medium text-foreground">{l.pending.summary}</p>
+                  <p className="font-medium whitespace-pre-line text-foreground">{l.pending.summary}</p>
                   <div className="mt-2 flex gap-2">
                     <button type="button" disabled={busy} onClick={() => resolvePending(i, true)} className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-500 disabled:opacity-50">
                       <Check className="size-3.5" aria-hidden /> {t("assistant.confirm")}
