@@ -1813,6 +1813,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     },
     "mcp_activity_undone": {
       "rel": "mcp_activity"
+    },
+    "assistant_chats": {
+      "rel": "assistant_chats"
     }
   },
   "webhook_deliveries": {
@@ -2220,6 +2223,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "mcp_activity": {
       "rel": "mcp_activity"
     },
+    "assistant_chats": {
+      "rel": "assistant_chats"
+    },
     "business_integrations": {
       "rel": "business_integrations"
     }
@@ -2575,5 +2581,15 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "expires_at": "timestamp",
     "answered_at": "timestamp",
     "comment_until": "timestamp"
+  },
+  "assistant_chats": {
+    "created_at": "timestamp",
+    "updated_at": "timestamp",
+    "workspaces": {
+      "rel": "workspaces"
+    },
+    "users": {
+      "rel": "users"
+    }
   }
 }
