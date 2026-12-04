@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  validateChannelRules,
   validateStepsForActivation,
   validateTriggerForActivation,
 } from "./validate";
@@ -212,13 +213,29 @@ describe("validateTriggerForActivation", () => {
     expect(issues.map((i) => i.path)).toContain("trigger.match_type");
   });
 
-  it("requires schedule on time_based triggers", () => {
+  it("requires a readable schedule on time_based triggers", () => {
     expect(validateTriggerForActivation("time_based", {})).toEqual([
-      { path: "trigger.schedule", message: "schedule is required" },
+      { path: "trigger.schedule", message: "schedule is required", code: "schedule_required" },
     ]);
+    expect(validateTriggerForActivation("time_based", { schedule: "*/5 * * * *" })).toHaveLength(1);
+    expect(validateTriggerForActivation("time_based", { repeat: "once", time: "09:00" })).toHaveLength(1);
+    // Legacy shapes keep validating.
     expect(
       validateTriggerForActivation("time_based", { schedule: "0 9 * * *" }),
     ).toEqual([]);
+    expect(validateTriggerForActivation("time_based", { schedule: "09:00" })).toEqual([]);
+    expect(
+      validateTriggerForActivation("time_based", { repeat: "weekly", time: "09:00", days: [1, 3] }),
+    ).toEqual([]);
+  });
+
+  it("message_content conditions need a value, not an operand", () => {
+    expect(
+      validateStepsForActivation([{ step_type: "condition", step_config: { subject: "message_content", value: "precio" } }]),
+    ).toEqual([]);
+    expect(
+      validateStepsForActivation([{ step_type: "condition", step_config: { subject: "message_content" } }]).map((i) => i.path),
+    ).toEqual(["steps[0].value"]);
   });
 
   it("requires tag_id on tag_added triggers", () => {
@@ -232,5 +249,28 @@ describe("validateTriggerForActivation", () => {
 
   it("does not flag unknown trigger types (handled elsewhere)", () => {
     expect(validateTriggerForActivation("some_future_trigger", {})).toEqual([]);
+  });
+});
+
+describe("scheduled (time_based) steps", () => {
+  const cfg = { repeat: "weekly", time: "09:00" };
+  const steps = [
+    { step_type: "send_webhook", step_config: { url: "https://x.pe/h" } },
+    { step_type: "send_message", step_config: { text: "Hola" } },
+  ];
+
+  it("contact steps need a tag to know whom they act on", () => {
+    const issues = validateChannelRules({ triggerType: "time_based", triggerConfig: cfg, steps, channels: [] });
+    expect(issues).toEqual([
+      expect.objectContaining({ path: "steps[1]", code: "schedule_needs_audience" }),
+    ]);
+    expect(issues[0].severity).toBeUndefined();
+  });
+
+  it("with a tag, free-form messages only warn about the 24 h window", () => {
+    const issues = validateChannelRules({ triggerType: "time_based", triggerConfig: { ...cfg, tag_id: "t1" }, steps, channels: [] });
+    expect(issues).toEqual([
+      expect.objectContaining({ path: "steps[1]", code: "schedule_window", severity: "warning" }),
+    ]);
   });
 });

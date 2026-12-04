@@ -9,6 +9,7 @@ import { isQualified, leadChanged, mergeLead } from './profile'
 import { selectRule } from './routing'
 import { dealOwnerUserId, moveContactDeal } from './pipeline'
 import type { LeadFields, LeadProfile, RoutingRule, VisitFeedback } from './types'
+import { emitConversationAssigned } from '@/lib/automations/events'
 
 // Lead profiles (tenant client: every query is confined to the workspace).
 
@@ -303,6 +304,7 @@ export async function routeLead(profile: LeadProfile, actorId: string | null = n
   if (!updated?.count) return null
 
   await markAssigned(profile.workspace_id, pick)
+  void emitConversationAssigned({ workspaceId: profile.workspace_id, conversationId: conv.id as string, agentId: pick, previousAgentId: null })
   await recordEvent({
     workspaceId: profile.workspace_id,
     conversationId: conv.id as string,

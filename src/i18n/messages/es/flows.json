@@ -242,7 +242,6 @@
           "company": "empresa"
         },
         "varPlaceholder": "ej. email",
-        "tagUuid": "UUID de la etiqueta",
         "operator": "Operador",
         "opPresent": "tiene valor",
         "opAbsent": "está vacío",
@@ -258,7 +257,7 @@
         "remove": "Quitar etiqueta",
         "tag": "Etiqueta",
         "pickTag": "Elige una etiqueta…",
-        "uuid": "UUID de la etiqueta",
+        "noTags": "Todavía no tienes etiquetas. Créalas en Configuración → Etiquetas y vuelve aquí.",
         "thenAdvance": "Luego avanza a"
       },
       "insertHere": "Insertar un paso aquí",

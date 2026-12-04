@@ -23,6 +23,7 @@ import { markAssigned, pickAssignee } from '@/lib/inbox/server'
 import { engineSendText, engineSendTemplate } from './meta-send'
 import { conversationWindow, loadConversationInfo, type ConversationInfo } from './followups'
 import { supportsTemplates, windowClosedMessage } from './followup-rules'
+import { addContactTags, emitConversationAssigned } from './events'
 
 /** automations rows carry workspace_id since migration 021. */
 type WsAutomation = Automation & { workspace_id: string }
@@ -50,7 +51,18 @@ export interface AutomationContext {
    * follow-up schedules.
    */
   followup?: boolean
+  /**
+   * Automations whose actions caused this event (add_tag → tag_added,
+   * assign_conversation → conversation_assigned). They don't run again for
+   * it, and the chain stops at MAX_CHAIN_DEPTH, so automations can't loop.
+   */
+  chain?: string[]
+  /** Scheduled run: the slot it belongs to ('YYYY-MM-DDTHH:mm'). */
+  scheduled_slot?: string
 }
+
+/** Automation-caused events nest at most this deep. */
+export const MAX_CHAIN_DEPTH = 3
 
 export interface DispatchInput {
   workspaceId: string
@@ -68,6 +80,11 @@ export interface DispatchInput {
  */
 export async function runAutomationsForTrigger(input: DispatchInput): Promise<void> {
   try {
+    const chain = input.context?.chain ?? []
+    if (chain.length >= MAX_CHAIN_DEPTH) {
+      console.warn('[automations] chain too deep, not firing', input.triggerType, chain)
+      return
+    }
     let automations: WsAutomation[]
     try {
       automations = (await tenantDb(input.workspaceId).automations.findMany({
@@ -80,6 +97,7 @@ export async function runAutomationsForTrigger(input: DispatchInput): Promise<vo
     if (automations.length === 0) return
 
     for (const automation of automations) {
+      if (chain.includes(automation.id)) continue
       if (!triggerMatches(automation, input.context)) continue
       try {
         await executeAutomation(automation, input)
@@ -425,11 +443,15 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
     case 'add_tag': {
       const cfg = step.step_config as TagStepConfig
       if (!args.contactId || !cfg.tag_id) throw new Error('add_tag needs contact + tag_id')
-      // ON CONFLICT (contact_id, tag_id) DO NOTHING
+      // ON CONFLICT (contact_id, tag_id) DO NOTHING; a new tag fires tag_added
+      // with this automation in the chain (it won't trigger itself).
       await quiet(
-        db.contact_tags.createMany({
-          data: [{ workspace_id: args.automation.workspace_id, contact_id: args.contactId, tag_id: cfg.tag_id }],
-          skipDuplicates: true,
+        addContactTags({
+          workspaceId: args.automation.workspace_id,
+          contactId: args.contactId,
+          tagIds: [cfg.tag_id],
+          conversationId: args.context.conversation_id ?? null,
+          chain: chainOf(args),
         }),
       )
       return `tag ${cfg.tag_id} added`
@@ -454,6 +476,13 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
       // (by turn, or fewest open conversations).
       if (cfg.mode === 'round_robin') agentId = (await pickAssignee(args.automation.workspace_id, null).catch(() => null)) ?? undefined
       if (!agentId) return 'no agent resolved'
+      // Only the conversations that change hands fire conversation_assigned.
+      const before = await db.conversations
+        .findMany({
+          select: { id: true, assigned_agent_id: true },
+          where: { workspace_id: args.automation.workspace_id, contact_id: args.contactId },
+        })
+        .catch(() => [])
       await quiet(
         db.conversations.updateMany({
           where: { workspace_id: args.automation.workspace_id, contact_id: args.contactId },
@@ -461,6 +490,16 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
         }),
       )
       if (cfg.mode === 'round_robin') await markAssigned(args.automation.workspace_id, agentId)
+      for (const conv of before) {
+        void emitConversationAssigned({
+          workspaceId: args.automation.workspace_id,
+          conversationId: conv.id,
+          agentId,
+          previousAgentId: conv.assigned_agent_id,
+          contactId: args.contactId,
+          chain: chainOf(args),
+        })
+      }
       return `assigned to ${agentId}`
     }
 
@@ -532,6 +571,11 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
 // Helpers
 // ------------------------------------------------------------
 
+/** The chain for events this run causes: the incoming chain plus this automation. */
+function chainOf(args: ExecuteArgs): string[] {
+  return [...(args.context.chain ?? []), args.automation.id]
+}
+
 /** Message metadata for automation sends; follow-up runs are flagged. */
 function sendExtra(args: ExecuteArgs): { automationId: string; followup: boolean } {
   return { automationId: args.automation.id, followup: args.context.followup === true }
@@ -586,8 +630,18 @@ async function quiet(op: Promise<unknown>): Promise<void> {
   }
 }
 
-function triggerMatches(automation: Automation, ctx: AutomationContext | undefined): boolean {
-  if (automation.trigger_type === 'origin_touch') return originMatches(automation.trigger_config as Record<string, unknown>, ctx?.origin)
+export function triggerMatches(automation: Pick<Automation, 'trigger_type' | 'trigger_config'>, ctx: AutomationContext | undefined): boolean {
+  const raw = (automation.trigger_config ?? {}) as Record<string, unknown>
+  if (automation.trigger_type === 'origin_touch') return originMatches(raw, ctx?.origin)
+  if (automation.trigger_type === 'tag_added') {
+    // A tag_added automation without a tag never fires (activation requires one).
+    const tagId = typeof raw.tag_id === 'string' ? raw.tag_id.trim() : ''
+    return !!tagId && tagId === ctx?.tag_id
+  }
+  if (automation.trigger_type === 'conversation_assigned') {
+    const agentId = typeof raw.agent_id === 'string' ? raw.agent_id.trim() : ''
+    return !agentId || agentId === ctx?.agent_id
+  }
   if (automation.trigger_type !== 'keyword_match') return true
   const cfg = automation.trigger_config as KeywordMatchTriggerConfig
   if (!cfg?.keywords || cfg.keywords.length === 0) return false

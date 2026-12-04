@@ -44,7 +44,10 @@
       "no_reply_channels": "La lista de canales no es válida.",
       "no_reply_both_filters": "Elige «solo IA» o «solo personas», no ambas.",
       "ai_followup_agent": "El agente seleccionado no es válido.",
-      "ai_followup_instructions_long": "Las instrucciones son demasiado largas (máximo 1000 caracteres)."
+      "ai_followup_instructions_long": "Las instrucciones son demasiado largas (máximo 1000 caracteres).",
+      "schedule_required": "Elige la hora (y la fecha, si es una sola vez) en que se ejecuta.",
+      "schedule_needs_audience": "Este paso necesita un contacto: en el disparador, elige la etiqueta de los contactos para los que se ejecuta.",
+      "schedule_window": "Solo llegará a los contactos que te escribieron en las últimas 24 h; para el resto usa «Enviar plantilla»."
     },
     "panel": {
       "title": "Revisión de la ventana de mensajería",

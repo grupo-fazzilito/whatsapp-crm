@@ -55,6 +55,18 @@ import {
   noReplyDefaults,
   noReplySummary,
 } from "./followup-config"
+import {
+  MemberSelect,
+  PipelineSelect,
+  SchedulePicker,
+  StageSelect,
+  TagSelect,
+  TemplateSelect,
+  WorkspaceListsProvider,
+  scheduleSummary,
+  selectCls,
+} from "./workspace-pickers"
+import { scheduleFormValues, scheduleTagId, scheduleToConfig } from "@/lib/automations/schedule"
 
 // ------------------------------------------------------------
 // Types (builder-local — mirror the flattened rows we POST)
@@ -177,7 +189,7 @@ function blankConfig(type: AutomationStepType): Record<string, unknown> {
     case "send_message":
       return { text: "" }
     case "send_template":
-      return { template_name: "", language: "en_US" }
+      return { template_name: "", language: "" }
     case "add_tag":
     case "remove_tag":
       return { tag_id: "" }
@@ -301,6 +313,7 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
 
   return (
     <BuilderDataProvider>
+      <WorkspaceListsProvider>
       <div className="fixed inset-0 flex flex-col bg-slate-950">
         {/* Top bar. At sub-sm widths the "Active" label is hidden and the
             switch moves to the right of the save button, so the name input
@@ -366,6 +379,7 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
           </div>
         </div>
       </div>
+      </WorkspaceListsProvider>
     </BuilderDataProvider>
   )
 }
@@ -408,6 +422,9 @@ function TriggerCard({
             {type === "no_reply" && (
               <div className="truncate text-[11px] text-slate-500">{noReplySummary(config, t)}</div>
             )}
+            {type === "time_based" && (
+              <div className="truncate text-[11px] text-slate-500">{scheduleSummary(config, t)}</div>
+            )}
           </div>
           <ChevronDown
             className={cn("h-4 w-4 text-slate-400 transition-transform", open && "rotate-180")}
@@ -427,6 +444,8 @@ function TriggerCard({
                   if (next === "no_reply") {
                     const defaults = noReplyDefaults(config)
                     if (defaults) onConfigChange(defaults)
+                  } else if (next === "time_based") {
+                    onConfigChange(scheduleToConfig(scheduleFormValues(config), scheduleTagId(config)))
                   }
                 }}
                 className="w-full rounded-md border border-slate-700 bg-slate-800 px-2 py-1.5 text-sm text-white focus:border-primary focus:outline-none"
@@ -450,25 +469,31 @@ function TriggerCard({
             {type === "no_reply" && <NoReplyConfig config={config} onChange={onConfigChange} />}
             {type === "origin_touch" && <OriginTriggerConfig config={config} onChange={onConfigChange} />}
             {type === "tag_added" && (
-              <Input
-                placeholder={t("automations.builder.tagIdPlaceholder")}
-                value={(config.tag_id as string) ?? ""}
-                onChange={(e) =>
-                  onConfigChange({ ...config, tag_id: e.target.value })
-                }
-                className="bg-slate-800 text-white"
-              />
+              <div>
+                <label className="mb-1 block text-xs font-medium text-slate-400" htmlFor="trigger-tag">
+                  {t("automations.pickers.tag")}
+                </label>
+                <TagSelect
+                  id="trigger-tag"
+                  value={(config.tag_id as string) ?? ""}
+                  onChange={(v) => onConfigChange({ tag_id: v })}
+                />
+              </div>
             )}
-            {type === "time_based" && (
-              <Input
-                placeholder={t("automations.builder.schedulePlaceholder")}
-                value={(config.schedule as string) ?? ""}
-                onChange={(e) =>
-                  onConfigChange({ ...config, schedule: e.target.value })
-                }
-                className="bg-slate-800 text-white"
-              />
+            {type === "conversation_assigned" && (
+              <div>
+                <label className="mb-1 block text-xs font-medium text-slate-400" htmlFor="trigger-member">
+                  {t("automations.pickers.assignedTo")}
+                </label>
+                <MemberSelect
+                  id="trigger-member"
+                  value={(config.agent_id as string) ?? ""}
+                  onChange={(v) => onConfigChange(v ? { agent_id: v } : {})}
+                  emptyLabel={t("automations.pickers.anyMember")}
+                />
+              </div>
             )}
+            {type === "time_based" && <SchedulePicker config={config} onChange={onConfigChange} />}
           </div>
         )}
       </div>
@@ -827,18 +852,11 @@ function StepEditor({
     case "send_template":
       return (
         <>
-          <FieldBlock label={t("automations.builder.templateName")}>
-            <Input
-              value={(cfg.template_name as string) ?? ""}
-              onChange={(e) => set({ template_name: e.target.value })}
-              className="bg-slate-800 text-white"
-            />
-          </FieldBlock>
-          <FieldBlock label={t("automations.builder.language")}>
-            <Input
-              value={(cfg.language as string) ?? ""}
-              onChange={(e) => set({ language: e.target.value })}
-              className="bg-slate-800 text-white"
+          <FieldBlock label={t("automations.pickers.template")}>
+            <TemplateSelect
+              name={(cfg.template_name as string) ?? ""}
+              language={(cfg.language as string) ?? ""}
+              onChange={(v) => set(v)}
             />
           </FieldBlock>
         </>
@@ -846,12 +864,8 @@ function StepEditor({
     case "add_tag":
     case "remove_tag":
       return (
-        <FieldBlock label={t("automations.builder.tagId")}>
-          <Input
-            value={(cfg.tag_id as string) ?? ""}
-            onChange={(e) => set({ tag_id: e.target.value })}
-            className="bg-slate-800 text-white"
-          />
+        <FieldBlock label={t("automations.pickers.tag")}>
+          <TagSelect value={(cfg.tag_id as string) ?? ""} onChange={(v) => set({ tag_id: v })} />
         </FieldBlock>
       )
     case "assign_conversation":
@@ -868,12 +882,8 @@ function StepEditor({
             </select>
           </FieldBlock>
           {cfg.mode === "specific" && (
-            <FieldBlock label={t("automations.builder.agentId")}>
-              <Input
-                value={(cfg.agent_id as string) ?? ""}
-                onChange={(e) => set({ agent_id: e.target.value })}
-                className="bg-slate-800 text-white"
-              />
+            <FieldBlock label={t("automations.pickers.member")}>
+              <MemberSelect value={(cfg.agent_id as string) ?? ""} onChange={(v) => set({ agent_id: v })} />
             </FieldBlock>
           )}
         </>
@@ -904,18 +914,17 @@ function StepEditor({
     case "create_deal":
       return (
         <>
-          <FieldBlock label={t("automations.builder.pipelineId")}>
-            <Input
+          <FieldBlock label={t("automations.pickers.pipeline")}>
+            <PipelineSelect
               value={(cfg.pipeline_id as string) ?? ""}
-              onChange={(e) => set({ pipeline_id: e.target.value })}
-              className="bg-slate-800 text-white"
+              onChange={(v) => set({ pipeline_id: v, stage_id: "" })}
             />
           </FieldBlock>
-          <FieldBlock label={t("automations.builder.stageId")}>
-            <Input
+          <FieldBlock label={t("automations.pickers.stage")}>
+            <StageSelect
+              pipelineId={(cfg.pipeline_id as string) ?? ""}
               value={(cfg.stage_id as string) ?? ""}
-              onChange={(e) => set({ stage_id: e.target.value })}
-              className="bg-slate-800 text-white"
+              onChange={(v) => set({ stage_id: v })}
             />
           </FieldBlock>
           <FieldBlock label={t("automations.builder.title")}>
@@ -966,7 +975,7 @@ function StepEditor({
           <FieldBlock label={t("automations.builder.subject")}>
             <select
               value={(cfg.subject as string) ?? "tag_presence"}
-              onChange={(e) => set({ subject: e.target.value })}
+              onChange={(e) => set({ subject: e.target.value, operand: "", value: "" })}
               className="w-full rounded-md border border-slate-700 bg-slate-800 px-2 py-1.5 text-sm text-white"
             >
               <option value="tag_presence">{t("automations.builder.subjects.tag_presence")}</option>
@@ -975,22 +984,7 @@ function StepEditor({
               <option value="time_of_day">{t("automations.builder.subjects.time_of_day")}</option>
             </select>
           </FieldBlock>
-          <FieldBlock label={t("automations.builder.operand")}>
-            <Input
-              placeholder={
-                cfg.subject === "time_of_day"
-                  ? "HH:mm-HH:mm"
-                  : cfg.subject === "contact_field"
-                  ? t("automations.builder.operandContactField")
-                  : cfg.subject === "tag_presence"
-                  ? t("automations.builder.operandTag")
-                  : ""
-              }
-              value={(cfg.operand as string) ?? ""}
-              onChange={(e) => set({ operand: e.target.value })}
-              className="bg-slate-800 text-white"
-            />
-          </FieldBlock>
+          <ConditionOperand cfg={cfg} set={set} />
           {(cfg.subject === "contact_field" || cfg.subject === "message_content") && (
             <FieldBlock label={t("automations.builder.value")}>
               <Input
@@ -1016,8 +1010,10 @@ function StepEditor({
             <Textarea
               value={(cfg.body_template as string) ?? ""}
               onChange={(e) => set({ body_template: e.target.value })}
+              placeholder={t("automations.builder.bodyTemplatePlaceholder")}
               className="min-h-20 bg-slate-800 font-mono text-xs text-white"
             />
+            <p className="mt-1 text-[11px] text-slate-500">{t("automations.builder.bodyTemplateHint")}</p>
           </FieldBlock>
         </>
       )
@@ -1032,6 +1028,58 @@ function StepEditor({
     default:
       return null
   }
+}
+
+/** What a condition compares, by subject: a tag, a contact field or a time window. */
+function ConditionOperand({
+  cfg,
+  set,
+}: {
+  cfg: Record<string, unknown>
+  set: (patch: Record<string, unknown>) => void
+}) {
+  const t = useT()
+  const subject = (cfg.subject as string) ?? "tag_presence"
+  const operand = (cfg.operand as string) ?? ""
+  if (subject === "tag_presence") {
+    return (
+      <FieldBlock label={t("automations.pickers.tag")}>
+        <TagSelect value={operand} onChange={(v) => set({ operand: v })} />
+      </FieldBlock>
+    )
+  }
+  if (subject === "contact_field") {
+    const fields = ["name", "phone", "email", "company"]
+    return (
+      <FieldBlock label={t("automations.builder.field")}>
+        <select value={operand} onChange={(e) => set({ operand: e.target.value })} className={selectCls}>
+          <option value="">{t("automations.pickers.pickField")}</option>
+          {operand && !fields.includes(operand) && <option value={operand}>{operand}</option>}
+          {fields.map((f) => (
+            <option key={f} value={f}>
+              {t(`automations.pickers.fields.${f}`)}
+            </option>
+          ))}
+        </select>
+      </FieldBlock>
+    )
+  }
+  if (subject === "time_of_day") {
+    const [from = "", to = ""] = operand.split("-")
+    const write = (f: string, tt: string) => set({ operand: f || tt ? `${f}-${tt}` : "" })
+    return (
+      <div className="grid grid-cols-2 gap-2">
+        <FieldBlock label={t("automations.pickers.from")}>
+          <Input type="time" value={from} onChange={(e) => write(e.target.value, to)} className="bg-slate-800 text-white" />
+        </FieldBlock>
+        <FieldBlock label={t("automations.pickers.to")}>
+          <Input type="time" value={to} onChange={(e) => write(from, e.target.value)} className="bg-slate-800 text-white" />
+        </FieldBlock>
+      </div>
+    )
+  }
+  // message_content compares the message with «Valor».
+  return null
 }
 
 function FieldBlock({

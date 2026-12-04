@@ -19,9 +19,9 @@ Triggers (trigger_type → trigger_config):
 - first_inbound_message → {} (first message ever from a contact)
 - keyword_match → { keywords: string[], match_type: "exact"|"contains", case_sensitive?: boolean }
 - new_contact_created → {}
-- conversation_assigned → {}
-- tag_added → { tag_id }
-- time_based → { schedule: "HH:mm" or cron, timezone? }
+- conversation_assigned → { agent_id? } (a conversation gets an assignee; agent_id = user id from list_members, missing = anyone)
+- tag_added → { tag_id } (the tag is added to a contact or one of its conversations)
+- time_based → { repeat: "weekly", time: "HH:mm", days?: number[] (0 = Sunday … 6 = Saturday, empty = every day), tag_id? } or { repeat: "once", date: "YYYY-MM-DD", time: "HH:mm", tag_id? } (business time zone; with tag_id it runs for each contact with that tag, up to 200 per run; without it, once with no contact, so only steps like send_webhook / create_deal make sense)
 - no_reply → { after: { amount, unit: "minutes"|"hours"|"days" }, channel_ids?: string[], only_when_ai?: boolean, only_when_human?: boolean } (we wrote and the customer did not answer; for WhatsApp keep it under 24 h or use send_template)
 
 Steps ({ step_type, step_config }):

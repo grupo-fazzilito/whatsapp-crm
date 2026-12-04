@@ -1,6 +1,6 @@
 import 'server-only'
-import { isPrismaError } from '@/lib/db/errors'
 import { tenantDb } from '@/lib/db/tenant'
+import { addContactTags } from '@/lib/automations/events'
 import { phonesMatch, normalizePhone } from '@/lib/whatsapp/phone-utils'
 import { ApiError, badRequest, notFound } from './errors'
 import { keysetPage } from './keyset'
@@ -185,14 +185,8 @@ export async function addTag(workspaceId: string, contactId: string, input: { ta
   } else {
     throw badRequest('Send tag_id or name.')
   }
-  const link = await db.contact_tags.findFirst({ select: { id: true }, where: { contact_id: contactId, tag_id: tag!.id } }).catch(() => null)
-  if (!link) {
-    try {
-      await db.contact_tags.create({ data: { workspace_id: workspaceId, contact_id: contactId, tag_id: tag!.id } })
-    } catch (error) {
-      if (!isPrismaError(error, 'P2002')) throw error
-    }
-  }
+  // Existing link stays; a new one fires tag_added.
+  await addContactTags({ workspaceId, contactId, tagIds: [tag!.id] })
   return serializeTag(tag!)
 }
 
