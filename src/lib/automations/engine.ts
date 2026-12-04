@@ -18,6 +18,7 @@ import type {
 import type { Prisma } from '@/generated/prisma/client'
 import { prisma } from '@/lib/db/prisma'
 import type { AiAgentRow } from '@/lib/ai/types'
+import { inTimeWindow } from './time-window'
 import { tenantDb } from '@/lib/db/tenant'
 import { markAssigned, pickAssignee } from '@/lib/inbox/server'
 import { engineSendText, engineSendTemplate } from './meta-send'
@@ -637,19 +638,9 @@ async function evaluateCondition(cfg: ConditionStepConfig, args: ExecuteArgs): P
       return text.toLowerCase().includes((cfg.value ?? '').toLowerCase())
     }
     case 'time_of_day': {
-      // operand form "HH:mm-HH:mm" — true if now is within that window
-      // (supports over-midnight ranges like "18:00-09:00").
-      const [from, to] = (cfg.operand ?? '').split('-')
-      if (!from || !to) return false
-      const now = new Date()
-      const mins = now.getHours() * 60 + now.getMinutes()
-      const parse = (s: string) => {
-        const [h, m] = s.split(':').map(Number)
-        return (h || 0) * 60 + (m || 0)
-      }
-      const f = parse(from)
-      const t = parse(to)
-      return f <= t ? mins >= f && mins < t : mins >= f || mins < t
+      // operand form "HH:mm-HH:mm", on the business's clock (not the server's).
+      const ws = await db.workspaces.findFirst({ select: { timezone: true }, where: { id: args.automation.workspace_id } }).catch(() => null)
+      return inTimeWindow(cfg.operand, ws?.timezone)
     }
     default:
       return false
