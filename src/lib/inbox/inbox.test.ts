@@ -193,14 +193,16 @@ describe('round robin', () => {
 
   it('reads settings.inbox with defaults', () => {
     expect(parseInboxSettings({ inbox: { auto_assign: 'least_open' } }).auto_assign).toBe('least_open')
-    expect(parseInboxSettings(null)).toEqual({ auto_assign: 'off', default_team_id: null })
+    expect(parseInboxSettings(null)).toEqual({ auto_assign: 'off', default_team_id: null, signature: 'off' })
     expect(parseInboxSettings({ inbox: { auto_assign: 'round_robin', default_team_id: WS } })).toEqual({
       auto_assign: 'round_robin',
       default_team_id: WS,
+      signature: 'off',
     })
     expect(parseInboxSettings({ inbox: { auto_assign: 'random', default_team_id: 'x' } })).toEqual({
       auto_assign: 'off',
       default_team_id: null,
+      signature: 'off',
     })
   })
 })

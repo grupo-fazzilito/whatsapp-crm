@@ -384,6 +384,18 @@
       "emptyList": "No reasons: conversations are resolved without picking one.",
       "saved": "Reasons saved",
       "failed": "Couldn't save the reasons"
+    },
+    "signature": {
+      "title": "Agent signature",
+      "description": "Replies start with the name of who is answering, for example \"Ana:\", so the customer knows who they are talking to.",
+      "mode": "Sign replies",
+      "off": "Do not sign",
+      "first_name": "With the first name (Ana:)",
+      "full_name": "With the full name (Ana Pérez:)",
+      "help": "Each agent's profile name is used. Each agent can turn the signature off for their messages from the reply box. AI messages and templates are not signed.",
+      "saved": "Signature saved",
+      "toggle": "Sign as {name}",
+      "toggleHint": "Your replies start with your name. Click to send without signing."
     }
   }
 }

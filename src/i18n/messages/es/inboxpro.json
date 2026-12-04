@@ -384,6 +384,18 @@
       "emptyList": "Sin motivos: se resuelve sin elegir uno.",
       "saved": "Motivos guardados",
       "failed": "No se pudieron guardar los motivos"
+    },
+    "signature": {
+      "title": "Firma del agente",
+      "description": "Las respuestas empiezan con el nombre de quien atiende, por ejemplo «Ana:», para que el cliente sepa con quién habla.",
+      "mode": "Firmar las respuestas",
+      "off": "No firmar",
+      "first_name": "Con el nombre (Ana:)",
+      "full_name": "Con nombre y apellido (Ana Pérez:)",
+      "help": "Se usa el nombre del perfil de cada agente. Cada agente puede apagar la firma en sus mensajes desde la caja de respuesta. No se firman los mensajes de la IA ni las plantillas.",
+      "saved": "Firma guardada",
+      "toggle": "Firmar como {name}",
+      "toggleHint": "Tus respuestas empiezan con tu nombre. Púlsalo para enviar sin firma."
     }
   }
 }

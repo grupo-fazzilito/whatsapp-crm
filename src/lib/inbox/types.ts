@@ -95,4 +95,6 @@ export type AutoAssignMode = 'off' | 'round_robin' | 'least_open'
 export interface InboxSettings {
   auto_assign: AutoAssignMode
   default_team_id: string | null
+  /** Agent replies start with their name ("*Ana:*") — see lib/inbox/signature.ts. */
+  signature: 'off' | 'first_name' | 'full_name'
 }

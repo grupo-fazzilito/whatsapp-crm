@@ -4,9 +4,11 @@ import { isUuid } from '@/lib/workspace/constants'
 import type { Prisma } from '@/generated/prisma/client'
 import { parseInboxSettings } from '@/lib/inbox/assignment'
 import { teamOf } from '@/lib/inbox/server'
+import { isSignatureMode } from '@/lib/inbox/signature'
 
 /**
- * PATCH /api/teams/settings { auto_assign?: 'off'|'round_robin'|'least_open', default_team_id?: string|null }
+ * PATCH /api/teams/settings { auto_assign?: 'off'|'round_robin'|'least_open', default_team_id?: string|null,
+ *   signature?: 'off'|'first_name'|'full_name' }
  * (admins) Updates workspaces.settings.inbox. → { settings }
  */
 export async function PATCH(request: Request) {
@@ -27,6 +29,10 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "auto_assign must be 'off', 'round_robin' or 'least_open'" }, { status: 400 })
     }
     next.auto_assign = body.auto_assign
+  }
+  if ('signature' in body) {
+    if (!isSignatureMode(body.signature)) return NextResponse.json({ error: "signature must be 'off', 'first_name' or 'full_name'" }, { status: 400 })
+    next.signature = body.signature
   }
   if ('default_team_id' in body) {
     const teamId = body.default_team_id
