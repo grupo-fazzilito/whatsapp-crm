@@ -13,6 +13,7 @@ import { runZohoCron } from '@/lib/integrations/zoho/sync'
 import { processWebhookDeliveries } from '@/lib/webhooks/deliver'
 import { processPlatformWebhookDeliveries } from '@/lib/webhooks/platform'
 import { runBillingCron } from '@/lib/billing/cron'
+import { retentionCutoff } from '@/lib/assistant/history'
 import { syncAllCatalogs } from '@/lib/meta-catalog/sync'
 import { runSocialCron } from '@/lib/social/server'
 import { runMessengerBroadcasts } from '@/lib/messenger-marketing/server'
@@ -143,6 +144,11 @@ export async function GET(request: Request) {
   }
 
   // Billing: Culqi renewals, extra-credit months, account limits and expired credits.
+  // Marian chats 30 days after their last message.
+  const assistantChats = await prisma.assistant_chats
+    .deleteMany({ where: { updated_at: { lt: retentionCutoff() } } })
+    .then((r) => r.count, () => -1)
+
   let billing: Awaited<ReturnType<typeof runBillingCron>> | { error: string }
   try {
     billing = await runBillingCron()
@@ -198,5 +204,5 @@ export async function GET(request: Request) {
     autoClosed = { error: err instanceof Error ? err.message : String(err) }
   }
 
-  return NextResponse.json({ processed, followups, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, commerce, snoozes, autoClosed })
+  return NextResponse.json({ processed, followups, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, commerce, snoozes, autoClosed, assistantChats })
 }

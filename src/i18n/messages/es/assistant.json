@@ -47,6 +47,16 @@
       "generic": "Algo salió mal de mi lado. ¿Lo intentamos otra vez?",
       "expired": "Esa acción ya venció. Pídemela de nuevo y te la preparo.",
       "forbidden": "No tienes permiso para hacer eso."
-    }
+    },
+    "history": "Historial",
+    "historyTitle": "Conversaciones anteriores",
+    "historyNote": "Solo tú las ves. Se guardan 30 días desde el último mensaje y luego se borran solas.",
+    "historyEmpty": "Aún no tienes conversaciones guardadas.",
+    "backToChat": "Volver al chat",
+    "currentChat": "Conversación actual",
+    "emptyChat": "Conversación nueva",
+    "untitled": "Sin título",
+    "deleteChat": "Borrar «{title}»",
+    "deleteChatShort": "Borrar"
   }
 }

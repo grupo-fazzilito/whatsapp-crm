@@ -47,6 +47,16 @@
       "generic": "Something went wrong on my side. Shall we try again?",
       "expired": "That action expired. Ask me again and I will prepare it.",
       "forbidden": "You do not have permission to do that."
-    }
+    },
+    "history": "History",
+    "historyTitle": "Past conversations",
+    "historyNote": "Only you see them. They're kept 30 days after the last message and then deleted automatically.",
+    "historyEmpty": "You have no saved conversations yet.",
+    "backToChat": "Back to chat",
+    "currentChat": "Current conversation",
+    "emptyChat": "New conversation",
+    "untitled": "Untitled",
+    "deleteChat": "Delete «{title}»",
+    "deleteChatShort": "Delete"
   }
 }
