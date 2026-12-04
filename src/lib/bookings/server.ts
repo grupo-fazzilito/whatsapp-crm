@@ -11,6 +11,7 @@ import { selectDueReminders, utcDate, type ReminderCandidate } from './reminders
 import { afterViewingReminder } from '@/lib/real-estate/leads/visits'
 import { sendBookingReminder } from './reminder-send'
 import { ensureReminderTemplates } from './reminder-template'
+import { sendVisitMessage } from './visit-send'
 
 type WorkspaceLite = Pick<Workspace, 'id' | 'name' | 'industry' | 'locale' | 'timezone' | 'settings'>
 
@@ -114,6 +115,12 @@ export async function notifyBooking(
   metadata?: Record<string, unknown>,
 ): Promise<NotifyResult> {
   if (!b.contact_id) return { ok: false, messageId: '', error: 'Booking has no contact' }
+  // Post-visit messages go with a WhatsApp template once the 24-hour window closed.
+  if (kind === 'feedback' || kind === 'followup') {
+    const res = await sendVisitMessage(kind, { ...b, workspace: ws }, ws, bookingMessageText(kind, b, ws), { source: 'booking', kind, booking_id: b.id, ...metadata })
+    if (res.ok) return { ok: true, messageId: res.messageId }
+    return { ok: false, messageId: '', error: res.error }
+  }
   const sent = await sendToContact({
     workspaceId: ws.id,
     contactId: b.contact_id,
@@ -242,14 +249,25 @@ export async function processBookingFollowUps(now = new Date()): Promise<{ feedb
         skipped++
         continue
       }
+      // Tried once: the flag moves on even when the send fails (e.g. WhatsApp's
+      // 24-hour window closed), otherwise the cron retried every 5 minutes for
+      // the whole window. It's set before sending so two cron runs can't both send.
+      const flag = kind === 'feedback' ? { feedback_sent: true } : { followup_sent: true }
+      const open = kind === 'feedback' ? { OR: [{ feedback_sent: null }, { feedback_sent: false }] } : { OR: [{ followup_sent: null }, { followup_sent: false }] }
+      const claimed = await tenantDb(b.workspace_id)
+        .bookings.updateMany({ where: { id: b.id, ...open }, data: flag })
+        .then((r) => r.count > 0)
+        .catch(() => false)
+      if (!claimed) {
+        skipped++
+        continue
+      }
       const res = await notifyBooking(kind, b, b.workspace)
       if (!res.ok) {
         console.error(`[bookings] ${kind} failed for ${b.id}:`, res.error)
         skipped++
         continue
       }
-      const flag = kind === 'feedback' ? { feedback_sent: true } : { followup_sent: true }
-      await tenantDb(b.workspace_id).bookings.updateMany({ where: { id: b.id }, data: flag }).catch(() => {})
       if (kind === 'feedback') feedbackSent++
       else followUpSent++
     }
