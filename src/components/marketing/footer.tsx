@@ -22,6 +22,7 @@ export function Footer() {
     { name: t("mktShell.footer.apiDocs"), href: lp("/api-docs") },
     { name: t("mktShell.footer.help"), href: lp("/ayuda") },
     { name: t("mktShell.footer.glossary"), href: lp("/glosario") },
+    { name: t("mktShell.footer.alternatives"), href: lp("/alternativas") },
   ];
 
   const quickLinks = [

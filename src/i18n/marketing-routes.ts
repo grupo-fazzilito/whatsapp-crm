@@ -1,6 +1,7 @@
 import { LOCALES, isLocale, type AppLocale } from './config'
 import { INTEGRATION_PATHS } from '@/lib/marketing/integration-pages'
 import { DOCS_PATHS } from '@/lib/marketing/docs/meta'
+import { ALTERNATIVE_PATHS } from '@/lib/marketing/alternatives/meta'
 
 // Public (marketing) pages live under /es/... and /en/... so each language
 // has its own indexable URL. Paths here are without the locale prefix.
@@ -33,8 +34,8 @@ const PAGES = [
   '/libro-de-reclamaciones',
 ] as const
 
-/** Every public page, including one per integration, glossary term and help article. */
-export const MARKETING_PATHS: readonly string[] = [...PAGES, ...INTEGRATION_PATHS, ...DOCS_PATHS]
+/** Every public page, including one per integration, glossary term, help article and comparison. */
+export const MARKETING_PATHS: readonly string[] = [...PAGES, ...INTEGRATION_PATHS, ...DOCS_PATHS, ...ALTERNATIVE_PATHS]
 
 const SET = new Set<string>(MARKETING_PATHS)
 
