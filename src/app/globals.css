@@ -867,3 +867,7 @@ html[data-mtheme="light"] textarea::placeholder {
   .modal-in-right, .modal-in-left, .modal-in-bottom, .modal-in-top, .modal-backdrop-in, [data-slot="sheet-content"] { animation: none; }
 }
 
+
+/* Search inside a conversation (src/components/inbox/thread-search.tsx). */
+::highlight(thread-search) { background-color: rgb(250 204 21 / 0.35); color: inherit; }
+::highlight(thread-search-current) { background-color: rgb(249 115 22); color: #fff; }
