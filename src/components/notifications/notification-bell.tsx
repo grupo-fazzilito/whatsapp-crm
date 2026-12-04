@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { formatDistanceToNow } from "date-fns";
 import { es as esLocale, enUS } from "date-fns/locale";
@@ -24,7 +25,7 @@ import {
   type DesktopPermission,
 } from "@/lib/notifications/alert";
 
-const TYPE_ICON = {
+export const TYPE_ICON = {
   mention: AtSign,
   assigned: UserCheck,
   transferred: ArrowRightLeft,
@@ -242,6 +243,15 @@ export function NotificationBell() {
               })}
             </ul>
           )}
+          <div className="border-t border-border px-3 py-2">
+            <Link
+              href="/notifications"
+              onClick={() => setOpen(false)}
+              className="block rounded py-0.5 text-center text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {t("inboxpro.notifications.seeAll")}
+            </Link>
+          </div>
           <div className="flex flex-wrap items-center gap-2 border-t border-border px-3 py-2 text-xs">
             <button
               type="button"
