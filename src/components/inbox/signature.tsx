@@ -31,11 +31,9 @@ export function useSignature() {
   const { workspace } = useWorkspace();
   const wsId = workspace?.id;
   const [state, setState] = useState<{ ws: string; name: string | null } | null>(null);
-  const [on, setOnState] = useState(true);
-
-  useEffect(() => {
-    setOnState(localStorage.getItem(OFF_KEY) !== "1");
-  }, []);
+  // The switch only shows once the name arrived (client side), so reading
+  // localStorage up front can't mismatch the server render.
+  const [on, setOnState] = useState(() => typeof window === "undefined" || localStorage.getItem(OFF_KEY) !== "1");
   useEffect(() => {
     if (!wsId) return;
     let alive = true;
