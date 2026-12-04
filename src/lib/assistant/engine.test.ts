@@ -42,11 +42,22 @@ describe('runAssistant', () => {
   })
 
   it('a change comes back pending and does not run', async () => {
-    chat.mockResolvedValueOnce({ text: 'Creo esta tarea, ¿ok?', toolCalls: [call('create_task', { title: 'Llamar a Ana' })] })
+    chat.mockResolvedValueOnce({ text: '¡Listo, ya la creé!', toolCalls: [call('create_task', { title: 'Llamar a Ana' })] })
     const r = await runAssistant({ actor, locale: 'es', history: [{ role: 'user', content: 'Crea una tarea' }], tools })
     expect(write.run).not.toHaveBeenCalled()
-    expect(r.pending).toMatchObject({ tool: 'create_task', args: { title: 'Llamar a Ana' }, summary: 'Create a task — title: Llamar a Ana' })
-    expect(verifyPending(r.pending!.token, 'u1', 'w1')).toEqual({ tool: 'create_task', args: { title: 'Llamar a Ana' } })
+    expect(r.pending).toMatchObject({ count: 1, summary: 'Create a task — title: Llamar a Ana' })
+    // Never the model's «done» before the person confirms.
+    expect(r.reply).toBe('¿Confirmo esto?')
+    expect(verifyPending(r.pending!.token, 'u1', 'w1')).toEqual([{ tool: 'create_task', args: { title: 'Llamar a Ana' } }])
+  })
+
+  it('several changes asked at once are confirmed together', async () => {
+    chat.mockResolvedValueOnce({ text: 'Resolví las 3', toolCalls: ['a', 'b', 'c'].map((id) => ({ id: `c-${id}`, name: 'create_task', arguments: { title: id } })) })
+    const r = await runAssistant({ actor, locale: 'es', history: [{ role: 'user', content: 'Resuelve las 3' }], tools })
+    expect(write.run).not.toHaveBeenCalled()
+    expect(r.reply).toBe('Son 3 cambios. ¿Los confirmo todos?')
+    expect(r.pending).toMatchObject({ count: 3, summary: 'Create a task — title: a\nCreate a task — title: b\nCreate a task — title: c' })
+    expect(verifyPending(r.pending!.token, 'u1', 'w1')).toHaveLength(3)
   })
 
   it('the PDF tool adds a download link', async () => {
@@ -65,11 +76,11 @@ describe('runAssistant', () => {
 
 describe('pending tokens', () => {
   it('reject another person, another business, a tampered or expired token', () => {
-    const token = signPending({ tool: 'create_task', args: { title: 'x' }, userId: 'u1', workspaceId: 'w1' })
+    const token = signPending({ actions: [{ tool: 'create_task', args: { title: 'x' } }], userId: 'u1', workspaceId: 'w1' })
     expect(verifyPending(token, 'u2', 'w1')).toBeNull()
     expect(verifyPending(token, 'u1', 'w2')).toBeNull()
     const [p, mac] = token.split('.')
-    const forged = Buffer.from(JSON.stringify({ tool: 'delete_all', args: {}, userId: 'u1', workspaceId: 'w1', exp: Date.now() + 1e6 })).toString('base64url')
+    const forged = Buffer.from(JSON.stringify({ actions: [{ tool: 'delete_all', args: {} }], userId: 'u1', workspaceId: 'w1', exp: Date.now() + 1e6 })).toString('base64url')
     expect(verifyPending(`${forged}.${mac}`, 'u1', 'w1')).toBeNull()
     expect(verifyPending(`${p}.${mac}`, 'u1', 'w1', Date.now() + 11 * 60_000)).toBeNull()
   })
