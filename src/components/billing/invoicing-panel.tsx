@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ExternalLink, FileDown, Loader2, Receipt } from 'lucide-react';
+import { ExternalLink, FileDown, Loader2, Receipt, Sparkles } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/client';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -121,8 +122,14 @@ export function InvoicingPanel() {
             <CardTitle className="flex items-center gap-2">
               <Receipt className="size-5 text-primary" aria-hidden /> {t('billing.invoices.title')}
             </CardTitle>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Badge variant="secondary" className={statusCls}>{status}</Badge>
+              {!active && (
+                <Button size="sm" onClick={() => setPlanOpen(true)}>
+                  <Sparkles className="mr-1.5 size-4" aria-hidden />
+                  {t('invoicing.subscribe.button', { price: money(planCents(pricing)) })}
+                </Button>
+              )}
               <button
                 type="button"
                 onClick={() => setPlanOpen(true)}
@@ -136,7 +143,18 @@ export function InvoicingPanel() {
         </CardHeader>
         <CardContent>
           {data.invoices.length === 0 ? (
-            <p className="text-sm text-slate-500 dark:text-slate-400">{t('billing.invoices.empty')}</p>
+            <div className="space-y-3">
+              <p className="text-sm text-slate-500 dark:text-slate-400">{t('billing.invoices.empty')}</p>
+              {!active && (
+                <div className="rounded-lg border border-primary/30 bg-primary/5 p-4">
+                  <p className="text-sm font-medium">{t('invoicing.subscribe.pitch', { price: money(planCents(pricing)), n: nf.format(pricing.plan_tokens) })}</p>
+                  <Button className="mt-3" onClick={() => setPlanOpen(true)}>
+                    <Sparkles className="mr-1.5 size-4" aria-hidden />
+                    {t('invoicing.subscribe.button', { price: money(planCents(pricing)) })}
+                  </Button>
+                </div>
+              )}
+            </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
