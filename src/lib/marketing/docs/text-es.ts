@@ -251,7 +251,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     term: "Roles",
     short: "Propietario, Administrador y Agente: definen qué puede hacer cada persona en Whasalia.",
     body: [
-      "Un rol agrupa permisos. En Whasalia hay tres: Propietario (quien creó el negocio), Administrador y Agente.",
+      "Un rol agrupa permisos. En Whasalia hay tres: Propietario, Administrador y Agente. Quien crea el negocio queda como propietario, y puede haber más de uno.",
       "Los agentes atienden chats; los administradores además configuran el negocio, conectan canales, ven todas las conversaciones y manejan Facturación, Miembros, Integraciones y Respaldo. A cada agente le eliges qué secciones ve, qué conversaciones ve en la bandeja y si puede ver el teléfono y el correo de los clientes.",
       "Los usuarios son ilimitados en todos los planes y no se cobra por persona, así que puedes invitar a todo tu equipo con el rol que le corresponda.",
     ],
@@ -279,7 +279,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "Qué conversaciones ve un agente en la bandeja: todas, solo las asignadas a él o las de sus grupos.",
     body: [
       "El alcance de bandeja limita lo que cada agente ve, para que se concentre en lo suyo o para proteger información.",
-      "En Whasalia se define en Ajustes → Miembros → Permisos, en «Qué conversaciones ve en la Bandeja»: Todas las conversaciones, Solo las asignadas a él/ella, o Las de sus grupos (y las asignadas a él/ella). También aplica a contadores, búsqueda, notificaciones, la app móvil y el Conector MCP.",
+      "En Whasalia se define en Ajustes → Miembros → Permisos, en «Qué conversaciones ve en la Bandeja»: Todas las conversaciones, Solo las asignadas a él/ella, o Las de sus grupos (y las asignadas a él/ella). También aplica a contadores, búsqueda, notificaciones y el Conector MCP. Se elige cuando la persona ya se unió al negocio, no al invitarla.",
       "Los administradores siempre ven todas las conversaciones.",
     ],
   },
@@ -722,6 +722,61 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
       "Así puedes consultar o actualizar tu CRM desde tu asistente de IA de siempre. Cada mensaje enviado a un cliente desde el conector usa 1 crédito.",
     ],
   },
+  // Ajustes y permisos
+  propietario: {
+    term: "Propietario",
+    short: "El rol más alto de un negocio en Whasalia: puede hacer todo, incluso manejar a los administradores y a otros propietarios.",
+    body: [
+      "El propietario es el responsable del negocio en Whasalia. Quien crea el negocio queda como propietario, y puede haber más de uno.",
+      "Solo un propietario puede invitar administradores, cambiar el rol de un administrador o de otro propietario, nombrar nuevos propietarios y quitar a administradores o propietarios del negocio. Lo hace en Ajustes → Miembros, con el selector de rol de cada persona. Un negocio siempre necesita al menos un propietario: al último no se le puede quitar ni cambiar el rol.",
+      "Como los administradores, el propietario ve todo el panel, todas las conversaciones y los datos completos de los clientes.",
+    ],
+  },
+  "permisos-de-configuracion": {
+    term: "Permisos de configuración",
+    short: "Permisos que se dan a un agente, uno por uno, para cambiar plantillas, etiquetas, campos, grupos o la configuración del negocio, o para usar el Conector MCP.",
+    body: [
+      "Un agente usa lo que el negocio ya tiene configurado, pero no lo cambia. Los permisos de configuración le abren partes concretas de esa configuración.",
+      "En Whasalia están en el grupo «Configuración» de «Qué puede ver», al invitar a un agente o en Ajustes → Miembros → Permisos: «Plantillas de WhatsApp», «Etiquetas», «Campos personalizados», «Grupos», «Configuración del negocio» y «Conector MCP (Claude, ChatGPT…)». Con cada uno, el agente puede crear y cambiar eso mismo; sin él, solo lo usa.",
+      "Nunca vienen incluidos en «Todo»: se marcan uno por uno. Créditos, Facturación, Integraciones, Respaldo y Miembros siguen siendo solo de administradores.",
+    ],
+  },
+  "nombres-personalizados": {
+    term: "Nombres personalizados",
+    short: "Cómo llama tu negocio a su equipo, sus servicios, sus reservas y sus clientes, por ejemplo Turnos o Pacientes.",
+    body: [
+      "Cada rubro usa sus propias palabras: una clínica atiende pacientes, un restaurante toma reservas y una barbería da turnos.",
+      "En Whasalia se cambian en Ajustes → Configuración del negocio → Industria y módulos, en «Nombres personalizados»: Equipo, Servicio, Reserva y Cliente, cada uno en singular y en plural. Si dejas uno vacío, se usa el nombre sugerido para tu tipo de negocio.",
+      "Así tu equipo ve en el panel el vocabulario de siempre, por ejemplo en el menú lateral.",
+    ],
+  },
+  "fechas-especiales": {
+    term: "Fechas especiales",
+    short: "Feriados, cierres o días con un horario distinto al de siempre, para que la agenda y la IA los respeten.",
+    body: [
+      "El horario semanal no lo cubre todo: feriados, un inventario o un día que abres más tarde.",
+      "En Whasalia las agregas en Ajustes → Configuración del negocio → Horarios, en «Fechas especiales»: eliges la fecha, si está «Cerrado todo el día» o abre con otro horario, y un motivo opcional, por ejemplo «Día festivo».",
+      "Tus agentes de IA las tienen en cuenta: no ofrecen citas cuando estás cerrado y, si ese día tienes otro horario, ofrecen solo ese.",
+    ],
+  },
+  "negocio-workspace": {
+    term: "Negocio (espacio de trabajo)",
+    short: "Cada negocio de tu cuenta tiene sus propios canales, contactos, equipo, configuración, plan y créditos.",
+    body: [
+      "Con una sola cuenta de Whasalia puedes administrar más de un negocio, por ejemplo dos locales o dos marcas.",
+      "En Whasalia cambias de negocio pulsando su nombre, arriba en el menú lateral, y creas otro con «Crear negocio». Cada negocio tiene sus propios canales, contactos, equipo y configuración, y también su propio plan y sus propios créditos. Quien lo crea queda como propietario.",
+      "Así los clientes y las conversaciones de un negocio no se mezclan con los de otro.",
+    ],
+  },
+  "respuesta-rapida-compartida": {
+    term: "Respuesta rápida compartida",
+    short: "Una respuesta rápida que un administrador pone a disposición de todo el equipo.",
+    body: [
+      "Las respuestas rápidas pueden ser personales o compartidas. Una personal solo la ve y la usa quien la creó; una compartida la usa todo el equipo.",
+      "En Whasalia, al crear o editar una respuesta en Ajustes → Respuestas rápidas, un administrador marca «Compartir con todo el equipo». En la lista cada una dice «Compartida» o «Personal». Solo los administradores pueden compartir respuestas y cambiar o borrar las compartidas.",
+      "Sirven para que todos respondan igual lo de siempre: horarios, medios de pago o la dirección del local.",
+    ],
+  },
 }
 
 export const HELP_ES: Record<string, HelpText> = {
@@ -735,7 +790,13 @@ export const HELP_ES: Record<string, HelpText> = {
           "Entra a whasalia.com y pulsa «Regístrate gratis».",
           "Escribe tu nombre completo, el nombre del negocio, el tipo de negocio, tu país, tu correo y una contraseña.",
           "Pulsa «Enviar código» y escribe el código de 6 dígitos que llega a tu correo.",
-          "Listo: entras al panel. Si aparece «Continuar con Google», también puedes registrarte con tu cuenta de Google y luego completar los datos del negocio.",
+          "Listo: entras al panel. Si aparecen «Continuar con Google» o «Continuar con Facebook», también puedes registrarte con esa cuenta y luego completar los datos del negocio.",
+        ],
+      },
+      {
+        heading: "El asistente «Configura tu negocio»",
+        paragraphs: [
+          "Al entrar se abre el asistente «Configura tu negocio», que te pide lo más importante paso a paso: tu negocio, contacto, horario, qué vendes, preguntas frecuentes y tu agente de IA. Si prefieres hacerlo después, pulsa «Lo configuraré luego» y retómalo desde el Panel con «Continuar configuración».",
         ],
       },
       {
@@ -830,6 +891,14 @@ export const HELP_ES: Record<string, HelpText> = {
         paragraphs: [
           "Puedes escribir mensajes libres hasta 24 horas después del último mensaje del cliente. En la conversación ves cuánto tiempo queda.",
           "Cuando la ventana vence, la caja de respuesta muestra «Ventana vencida: usa una plantilla». Pulsa «Enviar plantilla», elige una plantilla aprobada y completa sus variables. Las plantillas se crean en Ajustes → Plantillas y Meta las revisa antes de aprobarlas. También sirven para escribirle primero a un cliente y para las difusiones.",
+        ],
+      },
+      {
+        heading: "Pausar o reactivar el canal",
+        paragraphs: [
+          "Si necesitas dejar de atender por un canal un tiempo sin eliminarlo, un administrador abre el menú de su tarjeta en Canales y pulsa «Pausar». Funciona igual en todos los canales.",
+          "Mientras el canal está «En pausa», Whasalia ignora lo que llega por él (mensajes, comentarios y llamadas), no responde (ni la IA, ni los flujos, ni las automatizaciones) y no se puede enviar nada desde la bandeja por ese canal. La tarjeta lo explica con un aviso. Lo que llegó durante la pausa no aparece después en la bandeja.",
+          "Para volver a atender, pulsa «Reactivar» en el mismo menú.",
         ],
       },
       {
@@ -1107,8 +1176,8 @@ export const HELP_ES: Record<string, HelpText> = {
       {
         heading: "Roles",
         bullets: [
-          "Propietario: quien creó el negocio.",
-          "Administrador: configura el negocio, conecta canales, ve todo el panel y todas las conversaciones, y maneja Facturación, Miembros, Integraciones y Respaldo.",
+          "Propietario: puede hacer todo. Quien crea el negocio queda como propietario, y puede haber más de uno. Solo un propietario invita administradores, cambia el rol de administradores y propietarios, y los quita del negocio.",
+          "Administrador: configura el negocio, conecta canales, ve todo el panel y todas las conversaciones, maneja Créditos, Facturación, Integraciones y Respaldo, e invita y quita agentes.",
           "Agente: atiende chats y ve solo las secciones que le des.",
         ],
       },
@@ -1116,18 +1185,36 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Invitar a una persona",
         steps: [
           "Ve a Ajustes → Miembros y pulsa «Invitar».",
-          "Escribe el correo de la persona y elige el rol.",
-          "Si es Agente, marca las secciones que podrá ver y decide si puede ver el teléfono y el correo de los clientes.",
+          "Escribe el correo de la persona y elige el rol: Agente o, si eres propietario, también Administrador.",
+          "Si es Agente, marca en «Qué puede ver» las secciones que podrá abrir (o «Todo») y decide si puede ver el teléfono y el correo de los clientes.",
           "Envía la invitación. Le llega un correo con el enlace para unirse.",
+        ],
+        paragraphs: [
+          "Mientras no la acepte, la invitación aparece en «Invitaciones pendientes», en la misma pestaña, con su fecha de vencimiento. Qué conversaciones ve en la Bandeja se elige después, en «Permisos», cuando la persona ya se unió.",
         ],
       },
       {
         heading: "Cambiar los permisos de un agente",
         paragraphs: ["En Ajustes → Miembros, pulsa «Permisos» junto a la persona. Puedes cambiar:"],
         bullets: [
-          "Qué puede ver: las secciones del panel (Bandeja de entrada, Contactos, Embudos, Tareas, Reportes, Difusiones, Canales, Plantillas de WhatsApp, Etiquetas, Grupos, Conector MCP y otras). Su perfil y Soporte siempre están disponibles. Para plantillas, etiquetas y campos, tener la sección permite crearlos y cambiarlos; sin ella, solo los usa.",
-          "Qué conversaciones ve en la Bandeja: Todas las conversaciones, Solo las asignadas a él/ella, o Las de sus grupos (y las asignadas a él/ella). También aplica a contadores, búsqueda, notificaciones, la app móvil y el Conector MCP.",
+          "Qué puede ver: las secciones del panel, agrupadas en Principal, Negocio, Herramientas y Configuración. «Todo» marca todas las secciones para ver, pero ningún permiso de configuración (Plantillas de WhatsApp, Etiquetas, Campos personalizados, Grupos, Configuración del negocio y Conector MCP): esos se dan uno por uno. Con uno de ellos el agente puede crear y cambiar eso mismo; sin él, solo lo usa. Su perfil y Soporte siempre están disponibles.",
+          "Qué conversaciones ve en la Bandeja: Todas las conversaciones, Solo las asignadas a él/ella, o Las de sus grupos (y las asignadas a él/ella). También aplica a contadores, búsqueda, notificaciones y el Conector MCP.",
           "Ver teléfono y correo de los clientes: viene activado. Apagado, la persona ve esos datos ocultos (por ejemplo +51 9•• ••• 678 y a•••@gmail.com) en la bandeja, contactos, pedidos y Marian, y no puede cambiarlos. Igual puede responder los chats. Se aplica en el servidor.",
+        ],
+      },
+      {
+        heading: "Ver no siempre es cambiar",
+        paragraphs: [
+          "En Agentes IA, Automatizaciones y flujos, Difusiones, Canales, Catálogo y Publicaciones, el agente que tiene la sección ve todo, pero crear o cambiar es de los administradores. El detalle está en la tabla de permisos por rol.",
+        ],
+      },
+      {
+        heading: "Cambiar el rol o quitar a alguien",
+        bullets: [
+          "En Ajustes → Miembros, el selector de cada persona cambia su rol. Un administrador solo maneja agentes; un propietario puede nombrar propietarios, administradores o agentes.",
+          "Al quitar a alguien del negocio, las conversaciones que tenía asignadas quedan sin asignar, para que ninguna se quede sin atender.",
+          "Cada uno puede irse con «Salir del negocio», menos los propietarios.",
+          "Un negocio siempre necesita al menos un propietario: al último no se le puede quitar ni cambiar el rol.",
         ],
       },
       {
@@ -1659,7 +1746,16 @@ export const HELP_ES: Record<string, HelpText> = {
           "Escribe tu tarjeta en la ventana segura de Culqi y paga. El plan queda activo al instante y recibes tu comprobante por correo.",
         ],
         paragraphs: [
-          "En Ajustes → Facturación ves tu plan, los créditos disponibles, el próximo cobro, las facturas con su boleta o factura, y con «Tu plan y facturación» cambias la tarjeta, el límite de consumo extra o cancelas. Con «Ver consumo» ves cuánto cuesta cada acción y tus movimientos.",
+          "El plan y los créditos son de cada negocio: si administras varios, cada uno tiene los suyos.",
+        ],
+      },
+      {
+        heading: "Dónde ves tu plan y tus créditos",
+        paragraphs: ["Son dos pestañas de Ajustes, solo para administradores:"],
+        bullets: [
+          "Ajustes → Créditos: tus «Créditos disponibles», «Cuánto cuesta cada acción» en créditos y los «Movimientos» de tus créditos.",
+          "Ajustes → Facturación: las «Facturas» de cada cobro mensual, con su boleta o factura.",
+          "En cualquiera de las dos, el enlace «Tu plan y facturación» abre el detalle de tu plan: estado, créditos disponibles, próxima facturación, próximo cobro estimado y tarjeta. Ahí también cambias la tarjeta con «Cambiar tarjeta», ajustas el «Límite de consumo extra al mes», editas tus «Datos de facturación» o cancelas con «Cancelar plan».",
         ],
       },
       {
@@ -1711,6 +1807,384 @@ export const HELP_ES: Record<string, HelpText> = {
           "Cada persona del equipo conecta el suyo. Los agentes ven esta opción solo si un administrador les da la sección Conector MCP.",
           "Puedes desconectar una app cuando quieras.",
           "Cada mensaje enviado a un cliente desde el conector usa 1 crédito.",
+        ],
+      },
+    ],
+  },
+  "que-puede-hacer-cada-rol": {
+    title: "Qué puede hacer cada rol: tabla de permisos",
+    summary: "Lo que pueden hacer el propietario, los administradores y los agentes en Whasalia, y qué cambia cuando le das a un agente una sección o un permiso de configuración.",
+    sections: [
+      {
+        heading: "Los tres roles",
+        bullets: [
+          "Propietario: puede hacer todo. Es el único que invita administradores, cambia el rol de administradores y propietarios, y los quita del negocio. Puede haber más de uno.",
+          "Administrador: ve todo el panel, todas las conversaciones y los datos completos de los clientes. Configura el negocio, conecta canales, maneja Créditos, Facturación, Integraciones y Respaldo, e invita y quita agentes.",
+          "Agente: atiende chats y ve solo las secciones que le marcaron, con las conversaciones y los datos de contacto que le permitieron ver.",
+        ],
+      },
+      {
+        heading: "Las secciones que puede ver un agente",
+        paragraphs: ["En Ajustes → Miembros → Permisos, «Qué puede ver» agrupa las secciones así:"],
+        bullets: [
+          "Principal: Inicio (el Panel), Bandeja de entrada, Contactos, Embudos y Tareas.",
+          "Negocio, según tus módulos: Reservas (también abre los profesionales), Catálogo (también los servicios) y Pedidos y tienda (también la tienda online y la lista de espera).",
+          "Herramientas: Agentes IA (con las preguntas frecuentes y el registro de IA), Automatizaciones y flujos (con comentarios y recordatorios), Publicaciones, Difusiones, Canales y Reportes.",
+          "Configuración: los permisos de configuración, que se explican más abajo.",
+        ],
+      },
+      {
+        heading: "Qué significa «Todo»",
+        paragraphs: [
+          "«Todo» marca todas las secciones para ver, también las que se agreguen en el futuro, pero ningún permiso de configuración. Su perfil y Soporte siempre están disponibles.",
+          "Si un agente abre una página que no tiene, Whasalia lo lleva a su primera sección abierta. El bloqueo también se aplica en el servidor, no solo en el menú.",
+        ],
+      },
+      {
+        heading: "Ver no es lo mismo que cambiar",
+        paragraphs: ["En estas secciones el agente ve todo, pero los cambios son de los administradores. Verás avisos como «Solo los administradores pueden crear o modificar agentes.»:"],
+        bullets: [
+          "Agentes IA y preguntas frecuentes.",
+          "Automatizaciones, flujos, respuestas a comentarios y recordatorios.",
+          "Difusiones.",
+          "Canales: conectar, editar, pausar o eliminar un canal, su menú de bienvenida y sus llamadas.",
+          "Catálogo, servicios, profesionales y los ajustes de la tienda.",
+          "Publicaciones.",
+          "Embudos: crear o cambiar embudos, etapas y motivos de pérdida. Los negocios sí los crea y los mueve cualquier agente con la sección.",
+          "Reportes: el agente ve «Mi desempeño»; los reportes de todo el negocio y sus ajustes son de los administradores.",
+        ],
+      },
+      {
+        heading: "Lo que un agente con la sección sí puede hacer",
+        bullets: [
+          "Contactos: crear, editar, importar desde CSV, unir y borrar.",
+          "Negocios y tareas.",
+          "Pedidos: crear, cambiar el estado y marcar como pagado.",
+          "Reservas: crear y editar.",
+          "Crear sus propias respuestas rápidas, que son personales.",
+          "Usar las plantillas, las etiquetas y las respuestas rápidas compartidas.",
+        ],
+      },
+      {
+        heading: "Permisos de configuración",
+        paragraphs: [
+          "En el grupo «Configuración» de «Qué puede ver» puedes darle a un agente, uno por uno: Plantillas de WhatsApp, Etiquetas, Campos personalizados, Grupos, Configuración del negocio y Conector MCP (Claude, ChatGPT…). Con cada uno puede crear y cambiar eso mismo, como un administrador; sin él, solo lo usa.",
+          "Con «Grupos» también maneja la asignación automática. Con «Configuración del negocio» cambia el perfil, los módulos y los horarios del negocio y, si los tienes, los métodos de pago y la asignación de leads.",
+          "Créditos, Facturación, Integraciones, Respaldo y Miembros son siempre solo de administradores.",
+        ],
+      },
+      {
+        heading: "Quién maneja al equipo",
+        bullets: [
+          "Invitar agentes y cambiar sus permisos: propietarios y administradores.",
+          "Invitar administradores, cambiar el rol de un administrador o propietario y quitarlos: solo un propietario.",
+          "Compartir respuestas rápidas con todo el equipo: solo administradores.",
+        ],
+      },
+      {
+        heading: "Marian y el Conector MCP",
+        paragraphs: [
+          "Marian y el Conector MCP trabajan con los mismos permisos de la persona que los usa: no abren secciones que esa persona no tiene, respetan las conversaciones que puede ver y le muestran ocultos los datos de contacto si los tiene ocultos.",
+        ],
+      },
+    ],
+  },
+  "tu-perfil-contrasena-y-sesiones": {
+    title: "Tu perfil, contraseña, sesiones e idioma",
+    summary: "Cambia tu foto, tu nombre, tu correo y tu contraseña, cierra sesión en todos tus dispositivos y elige el idioma, el tema y si estás disponible.",
+    sections: [
+      {
+        heading: "Tu perfil",
+        paragraphs: ["Ve a Ajustes → Perfil, o pulsa «Perfil» en el menú de tu foto. Ahí cambias:"],
+        bullets: [
+          "Tu foto: «Subir foto» o «Cambiar foto», en PNG, JPG, WebP o GIF de hasta 2 MB. Con «Quitar» la borras.",
+          "«Nombre visible»: es como te ve tu equipo. Tu foto y tu nombre aparecen en la cabecera, en el menú lateral y donde tus compañeros te vean.",
+          "«Correo»: si lo cambias, revisa tu correo actual y el nuevo. Los dos deben confirmar antes de que el cambio se aplique.",
+          "En «Datos de la cuenta» ves tu rol, desde cuándo eres miembro y tu ID de usuario.",
+        ],
+      },
+      {
+        heading: "Cambiar tu contraseña",
+        steps: [
+          "En Ajustes → Perfil, ve a «Contraseña».",
+          "Escribe tu «Contraseña actual», la «Nueva contraseña» (de al menos 8 caracteres) y «Confirma la nueva contraseña».",
+          "Pulsa «Cambiar contraseña». Tu sesión sigue abierta en este dispositivo.",
+        ],
+      },
+      {
+        heading: "Si olvidaste tu contraseña",
+        steps: [
+          "En la pantalla de inicio de sesión, pulsa «¿Olvidaste tu contraseña?».",
+          "Escribe tu correo y pulsa «Enviar código».",
+          "Escribe el código de 6 dígitos que te llega por correo y crea tu nueva contraseña.",
+        ],
+        paragraphs: ["Si en la pantalla de inicio aparecen «Continuar con Google» o «Continuar con Facebook», también puedes entrar con esa cuenta."],
+      },
+      {
+        heading: "Cerrar sesión en todos tus dispositivos",
+        paragraphs: [
+          "En Ajustes → Perfil → «Sesiones activas», pulsa «Cerrar sesión en todos los dispositivos» y confirma. Se cierra la sesión en todos los dispositivos donde entraste, incluido este, y tendrás que volver a entrar. Úsalo si perdiste una laptop o compartiste tu contraseña.",
+        ],
+      },
+      {
+        heading: "Mi Google Calendar",
+        paragraphs: [
+          "Si tu negocio usa el módulo Profesionales y agenda con un Google Calendar por profesional, en Ajustes → Perfil aparece «Mi Google Calendar». Si tu usuario está vinculado a un profesional, conectas ahí tu calendario: tus reservas llegan como eventos y lo que tengas ocupado no se ofrece a los clientes. Si no estás vinculado, pide a un administrador que te vincule.",
+        ],
+      },
+      {
+        heading: "Idioma, tema y disponibilidad",
+        bullets: [
+          "Idioma: elige español o inglés en la barra superior o en el menú de tu foto.",
+          "Tema: cambia entre modo claro y oscuro desde la barra superior.",
+          "«Disponible»: está en el menú de tu foto. Encendido, recibes conversaciones por asignación automática; apagado, no te llegan conversaciones automáticas.",
+        ],
+      },
+    ],
+  },
+  "configuracion-del-negocio": {
+    title: "Configurar los datos, horarios y módulos de tu negocio",
+    summary: "Completa los datos de tu negocio, elige sus módulos, cómo se llaman las cosas y tus horarios, para que tu equipo y tus agentes de IA trabajen con información real.",
+    sections: [
+      {
+        heading: "Dónde está",
+        paragraphs: [
+          "Ve a Ajustes → Configuración del negocio. Lo ven los administradores y los agentes con el permiso «Configuración del negocio». Tiene las pestañas Perfil, Industria y módulos y Horarios. Pedidos y pagos aparece si usas el módulo Pedidos, y Asignación de leads en las inmobiliarias.",
+          "Tus agentes de IA usan esta información para responder, así que vale la pena tenerla completa y al día.",
+        ],
+      },
+      {
+        heading: "Perfil",
+        bullets: [
+          "«Nombre del negocio» y «Especialidad o giro», por ejemplo Barbería clásica u Odontología.",
+          "«Descripción (la usa la IA)»: qué hace tu negocio, qué lo distingue, sus políticas importantes y las formas de pago. Sé claro y concreto: tus agentes de IA leen este texto.",
+          "«Contacto y ubicación»: teléfono, correo, sitio web, «Enlace de Google Maps», dirección, ciudad, estado o provincia, código postal y país.",
+          "«Región»: la moneda de tus precios, la zona horaria para agendar y el idioma principal del negocio.",
+        ],
+      },
+      {
+        heading: "Industria y módulos",
+        bullets: [
+          "«Tipo de negocio»: define los nombres que ve tu equipo, los módulos disponibles y cómo se comporta la IA.",
+          "«Módulos»: Citas y reservas, Profesionales y agenda, Servicios, Productos, Pedidos y Triaje de síntomas. Al elegir el tipo de negocio se activan los recomendados (dicen «Recomendado»), y puedes activar cualquier otro, por ejemplo si tu restaurante también da citas.",
+          "Capacidad por horario: con reservas que no se asignan a una persona del equipo, eliges cuántas se aceptan al mismo tiempo, por ejemplo las mesas disponibles.",
+          "«Nombres personalizados»: cómo se llaman en tu negocio el equipo, los servicios, las reservas y los clientes, en singular y en plural. Si dejas uno vacío, se usa el nombre sugerido.",
+        ],
+      },
+      {
+        heading: "Horarios",
+        bullets: [
+          "«Horario de atención»: marca cada día como abierto o cerrado, con su hora de apertura y de cierre, y agrega un «Descanso» si lo necesitas. Usa la zona horaria del negocio.",
+          "«Fechas especiales»: feriados, cierres o un horario distinto en una fecha concreta. Elige la fecha, «Cerrado todo el día» u otro horario, y un motivo opcional.",
+          "«Duración y horarios de las citas», con el módulo de reservas: la «Duración de una cita (sin servicio)» y cada cuánto «Las citas empiezan»: cada 15, 30 o 60 minutos. Si la cita es de un servicio, se usa la duración de ese servicio. «¿Cómo funciona?» te muestra ejemplos. Los cambios aplican a las citas nuevas.",
+        ],
+      },
+      {
+        heading: "Pedidos y pagos",
+        paragraphs: [
+          "Con el módulo Pedidos, en esta pestaña eliges las «Opciones de entrega habilitadas», el «Costo de delivery», el «Pedido mínimo», si quieres «Avisar al cliente cuando cambie el estado» de su pedido, y tus «Métodos de pago».",
+        ],
+      },
+      {
+        heading: "El asistente «Configura tu negocio»",
+        paragraphs: [
+          "En un negocio nuevo, los administradores ven el asistente «Configura tu negocio», que pide lo más importante paso a paso: Tu negocio, Contacto, Horario, Qué vendes, Preguntas, Tu agente y Listo. Cada paso explica cómo lo usa tu agente de IA.",
+          "Si pulsas «Lo configuraré luego», lo retomas desde el Panel, en la lista «Pon en marcha tu cuenta», con «Continuar configuración». Todo lo que guardes ahí lo puedes cambiar después en Configuración del negocio.",
+        ],
+      },
+    ],
+  },
+  "etiquetas-y-campos-personalizados": {
+    title: "Etiquetas y campos personalizados",
+    summary: "Clasifica a tus clientes con etiquetas de colores, que la IA también puede poner, y guarda datos propios de cada contacto con campos personalizados.",
+    sections: [
+      {
+        heading: "Crear una etiqueta",
+        steps: [
+          "Ve a Ajustes → Etiquetas y pulsa «Nueva etiqueta».",
+          "Escribe el «Nombre» y elige un «Color».",
+          "Opcional: en «Cuándo la pone la IA», describe cuándo debe ponerla el agente de IA, por ejemplo «el cliente pregunta por ortodoncia o brackets».",
+          "Guarda la etiqueta.",
+        ],
+      },
+      {
+        heading: "Cuándo la pone la IA",
+        paragraphs: [
+          "Si le dices a la IA cuándo usar cada etiqueta, el agente la pone solo. Si dejas «Cuándo la pone la IA» vacío, solo la pone cuando el nombre lo deja muy claro. Cada etiqueta que pone la IA usa créditos.",
+        ],
+      },
+      {
+        heading: "Dónde se usan las etiquetas",
+        bullets: [
+          "En la bandeja, para filtrar las conversaciones por «Etiquetas».",
+          "En las difusiones, para enviar a los contactos con ciertas etiquetas o excluirlos.",
+          "Si eliminas una etiqueta, se quita de todos los contactos. No se puede deshacer.",
+        ],
+      },
+      {
+        heading: "Crear un campo personalizado",
+        steps: [
+          "Ve a Ajustes → Campos personalizados y pulsa «Agregar campo».",
+          "Escribe el «Nombre del campo», por ejemplo Cumpleaños o Distrito.",
+          "Elige el «Tipo»: Texto, Número, Fecha, Lista de opciones o Sí / No. Si es una lista, escribe las «Opciones», una por línea.",
+          "Pulsa «Guardar».",
+        ],
+        paragraphs: [
+          "Los campos aparecen en la pestaña CRM del chat y en la ficha del contacto, donde tu equipo los llena. Si eliminas un campo, se borra el valor que tenía en cada contacto.",
+        ],
+      },
+      {
+        heading: "Quién puede crearlos",
+        paragraphs: [
+          "En Ajustes, las etiquetas y los campos los crean y los cambian los administradores y los agentes con el permiso «Etiquetas» o «Campos personalizados». El resto del equipo los usa: pone etiquetas en los chats y llena los campos de los contactos.",
+        ],
+      },
+    ],
+  },
+  "respuestas-rapidas": {
+    title: "Respuestas rápidas con atajos, variables y archivos",
+    summary: "Guarda los mensajes que más escribes con un atajo, insértalos escribiendo / en el chat y compártelos con tu equipo.",
+    sections: [
+      {
+        heading: "Crear una respuesta rápida",
+        steps: [
+          "Ve a Ajustes → Respuestas rápidas y pulsa «Nueva respuesta».",
+          "Escribe el «Atajo»: minúsculas, números, - y _, por ejemplo horario.",
+          "Escribe un «Título» y el «Mensaje».",
+          "Opcional: en «Archivos adjuntos» añade hasta 5 archivos.",
+          "Pulsa «Guardar».",
+        ],
+        paragraphs: ["Si aún no tienes ninguna, puedes partir de los ejemplos /saludo, /horario y /pago con «Usar este ejemplo»."],
+      },
+      {
+        heading: "Variables",
+        paragraphs: [
+          "En el mensaje puedes usar {nombre}, {negocio}, {agente} y {fecha}. Al insertar la respuesta se cambian por el nombre del cliente, el nombre de tu negocio, tu nombre y la fecha de hoy. Si el cliente no tiene nombre, la variable se quita: «Hola {nombre}, …» queda como «Hola, …».",
+        ],
+      },
+      {
+        heading: "Usarlas en el chat",
+        paragraphs: [
+          "En la bandeja, escribe / en el cuadro del mensaje y elige la respuesta, o sigue escribiendo su atajo. El texto queda en el cuadro para que lo revises antes de enviarlo. Si el canal no admite archivos, se inserta solo el texto.",
+        ],
+      },
+      {
+        heading: "Personales y compartidas",
+        bullets: [
+          "Cada miembro crea sus propias respuestas, que solo ve él: dicen «Personal».",
+          "Los administradores pueden marcar «Compartir con todo el equipo» para que todos la usen: dicen «Compartida». Las que crea un administrador vienen compartidas.",
+          "Una respuesta compartida solo la cambian o la borran los administradores; una personal, quien la creó.",
+        ],
+      },
+      {
+        heading: "Respuestas rápidas y plantillas",
+        paragraphs: [
+          "Las respuestas rápidas no necesitan aprobación de Meta. En WhatsApp, fuera de la ventana de 24 horas necesitas una plantilla aprobada.",
+        ],
+      },
+    ],
+  },
+  "respaldo-de-datos": {
+    title: "Descargar un respaldo de tus datos",
+    summary: "Descarga un archivo ZIP con tus conversaciones, contactos, productos, automatizaciones y plantillas en CSV, para guardar una copia fuera de Whasalia.",
+    sections: [
+      {
+        heading: "Antes de empezar",
+        bullets: [
+          "Solo los administradores ven Ajustes → Respaldo.",
+          "Descargar respaldos es parte del plan mensual. En el plan gratis verás un aviso para suscribirte.",
+        ],
+      },
+      {
+        heading: "Pasos",
+        steps: [
+          "Ve a Ajustes → Respaldo.",
+          "En «Qué incluir», marca lo que quieres: Conversaciones, Contactos, Productos, Automatizaciones o Plantillas de WhatsApp.",
+          "Opcional: elige un rango con «Desde» y «Hasta». Si dejas las fechas vacías, descargas todo el historial. Las fechas usan la zona horaria de tu negocio.",
+          "Si incluyes conversaciones, decide si quieres «Incluir notas internas del equipo».",
+          "Pulsa «Descargar respaldo».",
+        ],
+      },
+      {
+        heading: "Qué recibes",
+        bullets: [
+          "Un archivo ZIP con archivos CSV que se abren en Excel o Google Sheets.",
+          "En las conversaciones, los archivos (fotos, audios, documentos) van como enlace. Para abrirlos hay que haber iniciado sesión en Whasalia.",
+          "Si descargas varios respaldos en poco tiempo, tendrás que esperar un rato antes del siguiente.",
+        ],
+      },
+    ],
+  },
+  "varios-negocios": {
+    title: "Administrar varios negocios con una cuenta",
+    summary: "Usa una sola cuenta para varios negocios, cada uno con sus propios canales, contactos, equipo, configuración, plan y créditos.",
+    sections: [
+      {
+        heading: "Cambiar de negocio",
+        paragraphs: [
+          "Pulsa el nombre de tu negocio, arriba en el menú lateral. Verás la lista de negocios a los que perteneces: elige uno y el panel cambia a ese negocio.",
+        ],
+      },
+      {
+        heading: "Crear otro negocio",
+        steps: [
+          "Pulsa el nombre de tu negocio, arriba en el menú lateral, y elige «Crear negocio».",
+          "Escribe el «Nombre del negocio», elige el «Tipo de negocio» y el «País».",
+          "Pulsa «Crear». Whasalia te lleva al negocio nuevo y quedas como su propietario.",
+        ],
+      },
+      {
+        heading: "Qué tiene cada negocio",
+        bullets: [
+          "Sus propios canales, contactos, conversaciones y equipo.",
+          "Su propia configuración: datos, horarios, módulos, agentes de IA y automatizaciones.",
+          "Su propio plan y sus propios créditos.",
+          "Tu rol puede ser distinto en cada uno: por ejemplo, propietario en uno y agente en otro.",
+        ],
+      },
+      {
+        heading: "Unirte al negocio de otra persona",
+        paragraphs: [
+          "Si alguien te invita a su negocio, acepta la invitación desde el enlace del correo. Ese negocio se suma a tu lista y puedes pasar de uno a otro sin cerrar sesión.",
+        ],
+      },
+    ],
+  },
+  "soporte-y-visita-guiada": {
+    title: "Pedir ayuda: tickets, chat y visita guiada",
+    summary: "Crea un ticket para el equipo de Whasalia, sigue sus respuestas en Soporte, chatea en vivo o repite la visita guiada del panel.",
+    sections: [
+      {
+        heading: "Crear un ticket",
+        steps: [
+          "Pulsa el ícono de «Ayuda y soporte» en la barra superior y elige «Crear ticket».",
+          "Escribe el «Asunto» y elige la «Categoría» (Problema técnico, Pagos y créditos, WhatsApp y canales, Agentes de IA, Cuenta y usuarios u Otro) y la «Prioridad» (Baja, Normal o Alta).",
+          "En «Descripción», cuenta qué pasa, qué esperabas y los pasos para que se repita. Si ayuda, usa «Adjuntar archivos».",
+          "Pulsa «Enviar ticket». Te responderemos por ahí y por correo.",
+        ],
+      },
+      {
+        heading: "Seguir tus tickets",
+        paragraphs: [
+          "En «Ayuda y soporte» → «Mis tickets» se abre la página Soporte, con tus tickets y la conversación con el equipo de soporte. Ahí respondes, creas otro con «Nuevo ticket» o lo cierras con «Cerrar ticket». Cada ticket tiene un estado:",
+        ],
+        bullets: [
+          "Abierto: el equipo de soporte ya lo recibió.",
+          "En proceso: el equipo está trabajando en él.",
+          "Esperando tu respuesta: el equipo necesita algo de ti.",
+          "Cerrado: si respondes, se vuelve a abrir.",
+        ],
+      },
+      {
+        heading: "Chat en vivo",
+        paragraphs: [
+          "«Chat online», en el mismo menú, abre un chat con el equipo de Whasalia. Si en ese momento no está disponible, crea un ticket.",
+        ],
+      },
+      {
+        heading: "Visita guiada",
+        paragraphs: [
+          "La visita guiada te muestra en un minuto dónde está cada cosa del panel. Para repetirla cuando quieras, pulsa el ícono de la brújula («Visita guiada») en la barra superior.",
         ],
       },
     ],
