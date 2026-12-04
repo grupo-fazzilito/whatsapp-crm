@@ -7,6 +7,7 @@ import { BookOpen } from "lucide-react";
 import { useI18n, useLocalePath } from "@/i18n/client";
 import { COMPANY, companyAddress } from "@/lib/company";
 import { CHANGELOG } from "@/lib/changelog/entries";
+import { INTEGRATION_PAGES } from "@/lib/marketing/integration-pages";
 
 export function Footer() {
   const { t, locale } = useI18n();
@@ -94,15 +95,22 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* Trust signals Column */}
+        {/* Integrations Column: every integration page (new ones appear here on their own) */}
         <div className="col-span-1 space-y-4">
-          <h6 className="text-[10px] uppercase font-bold tracking-wider text-[var(--m-text-tertiary)]">{t("mktShell.footer.trust")}</h6>
-          <ul className="space-y-2 text-[10px] text-[var(--m-text-muted)] font-semibold">
-            <li className="text-emerald-400">✓ {t("mktShell.footer.t1")}</li>
-            <li className="text-emerald-400">✓ {t("mktShell.footer.t2")}</li>
-            <li className="text-emerald-400">✓ {t("mktShell.footer.t3")}</li>
-            <li className="text-emerald-400">✓ {t("mktShell.footer.t4")}</li>
-            <li className="text-emerald-400">✓ {t("mktShell.footer.t5")}</li>
+          <h6 className="text-[10px] uppercase font-bold tracking-wider text-[var(--m-text-tertiary)]">{t("mktShell.footer.integrations")}</h6>
+          <ul className="space-y-2">
+            {INTEGRATION_PAGES.map((p) => (
+              <li key={p.slug}>
+                <Link href={lp(`/integrations/${p.slug}`)} className="text-xs text-[var(--m-text-muted)] hover:text-[var(--m-text-heading)] transition-colors">
+                  {t(`mktIntPages.${p.key}.name`)}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href={lp("/integrations")} className="text-xs font-semibold text-emerald-400 hover:underline">
+                {t("mktIntPages.ui.back")} →
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
