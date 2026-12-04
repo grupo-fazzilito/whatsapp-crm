@@ -45,7 +45,7 @@ export interface BusinessDoc {
   orders_by_status: { status: string; count: number; total: number }[]
   bookings_by_status: { status: string; count: number }[]
   conversion: { active_conversations: number; with_order: number }
-  ai_cost: { ai_agent_id: string | null; calls: number; cost_usd: number }[]
+  ai_cost: { ai_agent_id: string | null; calls: number; input_tokens?: number; output_tokens?: number }[]
   handovers: { ai_agent_id: string | null; count: number; conversations: number }[]
   handover_conversations: number
 }
@@ -173,25 +173,22 @@ export function assembleReport(i: AssembleInput): ReportPayload {
     const airow = (id: string | null) => {
       let r = rows.get(key(id))
       if (!r) {
-        r = { aiAgentId: id, name: id ? (aiName.get(id) ?? '') : '', replies: 0, conversations: 0, handovers: 0, handoverRate: null, calls: 0, costUsd: 0, costLocal: null }
+        r = { aiAgentId: id, name: id ? (aiName.get(id) ?? '') : '', replies: 0, conversations: 0, handovers: 0, handoverRate: null, calls: 0, tokens: 0 }
         rows.set(key(id), r)
       }
       return r
     }
     for (const a of i.volume.by_ai_agent) Object.assign(airow(a.ai_agent_id), { replies: n(a.messages), conversations: n(a.conversations) })
     for (const h of i.business.handovers) airow(h.ai_agent_id).handovers = n(h.conversations)
-    for (const c of i.business.ai_cost) Object.assign(airow(c.ai_agent_id), { calls: n(c.calls), costUsd: n(c.cost_usd) })
+    for (const c of i.business.ai_cost) Object.assign(airow(c.ai_agent_id), { calls: n(c.calls), tokens: n(c.input_tokens) + n(c.output_tokens) })
     const list = [...rows.values()].map((r) => ({
       ...r,
       handoverRate: ratio(r.handovers, r.conversations),
-      costLocal: settings.usdRate !== null ? r.costUsd * settings.usdRate : null,
     }))
-    list.sort((a, b) => b.replies - a.replies || b.costUsd - a.costUsd)
-    const totalCostUsd = list.reduce((s, r) => s + r.costUsd, 0)
+    list.sort((a, b) => b.replies - a.replies || b.tokens - a.tokens)
     ai = {
       agents: list,
-      totalCostUsd,
-      totalCostLocal: settings.usdRate !== null ? totalCostUsd * settings.usdRate : null,
+      totalTokens: list.reduce((s, r) => s + r.tokens, 0),
       calls: list.reduce((s, r) => s + r.calls, 0),
     }
   }
