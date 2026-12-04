@@ -1,8 +1,12 @@
 import { priorityOf, priorityRank } from './priority'
 import type { Priority } from './types'
 
-/** Top-level inbox views. All but 'resolved' hide resolved conversations; 'attention' = waiting for a person. */
-export const INBOX_VIEWS = ['all', 'attention', 'mine', 'unassigned', 'resolved'] as const
+/**
+ * Top-level inbox views. All but 'resolved' hide resolved conversations;
+ * 'attention' = waiting for a person; 'snoozed' shows only snoozed ones,
+ * which every other view hides.
+ */
+export const INBOX_VIEWS = ['all', 'attention', 'mine', 'unassigned', 'snoozed', 'resolved'] as const
 export type InboxView = (typeof INBOX_VIEWS)[number]
 
 export const SORT_MODES = ['recent', 'priority', 'waiting'] as const
@@ -21,6 +25,7 @@ export interface FilterableConversation {
   last_customer_message_at?: string | null
   resolved_at?: string | null
   needs_human_since?: string | null
+  snoozed_until?: string | null
   conversation_tags?: { id?: string; tag_id: string }[] | null
   contact?: {
     name?: string | null
@@ -61,10 +66,13 @@ export function tagIdsOf(c: FilterableConversation, includeContactTags: boolean)
 
 export function matchesFilters(c: FilterableConversation, f: ConversationFilters): boolean {
   const resolved = c.status === 'closed'
+  const snoozed = !!c.snoozed_until && !resolved
   if (f.view === 'resolved') {
     if (!resolved) return false
+  } else if (f.view === 'snoozed') {
+    if (!snoozed) return false
   } else {
-    if (resolved) return false
+    if (resolved || snoozed) return false
     if (f.status !== 'all' && c.status !== f.status) return false
     if (f.view === 'mine' && (!f.currentUserId || c.assigned_agent_id !== f.currentUserId)) return false
     if (f.view === 'unassigned' && c.assigned_agent_id) return false

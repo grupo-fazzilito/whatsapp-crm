@@ -50,6 +50,7 @@ import { MessageActions } from "./message-actions";
 import { MessageComposer } from "./message-composer";
 import { AccessRequests, LockedPanel, PresenceLine, useCollisions } from "./collisions";
 import { ThreadSearch } from "./thread-search";
+import { SnoozeButton, useSnoozeLabel } from "./snooze";
 import { TemplatePicker } from "./template-picker";
 import { ContinueFromBanner, takePendingTemplate } from "./continue-from";
 import { buildReplyPreview } from "./reply-quote";
@@ -93,6 +94,7 @@ export type ConversationPatch = Partial<
     | "team_id"
     | "conversation_tags"
     | "needs_human_since"
+    | "snoozed_until"
   >
 > & {
   /** AI agent owning the conversation (overrides the channel's). */
@@ -112,6 +114,7 @@ export function patchFromRow(row: Conversation): ConversationPatch {
     resolved_by: row.resolved_by ?? null,
     team_id: row.team_id ?? null,
     needs_human_since: row.needs_human_since ?? null,
+    snoozed_until: row.snoozed_until ?? null,
   };
 }
 
@@ -290,6 +293,7 @@ export function MessageThread({
   const [events, setEvents] = useState<ConversationEvent[]>([]);
   const [view, setView] = useState<"chat" | "files">("chat");
   const [searchOpen, setSearchOpen] = useState(false);
+  const snoozeLabel = useSnoozeLabel();
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [showSimulator, setShowSimulator] = useState(false);
   const [simulatedText, setSimulatedText] = useState("");
@@ -1261,6 +1265,15 @@ export function MessageThread({
             </button>
           )}
 
+          {/* Snooze (see ./snooze.tsx) */}
+          {!isResolved && (
+            <SnoozeButton
+              conversationId={conversation.id}
+              snoozedUntil={conversation.snoozed_until ?? null}
+              onChange={(until) => onConversationPatch(conversation.id, { snoozed_until: until })}
+            />
+          )}
+
           {/* Resolve / reopen */}
           <button
             type="button"
@@ -1392,6 +1405,12 @@ export function MessageThread({
             agentsById={agentsById}
             refreshKey={messages.length}
           />
+        </div>
+      )}
+
+      {conversation.snoozed_until && !isResolved && (
+        <div role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-200">
+          <span>{t("inboxpro.snooze.banner", { when: snoozeLabel(conversation.snoozed_until) })}</span>
         </div>
       )}
 

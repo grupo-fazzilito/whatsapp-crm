@@ -275,8 +275,8 @@ export function ConversationList({
           />
         </div>
 
-        {/* Views: Todas / Atención / Mías / Sin asignar / Resueltas */}
-        <div role="tablist" aria-label={t("inboxpro.views.label")} className="grid grid-cols-5 gap-0.5 rounded-lg bg-slate-800 p-0.5">
+        {/* Views: Todas / Atención / Mías / Sin asignar / Pospuestas / Resueltas */}
+        <div role="tablist" aria-label={t("inboxpro.views.label")} className="grid grid-cols-3 gap-0.5 rounded-lg bg-slate-800 p-0.5">
           {INBOX_VIEWS.map((v) => {
             const active = view === v;
             return (

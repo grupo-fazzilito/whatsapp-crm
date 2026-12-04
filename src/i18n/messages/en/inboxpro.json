@@ -11,7 +11,8 @@
       "mine": "Mine",
       "unassigned": "Unassigned",
       "resolved": "Resolved",
-      "attention": "Attention"
+      "attention": "Attention",
+      "snoozed": "Snoozed"
     },
     "filters": {
       "allStatuses": "Open and pending",
@@ -110,7 +111,11 @@
       "aiCrm": "The AI registered in the CRM",
       "crmAutoCreated": "New deal in \"{stage}\" (the customer: {fact})",
       "crmAutoMoved": "Deal moved to \"{stage}\" (the customer: {fact})",
-      "callAi": "Call answered by the AI ({agent}) · {duration}"
+      "callAi": "Call answered by the AI ({agent}) · {duration}",
+      "snoozed": "{actor} snoozed the conversation until {when}",
+      "unsnoozedMember": "{actor} woke the conversation",
+      "unsnoozedCustomer": "Back from snooze: the customer wrote",
+      "unsnoozedTime": "Back from snooze: time's up"
     },
     "notes": {
       "label": "Internal note — only visible to your team",
@@ -325,6 +330,26 @@
       "older": "Previous (older)",
       "newer": "Next (newer)",
       "close": "Close search"
+    },
+    "snooze": {
+      "button": "Snooze",
+      "snoozed": "Snoozed",
+      "title": "Snooze until…",
+      "until": "Snoozed until {when}",
+      "preset": {
+        "1h": "In 1 hour",
+        "3h": "In 3 hours",
+        "tomorrow": "Tomorrow at 9:00",
+        "nextWeek": "Monday at 9:00"
+      },
+      "custom": "Date and time",
+      "apply": "Snooze",
+      "wake": "Wake now",
+      "hint": "It leaves the inbox and comes back then with a notice. If the customer writes first, it comes back right away.",
+      "done": "Snoozed until {when}",
+      "woken": "The conversation is back in the inbox",
+      "failed": "Couldn't snooze",
+      "banner": "Snoozed until {when}. It comes back earlier if the customer writes."
     }
   }
 }
