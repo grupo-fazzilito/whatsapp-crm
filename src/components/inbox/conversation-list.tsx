@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 import type { Conversation, ConversationStatus, Profile, Tag } from "@/types";
-import { Search, ChevronDown, ArrowUpDown, Tag as TagIcon, Flag, Hand, X } from "lucide-react";
+import { Search, ChevronDown, ArrowUpDown, Tag as TagIcon, Flag, Hand, X, ListChecks, Check } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { es as esLocale, enUS } from "date-fns/locale";
 import { Input } from "@/components/ui/input";
@@ -37,6 +37,8 @@ import { ChannelIcon, channelLine, conversationChannel, useChannelLineLabels, ty
 import { initialsOf } from "./use-inbox-directory";
 import { PriorityIndicator, PRIORITY_STYLE } from "./priority";
 import { TagChip } from "./tag-chip";
+import { BulkActionsBar } from "./bulk-actions";
+import type { Team } from "@/lib/inbox/types";
 
 /**
  * Shape of every conversation row the inbox holds (list + hydrate), as the
@@ -64,6 +66,8 @@ interface ConversationListProps {
   currentUserId?: string | null;
   tags?: Tag[];
   tagsById?: Map<string, Tag>;
+  /** Teams (bulk transfer). */
+  teams?: Team[];
 }
 
 const STATUS_COLORS: Record<ConversationStatus, string> = {
@@ -79,6 +83,7 @@ const EMPTY_CHANNEL_MAP = new Map<string, InboxChannel>();
 const EMPTY_MEMBER_MAP = new Map<string, Profile>();
 const EMPTY_TAGS: Tag[] = [];
 const EMPTY_TAG_MAP = new Map<string, Tag>();
+const EMPTY_TEAMS: Team[] = [];
 
 const STORAGE_KEY = "inbox:list-prefs:v1";
 
@@ -114,8 +119,12 @@ export function ConversationList({
   currentUserId = null,
   tags = EMPTY_TAGS,
   tagsById = EMPTY_TAG_MAP,
+  teams = EMPTY_TEAMS,
 }: ConversationListProps) {
   const { t } = useI18n();
+  // Bulk selection: in this mode a click ticks a conversation instead of opening it.
+  const [selecting, setSelecting] = useState(false);
+  const [picked, setPicked] = useState<Set<string>>(() => new Set());
   const [search, setSearch] = useState("");
   const [prefs] = useState(readPrefs);
   // ?view=attention (sidebar "Atención requerida") wins over the saved view,
@@ -244,6 +253,21 @@ export function ConversationList({
     },
     [onSelect]
   );
+  const togglePicked = useCallback((conv: Conversation) => {
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (next.has(conv.id)) next.delete(conv.id);
+      else next.add(conv.id);
+      return next;
+    });
+  }, []);
+  const stopSelecting = () => {
+    setSelecting(false);
+    setPicked(new Set());
+  };
+  // Only what the list still shows counts (filters may have hidden some).
+  const pickedIds = filtered.filter((c) => picked.has(c.id)).map((c) => c.id);
+  const memberList = useMemo(() => [...membersByUserId.values()], [membersByUserId]);
 
   const activeChannel = channelFilter === "all" ? null : channelsById.get(channelFilter);
   const hasExtraFilters =
@@ -469,6 +493,17 @@ export function ConversationList({
             </DropdownMenuContent>
           </DropdownMenu>
 
+          <button
+            type="button"
+            onClick={() => (selecting ? stopSelecting() : setSelecting(true))}
+            aria-pressed={selecting}
+            className={cn(triggerClass, selecting && "text-white")}
+            title={t("inboxpro.bulk.select")}
+          >
+            <ListChecks className="h-3 w-3" aria-hidden="true" />
+            {t("inboxpro.bulk.select")}
+          </button>
+
           {hasExtraFilters && (
             <button
               type="button"
@@ -481,6 +516,18 @@ export function ConversationList({
           )}
         </div>
       </div>
+
+      {selecting && (
+        <BulkActionsBar
+          selectedIds={pickedIds}
+          total={filtered.length}
+          onSelectAll={() => setPicked(new Set(filtered.map((c) => c.id)))}
+          onDone={stopSelecting}
+          members={memberList}
+          teams={teams}
+          tags={tags}
+        />
+      )}
 
       {/* Conversation Items */}
       <ScrollArea className="min-h-0 flex-1">
@@ -504,7 +551,8 @@ export function ConversationList({
                 }
                 tagsById={tagsById}
                 isActive={conv.id === activeConversationId}
-                onSelect={handleSelect}
+                onSelect={selecting ? togglePicked : handleSelect}
+                picked={selecting ? picked.has(conv.id) : undefined}
               />
             ))}
           </div>
@@ -521,6 +569,8 @@ interface ConversationItemProps {
   tagsById: Map<string, Tag>;
   isActive: boolean;
   onSelect: (conversation: Conversation) => void;
+  /** Selection mode: whether it is ticked (undefined = not selecting). */
+  picked?: boolean;
 }
 
 const MAX_CHIPS = 2;
@@ -532,6 +582,7 @@ function ConversationItem({
   tagsById,
   isActive,
   onSelect,
+  picked,
 }: ConversationItemProps) {
   const { t, locale } = useI18n();
   const contact = conversation.contact;
@@ -559,12 +610,25 @@ function ConversationItem({
   return (
     <button
       onClick={handleClick}
-      aria-current={isActive ? "true" : undefined}
+      aria-current={isActive && picked === undefined ? "true" : undefined}
+      aria-pressed={picked}
       className={cn(
         "flex w-full items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-slate-800/50",
-        isActive && "border-l-2 border-primary bg-primary/10 dark:bg-slate-800/70"
+        isActive && picked === undefined && "border-l-2 border-primary bg-primary/10 dark:bg-slate-800/70",
+        picked && "bg-primary/10"
       )}
     >
+      {picked !== undefined && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "mt-2.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border",
+            picked ? "border-primary bg-primary text-primary-foreground" : "border-slate-500"
+          )}
+        >
+          {picked && <Check className="h-3.5 w-3.5" />}
+        </span>
+      )}
       {/* Avatar with channel badge */}
       <div className="relative shrink-0">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-700 text-sm font-medium text-white">

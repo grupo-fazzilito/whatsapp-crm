@@ -325,6 +325,21 @@
       "older": "Anterior (más antiguo)",
       "newer": "Siguiente (más reciente)",
       "close": "Cerrar búsqueda"
+    },
+    "bulk": {
+      "select": "Seleccionar",
+      "toolbar": "Acciones con las conversaciones seleccionadas",
+      "selected": "{n} seleccionadas",
+      "selectAll": "Seleccionar las {n}",
+      "assign": "Asignar",
+      "unassign": "Quitar asignación",
+      "transfer": "Transferir a grupo",
+      "tag": "Etiquetar",
+      "status": "Estado",
+      "close": "Resolver",
+      "cancel": "Cancelar",
+      "done": "Listo: {n} conversaciones actualizadas",
+      "partial": "Se actualizaron {ok} de {n}. Algunas no se pudieron cambiar."
     }
   }
 }
