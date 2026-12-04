@@ -231,6 +231,31 @@ export function ReportDocument({ report: r, meta, businessName, t, numLocale, si
             </View>
           </Card>
         )}
+        {r.csat && (
+          <Card title={t('reports.csat.title')} desc={t('reports.csat.description')}>
+            <View style={s.tiles}>
+              <Tile label={t('reports.csat.satisfied')} value={pct(r.csat.satisfiedRate)} sub={t('reports.csat.satisfiedSub', { count: n(r.csat.satisfied), answered: n(r.csat.answered) })} />
+              <Tile label={t('reports.csat.average')} value={r.csat.average === null ? '—' : `${r.csat.average.toLocaleString(numLocale)} / 5`} />
+              <Tile label={t('reports.csat.sent')} value={n(r.csat.sent)} />
+              <Tile label={t('reports.csat.responseRate')} value={pct(r.csat.responseRate)} sub={t('reports.csat.responseRateSub', { answered: n(r.csat.answered) })} />
+            </View>
+            {r.csat.answered > 0 && (
+              <HBars width={W - 24} format={n} rows={[5, 4, 3, 2, 1].map((x) => ({ label: t('reports.csat.stars', { rating: String(x) }), value: r.csat!.byRating[x - 1] }))} />
+            )}
+            {r.csat.byAgent.length > 0 && (
+              <Table
+                empty={t('reports.csat.empty')}
+                rows={r.csat.byAgent}
+                cols={[
+                  { label: t('reports.csat.agent'), w: 46, get: (x) => x.name || '—' },
+                  { label: t('reports.csat.answered'), w: 18, align: 'right', get: (x) => n(x.answered) },
+                  { label: t('reports.csat.average'), w: 18, align: 'right', get: (x) => (x.average === null ? '—' : x.average.toLocaleString(numLocale)) },
+                  { label: t('reports.csat.satisfied'), w: 18, align: 'right', get: (x) => pct(x.satisfiedRate) },
+                ]}
+              />
+            )}
+          </Card>
+        )}
         <Card title={t('reports.closeReasons.title')} desc={t('reports.closeReasons.description')}>
           {a.closeReasons.length ? (
             <HBars width={W - 24} format={n} rows={a.closeReasons.map((x) => ({ label: x.reason ?? t('reports.closeReasons.none'), value: x.count }))} />

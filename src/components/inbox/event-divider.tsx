@@ -18,6 +18,7 @@ import {
   UserMinus,
   AlarmClock,
   BellRing,
+  Star,
 } from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import type { ConversationEvent } from "@/lib/inbox/types";
@@ -44,6 +45,7 @@ const ICONS = {
   contact_merged: GitMerge,
   snoozed: AlarmClock,
   unsnoozed: BellRing,
+  csat: Star,
 } as const;
 
 /** Sentence for a timeline event, e.g. "Ana transfirió a Luis: motivo…". */
@@ -119,6 +121,9 @@ export function describeEvent(e: ConversationEvent, t: T, nameOf: (userId: strin
           : data.by === "time"
             ? t("inboxpro.events.unsnoozedTime")
             : t("inboxpro.events.unsnoozedMember", { actor });
+      break;
+    case "csat":
+      text = t("inboxpro.events.csat", { rating: String(data.rating ?? "—") });
       break;
     case "contact_merged":
       text = t("crm.contactMerge.event", { actor, name: String(data.source_name ?? "—") });

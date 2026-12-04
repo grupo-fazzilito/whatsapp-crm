@@ -92,6 +92,8 @@ export function outboundArmsFollowups(input: {
   const m = input.metadata ?? {}
   if (m.followup === true) return false
   if (m.source === 'broadcast') return false
+  // The satisfaction survey goes out on a resolved chat: nothing to chase.
+  if (m.source === 'csat') return false
   return true
 }
 

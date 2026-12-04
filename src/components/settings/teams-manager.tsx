@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { CircleCheck, CircleSlash, ListChecks, Loader2, Pencil, Plus, Shuffle, Trash2, Users } from 'lucide-react';
+import { CircleCheck, CircleSlash, ListChecks, Loader2, Pencil, Plus, Shuffle, Star, Trash2, Users } from 'lucide-react';
 import { CloseReasonsEditor } from '@/components/inbox/close-reasons';
+import { CsatSettingsEditor } from '@/components/inbox/csat-settings';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { useAuth } from '@/hooks/use-auth';
 import { useI18n } from '@/i18n/client';
@@ -228,6 +229,20 @@ export function TeamsManager() {
         </CardHeader>
         <CardContent>
           <CloseReasonsEditor canEdit={isAdmin} />
+        </CardContent>
+      </Card>
+
+      {/* Satisfaction survey (see components/inbox/csat-settings.tsx) */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Star className="size-4 text-primary" aria-hidden="true" />
+            {t('inboxpro.csat.title')}
+          </CardTitle>
+          <CardDescription>{t('inboxpro.csat.description')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <CsatSettingsEditor canEdit={isAdmin} />
         </CardContent>
       </Card>
 

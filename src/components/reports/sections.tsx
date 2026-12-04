@@ -111,6 +111,65 @@ export function AttentionSection({ data }: { data: ReportPayload }) {
         </ReportCard>
       )}
 
+      {data.csat && (
+        <ReportCard title={t('reports.csat.title')} description={t('reports.csat.description')}>
+          <Grid>
+            <StatTile
+              label={t('reports.csat.satisfied')}
+              value={f.pct(data.csat.satisfiedRate)}
+              sub={t('reports.csat.satisfiedSub', { count: f.n(data.csat.satisfied), answered: f.n(data.csat.answered) })}
+            />
+            <StatTile label={t('reports.csat.average')} value={data.csat.average === null ? '—' : `${data.csat.average.toLocaleString(f.numLocale)} / 5`} />
+            <StatTile label={t('reports.csat.sent')} value={f.n(data.csat.sent)} />
+            <StatTile label={t('reports.csat.responseRate')} value={f.pct(data.csat.responseRate)} sub={t('reports.csat.responseRateSub', { answered: f.n(data.csat.answered) })} />
+          </Grid>
+          {data.csat.answered > 0 && (
+            <div className="mt-4">
+              <BarList
+                ariaLabel={t('reports.csat.byRating')}
+                rows={[5, 4, 3, 2, 1].map((r) => ({ label: t('reports.csat.stars', { rating: String(r) }), value: data.csat!.byRating[r - 1] }))}
+                formatValue={f.n}
+              />
+            </div>
+          )}
+          {data.csat.byAgent.length > 0 && (
+            <div className="mt-4">
+              <DataTable
+                caption={t('reports.csat.byAgent')}
+                csvName={f.file('satisfaccion-por-agente')}
+                empty={t('reports.csat.empty')}
+                rows={data.csat.byAgent}
+                rowKey={(r) => r.agentId}
+                columns={[
+                  { key: 'agent', label: t('reports.csat.agent'), render: (r) => r.name || '—', csv: (r) => r.name ?? '' },
+                  { key: 'answered', label: t('reports.csat.answered'), align: 'right', render: (r) => f.n(r.answered), csv: (r) => r.answered },
+                  { key: 'average', label: t('reports.csat.average'), align: 'right', render: (r) => (r.average === null ? '—' : r.average.toLocaleString(f.numLocale)), csv: (r) => r.average ?? '' },
+                  { key: 'satisfied', label: t('reports.csat.satisfied'), align: 'right', render: (r) => f.pct(r.satisfiedRate), csv: (r) => Math.round(r.satisfiedRate * 100) },
+                ]}
+              />
+            </div>
+          )}
+          {data.csat.comments.length > 0 && (
+            <div className="mt-4">
+              <h3 className="mb-2 text-sm font-medium">{t('reports.csat.comments')}</h3>
+              <ul className="space-y-2">
+                {data.csat.comments.map((c) => (
+                  <li key={`${c.conversationId}-${c.at}`} className="rounded-md border border-border p-3 text-sm">
+                    <p className="text-xs text-muted-foreground">
+                      <Link href={`/inbox?c=${c.conversationId}`} className="font-medium text-primary underline-offset-2 hover:underline">
+                        {t('reports.csat.stars', { rating: String(c.rating) })}
+                      </Link>
+                      {c.agent ? ` · ${c.agent}` : ''} · {new Date(c.at).toLocaleDateString(f.numLocale, { timeZone: data.range.timeZone })}
+                    </p>
+                    <p className="mt-1 whitespace-pre-wrap">{c.comment}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </ReportCard>
+      )}
+
       <ReportCard title={t('reports.closeReasons.title')} description={t('reports.closeReasons.description')}>
         {a.closeReasons.length ? (
           <BarList

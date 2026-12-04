@@ -3097,3 +3097,24 @@ model conversation_access {
   @@unique([conversation_id, user_id])
   @@index([workspace_id, status], map: "idx_conversation_access_ws")
 }
+
+/// Satisfaction survey sent to the customer when a person resolves a conversation.
+model csat_surveys {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id    String    @db.Uuid
+  conversation_id String    @db.Uuid
+  contact_id      String?   @db.Uuid
+  channel_id      String?   @db.Uuid
+  channel_type    String?
+  agent_id        String?   @db.Uuid
+  status          String    @default("sent")
+  rating          Int?      @db.SmallInt
+  comment         String?
+  sent_at         DateTime  @default(now()) @db.Timestamptz(6)
+  expires_at      DateTime  @db.Timestamptz(6)
+  answered_at     DateTime? @db.Timestamptz(6)
+  comment_until   DateTime? @db.Timestamptz(6)
+
+  @@index([conversation_id, sent_at(sort: Desc)], map: "idx_csat_surveys_conv")
+  @@index([workspace_id, sent_at], map: "idx_csat_surveys_ws")
+}

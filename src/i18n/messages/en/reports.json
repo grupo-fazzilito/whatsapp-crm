@@ -399,6 +399,23 @@
       "description": "Why the period's conversations were resolved.",
       "none": "No reason",
       "empty": "No conversations were resolved in this period."
+    },
+    "csat": {
+      "title": "Customer satisfaction",
+      "description": "1-to-5 survey the customer gets when their conversation is resolved. Satisfied = rated 4 or 5.",
+      "satisfied": "Satisfied customers",
+      "satisfiedSub": "{count} of {answered} answers rated 4 or 5",
+      "average": "Average rating",
+      "sent": "Surveys sent",
+      "responseRate": "Response rate",
+      "responseRateSub": "{answered} answered",
+      "byRating": "Answers by rating",
+      "stars": "{rating} of 5",
+      "byAgent": "Satisfaction by agent",
+      "agent": "Agent",
+      "answered": "Answers",
+      "comments": "Latest comments",
+      "empty": "No answers in this period."
     }
   }
 }
