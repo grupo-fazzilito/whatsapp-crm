@@ -34,7 +34,9 @@
       "rights": "© 2026 Whasalia, a product of {company} ({taxId}). All rights reserved.",
       "changelog": "Changelog",
       "complaints": "Complaints Book",
-      "apiDocs": "API docs"
+      "apiDocs": "API docs",
+      "help": "Help center",
+      "glossary": "Glossary"
     },
     "meta": {
       "home": {

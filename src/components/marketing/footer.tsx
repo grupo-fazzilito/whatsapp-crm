@@ -20,6 +20,8 @@ export function Footer() {
     { name: t("mktShell.footer.useCases"), href: lp("/") },
     ...(CHANGELOG.length ? [{ name: t("mktShell.footer.changelog"), href: lp("/changelog") }] : []),
     { name: t("mktShell.footer.apiDocs"), href: lp("/api-docs") },
+    { name: t("mktShell.footer.help"), href: lp("/ayuda") },
+    { name: t("mktShell.footer.glossary"), href: lp("/glosario") },
   ];
 
   const quickLinks = [

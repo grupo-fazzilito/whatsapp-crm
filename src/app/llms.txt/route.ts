@@ -56,6 +56,12 @@ export async function GET() {
 - [Integraciones](${SITE}/es/integrations)
 - [Seguridad](${SITE}/es/security)
 - [Documentación de la API](${SITE}/es/api-docs)
+- [Centro de ayuda](${SITE}/es/ayuda): guías paso a paso
+- [Glosario](${SITE}/es/glosario): cada término y función explicado
+
+## Documentación completa
+
+- [llms-full.txt](${SITE}/llms-full.txt): todo el centro de ayuda y el glosario en texto plano, en español e inglés
 
 ## Integraciones
 
