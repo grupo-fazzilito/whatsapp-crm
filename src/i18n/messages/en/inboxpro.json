@@ -293,6 +293,16 @@
       "team": "Team: {team}",
       "aiPaused": "AI paused until {time}: a person is handling it",
       "aiActive": "{name} replies automatically"
+    },
+    "search": {
+      "open": "Search this conversation",
+      "label": "Search the conversation",
+      "placeholder": "Search this conversation…",
+      "count": "{n} of {total}",
+      "none": "No results",
+      "older": "Previous (older)",
+      "newer": "Next (newer)",
+      "close": "Close search"
     }
   }
 }

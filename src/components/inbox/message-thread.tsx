@@ -22,6 +22,7 @@ import {
   Clock,
   ArrowLeft,
   RefreshCw,
+  Search,
   Sparkles,
   Bot,
   Hand,
@@ -47,6 +48,7 @@ import { MessageBubble } from "./message-bubble";
 import { SummarySheet } from "./ai-assist/summary-sheet";
 import { MessageActions } from "./message-actions";
 import { MessageComposer } from "./message-composer";
+import { ThreadSearch } from "./thread-search";
 import { TemplatePicker } from "./template-picker";
 import { ContinueFromBanner, takePendingTemplate } from "./continue-from";
 import { buildReplyPreview } from "./reply-quote";
@@ -286,6 +288,7 @@ export function MessageThread({
   const [replyTo, setReplyTo] = useState<ReplyDraft | null>(null);
   const [events, setEvents] = useState<ConversationEvent[]>([]);
   const [view, setView] = useState<"chat" | "files">("chat");
+  const [searchOpen, setSearchOpen] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [showSimulator, setShowSimulator] = useState(false);
   const [simulatedText, setSimulatedText] = useState("");
@@ -480,6 +483,7 @@ export function MessageThread({
     setShowSimulator(false);
     setSimulatedText("");
     setView("chat");
+    setSearchOpen(false);
   }, [conversationId]);
 
   // Ownership / state timeline (conversation_events): fetched with the
@@ -1120,6 +1124,24 @@ export function MessageThread({
         </div>
 
         <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-2 gap-y-1">
+          {/* Search inside this conversation (see ./thread-search.tsx). */}
+          <button
+            type="button"
+            onClick={() => {
+              setView("chat");
+              setSearchOpen((o) => !o);
+            }}
+            aria-label={t("inboxpro.search.open")}
+            aria-pressed={searchOpen}
+            title={t("inboxpro.search.open")}
+            className={cn(
+              "inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-800 hover:text-white",
+              searchOpen && "bg-slate-800 text-white",
+            )}
+          >
+            <Search className="h-3.5 w-3.5" />
+          </button>
+
           {/* Manual refresh — forces a refetch of the messages + the
               conversation list (the parent bumps its resyncToken). Useful
               when realtime missed an event or the agent just wants to be
@@ -1364,6 +1386,10 @@ export function MessageThread({
             refreshKey={messages.length}
           />
         </div>
+      )}
+
+      {searchOpen && view === "chat" && (
+        <ThreadSearch containerRef={scrollRef} onClose={() => setSearchOpen(false)} refreshKey={messages.length} />
       )}
 
       {/* Messages Area */}
