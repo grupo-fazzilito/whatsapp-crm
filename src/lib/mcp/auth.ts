@@ -28,6 +28,15 @@ export interface McpPrincipal {
 export type McpAuthResult = { ok: true; principal: McpPrincipal } | { ok: false; reason: 'missing' | 'invalid' | 'forbidden' }
 
 async function actorFor(userId: string, workspaceId: string): Promise<McpActor | null> {
+  return memberActor(userId, workspaceId, { requireMcp: true })
+}
+
+/**
+ * The person as an active member of the business, with their current role,
+ * sections and inbox scope. `requireMcp` also asks for the MCP connector
+ * permission (the Marian assistant doesn't need it).
+ */
+export async function memberActor(userId: string, workspaceId: string, opts: { requireMcp: boolean }): Promise<McpActor | null> {
   const [user, member, workspace] = await Promise.all([
     prisma.users.findUnique({ where: { id: userId }, select: { id: true, email: true, name: true, email_verified: true, banned: true } }).catch(() => null),
     prisma.workspace_members.findFirst({ where: { user_id: userId, workspace_id: workspaceId, status: 'active' }, select: { role: true, sections: true, inbox_scope: true } }).catch(() => null),
@@ -36,7 +45,7 @@ async function actorFor(userId: string, workspaceId: string): Promise<McpActor |
   if (!user || user.banned || !member || !workspace) return null
   const role = member.role as WorkspaceRole
   // Checked on every request: taking the setting away cuts existing connections.
-  if (!mayUseMcp(member)) return null
+  if (opts.requireMcp && !mayUseMcp(member)) return null
   return {
     user: { id: user.id, email: user.email, name: user.name ?? '', emailVerified: !!user.email_verified, impersonatedBy: null },
     workspace: workspace as unknown as Workspace,

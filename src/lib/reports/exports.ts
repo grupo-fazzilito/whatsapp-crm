@@ -49,6 +49,17 @@ export async function queueReportExport(workspaceId: string, userId: string, par
   return row.id
 }
 
+/** Builds the PDF now and waits for it (the Marian assistant hands over the link). */
+export async function createReportExportNow(workspaceId: string, userId: string, params: ExportParams): Promise<{ id: string; ok: boolean }> {
+  const row = await tenantDb(workspaceId).report_exports.create({
+    data: { workspace_id: workspaceId, user_id: userId, params: params as unknown as object },
+    select: { id: true },
+  })
+  await runReportExport(row.id)
+  const done = await tenantDb(workspaceId).report_exports.findFirst({ where: { id: row.id }, select: { status: true } })
+  return { id: row.id, ok: done?.status === 'ready' }
+}
+
 function fileName(businessName: string, from: string, to: string, locale: AppLocale): string {
   const slug = businessName
     .normalize('NFD')
