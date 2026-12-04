@@ -110,10 +110,10 @@
       "main": "Principal",
       "business": "Negocio",
       "tools": "Herramientas",
-      "settings": "Configuración"
+      "settings": "Ajustes"
     },
     "sections": {
-      "dashboard": "Inicio",
+      "dashboard": "Panel",
       "inbox": "Bandeja de entrada",
       "contacts": "Contactos",
       "pipelines": "Embudos",
@@ -145,7 +145,7 @@
       "all": "Todas las conversaciones",
       "assigned": "Solo las asignadas a él/ella",
       "teams": "Las de sus grupos (y las asignadas a él/ella)",
-      "hint": "También aplica a contadores, búsqueda, notificaciones, la app móvil y el Conector MCP. Los administradores siempre ven todas.",
+      "hint": "También aplica a contadores, búsqueda, notificaciones y el Conector MCP. Los administradores siempre ven todas.",
       "short": {
         "assigned": "solo asignadas",
         "teams": "sus grupos"
@@ -169,7 +169,7 @@
     "wrongAccount": "Iniciaste sesión con otra cuenta. Esta invitación es para {email}."
   },
   "settingsPage": {
-    "title": "Configuración",
+    "title": "Ajustes",
     "description": "Tu perfil, el equipo, los canales, las plantillas, las etiquetas y más.",
     "tabs": {
       "profile": "Perfil",

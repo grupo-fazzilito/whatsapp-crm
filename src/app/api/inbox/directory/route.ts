@@ -10,6 +10,6 @@ export async function GET() {
     return NextResponse.json(await inboxDirectory(guard.ctx.db))
   } catch (err) {
     console.error('[inbox] directory failed:', err instanceof Error ? err.message : err)
-    return NextResponse.json({ error: 'Failed to load directory' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudo cargar el directorio.' }, { status: 500 })
   }
 }

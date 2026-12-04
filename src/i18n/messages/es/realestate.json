@@ -136,7 +136,7 @@
         "description": "Descripción",
         "photos": "Fotos",
         "status": "Estado",
-        "assigned": "Asesor asignado",
+        "assigned": "Agente asignado",
         "notes": "Notas internas",
         "notesPlaceholder": "Llamadas, visita de evaluación, comisión acordada…",
         "source": "Origen",

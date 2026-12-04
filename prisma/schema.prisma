@@ -2370,7 +2370,7 @@ model workspaces {
   industry                      String                          @default("generic")
   country                       String?
   currency                      String                          @default("USD")
-  timezone                      String                          @default("UTC")
+  timezone                      String                          @default("America/Lima")
   locale                        String                          @default("es")
   description                   String?
   phone                         String?

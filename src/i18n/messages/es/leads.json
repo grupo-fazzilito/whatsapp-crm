@@ -28,7 +28,7 @@
     "routing": {
       "tab": "Asignación de leads",
       "title": "Asignación de leads calificados",
-      "description": "Cuando la IA califica un lead (operación, zona y presupuesto), se aplica la primera regla activa que coincida: asigna la conversación a un asesor o, en un equipo, por turnos.",
+      "description": "Cuando la IA califica un lead (operación, zona y presupuesto), se aplica la primera regla activa que coincida: asigna la conversación a un agente o, en un grupo de atención, por turnos.",
       "new": "Nueva regla",
       "edit": "Editar regla",
       "delete": "Eliminar regla",
@@ -60,18 +60,18 @@
       "zonesPlaceholder": "Miraflores, San Isidro",
       "zonesHelp": "Separa varias zonas con comas.",
       "targetTeam": "Un equipo (por turnos)",
-      "targetMember": "Un asesor",
+      "targetMember": "Un agente",
       "team": "Equipo",
-      "member": "Asesor",
-      "noTeams": "No hay equipos — créalos en Configuración › Equipos",
+      "member": "Agente",
+      "noTeams": "No hay grupos de atención — créalos en Ajustes → Grupos de atención",
       "teamHelp": "Se asigna al miembro disponible del equipo que hace más tiempo no recibe una conversación.",
       "errors": {
         "load": "No se pudieron cargar las reglas",
         "generic": "No se pudo guardar. Inténtalo de nuevo.",
         "name_required": "Escribe un nombre para la regla",
-        "target_required": "Elige un equipo o un asesor",
+        "target_required": "Elige un grupo de atención o un agente",
         "invalid_team": "El equipo ya no existe",
-        "invalid_member": "Ese asesor ya no es miembro activo"
+        "invalid_member": "Ese agente ya no es miembro activo"
       }
     },
     "panel": {

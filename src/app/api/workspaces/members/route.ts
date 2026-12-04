@@ -57,12 +57,12 @@ export async function PATCH(req: NextRequest) {
   const g = await requireWorkspace('admin')
   if (!g.ok) return g.response
   const { memberId, role, status, sections, inbox_scope, can_see_contact_data } = await req.json().catch(() => ({}))
-  if (can_see_contact_data !== undefined && typeof can_see_contact_data !== 'boolean') return NextResponse.json({ error: 'Invalid contact data permission' }, { status: 400 })
-  if (inbox_scope !== undefined && !isInboxScope(inbox_scope)) return NextResponse.json({ error: 'Invalid inbox scope' }, { status: 400 })
-  if (!isUuid(memberId)) return NextResponse.json({ error: 'Invalid member' }, { status: 400 })
-  if (role !== undefined && !ROLES.includes(role)) return NextResponse.json({ error: 'Invalid role' }, { status: 400 })
+  if (can_see_contact_data !== undefined && typeof can_see_contact_data !== 'boolean') return NextResponse.json({ error: 'El permiso de datos de contacto no es válido.' }, { status: 400 })
+  if (inbox_scope !== undefined && !isInboxScope(inbox_scope)) return NextResponse.json({ error: 'El alcance de la bandeja no es válido.' }, { status: 400 })
+  if (!isUuid(memberId)) return NextResponse.json({ error: 'El miembro no es válido.' }, { status: 400 })
+  if (role !== undefined && !ROLES.includes(role)) return NextResponse.json({ error: 'El rol no es válido.' }, { status: 400 })
   if (status !== undefined && !['active', 'disabled'].includes(status)) {
-    return NextResponse.json({ error: 'Invalid status' }, { status: 400 })
+    return NextResponse.json({ error: 'El estado no es válido.' }, { status: 400 })
   }
   const sectionsError = sectionsInvalid(sections)
   if (sectionsError) return NextResponse.json({ error: sectionsError }, { status: 400 })
@@ -71,15 +71,15 @@ export async function PATCH(req: NextRequest) {
   const target = await db.workspace_members
     .findFirst({ where: { id: memberId }, select: { id: true, user_id: true, role: true, status: true } })
     .catch(() => null)
-  if (!target) return NextResponse.json({ error: 'Member not found' }, { status: 404 })
+  if (!target) return NextResponse.json({ error: 'No encontramos a ese miembro.' }, { status: 404 })
 
   const touchesPrivileged = target.role !== 'agent' || (role && role !== 'agent')
   if (touchesPrivileged && !hasRole(g.ctx.role, 'owner')) {
-    return NextResponse.json({ error: 'Only owners can change admins or owners' }, { status: 403 })
+    return NextResponse.json({ error: 'Solo los propietarios pueden cambiar a administradores o propietarios.' }, { status: 403 })
   }
   const losesOwner = target.role === 'owner' && ((role && role !== 'owner') || status === 'disabled')
   if (losesOwner && (await ownerCount(g.ctx.db)) <= 1) {
-    return NextResponse.json({ error: 'A workspace needs at least one owner' }, { status: 400 })
+    return NextResponse.json({ error: 'El negocio necesita al menos un propietario.' }, { status: 400 })
   }
 
   try {
@@ -113,23 +113,23 @@ export async function DELETE(req: NextRequest) {
   const g = await requireWorkspace('agent')
   if (!g.ok) return g.response
   const memberId = req.nextUrl.searchParams.get('id')
-  if (!isUuid(memberId)) return NextResponse.json({ error: 'Invalid member' }, { status: 400 })
+  if (!isUuid(memberId)) return NextResponse.json({ error: 'El miembro no es válido.' }, { status: 400 })
 
   const db = g.ctx.db
   const target = await db.workspace_members
     .findFirst({ where: { id: memberId }, select: { id: true, user_id: true, role: true } })
     .catch(() => null)
-  if (!target) return NextResponse.json({ error: 'Member not found' }, { status: 404 })
+  if (!target) return NextResponse.json({ error: 'No encontramos a ese miembro.' }, { status: 404 })
 
   const isSelf = target.user_id === g.ctx.user.id
   if (!isSelf) {
     if (!hasRole(g.ctx.role, 'admin')) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     if (target.role !== 'agent' && !hasRole(g.ctx.role, 'owner')) {
-      return NextResponse.json({ error: 'Only owners can remove admins or owners' }, { status: 403 })
+      return NextResponse.json({ error: 'Solo los propietarios pueden quitar a administradores o propietarios.' }, { status: 403 })
     }
   }
   if (target.role === 'owner' && (await ownerCount(g.ctx.db)) <= 1) {
-    return NextResponse.json({ error: 'A workspace needs at least one owner' }, { status: 400 })
+    return NextResponse.json({ error: 'El negocio necesita al menos un propietario.' }, { status: 400 })
   }
 
   // Unassign their open conversations so nothing is stranded.

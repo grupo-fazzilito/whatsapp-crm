@@ -18,7 +18,7 @@ export async function PUT(request: Request) {
   if (!guard.ok) return guard.response
   const { db, workspace } = guard.ctx
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
-  if (!body || typeof body !== 'object') return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
+  if (!body || typeof body !== 'object') return NextResponse.json({ error: 'La solicitud no es válida.' }, { status: 400 })
   // Fresh read so concurrent edits of other settings keys aren't lost.
   const ws = await db.workspaces.findFirst({ select: { settings: true }, where: { id: workspace.id } }).catch(() => null)
   const settings = (ws?.settings ?? {}) as Record<string, unknown>
@@ -28,7 +28,7 @@ export async function PUT(request: Request) {
     await db.workspaces.updateMany({ where: { id: workspace.id }, data: { settings: { ...settings, inbox } as Prisma.InputJsonValue } })
   } catch (error) {
     console.error('[csat] update failed:', error instanceof Error ? error.message : error)
-    return NextResponse.json({ error: 'Failed to save' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudo guardar.' }, { status: 500 })
   }
   return NextResponse.json({ csat })
 }

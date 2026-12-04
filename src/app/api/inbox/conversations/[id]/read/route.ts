@@ -11,14 +11,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const guard = await requireWorkspace('agent')
   if (!guard.ok) return guard.response
   const { id } = await params
-  if (!isUuid(id)) return NextResponse.json({ error: 'Invalid id' }, { status: 400 })
+  if (!isUuid(id)) return NextResponse.json({ error: 'El identificador no es válido.' }, { status: 400 })
   const body = (await request.json().catch(() => null)) as { unread?: unknown } | null
   const mark = body?.unread === true ? markConversationUnread : markConversationRead
   try {
-    if (!(await mark(guard.ctx.db, id))) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    if (!(await mark(guard.ctx.db, id))) return NextResponse.json({ error: 'No encontrado.' }, { status: 404 })
     return NextResponse.json({ ok: true })
   } catch (err) {
     console.error('[inbox] mark read failed:', err instanceof Error ? err.message : err)
-    return NextResponse.json({ error: 'Failed to update conversation' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudo actualizar la conversación.' }, { status: 500 })
   }
 }

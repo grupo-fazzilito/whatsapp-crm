@@ -380,7 +380,7 @@
         "ai": {
           "short": "What the AI did, how often it handed over and how many credits it used.",
           "intro": "This section sums up your AI agents' work: replies sent, conversations involved, share handed to a person and credits used from your account.",
-          "how": "A high handover rate may mean the AI lacks information: complete the FAQs, catalog or agent instructions. Messages sent include greetings, welcome menus, product photos and after-hours notices, which don't use credits; each answer the AI writes uses 1 credit, even when it arrives in several messages."
+          "how": "A high handover rate may mean the AI lacks information: complete the FAQs, catalog or AI agent instructions. Messages sent include greetings, welcome menus, product photos and after-hours notices, which don't use credits; each answer the AI writes uses 1 credit, even when it arrives in several messages."
         },
         "sales": {
           "short": "Orders, revenue, bookings and how many chats end in a purchase.",

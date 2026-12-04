@@ -163,7 +163,7 @@
     "once": "one-time payment",
     "cta": "Message us on WhatsApp",
     "dismiss": "No, thanks",
-    "menu": "Assisted setup (S/ {price})",
-    "message": "Hi, I'd like the S/ {price} assisted setup for my business {business} on Whasalia."
+    "menu": "Assisted setup",
+    "message": "Hi, I'd like the assisted setup for my business {business} on Whasalia."
   }
 }

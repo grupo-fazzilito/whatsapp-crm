@@ -44,9 +44,9 @@ describe('member sections', () => {
     expect(sectionsInvalid(undefined)).toBeNull()
     expect(sectionsInvalid(null)).toBeNull()
     expect(sectionsInvalid(['inbox'])).toBeNull()
-    expect(sectionsInvalid([])).toMatch(/at least one/)
-    expect(sectionsInvalid(['inbox', 'admin'])).toBe('Invalid sections')
-    expect(sectionsInvalid('inbox')).toBe('Invalid sections')
+    expect(sectionsInvalid([])).toMatch(/al menos una/)
+    expect(sectionsInvalid(['inbox', 'admin'])).toBe('Las secciones no son válidas.')
+    expect(sectionsInvalid('inbox')).toBe('Las secciones no son válidas.')
   })
 
   it('pages map to their section; settings and support stay open', () => {

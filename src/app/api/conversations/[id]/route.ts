@@ -45,18 +45,18 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   const { db, user, workspace } = guard.ctx
 
   const { id } = await params
-  if (!isUuid(id)) return NextResponse.json({ error: 'Invalid conversation id' }, { status: 400 })
+  if (!isUuid(id)) return NextResponse.json({ error: 'La conversación no es válida.' }, { status: 400 })
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
   if (!body || typeof body !== 'object') {
-    return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
+    return NextResponse.json({ error: 'La solicitud no es válida.' }, { status: 400 })
   }
 
   const current = await db.conversations.findFirst({
     select: { id: true, status: true, assigned_agent_id: true, priority: true, team_id: true },
     where: { id, workspace_id: workspace.id },
   })
-  if (!current) return NextResponse.json({ error: 'Conversation not found' }, { status: 404 })
+  if (!current) return NextResponse.json({ error: 'No encontramos la conversación.' }, { status: 404 })
 
   const update: Record<string, unknown> = {}
 
@@ -109,7 +109,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         where: { workspace_id: workspace.id, user_id: agentId, status: 'active' },
       })
       if (!member) {
-        return NextResponse.json({ error: 'Assignee is not a member of this workspace' }, { status: 400 })
+        return NextResponse.json({ error: 'Esa persona no es miembro de este negocio.' }, { status: 400 })
       }
       update.assigned_agent_id = agentId
     } else {
@@ -134,7 +134,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         where: { workspace_id: workspace.id, id: aiAgentId, enabled: true },
       })
       if (!agent) {
-        return NextResponse.json({ error: 'AI agent not found or disabled in this workspace' }, { status: 400 })
+        return NextResponse.json({ error: 'El agente IA no existe o está desactivado en este negocio.' }, { status: 400 })
       }
       update.ai_agent_id = aiAgentId
     } else {
@@ -143,7 +143,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   }
 
   if (Object.keys(update).length === 0) {
-    return NextResponse.json({ error: 'Nothing to update' }, { status: 400 })
+    return NextResponse.json({ error: 'No hay nada que actualizar.' }, { status: 400 })
   }
   update.updated_at = new Date().toISOString()
 
@@ -156,9 +156,9 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     data = row ?? null
   } catch (err) {
     console.error('[conversations/patch] update failed:', err instanceof Error ? err.message : err)
-    return NextResponse.json({ error: 'Failed to update conversation' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudo actualizar la conversación.' }, { status: 500 })
   }
-  if (!data) return NextResponse.json({ error: 'Conversation not found' }, { status: 404 })
+  if (!data) return NextResponse.json({ error: 'No encontramos la conversación.' }, { status: 404 })
 
   // Timeline + notifications (best effort).
   const base = { workspaceId: workspace.id, conversationId: id, fromUser: user.id }

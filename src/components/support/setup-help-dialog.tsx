@@ -20,7 +20,7 @@ async function supportWhatsApp(): Promise<string | null> {
 function useSetupMessage() {
   const { t } = useI18n();
   const { workspace } = useWorkspace();
-  return t('setupHelp.message', { business: workspace?.name ?? '', price: SETUP_HELP_PRICE });
+  return t('setupHelp.message', { business: workspace?.name ?? '' });
 }
 
 /**

@@ -19,7 +19,7 @@
       "noResults": "No results for these filters.",
       "error": "Something went wrong. Try again.",
       "readOnly": "Read-only: workspace admins can edit this section.",
-      "moduleOff": "The “{module}” module is turned off for this business. Turn it on in Business setup → Industry.",
+      "moduleOff": "The “{module}” module is turned off for this business. Turn it on in Settings → Business setup → Industry & modules.",
       "newItem": "New {item}",
       "editItem": "Edit {item}"
     },
@@ -80,7 +80,7 @@
         "regionDescription": "Currency for prices, time zone for scheduling and the business's main language.",
         "currency": "Currency",
         "timezone": "Time zone",
-        "invalidTimezone": "Invalid time zone. Pick one from the list (e.g. America/Mexico_City).",
+        "invalidTimezone": "Invalid time zone. Pick one from the list (e.g. America/Lima).",
         "locale": "Language"
       },
       "industry": {
@@ -160,7 +160,7 @@
           "title": "Booking length and start times",
           "intro": "These two settings decide which times your AI agent and the booking picker offer, and how long each Google Calendar event lasts.",
           "durationTitle": "Booking length",
-          "durationBody": "How long a booking lasts when it has no service, e.g. a meeting or a general visit. A booking for a service uses that service's length (My business → Services).",
+          "durationBody": "How long a booking lasts when it has no service, e.g. a meeting or a general visit. A booking for a service uses that service's length (Services menu).",
           "durationTip": "Meetings of different lengths? Create one service for each (e.g. «Meeting 15 min» and «Meeting 45 min») and set the length on each service.",
           "stepTitle": "How often bookings start",
           "stepBody": "The start times offered to customers within your hours:",
@@ -368,7 +368,7 @@
         "contact": {
           "label": "Contact",
           "title": "How do customers find you?",
-          "help": "When a customer asks \"where are you?\", \"do you have a website?\" or \"what number do I call?\", the agent answers with these details and can send the Google Maps link. The time zone tells it your business's real time."
+          "help": "When a customer asks \"where are you?\", \"do you have a website?\" or \"what number do I call?\", the AI agent answers with these details and can send the Google Maps link. The time zone tells it your business's real time."
         },
         "hours": {
           "label": "Hours",
@@ -383,7 +383,7 @@
         "faqs": {
           "label": "Questions",
           "title": "Frequently asked questions",
-          "help": "What your customers always ask (payment methods, delivery, warranty, parking…). The agent answers exactly what you write here."
+          "help": "What your customers always ask (payment methods, delivery, warranty, parking…). The AI agent answers exactly what you write here."
         },
         "agent": {
           "label": "Your agent",
@@ -393,7 +393,7 @@
         "done": {
           "label": "Done",
           "title": "Your business is ready!",
-          "help": "The last step is connecting WhatsApp (or another channel) so your agent starts answering. You can change all of this anytime in My business and Agents."
+          "help": "The last step is connecting WhatsApp (or another channel) so your AI agent starts answering. You can change all of this anytime in Settings → Business setup and in AI agents."
         }
       },
       "business": {
@@ -446,9 +446,9 @@
         "remove": "Remove",
         "existing": "You already have {n}. The ones you add here are added to them.",
         "more": "Later you can add more (also from Excel) in {where}.",
-        "whereServices": "My business → Services",
+        "whereServices": "Services",
         "whereProducts": "Catalog",
-        "none": "Your business type doesn't use services or products. You can turn them on later in My business → Business type.",
+        "none": "Your business type doesn't use services or products. You can turn them on later in Settings → Business setup → Industry & modules.",
         "servicePlaceholder": "e.g. Classic haircut",
         "productPlaceholder": "e.g. Beard oil 30 ml",
         "kind": "What do you sell?",

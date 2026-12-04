@@ -2,7 +2,7 @@
   "catalog": {
     "description": "Administra tus {products}: precios, fotos, existencias y atributos. Tus agentes de IA los usan para responder y enviar fotos.",
     "readOnly": "Solo lectura: los administradores del espacio pueden editar el catálogo.",
-    "moduleOff": "El módulo «{module}» está desactivado para este negocio. Actívalo en Configuración del negocio → Industria.",
+    "moduleOff": "El módulo «{module}» está desactivado para este negocio. Actívalo en Ajustes → Configuración del negocio → Industria y módulos.",
     "emptyTitle": "Aún no tienes {products}",
     "emptyDescription": "Agrega tus {products} con foto y precio para que la IA pueda recomendarlos y enviarlos por chat.",
     "noResults": "Sin resultados para estos filtros.",

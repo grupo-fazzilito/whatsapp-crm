@@ -34,14 +34,14 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}))
   const email = String(body.email ?? '').trim().toLowerCase()
   const role = body.role === 'admin' ? 'admin' : 'agent'
-  if (!EMAIL_RE.test(email)) return NextResponse.json({ error: 'Invalid email' }, { status: 400 })
+  if (!EMAIL_RE.test(email)) return NextResponse.json({ error: 'El correo no es válido.' }, { status: 400 })
   const sectionsError = sectionsInvalid(body.sections)
   if (sectionsError) return NextResponse.json({ error: sectionsError }, { status: 400 })
   const sections = role === 'agent' ? normalizeSections(body.sections) : null
   // Owners and admins always see customers' phone and email.
   const canSeeContactData = role !== 'agent' || body.can_see_contact_data !== false
   if (role === 'admin' && !hasRole(g.ctx.role, 'owner')) {
-    return NextResponse.json({ error: 'Only owners can invite admins' }, { status: 403 })
+    return NextResponse.json({ error: 'Solo los propietarios pueden invitar administradores.' }, { status: 403 })
   }
 
   const db = g.ctx.db
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
     const already = await db.workspace_members
       .findFirst({ where: { user_id: existingProfile.user_id }, select: { id: true } })
       .catch(() => null)
-    if (already) return NextResponse.json({ error: 'Already a member' }, { status: 400 })
+    if (already) return NextResponse.json({ error: 'Esa persona ya es miembro de este negocio.' }, { status: 400 })
   }
 
   // One pending invitation per email.
@@ -97,7 +97,7 @@ export async function DELETE(req: NextRequest) {
   const g = await requireWorkspace('admin')
   if (!g.ok) return g.response
   const id = req.nextUrl.searchParams.get('id')
-  if (!isUuid(id)) return NextResponse.json({ error: 'Invalid invitation' }, { status: 400 })
+  if (!isUuid(id)) return NextResponse.json({ error: 'La invitación no es válida.' }, { status: 400 })
   try {
     await g.ctx.db.workspace_invitations.deleteMany({ where: { id } })
   } catch (err) {

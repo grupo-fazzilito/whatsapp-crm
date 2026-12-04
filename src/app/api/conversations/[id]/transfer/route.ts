@@ -31,9 +31,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const { db, user, workspace } = guard.ctx
 
   const { id } = await params
-  if (!isUuid(id)) return NextResponse.json({ error: 'Invalid conversation id' }, { status: 400 })
+  if (!isUuid(id)) return NextResponse.json({ error: 'La conversación no es válida.' }, { status: 400 })
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
-  if (!body) return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
+  if (!body) return NextResponse.json({ error: 'La solicitud no es válida.' }, { status: 400 })
 
   const toUserRaw = body.to_user_id ?? null
   const teamIdRaw = body.team_id ?? null
@@ -52,15 +52,15 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     select: { id: true, assigned_agent_id: true, team_id: true },
     where: { id, workspace_id: workspace.id },
   })
-  if (!current) return NextResponse.json({ error: 'Conversation not found' }, { status: 404 })
+  if (!current) return NextResponse.json({ error: 'No encontramos la conversación.' }, { status: 404 })
 
   const team = teamIdRaw ? await teamOf(workspace.id, teamIdRaw as string) : null
-  if (teamIdRaw && !team) return NextResponse.json({ error: 'Team not found' }, { status: 400 })
+  if (teamIdRaw && !team) return NextResponse.json({ error: 'No encontramos ese grupo de atención.' }, { status: 400 })
 
   let toUser: string | null = null
   if (toUserRaw) {
     const [ok] = await activeMemberIds(workspace.id, [toUserRaw as string])
-    if (!ok) return NextResponse.json({ error: 'Receiver is not a member of this workspace' }, { status: 400 })
+    if (!ok) return NextResponse.json({ error: 'Esa persona no es miembro de este negocio.' }, { status: 400 })
     toUser = ok
   } else if (team) {
     toUser = await pickAssignee(workspace.id, team.id, [user.id])
@@ -88,7 +88,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   }
   if (!data) {
     console.error('[conversations/transfer] update failed:', failure)
-    return NextResponse.json({ error: 'Failed to transfer conversation' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudo transferir la conversación.' }, { status: 500 })
   }
 
   if (toUser) await markAssigned(workspace.id, toUser)

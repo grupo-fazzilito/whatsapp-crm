@@ -62,7 +62,7 @@
     "logo": {
       "title": "Logo",
       "upload": "Subir logo",
-      "noLogo": "Tu negocio no tiene logo cargado: súbelo en Configuración o elige «Personalizado»."
+      "noLogo": "Tu negocio no tiene logo cargado: elige «Personalizado» y súbelo aquí."
     },
     "background": {
       "title": "Fondo",
@@ -159,9 +159,9 @@
       "uploaded": "PDF subido. Ahora es tu catálogo.",
       "usingUpload": "Ahora tu catálogo es el PDF que subiste. Este diseño se guarda, pero no se usa mientras esté elegido tu PDF.",
       "agentTitle": "Agente IA",
-      "agentStore": "Tu tienda en línea está publicada: cuando un cliente pide el catálogo, el agente comparte el enlace de la tienda ({url}). Ahí se puede descargar o compartir este PDF.",
+      "agentStore": "Tu tienda en línea está publicada: cuando un cliente pide el catálogo, el agente IA comparte el enlace de la tienda ({url}). Ahí se puede descargar o compartir este PDF.",
       "agentSwitch": "Enviar el PDF cuando un cliente pide el catálogo",
-      "agentHint": "Tu tienda en línea no está publicada, así que el agente envía este PDF por el chat. Si publicas la tienda, compartirá su enlace."
+      "agentHint": "Tu tienda en línea no está publicada, así que el agente IA envía este PDF por el chat. Si publicas la tienda, compartirá su enlace."
     },
     "branded": "Plan gratuito: el PDF lleva al pie «Generado por Whasalia.com».",
     "brandedLink": "Quítala con el plan pago"

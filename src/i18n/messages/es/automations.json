@@ -2,7 +2,7 @@
   "automations": {
     "list": {
       "title": "Automatizaciones",
-      "subtitle": "Crea flujos que responden solos a lo que pasa en WhatsApp®.",
+      "subtitle": "Crea flujos que responden solos a lo que pasa en tus canales: WhatsApp®, Instagram, Messenger, Telegram y el chat web.",
       "create": "Crear automatización",
       "templatesTitle": "Plantillas para empezar rápido",
       "emptyTitle": "Todavía no tienes automatizaciones",

@@ -75,7 +75,7 @@
       "description": "Conecta un Google Calendar general para todo el negocio, o uno por cada profesional: las {bookings} se crean como eventos y los horarios ocupados no se ofrecen a los clientes.",
       "needsBookings": "Google Calendar sincroniza tus {bookings}. Para usarlo, activa «Citas y reservas» en la configuración del negocio.",
       "openSetup": "Ir a Configuración del negocio",
-      "noStaff": "Aún no hay {staffPlural} en Mi negocio. Aquí aparecen las personas que atienden citas (Mi negocio → {staffPlural}), no los miembros de Configuración → Miembros. Agrégalas y enlázalas a su usuario para que cada una conecte su calendario:",
+      "noStaff": "Aún no hay {staffPlural}. Aquí aparecen las personas que atienden citas (menú {staffPlural}), no los miembros de Ajustes → Miembros. Agrégalas y enlázalas a su usuario para que cada una conecte su calendario:",
       "businessTitle": "Calendario del negocio",
       "businessHelp": "Cada una de tus {bookings} se crea ahí como evento, y lo que tengas ocupado en ese calendario no se ofrece a los clientes.",
       "staffTitle": "Calendario de cada profesional ({staffPlural})",

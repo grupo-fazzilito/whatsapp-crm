@@ -27,14 +27,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (!limit.success) return rateLimitResponse(limit)
 
   const { id } = await params
-  if (!isUuid(id)) return NextResponse.json({ error: 'Invalid conversation id' }, { status: 400 })
+  if (!isUuid(id)) return NextResponse.json({ error: 'La conversación no es válida.' }, { status: 400 })
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
   const text = typeof body?.text === 'string' ? body.text.replace(/\u0000/g, '').trim() : ''
   if (!text) return NextResponse.json({ error: 'text is required' }, { status: 400 })
   if (text.length > MAX_NOTE) return NextResponse.json({ error: `Note is too long (max ${MAX_NOTE})` }, { status: 413 })
 
   const conv = await db.conversations.findFirst({ select: { id: true }, where: { id, workspace_id: workspace.id } })
-  if (!conv) return NextResponse.json({ error: 'Conversation not found' }, { status: 404 })
+  if (!conv) return NextResponse.json({ error: 'No encontramos la conversación.' }, { status: 404 })
 
   let message
   try {
@@ -53,7 +53,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     })
   } catch (error) {
     console.error('[notes] insert failed:', error instanceof Error ? error.message : error)
-    return NextResponse.json({ error: 'Failed to save note' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudo guardar la nota.' }, { status: 500 })
   }
   await db.conversations
     .updateMany({ where: { id, workspace_id: workspace.id }, data: { updated_at: new Date().toISOString() } })

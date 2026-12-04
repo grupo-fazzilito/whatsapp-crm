@@ -2,12 +2,12 @@
   "inbox": {
     "banner": {
       "noChannels": "No hay ningún canal conectado.",
-      "goToSettings": "Conecta uno en Configuración"
+      "goToSettings": "Conecta uno en Canales"
     },
     "status": {
       "open": "Abierta",
       "pending": "Pendiente",
-      "closed": "Cerrada"
+      "closed": "Resuelta"
     },
     "list": {
       "searchPlaceholder": "Buscar conversaciones...",
@@ -176,7 +176,7 @@
       "pickHint": "Elige una plantilla aprobada de WhatsApp para enviar a este contacto.",
       "fillHint": "Completa las variables para generar la plantilla. Meta exige que todas tengan valor.",
       "empty": "No hay plantillas aprobadas",
-      "emptyHint": "Aprueba una plantilla en el Administrador de WhatsApp de Meta y sincronízala desde Configuración → Plantillas.",
+      "emptyHint": "Aprueba una plantilla en el Administrador de WhatsApp de Meta y sincronízala desde Ajustes → Plantillas.",
       "preview": "Vista previa",
       "variable": "Variable {n}",
       "valueFor": "Valor para {n}",

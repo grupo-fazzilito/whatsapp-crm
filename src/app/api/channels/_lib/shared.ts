@@ -37,7 +37,7 @@ export function bad(message: string, status = 400) {
   return NextResponse.json({ error: message }, { status })
 }
 
-export const CONFLICT_MESSAGE = 'This account is already connected (maybe in another workspace).'
+export const CONFLICT_MESSAGE = 'Esta cuenta ya está conectada (quizá en otro negocio).'
 
 /** Unique violation: a Prisma P2002 error or a Postgres/PostgREST error with code 23505. */
 export function isUniqueViolation(error: unknown) {

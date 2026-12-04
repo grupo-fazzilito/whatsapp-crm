@@ -52,7 +52,7 @@ export async function GET() {
       orderBy: { created_at: 'asc' },
     })
   } catch (err) {
-    return bad(err instanceof Error ? err.message : 'Failed to load channels', 500)
+    return bad(err instanceof Error ? err.message : 'No se pudieron cargar los canales.', 500)
   }
 
   const [meta, accounts] = await Promise.all([getMetaConfig(), accountsPlan(workspace.id)])
@@ -80,23 +80,23 @@ export async function POST(request: Request) {
   const { workspace, user } = guard.ctx
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
-  if (!body) return bad('Invalid JSON body')
+  if (!body) return bad('La solicitud no es válida.')
 
   const type = body.type as ChannelType
-  if (!CHANNEL_TYPES.includes(type)) return bad(`type must be one of: ${CHANNEL_TYPES.join(', ')}`)
+  if (!CHANNEL_TYPES.includes(type)) return bad(`El tipo de canal debe ser uno de: ${CHANNEL_TYPES.join(', ')}`)
 
   const name = str(body.name, 80)
-  if (!name) return bad('name is required')
+  if (!name) return bad('Escribe un nombre para el canal.')
   const purpose = str(body.purpose, 80)
 
   const aiAgentId = str(body.ai_agent_id, 64)
   if (aiAgentId && !(await assertAgentInWorkspace(workspace.id, aiAgentId))) {
-    return bad('ai_agent_id does not belong to this workspace')
+    return bad('Ese agente IA no es de este negocio.')
   }
 
   const skip = skipVerify(request)
   const appSecret = str(body.app_secret, 200)
-  if (appSecret && !/^[A-Za-z0-9]{16,128}$/.test(appSecret)) return bad('app_secret looks invalid (Meta → App settings → Basic → App secret)')
+  if (appSecret && !/^[A-Za-z0-9]{16,128}$/.test(appSecret)) return bad('El App Secret no parece válido (Meta → Configuración de la app → Básica → Clave secreta de la app).')
   const base = { workspaceId: workspace.id, userId: user.id, type, name, purpose, aiAgentId }
   let input: NewChannel
   /** Returned once so the admin can paste it into the Meta dashboard. */
@@ -107,8 +107,8 @@ export async function POST(request: Request) {
       const phoneNumberId = str(body.phone_number_id, 64)
       const accessToken = str(body.access_token, 2000)
       const wabaId = str(body.waba_id, 64)
-      if (!phoneNumberId || !accessToken) return bad('phone_number_id and access_token are required')
-      if (!/^\d+$/.test(phoneNumberId)) return bad('phone_number_id must be numeric')
+      if (!phoneNumberId || !accessToken) return bad('Faltan el ID del número y el token de acceso.')
+      if (!/^\d+$/.test(phoneNumberId)) return bad('El ID del número debe tener solo dígitos.')
 
       let displayHandle: string | null = null
       let verifiedName: string | null = null
@@ -118,7 +118,7 @@ export async function POST(request: Request) {
           displayHandle = info.display_phone_number ?? null
           verifiedName = info.verified_name ?? null
         } catch (err) {
-          return bad(`Could not verify the number with Meta: ${err instanceof Error ? err.message : 'unknown error'}`)
+          return bad(`No pudimos verificar el número con Meta: ${err instanceof Error ? err.message : 'error desconocido'}`)
         }
       }
       verifyToken = str(body.verify_token, 200) ?? `vt_${crypto.randomBytes(16).toString('hex')}`
@@ -143,7 +143,7 @@ export async function POST(request: Request) {
     case 'messenger': {
       const pageId = str(body.page_id, 64)
       const accessToken = str(body.access_token, 2000)
-      if (!pageId || !accessToken) return bad('page_id and access_token are required')
+      if (!pageId || !accessToken) return bad('Faltan el ID de la página y el token de acceso.')
 
       let pageName: string | null = null
       let statusDetail: string | null = null
@@ -152,7 +152,7 @@ export async function POST(request: Request) {
           const page = await graphGet<{ id: string; name?: string }>(`${encodeURIComponent(pageId)}?fields=id,name`, accessToken)
           pageName = page.name ?? null
         } catch (err) {
-          return bad(`Could not verify the page with Meta: ${err instanceof Error ? err.message : 'unknown error'}`)
+          return bad(`No pudimos verificar la página con Meta: ${err instanceof Error ? err.message : 'error desconocido'}`)
         }
         const subErr = await subscribePage(pageId, accessToken)
         if (subErr) statusDetail = `Webhook subscription failed: ${subErr}`
@@ -172,7 +172,7 @@ export async function POST(request: Request) {
       const igId = str(body.instagram_id, 64)
       const pageId = str(body.page_id, 64)
       const accessToken = str(body.access_token, 2000)
-      if (!igId || !pageId || !accessToken) return bad('instagram_id, page_id and access_token are required')
+      if (!igId || !pageId || !accessToken) return bad('Faltan el ID de Instagram, el ID de la página y el token de acceso.')
 
       let username: string | null = null
       let statusDetail: string | null = null
@@ -181,7 +181,7 @@ export async function POST(request: Request) {
           const ig = await graphGet<{ id: string; username?: string }>(`${encodeURIComponent(igId)}?fields=id,username`, accessToken)
           username = ig.username ?? null
         } catch (err) {
-          return bad(`Could not verify the Instagram account with Meta: ${err instanceof Error ? err.message : 'unknown error'}`)
+          return bad(`No pudimos verificar la cuenta de Instagram con Meta: ${err instanceof Error ? err.message : 'error desconocido'}`)
         }
         const subErr = await subscribePage(pageId, accessToken)
         if (subErr) statusDetail = `Webhook subscription failed: ${subErr}`
@@ -211,7 +211,7 @@ export async function POST(request: Request) {
 
     case 'telegram': {
       const botToken = str(body.bot_token, 100)
-      if (!botToken || !looksLikeBotToken(botToken)) return bad('bot_token looks invalid (copy the whole token @BotFather gave you, like 123456789:AAH…)')
+      if (!botToken || !looksLikeBotToken(botToken)) return bad('El token del bot no parece válido (copia el token completo que te dio @BotFather, como 123456789:AAH…).')
       let botId = botIdFromToken(botToken)
       let username: string | null = null
       let statusDetail: string | null = null
@@ -222,7 +222,7 @@ export async function POST(request: Request) {
           botId = bot.id
           username = bot.username
         } catch (err) {
-          return bad(`Could not verify the bot with Telegram: ${err instanceof Error ? err.message : 'unknown error'}`)
+          return bad(`No pudimos verificar el bot con Telegram: ${err instanceof Error ? err.message : 'error desconocido'}`)
         }
         const hookErr = await setBotWebhook(botToken, telegramWebhookUrl(publicOrigin(request), botId), webhookSecret)
         if (hookErr) statusDetail = `Webhook setup failed: ${hookErr}`
@@ -240,7 +240,7 @@ export async function POST(request: Request) {
     }
 
     case 'tiktok':
-      return bad('Connect TikTok with "Continue with TikTok" (TikTok authorization).')
+      return bad('Conecta TikTok con «Continuar con TikTok».')
   }
 
   const result = await insertChannel(input)

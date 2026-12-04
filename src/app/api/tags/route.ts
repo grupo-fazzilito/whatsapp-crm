@@ -25,7 +25,7 @@ export async function POST(request: Request) {
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
   const name = typeof body?.name === 'string' ? body.name.trim().slice(0, 100) : ''
-  if (!name) return NextResponse.json({ error: 'Tag name is required' }, { status: 400 })
+  if (!name) return NextResponse.json({ error: 'Escribe el nombre de la etiqueta.' }, { status: 400 })
   const color = typeof body?.color === 'string' && COLOR_RE.test(body.color) ? body.color : undefined
   const aiHint = typeof body?.ai_hint === 'string' ? body.ai_hint.trim().slice(0, 300) || null : null
 

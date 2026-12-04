@@ -13,7 +13,7 @@
         "credits": "Lo que ya consume créditos en Whasalia (IA, seguimientos, recordatorios) los seguirá consumiendo."
       },
       "cannot": "No podrá ver ni cambiar tu facturación, miembros ni canales, ni lanzar difusiones.",
-      "log": "Todo lo que haga queda en Configuración → Conector MCP, donde puedes deshacer cambios o desconectarlo.",
+      "log": "Todo lo que haga queda en Ajustes → Conector MCP, donde puedes deshacer cambios o desconectarlo.",
       "approve": "Permitir acceso",
       "deny": "Cancelar",
       "redirectNote": "Después volverás a {host}",

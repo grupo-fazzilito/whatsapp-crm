@@ -72,7 +72,7 @@ export function parseWebchatSettings(
     for (const o of src.allowed_origins) {
       if (typeof o !== 'string' || !o.trim()) continue
       const n = normalizeOrigin(o)
-      if (!n) return { ok: false, error: `Invalid origin: ${o}` }
+      if (!n) return { ok: false, error: `Origen no válido: ${o}` }
       if (!origins.includes(n)) origins.push(n)
     }
     out.allowed_origins = origins.slice(0, 20)

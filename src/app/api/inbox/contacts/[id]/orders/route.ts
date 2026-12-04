@@ -10,11 +10,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const guard = await requireWorkspace('agent')
   if (!guard.ok) return guard.response
   const { id } = await params
-  if (!isUuid(id)) return NextResponse.json({ error: 'Invalid id' }, { status: 400 })
+  if (!isUuid(id)) return NextResponse.json({ error: 'El identificador no es válido.' }, { status: 400 })
   try {
     return NextResponse.json(await contactOrders(guard.ctx.db, id))
   } catch (err) {
     console.error('[inbox] contact orders failed:', err instanceof Error ? err.message : err)
-    return NextResponse.json({ error: 'Failed to load orders' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudieron cargar los pedidos.' }, { status: 500 })
   }
 }

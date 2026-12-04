@@ -8,7 +8,7 @@
     "list": {
       "title": "Flujos",
       "beta": "Beta",
-      "subtitle": "Arma conversaciones de WhatsApp con botones y ramas. Sirven para menús, preguntas frecuentes y para filtrar antes de que intervenga una persona.",
+      "subtitle": "Arma conversaciones con botones y ramas para todos tus canales. Sirven para menús, preguntas frecuentes y para filtrar antes de que intervenga una persona.",
       "newFlow": "Nuevo flujo",
       "loadError": "No se pudieron cargar los flujos.",
       "createError": "No se pudo crear el flujo.",
@@ -44,7 +44,7 @@
       "templates": {
         "welcome_menu": {
           "name": "Menú de bienvenida",
-          "description": "Saluda a quien escribe una palabra clave y lo pasa al agente correcto según sea cliente nuevo o existente."
+          "description": "Saluda a quien escribe una palabra clave y lo pasa a tu equipo, indicando si es cliente nuevo o existente."
         },
         "faq_bot": {
           "name": "Bot de preguntas frecuentes",
@@ -65,7 +65,7 @@
       "loadError": "No se pudieron cargar las ejecuciones.",
       "title": "Ejecuciones",
       "subtitle": "Las 50 ejecuciones más recientes de este flujo. Abre una fila para ver el registro de cada paso.",
-      "empty": "Todavía no hay ejecuciones. Activa el flujo desde un número personal de WhatsApp para verlo aquí.",
+      "empty": "Todavía no hay ejecuciones. Escríbele a uno de tus canales como lo haría un cliente (por ejemplo, desde tu WhatsApp personal) para verlo aquí.",
       "status": {
         "active": "Activa",
         "completed": "Completada",

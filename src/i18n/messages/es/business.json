@@ -19,7 +19,7 @@
       "noResults": "Sin resultados para estos filtros.",
       "error": "Algo salió mal. Inténtalo de nuevo.",
       "readOnly": "Solo lectura: los administradores del espacio pueden editar esta sección.",
-      "moduleOff": "El módulo «{module}» está desactivado para este negocio. Actívalo en Configuración del negocio → Industria.",
+      "moduleOff": "El módulo «{module}» está desactivado para este negocio. Actívalo en Ajustes → Configuración del negocio → Industria y módulos.",
       "newItem": "Nuevo: {item}",
       "editItem": "Editar {item}"
     },
@@ -80,7 +80,7 @@
         "regionDescription": "Moneda para precios, zona horaria para agendar y el idioma principal del negocio.",
         "currency": "Moneda",
         "timezone": "Zona horaria",
-        "invalidTimezone": "Zona horaria no válida. Elige una de la lista (ej. America/Mexico_City).",
+        "invalidTimezone": "Zona horaria no válida. Elige una de la lista (ej. America/Lima).",
         "locale": "Idioma"
       },
       "industry": {
@@ -160,7 +160,7 @@
           "title": "Duración y horarios de las citas",
           "intro": "Estos dos ajustes deciden qué horarios ofrece tu agente de IA y el selector de citas, y cuánto dura cada evento en Google Calendar.",
           "durationTitle": "Duración de una cita",
-          "durationBody": "Es lo que dura una cita cuando no tiene un servicio, por ejemplo una reunión o una visita general. Si la cita es de un servicio, se usa la duración de ese servicio (Mi negocio → Servicios).",
+          "durationBody": "Es lo que dura una cita cuando no tiene un servicio, por ejemplo una reunión o una visita general. Si la cita es de un servicio, se usa la duración de ese servicio (menú Servicios).",
           "durationTip": "¿Tienes reuniones de distinto largo? Crea un servicio para cada una (por ejemplo «Reunión 15 min» y «Reunión 45 min») y pon su duración en cada servicio.",
           "stepTitle": "Cada cuánto empiezan las citas",
           "stepBody": "Son las horas de inicio que se ofrecen a los clientes dentro de tu horario:",
@@ -368,7 +368,7 @@
         "contact": {
           "label": "Contacto",
           "title": "¿Cómo te encuentran tus clientes?",
-          "help": "Cuando un cliente pregunta «¿dónde están?», «¿tienen web?» o «¿a qué número llamo?», el agente responde con estos datos y puede mandar el enlace de Google Maps. La zona horaria le sirve para saber la hora real de tu negocio."
+          "help": "Cuando un cliente pregunta «¿dónde están?», «¿tienen web?» o «¿a qué número llamo?», el agente IA responde con estos datos y puede mandar el enlace de Google Maps. La zona horaria le sirve para saber la hora real de tu negocio."
         },
         "hours": {
           "label": "Horario",
@@ -383,7 +383,7 @@
         "faqs": {
           "label": "Preguntas",
           "title": "Preguntas frecuentes",
-          "help": "Lo que tus clientes preguntan siempre (formas de pago, envíos, garantías, estacionamiento…). El agente responde exactamente lo que tú escribas aquí."
+          "help": "Lo que tus clientes preguntan siempre (formas de pago, envíos, garantías, estacionamiento…). El agente IA responde exactamente lo que tú escribas aquí."
         },
         "agent": {
           "label": "Tu agente",
@@ -393,7 +393,7 @@
         "done": {
           "label": "Listo",
           "title": "¡Tu negocio está listo!",
-          "help": "Lo último es conectar WhatsApp (u otro canal) para que tu agente empiece a responder. Puedes cambiar todo esto cuando quieras desde Mi negocio y Agentes."
+          "help": "Lo último es conectar WhatsApp (u otro canal) para que tu agente IA empiece a responder. Puedes cambiar todo esto cuando quieras desde Ajustes → Configuración del negocio y desde Agentes IA."
         }
       },
       "business": {
@@ -446,9 +446,9 @@
         "remove": "Quitar",
         "existing": "Ya tienes {n} registrados. Los que agregues aquí se suman.",
         "more": "Después puedes cargar más (también desde Excel) en {where}.",
-        "whereServices": "Mi negocio → Servicios",
+        "whereServices": "Servicios",
         "whereProducts": "Catálogo",
-        "none": "Tu rubro no usa servicios ni productos. Puedes activarlos después en Mi negocio → Rubro.",
+        "none": "Tu rubro no usa servicios ni productos. Puedes activarlos después en Ajustes → Configuración del negocio → Industria y módulos.",
         "servicePlaceholder": "Ej. Corte clásico",
         "productPlaceholder": "Ej. Aceite para barba 30 ml",
         "kind": "¿Qué vendes?",
