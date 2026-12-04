@@ -22,6 +22,7 @@ import {
   Clock,
   ArrowLeft,
   RefreshCw,
+  MailWarning,
   Search,
   Sparkles,
   Bot,
@@ -93,6 +94,7 @@ export type ConversationPatch = Partial<
     | "team_id"
     | "conversation_tags"
     | "needs_human_since"
+    | "unread_count"
   >
 > & {
   /** AI agent owning the conversation (overrides the channel's). */
@@ -738,6 +740,23 @@ export function MessageThread({
     if (ok) toast.success(resolving ? t("inboxpro.header.resolved") : t("inboxpro.header.reopened"));
   }, [conversation, patchConversation, t]);
 
+  const handleMarkUnread = useCallback(async () => {
+    if (!conversation) return;
+    const res = await fetch(`/api/inbox/conversations/${conversation.id}/read`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ unread: true }),
+    }).catch(() => null);
+    if (!res?.ok) {
+      toast.error(t("inboxpro.unread.failed"));
+      return;
+    }
+    // Close first: an open thread with unread messages marks them read again.
+    onBack?.();
+    onConversationPatch(conversation.id, { unread_count: Math.max(1, conversation.unread_count || 0) });
+    toast.success(t("inboxpro.unread.done"));
+  }, [conversation, onConversationPatch, onBack, t]);
+
   const handleTagLinksChange = useCallback(
     (convId: string, links: ConversationTagLink[]) => {
       onConversationPatch(convId, { conversation_tags: links });
@@ -1260,6 +1279,17 @@ export function MessageThread({
               <PanelRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           )}
+
+          {/* Mark as unread: the badge comes back and the chat closes (opening it would read it again). */}
+          <button
+            type="button"
+            onClick={() => void handleMarkUnread()}
+            aria-label={t("inboxpro.unread.mark")}
+            title={t("inboxpro.unread.mark")}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+          >
+            <MailWarning className="h-3.5 w-3.5" />
+          </button>
 
           {/* Resolve / reopen */}
           <button

@@ -339,7 +339,14 @@
       "close": "Resolve",
       "cancel": "Cancel",
       "done": "Done: {n} conversations updated",
-      "partial": "{ok} of {n} were updated. Some couldn't be changed."
+      "partial": "{ok} of {n} were updated. Some couldn't be changed.",
+      "unread": "Mark unread",
+      "read": "Mark read"
+    },
+    "unread": {
+      "mark": "Mark as unread",
+      "done": "Marked as unread",
+      "failed": "Couldn't mark as unread"
     }
   }
 }
