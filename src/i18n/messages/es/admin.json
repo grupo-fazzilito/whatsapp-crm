@@ -119,7 +119,7 @@
       "tabs": {
         "general": "General",
         "ai": "IA",
-        "billing": "Tokens y pagos",
+        "billing": "Créditos y pagos",
         "meta": "Meta / WhatsApp",
         "integrations": "Calendarios",
         "support": "Soporte"
@@ -211,14 +211,14 @@
           "label": "Renovación del plan rechazada"
         },
         "tokens_depleted": {
-          "title": "Negocio sin tokens",
+          "title": "Negocio sin créditos",
           "body": "{business}",
-          "label": "Un negocio se quedó sin tokens"
+          "label": "Un negocio se quedó sin créditos"
         },
         "tokens_low": {
-          "title": "Saldo de tokens bajo",
+          "title": "Saldo de créditos bajo",
           "body": "{business} · quedan {balance}",
-          "label": "Saldo de tokens bajo"
+          "label": "Saldo de créditos bajo"
         },
         "channel_connected": {
           "title": "Canal conectado",

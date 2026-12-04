@@ -71,7 +71,7 @@
     "badge": "Refund policy",
     "title": "Payments and refunds policy",
     "updated": "Last updated: October 14, 2026",
-    "intro": "Whasalia is free forever on the Free Forever plan. The only thing you pay for is the AI tokens your agents use. This policy explains how those payments work and when a refund applies.",
+    "intro": "Whasalia is free forever on the Free Forever plan. The only thing you pay for is the AI credits your agents use. This policy explains how those payments work and when a refund applies.",
     "s1": {
       "title": "1. Free Forever plan",
       "body": "Using the Whasalia platform is free on the Free Forever plan: there is no monthly fee, setup fee or minimum term.",
@@ -80,9 +80,9 @@
       "i3": "You can stop using Whasalia whenever you want, with no penalty."
     },
     "s2": {
-      "title": "2. AI tokens",
-      "body": "AI tokens are prepaid and are only deducted when an AI agent takes an action, such as replying to a message. If you run out of tokens, the agents pause and the rest of the platform keeps working.",
-      "i1": "Purchased tokens are non-refundable, cannot be transferred to another business, and expire within the period shown at purchase."
+      "title": "2. AI credits",
+      "body": "AI credits are prepaid and are only deducted when an AI agent takes an action, such as replying to a message. If you run out of credits, the agents pause and the rest of the platform keeps working.",
+      "i1": "Purchased credits are non-refundable, cannot be transferred to another business, and expire within the period shown at purchase."
     },
     "s3": {
       "title": "3. Meta charges",
@@ -96,7 +96,7 @@
     "s5": {
       "title": "5. Duplicate charges or errors",
       "body": "If you find a duplicate charge or an error in a charge of your plan, write to us within 14 days of the payment.",
-      "i1": "We review every case and, if the error is confirmed, we refund the amount or credit the corresponding tokens.",
+      "i1": "We review every case and, if the error is confirmed, we refund the amount or add back the corresponding credits.",
       "i2": "Before starting a chargeback with your bank, contact us: we can solve it faster."
     },
     "s6": {
@@ -111,9 +111,9 @@
     "updated": "Last updated: June 23, 2026",
     "intro": "Welcome to Whasalia. These Terms & Conditions (\"Terms\") govern your access to and use of the website, SaaS dashboard, automation engines, APIs, and customer relationship interfaces provided by Whasalia (\"we\", \"us\", or \"our\"). By subscribing to or utilizing our Platform, you agree to comply with and be bound by these Terms.",
     "s1": {
-      "title": "1. Plan, AI tokens and payments",
+      "title": "1. Plan, AI credits and payments",
       "body": "Creating a Whasalia account grants your business a non-exclusive, non-transferable, revocable license to use the platform on the free plan or on the monthly plan it subscribes to.",
-      "i1": "AI actions are paid with prepaid tokens, bought before use and expiring within the period shown at purchase.",
+      "i1": "AI actions are paid with prepaid credits, bought before use and expiring within the period shown at purchase.",
       "i2": "Custom services (assisted setup, development or consulting) are quoted and paid separately, before work starts.",
       "i3": "If we offer paid plans in the future, they will be optional and we will tell you before any charge."
     },
@@ -183,7 +183,7 @@
     },
     "s4": {
       "title": "4. Payments & Refunds",
-      "body": "The platform is free on the Free Forever plan. AI actions are paid with prepaid tokens, processed by third-party payment providers. Token purchases are final and non-refundable, except as stated in our Payments and Refunds Policy."
+      "body": "The platform is free on the Free Forever plan. AI actions are paid with prepaid credits, processed by third-party payment providers. Credit purchases are final and non-refundable, except as stated in our Payments and Refunds Policy."
     },
     "s5": {
       "title": "5. Intellectual Property",

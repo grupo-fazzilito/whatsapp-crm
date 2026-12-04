@@ -39,7 +39,7 @@
     "meta": {
       "home": {
         "title": "Whasalia — Free CRM for WhatsApp, Instagram and Messenger with AI",
-        "description": "Free-forever CRM: shared inbox, AI agents, flows, sales and bookings for WhatsApp, Instagram and Messenger. You only pay for the AI tokens you use."
+        "description": "Free-forever CRM: shared inbox, AI agents, flows, sales and bookings for WhatsApp, Instagram and Messenger. You only pay for the AI credits you use."
       },
       "features": {
         "title": "Features",
@@ -119,7 +119,7 @@
       },
       "refundPolicy": {
         "title": "Payments and Refunds Policy",
-        "description": "How AI token payments work at Whasalia and when a refund applies."
+        "description": "How AI credit payments work at Whasalia and when a refund applies."
       },
       "termsAndConditions": {
         "title": "Terms & Conditions",

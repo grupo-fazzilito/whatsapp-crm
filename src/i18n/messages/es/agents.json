@@ -53,7 +53,7 @@
       "handoverMembers": "Personas",
       "handoverHelp": "Quien quede asignado recibe una notificación. Si no hay nadie asignado, se avisa a todos los disponibles y el chat aparece en «Atención requerida».",
       "crmActions": "Registrar en el CRM",
-      "crmActionsHelp": "Guarda los datos que da el cliente (correo, teléfono, campos personalizados y «Más información del cliente»), abre y avanza su negocio según las etapas del embudo, pone etiquetas, crea tareas y deja una nota al pasar el chat a una persona. Cada acción usa tokens de IA."
+      "crmActionsHelp": "Guarda los datos que da el cliente (correo, teléfono, campos personalizados y «Más información del cliente»), abre y avanza su negocio según las etapas del embudo, pone etiquetas, crea tareas y deja una nota al pasar el chat a una persona. Cada acción usa créditos de IA."
     },
     "tone": {
       "friendly": "Amigable",
@@ -152,8 +152,8 @@
       "placeholder": "Escribe un mensaje…",
       "send": "Enviar",
       "reset": "Nueva conversación",
-      "cost": "Cada mensaje de prueba usa {cost} token(s) · Saldo: {balance}",
-      "noCredits": "No tienes tokens para probar el agente.",
+      "cost": "Cada mensaje de prueba usa {cost} crédito(s) · Saldo: {balance}",
+      "noCredits": "No tienes créditos para probar el agente.",
       "thinking": "Escribiendo…",
       "empty": "Escribe una pregunta que te haría un cliente para ver cómo responde.",
       "handover": "El agente pasaría la conversación a una persona del equipo.",

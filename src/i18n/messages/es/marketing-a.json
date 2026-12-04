@@ -11,11 +11,11 @@
       },
       "agents": {
         "name": "Agentes de IA",
-        "desc": "Agentes que conocen tu negocio: horarios, servicios, productos y preguntas frecuentes. Responden, toman pedidos y agendan citas, y pasan la conversación a una persona cuando hace falta. Usan tokens de IA."
+        "desc": "Agentes que conocen tu negocio: horarios, servicios, productos y preguntas frecuentes. Responden, toman pedidos y agendan citas, y pasan la conversación a una persona cuando hace falta. Usan créditos de IA."
       },
       "faq": {
         "name": "Bot de preguntas frecuentes",
-        "desc": "Gratis con menús numerados («1. Horarios, 2. Precios…»): el cliente elige y recibe la respuesta al instante, sin gastar tokens. Si prefieres que entienda preguntas abiertas, lo responde tu agente de IA."
+        "desc": "Gratis con menús numerados («1. Horarios, 2. Precios…»): el cliente elige y recibe la respuesta al instante, sin gastar créditos. Si prefieres que entienda preguntas abiertas, lo responde tu agente de IA."
       },
       "flows": {
         "name": "Flujos sin código",
@@ -217,36 +217,36 @@
       "period": "/mes, para siempre",
       "cta": "Crear cuenta gratis para siempre",
       "note": "Sin tarjeta y sin periodo de prueba.",
-      "accounts": "1 cuenta por servicio: 1 WhatsApp, 1 Instagram, 1 Facebook, 1 TikTok, 1 Telegram y 1 chat web",
+      "accounts": "1 cuenta por servicio: 1 WhatsApp, 1 Instagram, 1 Facebook, 1 Telegram y 1 chat web",
       "broadcasts": "Hasta 1.000 envíos de difusión al mes",
       "mcp": "Conector MCP para Claude, ChatGPT y Cursor, con los permisos de cada persona: leer y configurar es gratis; cada mensaje enviado desde el conector usa 1 crédito",
       "store": "Tienda en línea y catálogo en PDF para descargar y compartir. El PDF lleva la marca «Generado por Whasalia.com»",
       "integrations": "Integraciones incluidas:",
-      "description": "Para empezar a atender y vender por WhatsApp, Instagram, Messenger, TikTok, Telegram y chat web desde una sola bandeja, con CRM, tienda en línea y catálogo. Sin tarjeta y sin vencimiento."
+      "description": "Para empezar a atender y vender por WhatsApp, Instagram, Messenger, Telegram y chat web desde una sola bandeja, con CRM, tienda en línea y catálogo. Sin tarjeta y sin vencimiento."
     },
     "features": {
       "channels": "Bandeja compartida para WhatsApp, Instagram, Messenger, Telegram y chat web",
       "crm": "Contactos, embudos de venta, etiquetas y tareas",
       "automations": "Flujos, automatizaciones y difusiones con plantillas aprobadas por Meta",
       "comments": "Respuestas automáticas a comentarios de Facebook e Instagram, 1 crédito por comentario",
-      "faqBot": "Bot de preguntas frecuentes con menús numerados, sin gastar tokens",
+      "faqBot": "Bot de preguntas frecuentes con menús numerados, sin gastar créditos",
       "commerce": "Catálogo, pedidos y reservas",
       "calendars": "Google Calendar y Calendly para tus citas",
-      "agents": "Agentes de IA entrenados con tu negocio (usan tokens de IA)",
+      "agents": "Agentes de IA entrenados con tu negocio (usan créditos de IA)",
       "team": "Tu equipo con roles y permisos",
       "api": "API y webhooks para conectar tus sistemas"
     },
     "tokens": {
-      "name": "Tokens de IA",
+      "name": "Créditos de IA",
       "tagline": "Pagas solo la IA que usas.",
-      "welcome": "{n} tokens de regalo al crear tu cuenta"
+      "welcome": "{n} créditos de regalo al crear tu cuenta"
     },
     "costs": {
-      "title": "¿Qué consume tokens?",
+      "title": "¿Qué consume créditos?",
       "subtitle": "Solo las acciones de IA, los comentarios respondidos automáticamente, cada cliente que recorre un flujo (1 vez por recorrido, sin importar sus pasos), los mensajes de tus automatizaciones y los enviados desde el conector MCP o la API. Todo lo demás es gratis.",
       "action": "Acción",
       "cost": "Costo",
-      "free": "Si te quedas sin tokens, tus agentes de IA, las respuestas a comentarios, los flujos y las automatizaciones se pausan, y los mensajes llegan a la bandeja para que tu equipo responda. Nada más se detiene."
+      "free": "Si te quedas sin créditos, tus agentes de IA, las respuestas a comentarios, los flujos y las automatizaciones se pausan, y los mensajes llegan a la bandeja para que tu equipo responda. Nada más se detiene."
     },
     "metaFees": "Los mensajes de plantilla de WhatsApp los cobra Meta directamente a tu cuenta de WhatsApp Business, según sus tarifas oficiales. Whasalia no añade recargo.",
     "region": {

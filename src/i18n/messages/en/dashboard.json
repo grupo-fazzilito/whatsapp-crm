@@ -25,7 +25,7 @@
     },
     "w": {
       "tokens": {
-        "title": "AI tokens",
+        "title": "AI credits",
         "desc": "Credit balance, when they expire and a link to your plan."
       },
       "connected_accounts": {
@@ -69,10 +69,10 @@
       },
       "ai_today": {
         "title": "AI today",
-        "desc": "Agent replies, handovers to humans and tokens used today.",
+        "desc": "Agent replies, handovers to humans and credits used today.",
         "replies": "replies",
         "handovers": "Handed to a human",
-        "tokens": "Tokens used"
+        "tokens": "Credits used"
       },
       "open_deals": {
         "title": "Open deals",

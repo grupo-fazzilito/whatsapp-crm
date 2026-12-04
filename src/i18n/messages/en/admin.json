@@ -119,7 +119,7 @@
       "tabs": {
         "general": "General",
         "ai": "AI",
-        "billing": "Tokens & payments",
+        "billing": "Credits & payments",
         "meta": "Meta / WhatsApp",
         "integrations": "Calendars",
         "support": "Support"
@@ -211,14 +211,14 @@
           "label": "Plan renewal declined"
         },
         "tokens_depleted": {
-          "title": "Business out of tokens",
+          "title": "Business out of credits",
           "body": "{business}",
-          "label": "A business ran out of tokens"
+          "label": "A business ran out of credits"
         },
         "tokens_low": {
-          "title": "Low token balance",
+          "title": "Low credit balance",
           "body": "{business} · {balance} left",
-          "label": "Low token balance"
+          "label": "Low credit balance"
         },
         "channel_connected": {
           "title": "Channel connected",

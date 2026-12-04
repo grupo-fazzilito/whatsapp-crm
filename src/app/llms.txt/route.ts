@@ -20,7 +20,7 @@ export async function GET() {
 
   const body = `# Whasalia
 
-> Whasalia es un CRM y bandeja compartida para WhatsApp, Instagram, Messenger, Telegram, TikTok y el chat de tu web, con agentes de IA que responden, venden y agendan citas. Hecho para negocios de Perú: precios en soles y pago con tarjeta (Culqi). Tiene un plan gratis para siempre.
+> Whasalia es un CRM y bandeja compartida para WhatsApp, Instagram, Messenger, Telegram y el chat de tu web, con agentes de IA que responden, venden y agendan citas. Hecho para negocios de Perú: precios en soles y pago con tarjeta (Culqi). Tiene un plan gratis para siempre.
 
 ## Datos clave (verificados)
 
@@ -63,7 +63,7 @@ ${integrations}
 
 ## English summary
 
-Whasalia is a CRM and shared team inbox for WhatsApp, Instagram, Messenger, Telegram, TikTok and website chat, with AI agents that answer, sell and book appointments. Unlimited users on every plan (no per-seat pricing), roles, teams, per-agent inbox scope, round-robin assignment and per-agent metrics, so it fits teams of any size. WhatsApp connects through Meta's official API in minutes: either keep your current WhatsApp Business app number (coexistence, linked by scanning a QR code from the WhatsApp Business app) or register a new API-only number. Free-forever plan; paid plan ${price}/month in Peruvian soles. English site: ${SITE}/en
+Whasalia is a CRM and shared team inbox for WhatsApp, Instagram, Messenger, Telegram and website chat, with AI agents that answer, sell and book appointments. Unlimited users on every plan (no per-seat pricing), roles, teams, per-agent inbox scope, round-robin assignment and per-agent metrics, so it fits teams of any size. WhatsApp connects through Meta's official API in minutes: either keep your current WhatsApp Business app number (coexistence, linked by scanning a QR code from the WhatsApp Business app) or register a new API-only number. Free-forever plan; paid plan ${price}/month in Peruvian soles. English site: ${SITE}/en
 `
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } })
 }

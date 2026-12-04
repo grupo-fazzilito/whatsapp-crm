@@ -421,7 +421,7 @@
       "pickColor": "Color {color}",
       "hint": "Cuándo la pone la IA",
       "hintPlaceholder": "Ej.: el cliente pregunta por ortodoncia o brackets",
-      "hintHelp": "Si lo dejas vacío, el agente solo la pone cuando el nombre lo deja muy claro. Cada etiqueta que pone usa tokens de IA.",
+      "hintHelp": "Si lo dejas vacío, el agente solo la pone cuando el nombre lo deja muy claro. Cada etiqueta que pone usa créditos de IA.",
       "nameRequired": "Ponle un nombre a la etiqueta.",
       "created": "Etiqueta creada",
       "saved": "Etiqueta guardada",
