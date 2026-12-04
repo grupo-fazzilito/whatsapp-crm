@@ -58,6 +58,7 @@ export async function GET() {
 - [Documentación de la API](${SITE}/es/api-docs)
 - [Centro de ayuda](${SITE}/es/ayuda): guías paso a paso
 - [Glosario](${SITE}/es/glosario): cada término y función explicado
+- [Alternativas](${SITE}/es/alternativas): Whasalia comparado con otros CRM de WhatsApp (Kommo, Wati, Leadsales y más)
 
 ## Documentación completa
 
