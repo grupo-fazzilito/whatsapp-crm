@@ -70,7 +70,7 @@ export const GLOSSARY_META: GlossaryMeta[] = [
   { slug: 'origen-del-cliente', category: 'crm', related: ['enlace-de-campana', 'codigo-qr', 'reportes'], help: 'reportes-y-metricas' },
   { slug: 'enlace-de-campana', category: 'crm', related: ['origen-del-cliente', 'codigo-qr'], help: 'reportes-y-metricas' },
   { slug: 'codigo-qr', category: 'crm', related: ['enlace-de-campana', 'origen-del-cliente'], help: 'reportes-y-metricas' },
-  { slug: 'fusion-de-contactos', category: 'crm', related: ['contacto', 'instagram-y-messenger'] },
+  { slug: 'fusion-de-contactos', category: 'crm', related: ['contacto', 'instagram-y-messenger', 'importar-contactos'], help: 'contactos-importar-editar-y-unir' },
   // Sales
   { slug: 'catalogo', category: 'sales', related: ['tienda-online', 'pedido', 'agente-de-ia'], help: 'catalogo-pedidos-y-reservas' },
   { slug: 'tienda-online', category: 'sales', related: ['catalogo', 'pedido'], help: 'catalogo-pedidos-y-reservas' },
@@ -96,6 +96,14 @@ export const GLOSSARY_META: GlossaryMeta[] = [
   { slug: 'api-rest', category: 'developers', related: ['webhook', 'conector-mcp'], help: 'api-webhooks-y-conector-mcp' },
   { slug: 'webhook', category: 'developers', related: ['api-rest', 'automatizacion'], help: 'api-webhooks-y-conector-mcp' },
   { slug: 'conector-mcp', category: 'developers', related: ['api-rest', 'marian', 'roles'], help: 'api-webhooks-y-conector-mcp' },
+  // Inbox and CRM, continued
+  { slug: 'importar-contactos', category: 'crm', related: ['contacto', 'fusion-de-contactos', 'respaldo'], help: 'contactos-importar-editar-y-unir' },
+  { slug: 'motivo-de-perdida', category: 'crm', related: ['negocio', 'embudo-de-ventas', 'motivo-de-cierre'], help: 'embudos-negocios-y-tareas' },
+  { slug: 'valor-ponderado', category: 'crm', related: ['embudo-de-ventas', 'negocio', 'etapa'], help: 'embudos-negocios-y-tareas' },
+  { slug: 'prioridad-de-conversacion', category: 'inbox', related: ['conversacion', 'bandeja-compartida', 'atencion-requerida'], help: 'atender-en-la-bandeja' },
+  { slug: 'atencion-requerida', category: 'inbox', related: ['paso-a-humano', 'bandeja-compartida', 'asignacion-automatica'], help: 'atender-en-la-bandeja' },
+  { slug: 'agenda-automatica', category: 'sales', related: ['reserva', 'ventana-de-24-horas', 'credito'], help: 'atender-en-la-bandeja' },
+  { slug: 'llamadas-de-whatsapp', category: 'channels', related: ['numero-solo-api', 'coexistencia', 'bandeja-compartida'], help: 'llamadas-de-whatsapp' },
 ]
 
 export const HELP_META: HelpMeta[] = [
@@ -107,18 +115,23 @@ export const HELP_META: HelpMeta[] = [
   { slug: 'instalar-chat-web', category: 'channels', terms: ['chat-web', 'agente-de-ia', 'menu-de-bienvenida', 'bandeja-compartida'], related: ['conectar-whatsapp', 'conectar-instagram', 'conectar-messenger', 'conectar-telegram', 'configurar-agente-de-ia'] },
   { slug: 'invitar-equipo-y-permisos', category: 'team', terms: ['roles', 'secciones-visibles', 'alcance-de-bandeja', 'permiso-datos-de-contacto', 'conector-mcp', 'marian'], related: ['grupos-de-atencion-y-asignacion-automatica', 'atender-en-la-bandeja', 'trabajar-en-equipo-sin-chocar'] },
   { slug: 'grupos-de-atencion-y-asignacion-automatica', category: 'team', terms: ['grupo-de-atencion', 'asignacion-automatica', 'disponibilidad', 'transferencia', 'paso-a-humano', 'alcance-de-bandeja'], related: ['invitar-equipo-y-permisos', 'atender-en-la-bandeja', 'cierre-automatico-encuesta-y-firma'] },
-  { slug: 'atender-en-la-bandeja', category: 'inbox', terms: ['bandeja-compartida', 'conversacion', 'asignacion', 'transferencia', 'nota-interna', 'mencion', 'motivo-de-cierre', 'posponer', 'acciones-masivas', 'etiqueta', 'respuestas-rapidas', 'ventana-de-24-horas', 'plantilla-de-whatsapp'], related: ['trabajar-en-equipo-sin-chocar', 'cierre-automatico-encuesta-y-firma', 'grupos-de-atencion-y-asignacion-automatica'] },
+  { slug: 'atender-en-la-bandeja', category: 'inbox', terms: ['bandeja-compartida', 'conversacion', 'atencion-requerida', 'prioridad-de-conversacion', 'asignacion', 'transferencia', 'nota-interna', 'mencion', 'motivo-de-cierre', 'posponer', 'acciones-masivas', 'etiqueta', 'respuestas-rapidas', 'agenda-automatica', 'ventana-de-24-horas', 'plantilla-de-whatsapp'], related: ['el-panel-del-contacto-en-el-chat', 'notificaciones', 'trabajar-en-equipo-sin-chocar', 'cierre-automatico-encuesta-y-firma', 'grupos-de-atencion-y-asignacion-automatica'] },
   { slug: 'trabajar-en-equipo-sin-chocar', category: 'inbox', terms: ['deteccion-de-colisiones', 'asignacion', 'nota-interna', 'disponibilidad', 'roles'], related: ['atender-en-la-bandeja', 'invitar-equipo-y-permisos'] },
   { slug: 'cierre-automatico-encuesta-y-firma', category: 'inbox', terms: ['cierre-automatico', 'motivo-de-cierre', 'posponer', 'encuesta-de-satisfaccion', 'firma-del-agente', 'ventana-de-24-horas', 'reportes'], related: ['atender-en-la-bandeja', 'reportes-y-metricas', 'grupos-de-atencion-y-asignacion-automatica'] },
   { slug: 'configurar-agente-de-ia', category: 'ai', terms: ['agente-de-ia', 'entrenamiento-del-agente', 'preguntas-frecuentes', 'paso-a-humano', 'credito', 'catalogo'], related: ['usar-marian', 'conectar-whatsapp', 'planes-creditos-y-facturacion'] },
   { slug: 'usar-marian', category: 'ai', terms: ['marian', 'agente-de-ia', 'credito', 'plan-mensual', 'permiso-datos-de-contacto', 'conector-mcp'], related: ['configurar-agente-de-ia', 'api-webhooks-y-conector-mcp', 'planes-creditos-y-facturacion'] },
-  { slug: 'embudos-negocios-y-tareas', category: 'crm', terms: ['crm', 'embudo-de-ventas', 'negocio', 'etapa', 'tarea', 'contacto', 'agente-de-ia'], related: ['atender-en-la-bandeja', 'catalogo-pedidos-y-reservas', 'reportes-y-metricas'] },
+  { slug: 'embudos-negocios-y-tareas', category: 'crm', terms: ['crm', 'embudo-de-ventas', 'negocio', 'etapa', 'motivo-de-perdida', 'valor-ponderado', 'tarea', 'contacto', 'agente-de-ia'], related: ['contactos-importar-editar-y-unir', 'el-panel-del-contacto-en-el-chat', 'atender-en-la-bandeja', 'catalogo-pedidos-y-reservas', 'reportes-y-metricas'] },
   { slug: 'catalogo-pedidos-y-reservas', category: 'sales', terms: ['modulos-del-negocio', 'catalogo', 'tienda-online', 'pedido', 'reserva', 'recordatorio-de-cita', 'google-calendar', 'calendly', 'credito'], related: ['configurar-agente-de-ia', 'automatizaciones-flujos-y-seguimientos', 'embudos-negocios-y-tareas'] },
   { slug: 'difusiones-con-plantillas', category: 'marketing', terms: ['difusion', 'plantilla-de-whatsapp', 'ventana-de-24-horas', 'tarifas-de-meta', 'etiqueta', 'campo-personalizado', 'origen-del-cliente'], related: ['automatizaciones-flujos-y-seguimientos', 'conectar-whatsapp', 'reportes-y-metricas'] },
   { slug: 'automatizaciones-flujos-y-seguimientos', category: 'marketing', terms: ['automatizacion', 'flujo', 'seguimiento-automatico', 'respuesta-automatica-a-comentarios', 'ventana-de-24-horas', 'plantilla-de-whatsapp', 'credito', 'webhook'], related: ['difusiones-con-plantillas', 'configurar-agente-de-ia', 'planes-creditos-y-facturacion'] },
   { slug: 'reportes-y-metricas', category: 'reports', terms: ['reportes', 'tiempo-de-primera-respuesta', 'sla', 'motivo-de-cierre', 'encuesta-de-satisfaccion', 'origen-del-cliente', 'enlace-de-campana', 'codigo-qr', 'tarifas-de-meta', 'respaldo'], related: ['cierre-automatico-encuesta-y-firma', 'planes-creditos-y-facturacion', 'atender-en-la-bandeja'] },
   { slug: 'planes-creditos-y-facturacion', category: 'billing', terms: ['plan-gratis', 'plan-mensual', 'credito', 'creditos-adicionales', 'limite-de-consumo-extra', 'culqi', 'tarifas-de-meta', 'respaldo', 'marian'], related: ['crear-cuenta-y-primeros-pasos', 'reportes-y-metricas', 'configurar-agente-de-ia'] },
   { slug: 'api-webhooks-y-conector-mcp', category: 'developers', terms: ['api-rest', 'webhook', 'conector-mcp', 'roles', 'credito', 'marian'], related: ['usar-marian', 'automatizaciones-flujos-y-seguimientos', 'invitar-equipo-y-permisos'] },
+  // Inbox and CRM, continued
+  { slug: 'contactos-importar-editar-y-unir', category: 'crm', terms: ['contacto', 'importar-contactos', 'fusion-de-contactos', 'etiqueta', 'campo-personalizado', 'negocio', 'respaldo'], related: ['el-panel-del-contacto-en-el-chat', 'embudos-negocios-y-tareas', 'atender-en-la-bandeja'] },
+  { slug: 'el-panel-del-contacto-en-el-chat', category: 'inbox', terms: ['contacto', 'etiqueta', 'campo-personalizado', 'origen-del-cliente', 'negocio', 'tarea', 'reserva', 'pedido', 'nota-interna'], related: ['atender-en-la-bandeja', 'contactos-importar-editar-y-unir', 'embudos-negocios-y-tareas', 'catalogo-pedidos-y-reservas'] },
+  { slug: 'llamadas-de-whatsapp', category: 'channels', terms: ['llamadas-de-whatsapp', 'numero-solo-api', 'coexistencia', 'bandeja-compartida', 'reportes'], related: ['conectar-whatsapp', 'atender-en-la-bandeja', 'reportes-y-metricas'] },
+  { slug: 'notificaciones', category: 'inbox', terms: ['mencion', 'asignacion', 'transferencia', 'paso-a-humano', 'atencion-requerida', 'deteccion-de-colisiones', 'tarea', 'pedido'], related: ['atender-en-la-bandeja', 'trabajar-en-equipo-sin-chocar', 'embudos-negocios-y-tareas'] },
 ]
 
 /** Public paths of every docs page, for the router and the sitemap. */
