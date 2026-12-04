@@ -7,23 +7,23 @@
     "mock": {
       "title": "Flujo de bandeja compartida",
       "subtitle": "Enrutamiento de conversaciones en vivo",
-      "tabCollision": "Vigilancia de colisiones",
+      "tabCollision": "Quién está en el chat",
       "tabNotes": "Notas del equipo",
-      "collisionTitle": "Alerta de colisión: John Doe",
-      "collisionBody": "Sarah Adams está escribiendo una respuesta en este momento. Bloqueamos tu edición para evitar mensajes duplicados al cliente.",
+      "collisionTitle": "Ana está escribiendo…",
+      "collisionBody": "Ana está respondiendo a este cliente. Si el chat es de otra persona, pides acceso para escribir con un clic; así nadie responde dos veces.",
       "assignedAgent": "Agente asignado",
       "noteBy": "Nota interna de Sarah",
-      "noteBody": "\"Hablé con el cliente. Presupuesto verificado en $5k/mes. Muévelo a 'Propuesta enviada' cuando responda a la plantilla de precios.\"",
+      "noteBody": "\"Hablé con el cliente. Su presupuesto es de S/ 5,000 al mes. Pásalo a 'Propuesta enviada' cuando responda a la plantilla de precios.\"",
       "notesHint": "Las notas solo las ven tus compañeros de equipo — nunca se envían al cliente.",
-      "autoRoutes": "Enruta automáticamente chats nuevos en 1.4s"
+      "autoRoutes": "Los chats nuevos se asignan solos, por turnos"
     },
     "features": {
       "collisionTitle": "Detección de colisiones",
-      "collisionDesc": "Evita respuestas duplicadas. Los bloqueos visuales avisan a tus compañeros cuando alguien más está viendo o redactando un mensaje en esa conversación.",
+      "collisionDesc": "Ves en vivo quién más tiene abierto el chat y quién está escribiendo. Si el chat es de otro asesor, pides acceso para escribir; los administradores pueden entrar directo y las notas internas nunca se bloquean.",
       "mentionsTitle": "Menciones internas",
       "mentionsDesc": "Etiqueta a tus compañeros dentro de las conversaciones con comentarios `@`. Comenta detalles, resuelve dudas y transfiere la responsabilidad fácilmente.",
-      "assignmentTitle": "Asignación por reglas",
-      "assignmentDesc": "Delega automáticamente las conversaciones entrantes. Define reglas para enrutar chats según idioma, interés en palabras clave de producto o zona horaria de ventas."
+      "assignmentTitle": "Asignación automática",
+      "assignmentDesc": "Los chats nuevos se reparten solos, por turnos, entre los asesores disponibles del equipo que elijas. También puedes asignar y transferir a mano, de uno en uno o varios a la vez."
     }
   },
   "mktCrm": {

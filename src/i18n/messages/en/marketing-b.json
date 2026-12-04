@@ -7,23 +7,23 @@
     "mock": {
       "title": "Shared Inbox Stream",
       "subtitle": "Live conversation routing",
-      "tabCollision": "Collision Watch",
+      "tabCollision": "Who's in the chat",
       "tabNotes": "Team Notes",
-      "collisionTitle": "Collision Alert: John Doe",
-      "collisionBody": "Sarah Adams is currently typing a response. We've locked your edit access to prevent duplicate customer messaging.",
+      "collisionTitle": "Ana is typing…",
+      "collisionBody": "Ana is answering this customer. If the chat belongs to someone else, you ask for access to write with one click, so nobody replies twice.",
       "assignedAgent": "Assigned Agent",
       "noteBy": "Internal Note by Sarah",
-      "noteBody": "\"Spoke to client. Budget verified at $5k/mo. Move to 'Proposal Sent' once they reply to the pricing template.\"",
+      "noteBody": "\"Spoke to the customer. Their budget is S/ 5,000 a month. Move them to 'Proposal sent' once they reply to the pricing template.\"",
       "notesHint": "Notes are visible only to your teammates — never sent to the customer.",
-      "autoRoutes": "Auto-routes new chats in 1.4s"
+      "autoRoutes": "New chats are assigned automatically, in turns"
     },
     "features": {
-      "collisionTitle": "Collision Detection",
-      "collisionDesc": "Prevent double replies. Visual locks warn teammates when someone else is viewing or drafting a message in that thread.",
+      "collisionTitle": "Collision detection",
+      "collisionDesc": "See live who else has the chat open and who is typing. If the chat belongs to another agent, you ask for access to write; admins can enter directly and internal notes are never locked.",
       "mentionsTitle": "Internal Mentions",
       "mentionsDesc": "Tag teammates inside chat threads using `@` comments. Discuss details, resolve queries, and transfer ownership easily.",
-      "assignmentTitle": "Rule-based Assignment",
-      "assignmentDesc": "Auto-delegate inbound conversations. Set rules to route chats based on language, product keyword interest, or sales timezone."
+      "assignmentTitle": "Automatic assignment",
+      "assignmentDesc": "New chats are shared out automatically, in turns, among the available agents of the team you choose. You can also assign and transfer by hand, one at a time or several at once."
     }
   },
   "mktCrm": {
