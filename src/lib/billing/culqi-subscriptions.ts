@@ -270,14 +270,14 @@ const NOTICE = {
   es: {
     failed: (date: string) => ({
       title: 'No pudimos cobrar tu plan',
-      body: `Tu tarjeta rechazó el cobro del plan. Lo intentaremos de nuevo cada día; entra a Configuración → Tokens y usa «Pagar ahora» antes del ${date} para no perder el plan.`,
+      body: `Tu tarjeta rechazó el cobro del plan. Lo intentaremos de nuevo cada día; entra a Ajustes → Créditos y usa «Pagar ahora» antes del ${date} para no perder el plan.`,
     }),
     ended: () => ({ title: 'Tu plan terminó', body: 'No pudimos cobrar el plan y volviste al plan gratis (1 cuenta por servicio). Suscríbete de nuevo cuando quieras.' }),
   },
   en: {
     failed: (date: string) => ({
       title: "We couldn't charge your plan",
-      body: `Your card declined the plan's charge. We'll retry every day; use "Pay now" in Settings → Tokens before ${date} to keep the plan.`,
+      body: `Your card declined the plan's charge. We'll retry every day; use "Pay now" in Settings → Credits before ${date} to keep the plan.`,
     }),
     ended: () => ({ title: 'Your plan ended', body: "We couldn't charge the plan and you're back on the free plan (1 account per service). Subscribe again anytime." }),
   },
