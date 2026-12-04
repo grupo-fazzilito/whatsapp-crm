@@ -3,8 +3,11 @@ import { GLOSSARY_META, HELP_META } from './meta'
 import { GLOSSARY_ES, HELP_ES } from './text-es'
 import { GLOSSARY_EN, HELP_EN } from './text-en'
 import type { DocCategory, GlossaryTerm, HelpArticle } from './types'
+import type { SearchDoc } from './search'
+import { GLOSSARY_BASE as GLOSSARY_BASE_PATH, HELP_BASE as HELP_BASE_PATH } from './meta'
 
 export type { DocCategory, GlossaryTerm, HelpArticle } from './types'
+export type { SearchDoc } from './search'
 export { GLOSSARY_BASE, HELP_BASE } from './meta'
 
 export const GLOSSARY: GlossaryTerm[] = GLOSSARY_META.map((m) => ({ ...m, text: { es: GLOSSARY_ES[m.slug], en: GLOSSARY_EN[m.slug] } }))
@@ -60,6 +63,13 @@ export const DOCS_UI = {
     all: 'Todos',
     cta: 'Crear cuenta gratis',
     ctaNote: 'Plan gratis para siempre, sin tarjeta.',
+    searchLabel: 'Buscar en la ayuda y el glosario',
+    searchPlaceholder: 'Busca una palabra o función: coexistencia, créditos, etiquetas…',
+    noResults: 'No encontramos nada con esas palabras. Prueba con otra palabra o con menos palabras.',
+    results: (n: number) => (n === 1 ? '1 resultado' : `${n} resultados`),
+    kindTerm: 'Glosario',
+    kindArticle: 'Ayuda',
+    clear: 'Borrar búsqueda',
     terms: (n: number) => `${n} términos`,
     articles: (n: number) => `${n} artículos`,
   },
@@ -80,6 +90,13 @@ export const DOCS_UI = {
     all: 'All',
     cta: 'Create a free account',
     ctaNote: 'Free forever plan, no card needed.',
+    searchLabel: 'Search the help center and glossary',
+    searchPlaceholder: 'Search a word or feature: coexistence, credits, tags…',
+    noResults: 'Nothing matches those words. Try another word or fewer words.',
+    results: (n: number) => (n === 1 ? '1 result' : `${n} results`),
+    kindTerm: 'Glossary',
+    kindArticle: 'Help',
+    clear: 'Clear search',
     terms: (n: number) => `${n} terms`,
     articles: (n: number) => `${n} articles`,
   },
@@ -102,4 +119,18 @@ export function sortedGlossary(locale: AppLocale): GlossaryTerm[] {
 /** First letter for the A–Z index ("Á" → "A"). */
 export function initialOf(term: string): string {
   return (term.normalize('NFD')[0] ?? '#').toUpperCase()
+}
+
+/** Everything searchable in one language (glossary terms and help articles). */
+export function searchIndex(locale: AppLocale): SearchDoc[] {
+  const terms = GLOSSARY.map((g): SearchDoc => {
+    const t = g.text[locale]
+    return { kind: 'term', url: `/${locale}${GLOSSARY_BASE_PATH}/${g.slug}`, title: t.term, short: t.short, body: t.body.join(' ') }
+  })
+  const articles = HELP_ARTICLES.map((a): SearchDoc => {
+    const t = a.text[locale]
+    const body = t.sections.flatMap((s) => [s.heading, ...(s.paragraphs ?? []), ...(s.steps ?? []), ...(s.bullets ?? [])]).join(' ')
+    return { kind: 'article', url: `/${locale}${HELP_BASE_PATH}/${a.slug}`, title: t.title, short: t.summary, body }
+  })
+  return [...terms, ...articles]
 }
