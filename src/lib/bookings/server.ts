@@ -11,6 +11,7 @@ import { selectDueReminders, utcDate, type ReminderCandidate } from './reminders
 import { afterViewingReminder } from '@/lib/real-estate/leads/visits'
 import { sendBookingReminder } from './reminder-send'
 import { ensureReminderTemplates } from './reminder-template'
+import { sendVisitMessage } from './visit-send'
 
 type WorkspaceLite = Pick<Workspace, 'id' | 'name' | 'industry' | 'locale' | 'timezone' | 'settings'>
 
@@ -114,6 +115,12 @@ export async function notifyBooking(
   metadata?: Record<string, unknown>,
 ): Promise<NotifyResult> {
   if (!b.contact_id) return { ok: false, messageId: '', error: 'Booking has no contact' }
+  // Post-visit messages go with a WhatsApp template once the 24-hour window closed.
+  if (kind === 'feedback' || kind === 'followup') {
+    const res = await sendVisitMessage(kind, { ...b, workspace: ws }, ws, bookingMessageText(kind, b, ws), { source: 'booking', kind, booking_id: b.id, ...metadata })
+    if (res.ok) return { ok: true, messageId: res.messageId }
+    return { ok: false, messageId: '', error: res.error }
+  }
   const sent = await sendToContact({
     workspaceId: ws.id,
     contactId: b.contact_id,

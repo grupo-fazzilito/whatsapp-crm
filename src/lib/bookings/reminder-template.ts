@@ -4,6 +4,7 @@ import { tenantDb } from '@/lib/db/tenant'
 import { saveTemplate } from '@/lib/templates/server'
 import type { TemplateDraft } from '@/lib/templates/model'
 import { reminderReplyId, type ReminderPlaceholder } from './reminder-settings'
+import { VISIT_TEMPLATE_NAMES, visitTemplateDraft } from './visit-template'
 
 // The WhatsApp template each business gets for reminders outside the 24 h
 // window (Utility category, two quick replies). Whasalia creates it and sends
@@ -86,7 +87,7 @@ export async function reminderTemplate(workspaceId: string, lang: Lang): Promise
 }
 
 /**
- * Creates and submits the reminder template of every business with bookings
+ * Creates and submits the reminder and post-visit templates of every business with bookings
  * and a connected WhatsApp number that doesn't have it yet (and retries a
  * failed submission once a day). Called by the reminders cron.
  */
@@ -99,20 +100,28 @@ export async function ensureReminderTemplates(now = new Date()): Promise<number>
     const ws = await prisma.workspaces.findUnique({ where: { id: workspace_id }, select: { id: true, locale: true } }).catch(() => null)
     if (!ws) continue
     const lang: Lang = ws.locale === 'en' ? 'en' : 'es'
-    const row = await tenantDb(ws.id)
-      .message_templates.findFirst({ where: { name: REMINDER_TEMPLATE_NAME, language: lang }, select: { id: true, status: true, updated_at: true } })
-      .catch(() => null)
-    if (row && (row.status !== 'Draft' || (row.updated_at && now.getTime() - new Date(row.updated_at).getTime() < RETRY_MS))) continue
     const owner = await prisma.workspace_members
       .findFirst({ where: { workspace_id: ws.id, role: 'owner', status: 'active' }, select: { user_id: true } })
       .catch(() => null)
     if (!owner) continue
-    try {
-      const out = await saveTemplate({ db: tenantDb(ws.id), workspaceId: ws.id, userId: owner.user_id, draft: reminderTemplateDraft(lang), id: row?.id, submit: true })
-      if (out.ok && out.submitted) submitted++
-      else if (out.ok && out.error) console.warn(`[reminders] template not submitted for ${ws.id}:`, out.error)
-    } catch (err) {
-      console.error(`[reminders] template creation failed for ${ws.id}:`, err instanceof Error ? err.message : err)
+    // The reminder, plus the post-visit feedback request and check-in.
+    const drafts: [string, () => TemplateDraft][] = [
+      [REMINDER_TEMPLATE_NAME, () => reminderTemplateDraft(lang)],
+      [VISIT_TEMPLATE_NAMES.feedback, () => visitTemplateDraft('feedback', lang)],
+      [VISIT_TEMPLATE_NAMES.followup, () => visitTemplateDraft('followup', lang)],
+    ]
+    for (const [name, draft] of drafts) {
+      const row = await tenantDb(ws.id)
+        .message_templates.findFirst({ where: { name, language: lang }, select: { id: true, status: true, updated_at: true } })
+        .catch(() => null)
+      if (row && (row.status !== 'Draft' || (row.updated_at && now.getTime() - new Date(row.updated_at).getTime() < RETRY_MS))) continue
+      try {
+        const out = await saveTemplate({ db: tenantDb(ws.id), workspaceId: ws.id, userId: owner.user_id, draft: draft(), id: row?.id, submit: true })
+        if (out.ok && out.submitted) submitted++
+        else if (out.ok && out.error) console.warn(`[reminders] template ${name} not submitted for ${ws.id}:`, out.error)
+      } catch (err) {
+        console.error(`[reminders] template ${name} creation failed for ${ws.id}:`, err instanceof Error ? err.message : err)
+      }
     }
   }
   return submitted
