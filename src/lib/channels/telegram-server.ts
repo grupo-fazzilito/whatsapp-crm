@@ -172,11 +172,13 @@ export async function applyBusinessConnection(bot: LoadedChannel, conn: TgBusine
   if (existing && existing.workspace_id !== bot.workspace_id) return
   const db = tenantDb(bot.workspace_id)
   if (existing) {
+    // Paused by the business: stays paused until it reactivates it.
+    const paused = existing.status_detail === 'paused'
     await db.channels.updateMany({
       where: { id: existing.id },
       data: {
-        status,
-        status_detail: statusDetail,
+        status: paused ? existing.status : status,
+        status_detail: paused ? 'paused' : statusDetail,
         display_handle: username ? `@${username}` : ownerName,
         settings: { ...existing.settings, ...settings } as Prisma.InputJsonValue,
         updated_at: new Date(),

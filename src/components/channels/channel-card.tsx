@@ -118,7 +118,9 @@ export function ChannelCard({ channel, agents, isAdmin, origin, onAgentChange, o
                 ? t('channels.telegram.business.replyNotAllowed')
                 : channel.status_detail === 'tiktok_reauthorize'
                   ? t('channels.tiktok.reauthorize')
-                  : channel.status_detail}
+                  : channel.status_detail === 'paused'
+                    ? t('channels.card.pausedNote')
+                    : channel.status_detail}
             </span>
           </p>
         )}

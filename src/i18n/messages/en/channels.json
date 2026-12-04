@@ -48,7 +48,8 @@
       "editWidget": "Configure widget",
       "pause": "Pause",
       "resume": "Resume",
-      "delete": "Delete"
+      "delete": "Delete",
+      "pausedNote": "Paused: Whasalia neither receives nor answers messages on this channel (no AI, flows or automations) and nothing can be sent from the inbox. Use «Resume» to turn it back on."
     },
     "connect": {
       "title": "Connect channel",
