@@ -6,7 +6,7 @@ import type { InboundEvent } from '@/lib/channels'
 import { normalizePhone } from '@/lib/whatsapp/phone-utils'
 
 /**
- * Dev tool (inbox simulator): pretends the conversation's customer sent
+ * Dev tool (inbox simulator, owners and admins): pretends the conversation's customer sent
  * `messageText` on the conversation's channel and runs it through the
  * real inbound pipeline (ingestMessage → AI agent → flows → automations).
  *
@@ -14,7 +14,8 @@ import { normalizePhone } from '@/lib/whatsapp/phone-utils'
  */
 export async function POST(request: Request) {
   try {
-    const guard = await requireWorkspace()
+    // Testing tool: owners and admins only.
+    const guard = await requireWorkspace('admin')
     if (!guard.ok) return guard.response
     const { db, workspace } = guard.ctx
 

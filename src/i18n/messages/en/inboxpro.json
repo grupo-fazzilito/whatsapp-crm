@@ -45,7 +45,7 @@
       "addShort": "Tag",
       "search": "Search or create a tag",
       "create": "Create “{name}”",
-      "createAdminOnly": "Only admins can create new tags.",
+      "createAdminOnly": "Only admins and people with the «Tags» permission can create new tags.",
       "none": "This business has no tags yet.",
       "empty": "No matching tags.",
       "remove": "Remove tag {name}",
@@ -297,7 +297,7 @@
       "cancel": "Cancel",
       "saved": "Group saved",
       "deleted": "Group deleted",
-      "adminOnly": "Only admins can change these settings.",
+      "adminOnly": "Only admins and people with the «Groups» permission can change these settings.",
       "autoAssign": {
         "title": "Auto-assignment",
         "description": "Hands out new conversations, and those the AI passes to a person, among whoever is available: by turn, or to whoever has the fewest open conversations.",

@@ -12,7 +12,7 @@ export async function GET() {
   return NextResponse.json({ reasons: closeReasonsOf(ws?.settings, workspace.locale) })
 }
 
-/** PUT /api/inbox/close-reasons { reasons: string[] } (admins) → { reasons } */
+/** PUT /api/inbox/close-reasons { reasons: string[] } (admins, and agents with the «Grupos» setting) → { reasons } */
 export async function PUT(request: Request) {
   const guard = await requireWorkspace('admin')
   if (!guard.ok) return guard.response

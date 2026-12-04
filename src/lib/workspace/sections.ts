@@ -77,6 +77,18 @@ export function canManage(role: WorkspaceRole | null | undefined, sections: Sect
   return role === 'owner' || role === 'admin' || !!sections?.includes(key)
 }
 
+/**
+ * Who may create, rename or delete tags (also inline from a chat or through
+ * the MCP connector): owners and admins always, agents given «Etiquetas».
+ * Applying an existing tag is open to every member.
+ */
+export function canManageTags(role: WorkspaceRole | null | undefined, sections: SectionKey[] | null | undefined): boolean {
+  return canManage(role, sections, 'tags')
+}
+
+/** Error shown (toast) when someone without that permission tries it. */
+export const TAGS_FORBIDDEN = 'Solo los administradores y quienes tienen el permiso «Etiquetas» pueden crear o cambiar etiquetas.'
+
 // Panel pages (longest prefix first where they overlap).
 const PAGE_SECTIONS: [string, SectionKey][] = [
   ['/business/bookings', 'bookings'],
@@ -184,6 +196,10 @@ const MANAGE_API: [string, SectionKey][] = [
   ['/api/tags', 'tags'],
   ['/api/crm/custom-fields', 'custom_fields'],
   ['/api/teams', 'teams'],
+  // Grupos de atención also holds the close reasons, CSAT survey and auto-close cards.
+  ['/api/inbox/close-reasons', 'teams'],
+  ['/api/inbox/csat', 'teams'],
+  ['/api/inbox/auto-close', 'teams'],
   ['/api/business/workspace', 'business_setup'],
   ['/api/business/hours', 'business_setup'],
   ['/api/business/payment-methods', 'business_setup'],

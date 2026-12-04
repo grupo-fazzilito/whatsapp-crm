@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
+import { TAGS_FORBIDDEN, canManageTags } from '@/lib/workspace/sections'
 import { requireWorkspace } from '@/lib/workspace/context'
-import { hasRole, isUuid } from '@/lib/workspace/constants'
+import { isUuid } from '@/lib/workspace/constants'
 import { recordEvent } from '@/lib/inbox/server'
 import { isPrismaError } from '@/lib/db/errors'
 import { addContactTags, emitTagAdded } from '@/lib/automations/events'
@@ -10,7 +11,7 @@ const COLOR_RE = /^#[0-9a-f]{6}$/i
 /**
  * POST /api/conversations/[id]/tags
  *   { tag_id }                → apply an existing workspace tag (any member)
- *   { name, color? }          → create the tag first (admins only), then apply
+ *   { name, color? }          → create the tag first (canManageTags), then apply
  * → { conversation_tag: {id, tag_id}, tag }
  *
  * DELETE /api/conversations/[id]/tags?tag_id=<uuid> → { ok: true }
@@ -18,7 +19,7 @@ const COLOR_RE = /^#[0-9a-f]{6}$/i
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const guard = await requireWorkspace('agent')
   if (!guard.ok) return guard.response
-  const { db, user, workspace, role } = guard.ctx
+  const { db, user, workspace, role, sections } = guard.ctx
 
   const { id } = await params
   if (!isUuid(id)) return NextResponse.json({ error: 'Invalid conversation id' }, { status: 400 })
@@ -35,9 +36,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     if (!data) return NextResponse.json({ error: 'Tag not found' }, { status: 404 })
     tag = data
   } else if (typeof body.name === 'string') {
-    if (!hasRole(role, 'admin')) {
-      return NextResponse.json({ error: 'Only admins can create tags' }, { status: 403 })
-    }
     const name = body.name.trim().slice(0, 50)
     if (!name) return NextResponse.json({ error: 'Tag name is required' }, { status: 400 })
     const color = typeof body.color === 'string' && COLOR_RE.test(body.color) ? body.color : '#3b82f6'
@@ -48,6 +46,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     })
     if (existing) {
       tag = existing
+    } else if (!canManageTags(role, sections)) {
+      return NextResponse.json({ error: TAGS_FORBIDDEN }, { status: 403 })
     } else {
       try {
         tag = await db.tags.create({

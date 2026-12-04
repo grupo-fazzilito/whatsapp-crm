@@ -29,6 +29,7 @@ import { callRoute, errorOf, type InternalResult } from './internal'
 import { ToolError, apiContextOf, defineTool } from './tool-kit'
 import { logActivity, restoreData, type UndoModel } from './activity'
 import type { McpPrincipal } from './auth'
+import { TAGS_FORBIDDEN, canManageTags } from '@/lib/workspace/sections'
 
 const id = z.string().uuid()
 
@@ -156,6 +157,12 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     { title: 'Tag a contact', description: 'Adds a tag (by id, or by name: created if missing) to a contact. To only create a tag, use create_tag.', write: true, input: z.object({ contact_id: id, tag_id: id.optional(), name: z.string().max(50).optional(), color: z.string().max(20).optional() }) },
     async ({ contact_id, ...tag }) => {
       if (!tag.tag_id && !tag.name) throw new ToolError('Send tag_id or name.')
+      // A new tag by name needs the tags permission; an existing one any member may apply.
+      if (!tag.tag_id && !canManageTags(p.actor.role, p.actor.sections)) {
+        const existing = await tenantDb(ws.id).tags.findFirst({ select: { id: true }, where: { name: { equals: tag.name!.trim().slice(0, 50), mode: 'insensitive' } } })
+        if (!existing) throw new ToolError(TAGS_FORBIDDEN)
+        tag.tag_id = existing.id
+      }
       const r = await addTag(ws.id, contact_id, tag)
       await logActivity(p, { tool: 'tag_contact', summary: `Etiqueta agregada: ${tag.name ?? tag.tag_id}`, targetType: 'contact', targetId: contact_id })
       return r
@@ -189,7 +196,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
 
   defineTool(server, p,
     'update_tag',
-    { title: 'Update a tag', description: "Rename a tag or change its color or AI hint.", write: true, role: 'admin', input: z.object({ tag_id: id, name: z.string().min(1).max(100).optional(), color, ai_hint: z.string().max(300).optional() }) },
+    { title: 'Update a tag', description: "Rename a tag or change its color or AI hint.", write: true, input: z.object({ tag_id: id, name: z.string().min(1).max(100).optional(), color, ai_hint: z.string().max(300).optional() }) },
     async ({ tag_id, ...body }) => {
       const res = must(await callRoute(tagPATCH, { method: 'PATCH', path: `/api/tags/${tag_id}`, params: { id: tag_id }, body }))
       await logActivity(p, { tool: 'update_tag', summary: `Etiqueta editada: ${body.name ?? tag_id}`, targetType: 'tag', targetId: tag_id })

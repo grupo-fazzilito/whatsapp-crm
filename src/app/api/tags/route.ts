@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
+import { TAGS_FORBIDDEN, canManageTags } from '@/lib/workspace/sections'
 
 const COLOR_RE = /^#[0-9a-f]{3,8}$/i
 
 /**
  * GET  /api/tags → { tags } oldest first (any member)
- * POST /api/tags { name, color?, ai_hint? } → { tag } (any member, so agents can tag on the fly)
+ * POST /api/tags { name, color?, ai_hint? } → { tag } (owners, admins and agents with «Etiquetas»)
  */
 export async function GET() {
   const guard = await requireWorkspace('agent')
@@ -21,7 +22,8 @@ export async function GET() {
 export async function POST(request: Request) {
   const guard = await requireWorkspace('agent')
   if (!guard.ok) return guard.response
-  const { db, user, workspace } = guard.ctx
+  const { db, user, workspace, role, sections } = guard.ctx
+  if (!canManageTags(role, sections)) return NextResponse.json({ error: TAGS_FORBIDDEN }, { status: 403 })
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
   const name = typeof body?.name === 'string' ? body.name.trim().slice(0, 100) : ''

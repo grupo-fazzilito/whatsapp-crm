@@ -12,7 +12,7 @@ export async function GET() {
   return NextResponse.json({ csat: csatSettingsOf(ws?.settings), defaultQuestion: defaultCsatQuestion(workspace.locale) })
 }
 
-/** PUT /api/inbox/csat { enabled, question } (admins) → { csat } */
+/** PUT /api/inbox/csat { enabled, question } (admins, and agents with the «Grupos» setting) → { csat } */
 export async function PUT(request: Request) {
   const guard = await requireWorkspace('admin')
   if (!guard.ok) return guard.response
