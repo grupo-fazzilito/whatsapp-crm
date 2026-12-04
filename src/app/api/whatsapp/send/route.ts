@@ -8,6 +8,8 @@ import {
   RATE_LIMITS,
 } from '@/lib/rate-limit'
 import { writeState } from '@/lib/inbox/collisions'
+import { agentSignature } from '@/lib/inbox/signature-server'
+import { signText } from '@/lib/inbox/signature'
 
 const MEDIA_TYPES = ['image', 'video', 'audio', 'document'] as const
 type MediaType = (typeof MEDIA_TYPES)[number]
@@ -21,7 +23,8 @@ const HUMAN_TAKEOVER_MS = 12 * 60 * 60 * 1000
  *
  * Body: { conversation_id, message_type: 'text'|'template'|'image'|'video'|
  * 'audio'|'document', content_text?, media_url?, template_name?,
- * template_params?, template_language?, reply_to_message_id? }
+ * template_params?, template_language?, reply_to_message_id?, sign? }
+ * sign: false skips the agent signature for this message (when the business uses one).
  * → { success, message_id, whatsapp_message_id }
  */
 export async function POST(request: Request) {
@@ -47,6 +50,7 @@ export async function POST(request: Request) {
       template_params,
       template_language,
       reply_to_message_id,
+      sign,
     } = body
 
     if (!conversation_id || !message_type) {
@@ -134,6 +138,13 @@ export async function POST(request: Request) {
           { status: 400 }
         )
       }
+    }
+
+    // Agent signature ("*Ana:*"), when the business uses it and the agent left it on.
+    if (sign !== false && (content.type === 'text' || (content.type === 'media' && content.caption))) {
+      const name = await agentSignature(workspace.id, user.id)
+      if (content.type === 'text') content = { ...content, text: signText(content.text, name) }
+      else if (content.type === 'media' && content.caption) content = { ...content, caption: signText(content.caption, name) }
     }
 
     const result = await sendMessage({

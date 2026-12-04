@@ -1,4 +1,5 @@
 import { isUuid } from '@/lib/workspace/constants'
+import { isSignatureMode } from './signature'
 import type { InboxSettings } from './types'
 
 export interface AssignCandidate {
@@ -44,5 +45,6 @@ export function parseInboxSettings(settings: unknown): InboxSettings {
   return {
     auto_assign: inbox.auto_assign === 'round_robin' || inbox.auto_assign === 'least_open' ? inbox.auto_assign : 'off',
     default_team_id: typeof inbox.default_team_id === 'string' && isUuid(inbox.default_team_id) ? inbox.default_team_id : null,
+    signature: isSignatureMode(inbox.signature) ? inbox.signature : 'off',
   }
 }

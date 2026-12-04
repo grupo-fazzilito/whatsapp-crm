@@ -72,6 +72,8 @@ interface MessageComposerProps {
   onSendQuickAttachments?: (attachments: QuickReplyAttachment[]) => Promise<void>;
   /** Shown instead of the reply box while someone else is attending the chat (notes stay open). */
   lockedSlot?: React.ReactNode;
+  /** Shown next to the reply / note tabs while replying (e.g. the signature switch). */
+  toolbarSlot?: React.ReactNode;
   /** Called as the user types (the thread throttles it into a presence heartbeat). */
   onTyping?: (mode: ComposerMode) => void;
 }
@@ -107,6 +109,7 @@ export function MessageComposer({
   quickReplyVars = EMPTY_VARS,
   onSendQuickAttachments,
   lockedSlot,
+  toolbarSlot,
   onTyping,
 }: MessageComposerProps) {
   const { t } = useI18n();
@@ -364,11 +367,13 @@ export function MessageComposer({
 
   return (
     <div className={cn("border-t p-3", isNote ? "border-yellow-500/40 bg-yellow-950/40" : "border-slate-800 bg-slate-900")}>
+      {(notesEnabled || (toolbarSlot && !isNote)) && (
+      <div className="mb-2 flex flex-wrap items-center gap-2">
       {notesEnabled && (
         <div
           role="radiogroup"
           aria-label={t("inboxpro.composer.modeLabel")}
-          className="mb-2 inline-flex rounded-lg border border-slate-700 bg-slate-800 p-0.5"
+          className="inline-flex rounded-lg border border-slate-700 bg-slate-800 p-0.5"
         >
           {(["reply", "note"] as const).map((m) => {
             const active = mode === m;
@@ -401,6 +406,9 @@ export function MessageComposer({
             );
           })}
         </div>
+      )}
+      {!isNote && toolbarSlot}
+      </div>
       )}
 
       {replyTo && !isNote && (

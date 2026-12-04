@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { CircleCheck, CircleSlash, ListChecks, Loader2, Pencil, Plus, Shuffle, Star, Trash2, Users } from 'lucide-react';
+import { CircleCheck, CircleSlash, ListChecks, Loader2, PenLine, Pencil, Plus, Shuffle, Star, Trash2, Users } from 'lucide-react';
 import { CloseReasonsEditor } from '@/components/inbox/close-reasons';
 import { CsatSettingsEditor } from '@/components/inbox/csat-settings';
 import { useWorkspace } from '@/hooks/use-workspace';
@@ -56,7 +56,7 @@ export function TeamsManager() {
   const isAdmin = manages('teams');
   const [teams, setTeams] = useState<Team[]>([]);
   const [members, setMembers] = useState<MemberRow[]>([]);
-  const [settings, setSettings] = useState<InboxSettings>({ auto_assign: 'off', default_team_id: null });
+  const [settings, setSettings] = useState<InboxSettings>({ auto_assign: 'off', default_team_id: null, signature: 'off' });
   const [loading, setLoading] = useState(true);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [saving, setSaving] = useState(false);
@@ -71,7 +71,7 @@ export function TeamsManager() {
       if (!res.ok) throw new Error(data?.error);
       setTeams(data.teams ?? []);
       setMembers(data.members ?? []);
-      setSettings(data.settings ?? { auto_assign: 'off', default_team_id: null });
+      setSettings(data.settings ?? { auto_assign: 'off', default_team_id: null, signature: 'off' });
     } catch {
       toast.error(t('inboxpro.teams.errors.load'));
     } finally {
@@ -86,7 +86,7 @@ export function TeamsManager() {
   const nameOf = (m: MemberRow) => m.full_name || m.email;
   const memberById = new Map(members.map((m) => [m.user_id, m]));
 
-  const saveSettings = async (patch: Partial<InboxSettings>) => {
+  const saveSettings = async (patch: Partial<InboxSettings>, savedKey = 'inboxpro.teams.autoAssign.saved') => {
     const before = settings;
     setSettings({ ...settings, ...patch });
     setSavingSettings(true);
@@ -99,7 +99,7 @@ export function TeamsManager() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error);
       setSettings(data.settings);
-      toast.success(t('inboxpro.teams.autoAssign.saved'));
+      toast.success(t(savedKey));
     } catch {
       setSettings(before);
       toast.error(t('inboxpro.teams.errors.generic'));
@@ -215,6 +215,32 @@ export function TeamsManager() {
           </div>
           <p className="text-xs text-muted-foreground sm:col-span-2">{t('inboxpro.teams.autoAssign.help')}</p>
           {!isAdmin && <p className="text-xs text-muted-foreground sm:col-span-2">{t('inboxpro.teams.adminOnly')}</p>}
+        </CardContent>
+      </Card>
+
+      {/* Agent signature (see lib/inbox/signature.ts) */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <PenLine className="size-4 text-primary" aria-hidden="true" />
+            {t('inboxpro.signature.title')}
+          </CardTitle>
+          <CardDescription>{t('inboxpro.signature.description')}</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-1.5 sm:max-w-sm">
+          <Label htmlFor="signature-mode">{t('inboxpro.signature.mode')}</Label>
+          <select
+            id="signature-mode"
+            className={selectClass}
+            value={settings.signature}
+            disabled={!isAdmin || savingSettings}
+            onChange={(e) => void saveSettings({ signature: e.target.value as InboxSettings['signature'] }, 'inboxpro.signature.saved')}
+          >
+            <option value="off">{t('inboxpro.signature.off')}</option>
+            <option value="first_name">{t('inboxpro.signature.first_name')}</option>
+            <option value="full_name">{t('inboxpro.signature.full_name')}</option>
+          </select>
+          <p className="text-xs text-muted-foreground">{t('inboxpro.signature.help')}</p>
         </CardContent>
       </Card>
 

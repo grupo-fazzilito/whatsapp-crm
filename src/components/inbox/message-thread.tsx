@@ -65,6 +65,8 @@ import { formatToday } from "@/lib/inbox/quick-replies";
 import type { MentionCandidate } from "@/lib/inbox/mentions";
 import { NoteBubble } from "./note-bubble";
 import { EventDivider } from "./event-divider";
+import { SignatureToggle, useSignature } from "./signature";
+import { signText } from "@/lib/inbox/signature";
 import { PriorityPicker } from "./priority";
 import { ConversationTags, type ConversationTagLink } from "./conversation-tags";
 import { ConversationFiles } from "./conversation-files";
@@ -563,13 +565,17 @@ export function MessageThread({
   const collisions = useCollisions({ workspaceId, conversationId: conversation?.id ?? "", userId: user?.id });
   const refreshCollisions = collisions.refresh;
 
+  // Agent signature ("*Ana:*"): the business turns it on, I may switch it off.
+  const signature = useSignature();
+  const signName = signature.active ? signature.name : null;
+
   const postSend = useCallback(
     async (tempId: string, body: Record<string, unknown>): Promise<boolean> => {
       try {
         const res = await fetch("/api/whatsapp/send", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
+          body: JSON.stringify({ sign: !!signName, ...body }),
         });
 
         const payload = await res.json().catch(() => ({}));
@@ -598,7 +604,7 @@ export function MessageThread({
         return false;
       }
     },
-    [onUpdateMessage, refreshCollisions, t],
+    [onUpdateMessage, refreshCollisions, t, signName],
   );
 
   const handleSend = useCallback(
@@ -613,7 +619,7 @@ export function MessageThread({
         conversation_id: conversation.id,
         sender_type: "agent",
         content_type: "text",
-        content_text: text,
+        content_text: signText(text, signName),
         status: "sending",
         created_at: new Date().toISOString(),
         reply_to_message_id: replyToId,
@@ -628,7 +634,7 @@ export function MessageThread({
         reply_to_message_id: replyToId,
       });
     },
-    [conversation, onNewMessage, postSend]
+    [conversation, onNewMessage, postSend, signName]
   );
 
   /** Upload to the private `attachments` bucket, then send a signed URL. */
@@ -662,7 +668,7 @@ export function MessageThread({
         conversation_id: conversation.id,
         sender_type: "agent",
         content_type: kind,
-        content_text: contentText || undefined,
+        content_text: (caption ? signText(caption, signName) : contentText) || undefined,
         media_url: signed.signedUrl,
         status: "sending",
         created_at: new Date().toISOString(),
@@ -678,10 +684,12 @@ export function MessageThread({
         media_url: signed.signedUrl,
         content_text: contentText || undefined,
         reply_to_message_id: replyToId,
+        // A file name as caption is not signed.
+        ...(caption ? {} : { sign: false }),
       });
       return true;
     },
-    [conversation, workspaceId, onNewMessage, postSend, t],
+    [conversation, workspaceId, onNewMessage, postSend, t, signName],
   );
 
   /** Resend a failed text message: drop the failed row, send again. */
@@ -841,6 +849,7 @@ export function MessageThread({
           message_type: a.type,
           media_url: url,
           content_text: caption,
+          sign: false,
         });
       }
     },
@@ -1599,6 +1608,7 @@ export function MessageThread({
       <PresenceLine snap={collisions.snap} />
       <MessageComposer
         conversationId={conversation.id}
+        toolbarSlot={<SignatureToggle name={signature.name} on={signature.on} onChange={signature.setOn} />}
         lockedSlot={
           collisions.snap?.state === "locked" ? (
             <LockedPanel conversationId={conversation.id} snap={collisions.snap} onChanged={refreshCollisions} />
