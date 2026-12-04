@@ -188,6 +188,8 @@
       "step_price": "Extra credits (S/ per block)",
       "step_tokens": "Credits per extra block"
     },
+    "setupHelpPrice": "Assisted setup (S/ one-time)",
+    "setupHelpPriceHint": "What businesses see in the Google Meet setup offer. 0 = don't show a price.",
     "rules": "Credit rules",
     "culqi": {
       "live": "Culqi live",

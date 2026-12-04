@@ -23,6 +23,8 @@ export interface BillingSettings {
   enforce: boolean
   /** The monthly plan (Peru, Culqi, soles): how credits are sold. */
   subscription: SubscriptionPricing
+  /** Assisted setup over Google Meet, one-time, in soles with IGV (0 = don't show a price). */
+  setup_help_price: number
 }
 
 export const DEFAULT_BILLING: BillingSettings = {
@@ -32,6 +34,7 @@ export const DEFAULT_BILLING: BillingSettings = {
   action_costs: { reply: 1, followup: 1, summary: 1, suggest: 1, transcription: 2, vision: 2, comment_reply: 1, reminder: 1, playground: 1, social_caption: 1, crm_action: 1, call_minute: 50, mcp_reply: 1, api_reply: 1, automation_message: 1, assistant: 1 },
   enforce: true,
   subscription: DEFAULT_SUBSCRIPTION,
+  setup_help_price: 250,
 }
 
 const num = (v: unknown, min: number, max: number, fallback: number, int = false): number => {
@@ -52,6 +55,7 @@ export function normalizeBilling(stored: Partial<BillingSettings> | null | undef
     action_costs: costs,
     enforce: s.enforce !== false,
     subscription: normalizeSubscription(s.subscription),
+    setup_help_price: Math.round(num(s.setup_help_price, 0, 100_000, DEFAULT_BILLING.setup_help_price) * 100) / 100,
   }
 }
 

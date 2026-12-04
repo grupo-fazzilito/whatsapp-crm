@@ -188,6 +188,8 @@
       "step_price": "Créditos adicionales (S/ por bloque)",
       "step_tokens": "Créditos por bloque adicional"
     },
+    "setupHelpPrice": "Configuración asistida (S/ pago único)",
+    "setupHelpPriceHint": "Lo que ven los negocios en la oferta de configuración por Google Meet. 0 = no mostrar precio.",
     "rules": "Reglas de los créditos",
     "culqi": {
       "live": "Culqi en producción",
