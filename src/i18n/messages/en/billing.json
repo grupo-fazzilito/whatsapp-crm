@@ -49,6 +49,7 @@
       "mcp_reply": "Message sent from the MCP connector (Claude, ChatGPT…)",
       "api_reply": "Message sent through the API",
       "automation_message": "Flow a customer goes through (once, however many steps it has) or message sent by an automation",
+      "assistant": "Question to Marian, your assistant (free with a plan)",
       "usedThisMonth": "{n} used this month",
       "freeOnPlan": "Free with your plan"
     },

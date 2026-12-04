@@ -1,0 +1,49 @@
+{
+  "assistant": {
+    "name": "Marian",
+    "role": "Your assistant",
+    "open": "Talk to Marian",
+    "close": "Close",
+    "greeting": "Hi, {name}! I am Marian 😊 How can I help you today?",
+    "intro": "Ask me how your business is doing or ask me for something. I always ask you to confirm before changing anything.",
+    "placeholder": "Write to Marian…",
+    "send": "Send",
+    "typing": "Marian is typing…",
+    "newChat": "New conversation",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "confirmAsk": "Shall I go ahead?",
+    "cancelled": "Done, I did not change anything.",
+    "done": "Done! ✅",
+    "downloadPdf": "Download the PDF report",
+    "pdfFailed": "I could not build the PDF right now. Try again in a moment.",
+    "freeNote": "1 credit per question on the free plan · free with your plan",
+    "freeOnPlan": "Free with your plan",
+    "suggestTitle": "You can ask me:",
+    "suggest": {
+      "admin": {
+        "day": "How is my day going?",
+        "income": "How much came in today?",
+        "orders": "Today’s orders",
+        "leads": "New leads today",
+        "pdf": "Today’s report as a PDF",
+        "unanswered": "Which conversations are still unanswered?"
+      },
+      "agent": {
+        "day": "How is my day going?",
+        "chats": "My pending conversations",
+        "tasks": "My tasks for today",
+        "bookings": "My bookings today"
+      }
+    },
+    "errors": {
+      "no_credits": "Oops, your free plan ran out of credits 😔 With a paid plan you can talk to me for free.",
+      "billingLink": "See plans",
+      "rate_limited": "You are going fast! 😅 Give me a few seconds and ask again.",
+      "ai_unavailable": "I cannot think clearly right now 🙈 Try again in a moment.",
+      "generic": "Something went wrong on my side. Shall we try again?",
+      "expired": "That action expired. Ask me again and I will prepare it.",
+      "forbidden": "You do not have permission to do that."
+    }
+  }
+}

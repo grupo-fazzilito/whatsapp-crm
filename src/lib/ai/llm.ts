@@ -37,7 +37,7 @@ export interface UsageMeter {
   channelId?: string | null
 }
 
-interface ProviderResult {
+export interface ProviderResult {
   text: string
   model: string
   usage: TokenUsage
@@ -239,7 +239,7 @@ export async function pingProvider(provider: AiProvider, cfg?: AiConfig): Promis
   )
 }
 
-async function recordUsage(meter: UsageMeter, provider: AiProvider, result: ProviderResult, latencyMs: number) {
+export async function recordUsage(meter: UsageMeter, provider: AiProvider, result: ProviderResult, latencyMs: number) {
   try {
     const overrides = await getPlatformSetting<Record<string, ModelPrice>>('ai_pricing')
     const cost = costUsd(result.usage, priceFor(provider, result.model, overrides))

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Marian">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d1fae5"/>
+      <stop offset="1" stop-color="#a7f3d0"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a2c21"/>
+      <stop offset="1" stop-color="#2f1b14"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+    <clipPath id="circle"><circle cx="64" cy="64" r="64"/></clipPath>
+  </defs>
+  <g clip-path="url(#circle)">
+    <rect width="128" height="128" fill="url(#bg)"/>
+    <!-- hair behind -->
+    <path d="M30 60c-4-26 12-44 34-44s38 18 34 44c-1 14 6 26 2 44H28c-4-18 3-30 2-44z" fill="url(#hair)"/>
+    <!-- body -->
+    <path d="M22 128c2-22 18-34 42-34s40 12 42 34z" fill="url(#top)"/>
+    <path d="M52 94c3 7 7 10 12 10s9-3 12-10" fill="#f2c4a3"/>
+    <!-- neck -->
+    <path d="M55 80h18v14c0 5-4 8-9 8s-9-3-9-8z" fill="#e8b393"/>
+    <!-- face -->
+    <ellipse cx="64" cy="60" rx="23" ry="26" fill="#f6cfb2"/>
+    <!-- fringe -->
+    <path d="M40 54c2-18 14-28 28-27 10 1 18 8 20 20-8-2-17-8-22-15-4 10-14 18-26 22z" fill="url(#hair)"/>
+    <!-- side waves -->
+    <path d="M40 52c-6 12-4 26 2 36-8-4-12-14-11-24 1-6 4-10 9-12z" fill="#3b2219"/>
+    <path d="M88 52c6 12 4 26-2 36 8-4 12-14 11-24-1-6-4-10-9-12z" fill="#3b2219"/>
+    <!-- ears + earrings -->
+    <ellipse cx="41" cy="62" rx="3.5" ry="5" fill="#eeb995"/>
+    <ellipse cx="87" cy="62" rx="3.5" ry="5" fill="#eeb995"/>
+    <circle cx="41" cy="70" r="2.6" fill="#fbbf24"/>
+    <circle cx="87" cy="70" r="2.6" fill="#fbbf24"/>
+    <!-- brows -->
+    <path d="M50 52c3-3 8-3 11-1" stroke="#3b2219" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M67 51c3-2 8-2 11 1" stroke="#3b2219" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <!-- eyes (smiling) -->
+    <path d="M51 60c2.5-3 7-3 9.5 0" stroke="#2a1a14" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <path d="M67.5 60c2.5-3 7-3 9.5 0" stroke="#2a1a14" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <!-- cheeks -->
+    <ellipse cx="50" cy="69" rx="5" ry="3" fill="#f29b94" opacity=".55"/>
+    <ellipse cx="78" cy="69" rx="5" ry="3" fill="#f29b94" opacity=".55"/>
+    <!-- nose -->
+    <path d="M64 62c-1 4-2 6 0 7" stroke="#d9987a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <!-- smile -->
+    <path d="M55 73c5 6 13 6 18 0" fill="#fff" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- collar sparkle -->
+    <path d="M96 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" opacity=".9"/>
+  </g>
+</svg>

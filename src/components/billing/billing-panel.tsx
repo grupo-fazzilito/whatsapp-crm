@@ -93,7 +93,7 @@ export function BillingPanel() {
                   <dt className="text-slate-600 dark:text-slate-300">{t(`billing.costs.${a}`)}</dt>
                   <dd className="flex items-center gap-3 tabular-nums">
                     <span className="text-slate-900 dark:text-white">
-                      {a === 'playground' && paidPlan ? t('billing.costs.freeOnPlan') : t('billing.costs.unit', { n: s.action_costs[a] })}
+                      {(a === 'playground' || a === 'assistant') && paidPlan ? t('billing.costs.freeOnPlan') : t('billing.costs.unit', { n: s.action_costs[a] })}
                     </span>
                     {data.usage_month[a] ? (
                       <span className="text-xs text-slate-500 dark:text-slate-400">
