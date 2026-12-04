@@ -86,7 +86,8 @@ export interface Team {
   member_ids?: string[]
 }
 
-export type AutoAssignMode = 'off' | 'round_robin'
+/** off · round_robin (by turn) · least_open (fewest open conversations). */
+export type AutoAssignMode = 'off' | 'round_robin' | 'least_open'
 
 export interface InboxSettings {
   auto_assign: AutoAssignMode

@@ -6,7 +6,7 @@ import { parseInboxSettings } from '@/lib/inbox/assignment'
 import { teamOf } from '@/lib/inbox/server'
 
 /**
- * PATCH /api/teams/settings { auto_assign?: 'off'|'round_robin', default_team_id?: string|null }
+ * PATCH /api/teams/settings { auto_assign?: 'off'|'round_robin'|'least_open', default_team_id?: string|null }
  * (admins) Updates workspaces.settings.inbox. → { settings }
  */
 export async function PATCH(request: Request) {
@@ -23,8 +23,8 @@ export async function PATCH(request: Request) {
   const next = { ...((settings.inbox as Record<string, unknown>) ?? {}), ...current }
 
   if ('auto_assign' in body) {
-    if (body.auto_assign !== 'off' && body.auto_assign !== 'round_robin') {
-      return NextResponse.json({ error: "auto_assign must be 'off' or 'round_robin'" }, { status: 400 })
+    if (body.auto_assign !== 'off' && body.auto_assign !== 'round_robin' && body.auto_assign !== 'least_open') {
+      return NextResponse.json({ error: "auto_assign must be 'off', 'round_robin' or 'least_open'" }, { status: 400 })
     }
     next.auto_assign = body.auto_assign
   }
