@@ -20,6 +20,9 @@ export const EVENT_TYPES = [
   'origin',
   /** Another contact (same customer, other account) was merged into this one (migration 54). */
   'contact_merged',
+  /** Snoozed until data.until / back from a snooze (data.by: member | customer | time) (migration 59). */
+  'snoozed',
+  'unsnoozed',
 ] as const
 export type ConversationEventType = (typeof EVENT_TYPES)[number]
 

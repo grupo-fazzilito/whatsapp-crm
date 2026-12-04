@@ -119,6 +119,8 @@ export interface Conversation {
   last_customer_message_at?: string | null;
   /** Waiting for a person since (AI / flow handed it over; cleared when someone replies). */
   needs_human_since?: string | null;
+  /** Snoozed until then (hidden from the inbox views except "Pospuestas"). */
+  snoozed_until?: string | null;
   /** Embedded by the inbox list query. */
   conversation_tags?: { id: string; tag_id: string }[];
   /** AI summary as JSON text (migration 040; see src/lib/ai/assist/core.ts). */

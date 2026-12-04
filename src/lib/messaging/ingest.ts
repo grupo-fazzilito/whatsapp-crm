@@ -1,4 +1,5 @@
 import 'server-only'
+import { wakeOnCustomerMessage } from '@/lib/inbox/snooze'
 import type { Prisma } from '@/generated/prisma/client'
 import { tenantDb } from '@/lib/db/tenant'
 import { isPrismaError } from '@/lib/db/errors'
@@ -485,6 +486,11 @@ export async function ingestMessage(channel: LoadedChannel, ev: MessageEvent): P
     .catch(() => {})
 
   await flagBroadcastReply(ws, contact.id)
+
+  // Snoozed: the customer writing brings it back to the inbox now.
+  await wakeOnCustomerMessage(ws, conversation.id).catch((err) =>
+    console.error('[ingest] snooze wake failed:', err instanceof Error ? err.message : err),
+  )
 
   // "Origen de clientes": the ad / post / campaign link that brought them.
   const arrivals = await recordTouches(channel, {

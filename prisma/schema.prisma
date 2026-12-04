@@ -939,6 +939,8 @@ model conversations {
   booking_picker                           Json?
   ai_paused_until                          DateTime?             @db.Timestamptz(6)
   needs_human_since                        DateTime?             @db.Timestamptz(6)
+  snoozed_until                            DateTime?             @db.Timestamptz(6)
+  snoozed_by                               String?               @db.Uuid
   ai_agent_id                              String?               @db.Uuid
   priority                                 String                @default("normal")
   resolved_at                              DateTime?             @db.Timestamptz(6)

@@ -259,14 +259,15 @@
       "csvMinutes": "Times in the CSV are in minutes."
     },
     "ai": {
-      "replies": "AI replies",
+      "replies": "Messages sent by the AI",
       "handoverRate": "Handover rate to people",
       "handoverSub": "{count} conversations handed over",
       "byAgentTitle": "By AI agent",
       "noAgent": "No agent (follow-ups, tests)",
       "deletedAgent": "Deleted agent",
       "credits": "Credits used by the AI",
-      "creditsTotal": "{count} credits used in total by the account"
+      "creditsTotal": "{count} credits used in total by the account",
+      "repliesSub": "Greetings, menus and product photos don't use credits"
     },
     "sales": {
       "orders": "Orders",
@@ -377,7 +378,7 @@
         "ai": {
           "short": "What the AI did, how often it handed over and how many credits it used.",
           "intro": "This section sums up your AI agents' work: replies sent, conversations involved, share handed to a person and credits used from your account.",
-          "how": "A high handover rate may mean the AI lacks information: complete the FAQs, catalog or agent instructions. Credits are your account's, for the period."
+          "how": "A high handover rate may mean the AI lacks information: complete the FAQs, catalog or agent instructions. Messages sent include greetings, welcome menus, product photos and after-hours notices, which don't use credits; each answer the AI writes uses 1 credit, even when it arrives in several messages."
         },
         "sales": {
           "short": "Orders, revenue, bookings and how many chats end in a purchase.",
