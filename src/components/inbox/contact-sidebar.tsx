@@ -1,7 +1,7 @@
 "use client";
 
 import { MessengerOffers } from "./messenger-offers";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useRealtimeChanges } from "@/lib/realtime/client";
 import { cn } from "@/lib/utils";
 import type { Contact, ContactNote, Conversation, CustomField, Profile, Tag, ContactIdentity } from "@/types";
@@ -361,31 +361,66 @@ function ContactDetails({ contact, onUpdated }: { contact: Contact; onUpdated: (
   );
 }
 
-/** Contact tags: remove with ×, add from the workspace's tags. */
+type TagLink = { id: string; tag_id: string };
+
+/**
+ * The customer's tags: the contact's plus the open chat's (the chat header
+ * adds to both). Remove with ×, add from the workspace's tags; with a chat
+ * open, changes go through it so the header shows them too.
+ */
 function ContactTags({
   contactId,
-  tags,
+  tags: contactTags,
   allTags,
   onChange,
+  conversationId,
+  links,
+  onLinksChange,
 }: {
   contactId: string;
   tags: Tag[];
   allTags: Tag[];
   onChange: (tags: Tag[]) => void;
+  conversationId: string | null;
+  links: TagLink[];
+  onLinksChange: (links: TagLink[]) => void;
 }) {
   const { t } = useI18n();
+  const byId = new Map(allTags.map((x) => [x.id, x]));
+  const tags = [...contactTags];
+  for (const l of links) {
+    const tag = byId.get(l.tag_id);
+    if (tag && !tags.some((x) => x.id === tag.id)) tags.push(tag);
+  }
   const available = allTags.filter((x) => !tags.some((y) => y.id === x.id));
 
   async function call(method: "POST" | "DELETE", tag: Tag) {
-    const next = method === "POST" ? [...tags, tag] : tags.filter((x) => x.id !== tag.id);
-    onChange(next);
-    const res = await fetch(`/api/crm/contacts/${contactId}/tags`, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tag_id: tag.id }),
-    }).catch(() => null);
+    const beforeTags = contactTags;
+    const beforeLinks = links;
+    onChange(method === "POST" ? [...contactTags.filter((x) => x.id !== tag.id), tag] : contactTags.filter((x) => x.id !== tag.id));
+    const linked = links.some((l) => l.tag_id === tag.id);
+    let res: Response | null;
+    if (conversationId && (method === "POST" || linked)) {
+      // Through the chat: the server tags the contact too.
+      if (method === "DELETE") onLinksChange(links.filter((l) => l.tag_id !== tag.id));
+      res = await fetch(
+        method === "POST" ? `/api/conversations/${conversationId}/tags` : `/api/conversations/${conversationId}/tags?tag_id=${tag.id}`,
+        method === "POST" ? { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tag_id: tag.id }) } : { method },
+      ).catch(() => null);
+      if (res?.ok && method === "POST") {
+        const data = (await res.json().catch(() => null)) as { conversation_tag?: TagLink } | null;
+        if (data?.conversation_tag) onLinksChange([...links.filter((l) => l.tag_id !== tag.id), data.conversation_tag]);
+      }
+    } else {
+      res = await fetch(`/api/crm/contacts/${contactId}/tags`, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tag_id: tag.id }),
+      }).catch(() => null);
+    }
     if (!res?.ok) {
-      onChange(tags);
+      onChange(beforeTags);
+      onLinksChange(beforeLinks);
       toast.error(t("common.error"));
     }
   }
@@ -498,6 +533,8 @@ function CustomFieldsCard({ contactId }: { contactId: string }) {
   );
 }
 
+const NO_LINKS: { id: string; tag_id: string }[] = [];
+
 export function ContactSidebar({
   contact,
   conversationId = null,
@@ -521,6 +558,19 @@ export function ContactSidebar({
   const [tags, setTags] = useState<Tag[]>([]);
   const [newNote, setNewNote] = useState("");
   const [addingNote, setAddingNote] = useState(false);
+
+  const convLinks = conversation?.conversation_tags ?? NO_LINKS;
+  // A tag taken off in the chat header is taken off the customer too.
+  const prevLinks = useRef<{ conv: string | null; ids: Set<string> }>({ conv: null, ids: new Set() });
+  useEffect(() => {
+    const ids = new Set(convLinks.map((l) => l.tag_id));
+    const prev = prevLinks.current;
+    if (prev.conv === conversationId) {
+      const gone = [...prev.ids].filter((id) => !ids.has(id));
+      if (gone.length) setTags((list) => list.filter((x) => !gone.includes(x.id)));
+    }
+    prevLinks.current = { conv: conversationId, ids };
+  }, [convLinks, conversationId]);
 
   // Notes, tags and channel identities of the contact, in one request.
   const contactId = contact?.id;
@@ -665,7 +715,15 @@ export function ContactSidebar({
                   <TagIcon className="h-3 w-3" aria-hidden="true" />
                   {t("inbox.sidebar.tags")}
                 </h4>
-                <ContactTags contactId={contact.id} tags={tags} allTags={allTags} onChange={setTags} />
+                <ContactTags
+                  contactId={contact.id}
+                  tags={tags}
+                  allTags={allTags}
+                  onChange={setTags}
+                  conversationId={conversationId}
+                  links={convLinks}
+                  onLinksChange={(links) => conversationId && onConversationPatch?.(conversationId, { conversation_tags: links })}
+                />
               </section>
 
               <section aria-labelledby="sidebar-notes-title">

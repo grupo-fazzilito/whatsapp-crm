@@ -2,6 +2,16 @@ import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { hasRole, isUuid } from '@/lib/workspace/constants'
 import { recordEvent } from '@/lib/inbox/server'
+import { isPrismaError } from '@/lib/db/errors'
+import type { TenantDb } from '@/lib/db/tenant'
+
+async function tagContact(db: TenantDb, workspaceId: string, contactId: string, tagId: string) {
+  try {
+    await db.contact_tags.create({ data: { workspace_id: workspaceId, contact_id: contactId, tag_id: tagId } })
+  } catch (err) {
+    if (!isPrismaError(err, 'P2002')) throw err
+  }
+}
 
 const COLOR_RE = /^#[0-9a-f]{6}$/i
 
@@ -23,7 +33,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
   if (!body) return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
 
-  const conv = await db.conversations.findFirst({ select: { id: true }, where: { id, workspace_id: workspace.id } })
+  const conv = await db.conversations.findFirst({ select: { id: true, contact_id: true }, where: { id, workspace_id: workspace.id } })
   if (!conv) return NextResponse.json({ error: 'Conversation not found' }, { status: 404 })
 
   let tag: { id: string; name: string; color: string } | null = null
@@ -60,6 +70,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   } else {
     return NextResponse.json({ error: 'tag_id or name is required' }, { status: 400 })
   }
+
+  // A chat's tags are its customer's tags too (CRM, broadcasts, automations read those).
+  if (conv.contact_id) await tagContact(db, workspace.id, conv.contact_id, tag!.id)
 
   const existingLink = await db.conversation_tags.findFirst({ select: { id: true, tag_id: true }, where: { conversation_id: id, tag_id: tag!.id } })
   if (existingLink) return NextResponse.json({ conversation_tag: existingLink, tag })
@@ -101,6 +114,9 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
     console.error('[conversation tags] remove failed:', error instanceof Error ? error.message : error)
     return NextResponse.json({ error: 'Failed to remove tag' }, { status: 500 })
   }
+  // Taken off the chat = taken off the customer.
+  const conv = await db.conversations.findFirst({ select: { contact_id: true }, where: { id } })
+  if (conv?.contact_id) await db.contact_tags.deleteMany({ where: { contact_id: conv.contact_id, tag_id: tagId } })
   if (removed) {
     const tag = await db.tags.findFirst({ select: { name: true, color: true }, where: { id: tagId } })
     await recordEvent({
