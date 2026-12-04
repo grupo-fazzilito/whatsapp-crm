@@ -4,6 +4,7 @@ import { prisma } from '@/lib/db/prisma'
 import { REALTIME_TABLES, type RealtimeChange, type RealtimeTable } from './types'
 import { cachedMemberInboxAccess } from '@/lib/inbox/access'
 import { accessAllows } from '@/lib/inbox/scope'
+import { MASKED_FIELDS, maskRow } from '@/lib/contacts/mask'
 
 // One LISTEN connection per server process; changes fan out to the SSE
 // subscribers of the same workspace (see /api/realtime).
@@ -73,11 +74,31 @@ async function dispatch(raw: string) {
     change = { table, eventType: n.op, new: row, old: { id: n.id } }
   }
   const scoped = await inboxScoped(change, targets)
+  const masked = MASKED_FIELDS[change.table] ? { ...change, new: maskRow(change.table, change.new), old: maskRow(change.table, change.old) } : null
   for (const s of targets) {
     if (!audience(change, s)) continue
     const out = await scoped(s)
-    if (out) s.send(out)
+    if (!out) continue
+    // Customer phone / email masked for members without that permission.
+    s.send(masked && out === change && !(await seesContactData(s.workspaceId, s.userId)) ? masked : out)
   }
+}
+
+const contactDataCache = new Map<string, { at: number; ok: boolean }>()
+const CONTACT_DATA_TTL_MS = 30_000
+
+/** Whether a member may see customers' phone and email (cached briefly). */
+async function seesContactData(workspaceId: string, userId: string, now = Date.now()): Promise<boolean> {
+  const key = `${workspaceId}:${userId}`
+  const hit = contactDataCache.get(key)
+  if (hit && now - hit.at < CONTACT_DATA_TTL_MS) return hit.ok
+  const m = await prisma.workspace_members
+    .findFirst({ where: { workspace_id: workspaceId, user_id: userId, status: 'active' }, select: { role: true, can_see_contact_data: true } })
+    .catch(() => null)
+  const ok = !!m && (m.role !== 'agent' || m.can_see_contact_data !== false)
+  contactDataCache.set(key, { at: now, ok })
+  if (contactDataCache.size > 5000) for (const [k, v] of contactDataCache) if (now - v.at > CONTACT_DATA_TTL_MS) contactDataCache.delete(k)
+  return ok
 }
 
 /** Tables whose rows belong to one conversation (the member's inbox scope applies). */

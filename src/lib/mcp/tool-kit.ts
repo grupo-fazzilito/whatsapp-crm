@@ -8,6 +8,7 @@ import type { McpPrincipal } from './auth'
 import { hasRole, type WorkspaceRole } from '@/lib/workspace/constants'
 import { resolveIndustry, type ModuleKey } from '@/lib/industries'
 import { toolSectionAllowed } from '@/lib/workspace/sections'
+import { maskDeep } from '@/lib/contacts/mask'
 
 // Helpers shared by the MCP tools: registration, results, errors.
 
@@ -67,7 +68,9 @@ export function defineTool<S extends z.ZodObject>(server: McpServer, p: McpPrinc
     },
     (async (args: z.infer<S>): Promise<ToolResult> => {
       try {
-        return { content: [{ type: 'text', text: text(await run(args)) }] }
+        const data = await run(args)
+        // Without the contact-data permission, customers' phone and email go out masked.
+        return { content: [{ type: 'text', text: text(p.actor.contactData === false ? maskDeep(data, null) : data) }] }
       } catch (err) {
         return { content: [{ type: 'text', text: errorText(err) }], isError: true }
       }

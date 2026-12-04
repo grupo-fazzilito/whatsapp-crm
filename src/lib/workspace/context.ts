@@ -10,6 +10,7 @@ import { apiAllowed, effectiveSections, manageApiAllowed, settingApiAllowed, typ
 import { currentMcpActor } from '@/lib/mcp/actor'
 import { resolveInboxAccess, scopeTenantDb } from '@/lib/inbox/access'
 import { normalizeInboxScope, type InboxAccess, type InboxScope } from '@/lib/inbox/scope'
+import { maskingDb } from '@/lib/contacts/mask-db'
 
 export interface WorkspaceContext {
   user: AppUser
@@ -19,6 +20,8 @@ export interface WorkspaceContext {
   sections: SectionKey[] | null
   /** What their inbox shows (owners/admins always all). */
   inbox: InboxAccess
+  /** Sees customers' phone and email (owners/admins always). Without it, `db` masks them. */
+  contactData: boolean
   /** Prisma client confined to `workspace` and, for conversations, to `inbox` (use this). */
   db: TenantDb
 }
@@ -28,7 +31,20 @@ export interface Membership {
   sections: SectionKey[] | null
   /** Stored inbox scope of the membership. */
   inboxScope: InboxScope
+  /** Sees customers' phone and email (owners/admins always). */
+  contactData: boolean
   workspace: Workspace
+}
+
+/** Owners and admins always see customer contact data; agents when allowed. */
+export function seesContactData(role: WorkspaceRole, allowed: boolean | null | undefined): boolean {
+  return role !== 'agent' || allowed !== false
+}
+
+/** The member's client: workspace + inbox scope, and masking when they may not see contact data. */
+function memberDb(workspaceId: string, inbox: InboxAccess, contactData: boolean): TenantDb {
+  const db = scopeTenantDb(tenantDb(workspaceId), inbox)
+  return contactData ? db : maskingDb(db)
 }
 
 /** Every active workspace the user belongs to, oldest first. */
@@ -36,7 +52,7 @@ export async function listMemberships(userId: string): Promise<Membership[]> {
   // Platform client: memberships of one user across workspaces.
   const data = await prisma.workspace_members.findMany({
     where: { user_id: userId, status: 'active' },
-    select: { role: true, sections: true, inbox_scope: true, created_at: true, workspaces: true },
+    select: { role: true, sections: true, inbox_scope: true, can_see_contact_data: true, created_at: true, workspaces: true },
     orderBy: { created_at: 'asc' },
   })
   return data
@@ -45,6 +61,7 @@ export async function listMemberships(userId: string): Promise<Membership[]> {
       role: m.role as WorkspaceRole,
       sections: effectiveSections(m.role as WorkspaceRole, m.sections),
       inboxScope: normalizeInboxScope(m.inbox_scope),
+      contactData: seesContactData(m.role as WorkspaceRole, m.can_see_contact_data),
       workspace: m.workspaces as unknown as Workspace,
     }))
 }
@@ -65,7 +82,8 @@ export async function getWorkspaceContext(): Promise<WorkspaceContext | null> {
       role: actor.role,
       sections: actor.sections,
       inbox: actor.inbox,
-      db: scopeTenantDb(tenantDb(actor.workspace.id), actor.inbox),
+      contactData: actor.contactData,
+      db: memberDb(actor.workspace.id, actor.inbox, actor.contactData),
     }
   }
 
@@ -87,7 +105,8 @@ export async function getWorkspaceContext(): Promise<WorkspaceContext | null> {
     role: active.role,
     sections: active.sections,
     inbox,
-    db: scopeTenantDb(tenantDb(active.workspace.id), inbox),
+    contactData: active.contactData,
+    db: memberDb(active.workspace.id, inbox, active.contactData),
   }
 }
 

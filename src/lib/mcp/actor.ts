@@ -20,6 +20,8 @@ export interface McpActor {
   sections: SectionKey[] | null
   /** What the person's inbox shows (the connector sees the same). */
   inbox: InboxAccess
+  /** Sees customers' phone and email; without it every tool result masks them. */
+  contactData: boolean
 }
 
 const store = new AsyncLocalStorage<McpActor>()

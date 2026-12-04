@@ -52,6 +52,8 @@ export interface WorkspaceMember {
   sections?: SectionKey[] | null
   /** What their inbox shows (owners/admins: always 'all'). */
   inbox_scope?: InboxScope
+  /** Sees customers' phone and email (always true for owners/admins). */
+  can_see_contact_data?: boolean
   created_at: string
   profile?: { full_name: string | null; email: string; avatar_url: string | null } | null
 }

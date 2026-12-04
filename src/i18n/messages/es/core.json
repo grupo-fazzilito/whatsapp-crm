@@ -137,7 +137,12 @@
       }
     },
     "saved": "Permisos guardados",
-    "settingsHint": "Puede crearlos y cambiarlos (sin esto, solo los usa). El Conector MCP permite conectar Claude, ChatGPT u otras apps con sus mismos permisos. Facturación, Miembros, Integraciones y Respaldo son solo de administradores."
+    "settingsHint": "Puede crearlos y cambiarlos (sin esto, solo los usa). El Conector MCP permite conectar Claude, ChatGPT u otras apps con sus mismos permisos. Facturación, Miembros, Integraciones y Respaldo son solo de administradores.",
+    "contactData": {
+      "label": "Ver teléfono y correo de los clientes",
+      "hint": "Apagado, verá los datos ocultos (+51 9•• ••• 678, a•••@gmail.com) en la bandeja, contactos, pedidos y Marian, y no podrá cambiarlos. Igual puede responder los chats. Los administradores siempre los ven.",
+      "short": "datos ocultos"
+    }
   },
   "invite": {
     "title": "Invitación a {workspace}",

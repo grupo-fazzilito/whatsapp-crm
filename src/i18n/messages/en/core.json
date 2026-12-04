@@ -137,7 +137,12 @@
       }
     },
     "saved": "Permissions saved",
-    "settingsHint": "They can create and change them (without this, they only use them). The MCP connector lets them connect Claude, ChatGPT or other apps with their own permissions. Billing, Members, Integrations and Backup are for admins only."
+    "settingsHint": "They can create and change them (without this, they only use them). The MCP connector lets them connect Claude, ChatGPT or other apps with their own permissions. Billing, Members, Integrations and Backup are for admins only.",
+    "contactData": {
+      "label": "See customers' phone and email",
+      "hint": "Off, they see them hidden (+51 9•• ••• 678, a•••@gmail.com) in the inbox, contacts, orders and Marian, and cannot change them. They can still answer chats. Admins always see them.",
+      "short": "data hidden"
+    }
   },
   "invite": {
     "title": "Invitation to {workspace}",
