@@ -23,6 +23,8 @@ export const EVENT_TYPES = [
   /** Snoozed until data.until / back from a snooze (data.by: member | customer | time) (migration 59). */
   'snoozed',
   'unsnoozed',
+  /** The customer rated the attention (data.rating 1–5; note = their comment) (migration 61). */
+  'csat',
 ] as const
 export type ConversationEventType = (typeof EVENT_TYPES)[number]
 

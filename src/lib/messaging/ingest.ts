@@ -1,5 +1,6 @@
 import 'server-only'
 import { wakeOnCustomerMessage } from '@/lib/inbox/snooze'
+import { handleCsatReply } from '@/lib/inbox/csat'
 import type { Prisma } from '@/generated/prisma/client'
 import { tenantDb } from '@/lib/db/tenant'
 import { isPrismaError } from '@/lib/db/errors'
@@ -513,6 +514,22 @@ export async function ingestMessage(channel: LoadedChannel, ev: MessageEvent): P
   const outcome: IngestOutcome = { contactId: contact.id, conversationId: conversation.id, messageId: inserted.id, duplicate: false }
   // Reassigned by the AI-assist media hook below (voice note → transcript).
   let text = ev.text ?? ''
+
+  // Satisfaction survey: the rating (or comment) keeps the chat resolved.
+  const csatTaken = await handleCsatReply({
+    workspaceId: ws,
+    conversationId: conversation.id,
+    status: conversation.status,
+    text: ev.text,
+    replyId: ev.interactiveReplyId ?? null,
+  }).catch((err) => {
+    console.error('[ingest] csat reply failed:', err instanceof Error ? err.message : err)
+    return false
+  })
+  if (csatTaken) {
+    await db.conversations.updateMany({ where: { id: conversation.id }, data: { unread_count: conversation.unread_count || 0 } }).catch(() => {})
+    return outcome
+  }
 
   // A conversation that was closed starts over: new topic, new routing.
   let aiState = (conversation.ai_state ?? {}) as unknown as ConversationAiState

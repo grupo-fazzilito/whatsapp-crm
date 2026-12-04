@@ -2569,5 +2569,11 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
   "conversation_access": {
     "created_at": "timestamp",
     "decided_at": "timestamp"
+  },
+  "csat_surveys": {
+    "sent_at": "timestamp",
+    "expires_at": "timestamp",
+    "answered_at": "timestamp",
+    "comment_until": "timestamp"
   }
 }
