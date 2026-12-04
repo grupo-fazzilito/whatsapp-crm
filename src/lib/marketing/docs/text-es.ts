@@ -216,7 +216,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "Las acciones masivas ahorran tiempo cuando hay que ordenar muchos chats, por ejemplo después de una campaña.",
       "En Whasalia pulsas «Seleccionar» en la bandeja, marcas las conversaciones (o «Seleccionar las N») y eliges: Asignar, Quitar asignación, Transferir a grupo, Etiquetar, Estado, Resolver, Marcar no leídas o Marcar leídas.",
-      "Al terminar ves cuántas se actualizaron. Si alguna no se pudo cambiar, se indica.",
+      "Al etiquetar varios chats, la etiqueta también queda en el cliente de cada uno. Al terminar ves cuántas se actualizaron. Si alguna no se pudo cambiar, se indica.",
     ],
   },
   "firma-del-agente": {
@@ -436,7 +436,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "Un contacto es una persona con la que tu negocio habla o quiere hablar.",
       "En Whasalia los contactos se crean solos cuando alguien escribe por un canal, o los agregas a mano o importándolos desde un archivo CSV en Contactos. Cada uno guarda sus datos, etiquetas, campos personalizados, origen, negocios y tareas.",
-      "Si un mismo cliente te escribió por dos canales, puedes unir ambos contactos.",
+      "Si un mismo cliente te escribió por dos canales, puedes unir ambos contactos. La lista de Contactos no se exporta desde ahí: para sacar una copia, un administrador descarga un respaldo.",
     ],
   },
   etiqueta: {
@@ -527,6 +527,69 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
       "Un mismo cliente puede escribirte por varios canales y quedar como dos contactos. Fusionarlos junta su historia.",
       "En Whasalia, desde la ficha del contacto, usas «Unir con otro contacto», buscas el otro y eliges qué valor conservar en cada dato. Todo el historial pasa al contacto que se queda y el otro se elimina.",
       "Así ves todas las conversaciones, negocios y pedidos del cliente en un solo lugar.",
+    ],
+  },
+  "importar-contactos": {
+    term: "Importar contactos",
+    short: "Subir un archivo CSV con teléfonos para crear muchos contactos de una vez.",
+    body: [
+      "Importar sirve para traer a Whasalia la lista de clientes que ya tenías en Excel, en otro CRM o en tu celular.",
+      "En Whasalia vas a Contactos → «Importar» y subes un CSV separado por comas. La columna «telefono» es obligatoria; «nombre», «correo» y «empresa» son opcionales (también se aceptan los encabezados en inglés phone, name, email y company). Ves una vista previa y confirmas con «Importar N contactos». Al final se indica cuántos se importaron y cuántos tuvieron error.",
+      "Incluye el código de país en cada teléfono, por ejemplo +51 para Perú, para que el número coincida cuando el cliente te escriba por WhatsApp.",
+    ],
+  },
+  "motivo-de-perdida": {
+    term: "Motivo de pérdida",
+    short: "La razón por la que se perdió un negocio, como «Precio» o «Eligió a la competencia»; se elige al marcarlo como perdido.",
+    body: [
+      "Registrar por qué se pierden las ventas muestra qué corregir: precios, tiempos de respuesta, stock o seguimiento.",
+      "En Whasalia, al pulsar «Marcar perdido» en un negocio, eliges el motivo en «¿Por qué se perdió?» y puedes agregar un comentario; si eliges «Otro», el comentario es obligatorio. Vienen cinco motivos: Precio, Eligió a la competencia, Sin respuesta, No era el momento y Otro. Un administrador edita la lista en Embudos → «Administrar embudo» → «Motivos de pérdida», y con «Restablecer predeterminados» vuelve a la lista original.",
+      "No confundir con el motivo de cierre, que se elige al resolver una conversación en la bandeja.",
+    ],
+  },
+  "valor-ponderado": {
+    term: "Valor ponderado",
+    short: "El ingreso que puedes esperar de un embudo: el valor de cada negocio abierto multiplicado por la probabilidad de su etapa.",
+    body: [
+      "El valor total de un embudo suma todas las oportunidades como si se fueran a cerrar. El valor ponderado es más realista, porque un negocio recién llegado vale menos que uno en negociación.",
+      "En Whasalia aparece arriba del tablero de Embudos. La primera etapa cuenta alrededor de 10 % y la probabilidad sube con cada etapa hasta 90 %; los ganados cuentan 100 % y los perdidos no se suman.",
+      "Junto a él ves Negocios, Valor del embudo, Ticket promedio, Ganados este mes y Perdidos este mes.",
+    ],
+  },
+  "prioridad-de-conversacion": {
+    term: "Prioridad de conversación",
+    short: "Baja, Normal, Alta o Urgente: marca qué chats atender primero en la bandeja.",
+    body: [
+      "La prioridad ayuda al equipo a atender primero los casos importantes, como un reclamo o un cliente grande, aunque no sean los más recientes.",
+      "En Whasalia la cambias con «Cambiar prioridad» en la cabecera de la conversación. En la lista de la bandeja puedes filtrar por prioridad y ordenar con «Prioridad (urgentes primero)». El historial del chat muestra quién cambió la prioridad.",
+      "Todas las conversaciones empiezan con prioridad Normal.",
+    ],
+  },
+  "atencion-requerida": {
+    term: "Atención requerida",
+    short: "Los chats que esperan a una persona porque el agente de IA pasó la conversación al equipo.",
+    body: [
+      "Cuando la IA no puede resolver algo, o el cliente pide hablar con una persona, la conversación queda esperando a alguien del equipo.",
+      "En Whasalia esos chats se juntan en la vista Atención de la bandeja. Debajo de «Bandeja», en el menú lateral, aparece «Atención requerida» con cuántos chats esperan; al pulsarlo abres esa vista. Si la conversación queda asignada a alguien, esa persona recibe la notificación «La IA pide una persona»; si no, la reciben las personas disponibles de su grupo o del equipo.",
+      "El chat sale de esa vista cuando alguien del equipo responde o cuando la conversación se resuelve.",
+    ],
+  },
+  "agenda-automatica": {
+    term: "Agenda automática (Enviar agenda)",
+    short: "Enviar al cliente los días y horas libres para que elija su cita tocando opciones en el chat, sin la IA y sin créditos.",
+    body: [
+      "La agenda automática permite que el cliente reserve solo, sin ir y venir de mensajes para encontrar un horario.",
+      "En Whasalia, con las reservas activas, pulsas «Enviar agenda» en la caja de respuesta del chat. Eliges el «Servicio» (o «Que el cliente elija») y «Quién atiende» (o «Cualquiera con horario libre»); en inmobiliarias, también «Qué se visita». El cliente toca el día y la hora, y la cita aparece en el chat y en tus reservas.",
+      "No usa la IA ni gasta créditos. En WhatsApp solo se puede enviar dentro de la ventana de 24 horas.",
+    ],
+  },
+  "llamadas-de-whatsapp": {
+    term: "Llamadas de WhatsApp",
+    short: "Llamadas de voz que tus clientes hacen a tu número de WhatsApp y que tu equipo contesta desde el navegador.",
+    body: [
+      "Con las llamadas activadas, tus clientes ven el botón de llamar en tu chat de WhatsApp, igual que con cualquier contacto.",
+      "En Whasalia un administrador las activa en Canales, en el recuadro «Llamadas de WhatsApp» de la tarjeta del número, con «Activar llamadas». La llamada suena en el panel de las personas que ven esa conversación, y la primera que pulsa «Contestar» la atiende con el micrófono de su computadora.",
+      "Meta solo las permite en números conectados únicamente a la API (no en coexistencia) y con un límite de mensajes de 2.000 destinatarios únicos al día o más.",
     ],
   },
   // Ventas
@@ -1272,21 +1335,42 @@ export const HELP_ES: Record<string, HelpText> = {
   },
   "atender-en-la-bandeja": {
     title: "Atender en la bandeja compartida",
-    summary: "Cómo responder, ordenar y cerrar conversaciones en la Bandeja: estados, notas, menciones, transferencias, motivos de cierre, posponer, búsqueda y acciones masivas.",
+    summary: "Cómo responder, ordenar y cerrar conversaciones en la Bandeja: vistas, filtros, prioridad, etiquetas, notas, menciones, transferencias, motivos de cierre, posponer, archivos, búsqueda y acciones masivas.",
     sections: [
       {
         heading: "Vistas y estados",
         bullets: [
           "Vistas: Todas, Mías, Sin asignar, Atención (chats que esperan a una persona), Pospuestas y Resueltas.",
+          "Cuando hay chats esperando a una persona, debajo de «Bandeja», en el menú lateral, aparece «Atención requerida» con cuántos son. Al pulsarlo abres la vista Atención.",
           "Estados de una conversación: Abierta, Pendiente y Resuelta. Si el cliente escribe en una resuelta, se reabre sola.",
-          "Filtra por etiquetas y prioridad, y ordena por más recientes, prioridad o esperando respuesta.",
+        ],
+      },
+      {
+        heading: "Filtrar y ordenar",
+        bullets: [
+          "Por canal: «Todos los canales» o una cuenta conectada.",
+          "Por estado: «Abiertas y pendientes», solo Abierta o solo Pendiente.",
+          "Por «Etiquetas». Con «Incluir etiquetas del contacto» también aparecen los chats cuyo cliente tiene esa etiqueta.",
+          "Por «Prioridad».",
+          "Ordena por «Más recientes», «Prioridad (urgentes primero)» o «Esperando respuesta (más antiguo primero)».",
+        ],
+      },
+      {
+        heading: "Prioridad y etiquetas del chat",
+        bullets: [
+          "En la cabecera de la conversación, con «Cambiar prioridad» eliges Baja, Normal, Alta o Urgente. Todas empiezan en Normal.",
+          "Con el botón «Etiquetas», debajo de la cabecera, pones o quitas etiquetas. Cada etiqueta que pones en el chat también queda en el cliente, y si la quitas del chat, se quita del cliente.",
+          "Para crear una etiqueta nueva desde ahí, escribe su nombre en «Buscar o crear etiqueta». Solo los administradores pueden crearlas.",
         ],
       },
       {
         heading: "Responder y colaborar",
         bullets: [
-          "Escribe en la caja de respuesta. Escribe / para insertar una respuesta rápida.",
+          "Escribe en la caja de respuesta. Escribe / para insertar una respuesta rápida. Shift+Enter hace un salto de línea.",
+          "Con el clip adjuntas imágenes, video, audio o PDF de hasta 16 MB.",
+          "Sobre un mensaje puedes «Responder» citándolo, «Copiar» su texto y, en WhatsApp e Instagram, «Reaccionar» con un emoji.",
           "Cambia a «Nota interna» para dejar un mensaje que solo ve tu equipo. Escribe @ para mencionar a un compañero; recibe una notificación.",
+          "Si usas reservas, el botón «Enviar agenda» de la caja de respuesta manda al cliente los horarios libres para que elija su cita tocando opciones, sin la IA y sin créditos.",
           "Si la ventana de 24 horas venció, pulsa «Enviar plantilla» y elige una plantilla aprobada.",
           "Para pasar el chat a otra persona o a un grupo, pulsa «Transferir» y, si quieres, escribe un motivo.",
         ],
@@ -1301,9 +1385,16 @@ export const HELP_ES: Record<string, HelpText> = {
         paragraphs: ["Los motivos de cierre los crea un administrador en Ajustes → Grupos de atención → Motivos de cierre, y Reportes cuenta cuántas veces se usó cada uno."],
       },
       {
-        heading: "Buscar dentro de una conversación",
+        heading: "Archivos y búsqueda dentro de una conversación",
         paragraphs: [
+          "La pestaña «Archivos», junto a «Chat», junta todas las imágenes, videos, audios y documentos de la conversación, con quién los envió. Puedes «Abrir» o «Descargar» cada uno.",
           "Pulsa «Buscar en esta conversación» y escribe. No importan las tildes ni las mayúsculas: «credito» encuentra «Crédito». Con Enter vas a la coincidencia anterior (más antigua) y con Shift+Enter a la siguiente (más reciente). Esc cierra la búsqueda.",
+        ],
+      },
+      {
+        heading: "Cuando el número de WhatsApp ya no está conectado",
+        paragraphs: [
+          "Si el chat era de un número de WhatsApp que desconectaste, arriba de la conversación ves un aviso con «Continuar desde» y el número conectado que elijas. Al pulsarlo se abre el chat con el mismo cliente en ese número; si pasaron más de 24 horas desde su último mensaje, se abre la lista de plantillas. El chat anterior queda como historial.",
         ],
       },
       {
@@ -1317,7 +1408,7 @@ export const HELP_ES: Record<string, HelpText> = {
       {
         heading: "Notificaciones",
         paragraphs: [
-          "La campana muestra menciones, asignaciones, transferencias, pedidos de acceso y avisos de la IA. Con «Ver todas las notificaciones» abres la página completa, con filtros por periodo (Hoy, Últimos 7 días, Últimos 30 días, Todo o Elegir fechas), por tipo y «Solo sin leer».",
+          "La campana muestra menciones, asignaciones, transferencias, pedidos de acceso, avisos de la IA y más. Desde ahí activas el sonido y los avisos del escritorio. Con «Ver todas las notificaciones» abres la página completa, con filtros por periodo, por tipo y «Solo sin leer».",
         ],
       },
     ],
@@ -1490,36 +1581,256 @@ export const HELP_ES: Record<string, HelpText> = {
   },
   "embudos-negocios-y-tareas": {
     title: "Embudos de venta, negocios y tareas",
-    summary: "Sigue cada oportunidad de venta en un tablero por etapas y programa tareas para no olvidar ningún seguimiento.",
+    summary: "Sigue cada oportunidad de venta en un tablero por etapas, mide cuánto hay en juego y programa tareas para no olvidar ningún seguimiento.",
     sections: [
       {
-        heading: "Crear un embudo",
+        heading: "Crear y administrar un embudo",
         steps: [
           "Ve a Embudos y pulsa «Nuevo embudo».",
-          "Ponle nombre. Se crean las etapas predeterminadas, de Nuevo lead a Ganado.",
-          "Con «Administrar embudo» cambia nombres, agrega o elimina etapas.",
+          "Ponle nombre. Se crean las etapas predeterminadas: Nuevo lead, Calificado, Propuesta enviada, Negociación y Ganado.",
+          "Con «Administrar embudo» cambia el nombre del embudo y de cada etapa, el color de cada etapa, agrega o elimina etapas y arrástralas para cambiar el orden.",
         ],
-        paragraphs: ["Si eliminas una etapa con negocios, primero muévelos o elimínalos."],
+        bullets: [
+          "Solo los administradores crean, cambian y eliminan embudos y etapas.",
+          "Si eliminas una etapa con negocios, primero muévelos o elimínalos.",
+          "«Eliminar embudo» borra también todos sus negocios y no se puede deshacer.",
+          "En inmobiliarias, «Crear embudo inmobiliario» arma un embudo con las etapas Nuevo lead, Calificado, Visita agendada, Visitó, Negociación / Oferta, Separación y Cierre ganado, y motivos de pérdida propios.",
+        ],
+      },
+      {
+        heading: "Que la IA y tus ventas muevan los negocios",
+        paragraphs: [
+          "En «Administrar embudo», toca ✨ en una etapa. En «Qué significa «[nombre de la etapa]» para la IA» describes cuándo un cliente pasa a esa etapa; el agente de IA lo lee si tiene activado «Registrar en el CRM».",
+          "En la misma sección, «Mover aquí automáticamente cuando» lleva el negocio del cliente a esa etapa cuando agenda una cita, completa una cita, hace un pedido o paga un pedido. Si el cliente no tiene un negocio abierto en ese embudo, se crea uno. Nunca se mueve un negocio hacia atrás, y no aplica al embudo inmobiliario.",
+        ],
       },
       {
         heading: "Crear y mover negocios",
         steps: [
           "Desde un chat, en el panel del contacto, pulsa «Nuevo» en Negocios; o en el tablero pulsa «Agregar negocio».",
-          "Escribe el título y elige el contacto, la etapa y el valor.",
+          "Escribe el título y elige el contacto, la etapa y el valor. También puedes poner la moneda, el «Cierre estimado», el «Responsable» y notas.",
           "Arrastra la tarjeta entre etapas a medida que avanza.",
-          "Al final, pulsa «Marcar ganado» o «Marcar perdido» y escribe el motivo.",
+          "Al final, pulsa «Marcar ganado» o «Marcar perdido». Si se perdió, elige el motivo en «¿Por qué se perdió?».",
         ],
-        paragraphs: ["Si activas «Registrar en el CRM» en tu agente de IA, la IA también abre y avanza negocios según lo que dice el cliente."],
+        paragraphs: [
+          "Un negocio ganado o perdido se puede volver a abrir con «Reabrir negocio». Arriba del tablero, «Mostrar negocios» filtra entre Abiertos, Ganados, Perdidos o Todos.",
+          "Si activas «Registrar en el CRM» en tu agente de IA, la IA también abre y avanza negocios según lo que dice el cliente.",
+        ],
+      },
+      {
+        heading: "Motivos de pérdida",
+        paragraphs: [
+          "Un administrador edita la lista en «Administrar embudo» → «Motivos de pérdida»: agrega o quita motivos y pulsa «Guardar motivos». Con «Restablecer predeterminados» vuelves a Precio, Eligió a la competencia, Sin respuesta, No era el momento y Otro. Si se elige «Otro», hay que escribir el detalle.",
+        ],
+      },
+      {
+        heading: "Métricas del embudo",
+        bullets: [
+          "Negocios: todos los del embudo menos los perdidos.",
+          "Valor del embudo: la suma de sus valores, sin los perdidos.",
+          "Ticket promedio: el valor del embudo entre el número de negocios.",
+          "Valor ponderado: el valor de cada negocio abierto por la probabilidad de su etapa, desde alrededor de 10 % en la primera hasta 90 %; los ganados cuentan 100 %.",
+          "Ganados este mes y Perdidos este mes: desde el primer día del mes.",
+        ],
       },
       {
         heading: "Tareas",
         steps: [
           "Ve a Tareas y escribe en «Nueva tarea…», o en un chat pulsa «Crear tarea».",
-          "Ponle fecha, prioridad, responsable y, si quieres, contacto y negocio.",
+          "Ponle fecha (con «Fechas rápidas»: En 1 hora, Hoy, Mañana o En una semana), prioridad, responsable y, si quieres, contacto y negocio.",
           "Revisa tus tareas en Pendientes, Vencidas, Hoy, Próximas y Completadas.",
           "Al completar una, escribe el resultado y, si hace falta, usa «Programar un seguimiento».",
         ],
-        paragraphs: ["Recibes un aviso cuando una tarea está por vencer o venció."],
+        bullets: [
+          "Los administradores pueden cambiar entre «Mis tareas» y «Todas» en «Ver tareas de».",
+          "Al abrir una tarea puedes «Cancelar tarea», «Reabrir» una completada o «Eliminar tarea».",
+          "Recibes un aviso cuando una tarea está por vencer o venció.",
+        ],
+      },
+    ],
+  },
+  "contactos-importar-editar-y-unir": {
+    title: "Contactos: agregar, importar, editar, unir y eliminar",
+    summary: "Cómo manejar tu lista de clientes en Contactos: crear uno a mano, importar un CSV, revisar su ficha, unir duplicados y eliminar.",
+    sections: [
+      {
+        heading: "La lista de contactos",
+        paragraphs: [
+          "En Contactos ves a todos tus clientes en una tabla con Nombre, Teléfono, Correo, Empresa, Etiquetas y la fecha en que se creó. Busca por nombre, teléfono o correo. Los contactos también se crean solos cuando alguien te escribe por un canal.",
+          "Los administradores siempre ven Contactos; un agente la ve si tiene la sección Contactos en sus permisos.",
+        ],
+      },
+      {
+        heading: "Agregar un contacto",
+        steps: [
+          "Pulsa «Agregar contacto».",
+          "Escribe el teléfono con el código de país, por ejemplo +51 para Perú. Es el único dato obligatorio.",
+          "Si quieres, agrega nombre, correo, empresa y etiquetas, y pulsa «Crear».",
+        ],
+      },
+      {
+        heading: "Importar desde un archivo CSV",
+        steps: [
+          "Prepara un CSV separado por comas con una columna «telefono». Las columnas «nombre», «correo» y «empresa» son opcionales; también sirven los encabezados en inglés phone, name, email y company.",
+          "En Contactos pulsa «Importar» y sube el archivo.",
+          "Revisa la vista previa y pulsa «Importar N contactos».",
+          "Al terminar ves cuántos se importaron y cuántos tuvieron error.",
+        ],
+        paragraphs: ["La importación crea contactos nuevos: no actualiza los que ya existen. Si un cliente ya estaba, después puedes unir los dos contactos."],
+      },
+      {
+        heading: "La ficha del contacto",
+        paragraphs: [
+          "Toca un contacto de la lista para abrir su ficha. Con «Copiar teléfono» copias su número. La ficha tiene cinco pestañas:",
+        ],
+        bullets: [
+          "Datos: nombre, teléfono, correo y empresa. Cambia lo que necesites y pulsa «Guardar cambios».",
+          "Etiquetas: toca una etiqueta para ponerla o quitarla.",
+          "Notas: apuntes sobre el cliente que ve todo el equipo. Son las mismas notas del panel del contacto en el chat.",
+          "Campos personalizados: los datos propios de tu negocio, como cumpleaños o distrito.",
+          "Negocios: las oportunidades de venta del cliente.",
+        ],
+      },
+      {
+        heading: "Unir dos contactos del mismo cliente",
+        steps: [
+          "En la fila del contacto que se queda, abre el menú de acciones y elige «Unir con otro contacto».",
+          "Busca el otro contacto por nombre, teléfono, correo o usuario.",
+          "En cada dato, toca el valor que quieres conservar: el de «Este contacto (se queda)» o el de «El otro (se elimina)».",
+          "Pulsa «Unir contactos».",
+        ],
+        paragraphs: [
+          "Las conversaciones, etiquetas, cuentas, notas, negocios, pedidos, citas y tareas del otro contacto pasan al que se queda. Cada conversación sigue separada por cuenta. Pueden unir contactos los administradores y los agentes que tienen la sección Contactos.",
+        ],
+      },
+      {
+        heading: "Editar y eliminar",
+        bullets: [
+          "Con «Editar», en el menú de acciones de la fila, cambias los datos y las etiquetas.",
+          "Con «Eliminar» borras el contacto. Te pide confirmar y no se puede deshacer.",
+          "La lista de Contactos no tiene botón para exportar. Para sacar una copia de tus contactos, un administrador descarga un respaldo en Ajustes → Respaldo, incluido en el plan mensual.",
+        ],
+      },
+    ],
+  },
+  "el-panel-del-contacto-en-el-chat": {
+    title: "El panel del contacto en el chat",
+    summary: "Qué ves y qué puedes hacer en el panel derecho de cada conversación: datos del cliente, etiquetas, notas, negocios, tareas, reservas y pedidos.",
+    sections: [
+      {
+        heading: "Arriba del panel",
+        paragraphs: [
+          "Al abrir una conversación en la Bandeja, a la derecha ves el nombre y la empresa del cliente, quién atiende el chat («Atiende»), su grupo y el botón «Transferir». Debajo hay dos pestañas: Contacto y CRM.",
+        ],
+      },
+      {
+        heading: "Pestaña Contacto",
+        bullets: [
+          "Datos: Nombre, Teléfono, Correo y Empresa. Pulsa «Editar», cambia lo que necesites y pulsa «Guardar».",
+          "«Origen del cliente»: en «Vino de» ves el anuncio, la publicación o el enlace de campaña por el que llegó, u «Orgánico» si escribió directo. Debajo, «Todas sus llegadas».",
+          "«Canales»: las cuentas del cliente en cada canal, por ejemplo su WhatsApp y su Instagram si ya uniste sus contactos.",
+          "«Etiquetas»: las del cliente y las de la conversación abierta. Usa «+ Añadir etiqueta» para poner otra o la x para quitarla.",
+          "«Notas»: apuntes sobre el cliente que quedan en su ficha y ve todo el equipo. Son distintas de las notas internas, que quedan dentro de la conversación.",
+        ],
+      },
+      {
+        heading: "Pestaña CRM",
+        bullets: [
+          "«Negocios»: las oportunidades abiertas del cliente. Con «Nuevo» creas una; también puedes cambiarla de etapa o marcarla como ganada o perdida.",
+          "«Tareas»: los pendientes con este cliente. Con «Nuevo» creas una tarea vinculada al contacto y a la conversación, y con «Ver todas mis tareas» vas a Tareas.",
+          "Reservas: si usas reservas, ves las próximas citas del cliente, creas una con «Nuevo» y abres las anteriores con «Ver historial».",
+          "«Campos personalizados»: llena los datos propios de tu negocio y pulsa «Guardar campos».",
+          "«Pedidos»: si usas pedidos, ves el carrito abierto y los últimos pedidos con su estado y el estado del pago.",
+          "En inmobiliarias, «Perfil del lead»: lo que busca el cliente, su puntaje sobre 100 y las «Coincidencias» con tus propiedades, que puedes mandar con «Enviar al chat».",
+        ],
+      },
+      {
+        heading: "Etiquetas del chat y del cliente",
+        paragraphs: [
+          "En la cabecera de la conversación, el botón «Etiquetas» pone etiquetas al chat. Cada etiqueta que agregas ahí también queda en el cliente, y si la quitas del chat, se quita del cliente. Así la etiqueta aparece en Contactos y sirve para elegir a quién enviar una difusión.",
+          "Las etiquetas existentes las puede poner cualquier persona del equipo. Para crear una nueva desde el chat, escribe su nombre en «Buscar o crear etiqueta»; solo los administradores pueden crearlas.",
+        ],
+      },
+    ],
+  },
+  "llamadas-de-whatsapp": {
+    title: "Llamadas de WhatsApp: contestar desde la bandeja",
+    summary: "Activa las llamadas en tu número de WhatsApp para que tus clientes te llamen y tu equipo conteste desde el navegador.",
+    sections: [
+      {
+        heading: "Requisitos",
+        bullets: [
+          "Un número de WhatsApp conectado solo a la API. Meta no permite llamadas en coexistencia (con la app WhatsApp Business).",
+          "Que el número tenga un límite de mensajes de 2.000 destinatarios únicos al día o más. Si está en un nivel menor, la tarjeta te lo indica.",
+          "Ser administrador para activarlas.",
+          "Para contestar: una computadora con micrófono y permiso del navegador para usarlo.",
+        ],
+      },
+      {
+        heading: "Activar las llamadas",
+        steps: [
+          "Ve a Canales y busca la tarjeta de tu número de WhatsApp.",
+          "En el recuadro «Llamadas de WhatsApp», pulsa «Activar llamadas».",
+          "Si quieres recibir llamadas solo en tu horario, marca «Solo en el horario de atención del negocio». Fuera de ese horario, WhatsApp invita al cliente a escribir.",
+        ],
+        paragraphs: ["Desde ese momento tus clientes ven el botón de llamar en tu chat de WhatsApp. Con «Desactivar» lo quitas."],
+      },
+      {
+        heading: "Contestar una llamada",
+        bullets: [
+          "La llamada suena en cualquier página del panel para las personas que ven esa conversación en su bandeja.",
+          "Pulsa «Contestar» o «Rechazar». Si otra persona contestó primero, verás «Otra persona del equipo ya contestó.».",
+          "Durante la llamada puedes «Silenciar», abrir la conversación y «Colgar». Si sales del panel, la llamada se corta.",
+          "Si el navegador pide permiso para el micrófono, acéptalo; sin él no se puede contestar.",
+        ],
+      },
+      {
+        heading: "Después de la llamada",
+        paragraphs: [
+          "El historial de la conversación muestra cada llamada: quién la atendió y cuánto duró, o si fue perdida o rechazada. En Reportes, la sección «Llamadas de WhatsApp» muestra las llamadas recibidas, atendidas y perdidas, y el tiempo en llamada.",
+        ],
+      },
+    ],
+  },
+  notificaciones: {
+    title: "Notificaciones: campana, sonido y avisos del escritorio",
+    summary: "Qué te avisa Whasalia, cómo revisar tus notificaciones y cómo activar el sonido y los avisos del escritorio.",
+    sections: [
+      {
+        heading: "La campana",
+        paragraphs: [
+          "La campana, en la cabecera del panel, muestra cuántas notificaciones tienes sin leer. Al abrirla ves las últimas; toca una para ir al chat o a la página que corresponde. Con «Marcar todas como leídas» limpias el contador, y con «Ver todas las notificaciones» abres la página completa.",
+        ],
+      },
+      {
+        heading: "Qué te avisa",
+        bullets: [
+          "Menciones: alguien te mencionó con @ en una nota interna.",
+          "Asignaciones y Transferencias: te asignaron o te pasaron una conversación.",
+          "La IA pide una persona: un agente de IA pasó un chat al equipo.",
+          "Pedidos de acceso: alguien quiere escribir en un chat asignado a ti.",
+          "Pedidos: llegó un pedido de tu tienda online, si ves la sección Pedidos.",
+          "Facturación y créditos: avisos de tu plan y tus créditos, solo para administradores.",
+          "Reportes: tu reporte PDF está listo para descargar.",
+          "Sistema: entre otros, «Tarea por vencer» y «Tarea vencida» para tus tareas.",
+        ],
+      },
+      {
+        heading: "Sonido y avisos del escritorio",
+        steps: [
+          "Abre la campana.",
+          "Usa «Sonido activado» / «Sonido apagado» para prender o apagar el sonido.",
+          "Pulsa «Activar avisos en el escritorio» y acepta el permiso del navegador.",
+        ],
+        paragraphs: [
+          "Suenan y salen en el escritorio las menciones, asignaciones, transferencias, los pedidos de una persona por la IA y los pedidos de acceso. El aviso del escritorio aparece cuando Whasalia no está en la pestaña que tienes al frente. Los dos ajustes se guardan en cada navegador. Si dice «Avisos del escritorio bloqueados en el navegador», habilítalos en la configuración del sitio en tu navegador.",
+        ],
+      },
+      {
+        heading: "La página de notificaciones",
+        paragraphs: [
+          "Muestra todas tus notificaciones del negocio. Filtra por periodo (Hoy, Últimos 7 días, Últimos 30 días, Todo o Elegir fechas), por tipo y con «Solo sin leer».",
+        ],
       },
     ],
   },

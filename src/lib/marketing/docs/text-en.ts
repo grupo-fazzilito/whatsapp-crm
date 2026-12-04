@@ -216,7 +216,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "Bulk actions save time when many chats need sorting, for example after a campaign.",
       "In Whasalia you press “Select” in the inbox, tick the conversations (or “Select all N”) and choose: Assign, Unassign, Transfer to team, Tag, Status, Resolve, Mark unread or Mark read.",
-      "When done you see how many were updated. If some couldn't be changed, it says so.",
+      "When you tag several chats, the tag also goes on each one's customer. When done you see how many were updated. If some couldn't be changed, it says so.",
     ],
   },
   "firma-del-agente": {
@@ -436,7 +436,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "A contact is a person your business talks to or wants to talk to.",
       "In Whasalia contacts are created by themselves when someone writes on a channel, or you add them by hand or import them from a CSV file in Contacts. Each one keeps its details, tags, custom fields, origin, deals and tasks.",
-      "If the same customer wrote to you on two channels, you can merge both contacts.",
+      "If the same customer wrote to you on two channels, you can merge both contacts. The Contacts list isn't exported from there: to get a copy, an admin downloads a backup.",
     ],
   },
   etiqueta: {
@@ -527,6 +527,69 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
       "The same customer may write to you on several channels and end up as two contacts. Merging them brings their history together.",
       "In Whasalia, from the contact's record, you use “Merge with another contact”, find the other one and choose which value to keep for each field. All the history moves to the contact that stays and the other one is deleted.",
       "You then see all the customer's conversations, deals and orders in one place.",
+    ],
+  },
+  "importar-contactos": {
+    term: "Contact import",
+    short: "Uploading a CSV file with phone numbers to create many contacts at once.",
+    body: [
+      "Importing brings into Whasalia the customer list you already had in Excel, another CRM or your phone.",
+      "In Whasalia you go to Contacts → “Import” and upload a comma-separated CSV. The “telefono” (or “phone”) column is required; name, email and company are optional, with Spanish or English headers. You see a preview and confirm with “Import N contacts”. At the end it tells you how many were imported and how many had an error.",
+      "Include the country code in every phone number, for example +51 for Peru, so the number matches when the customer writes to you on WhatsApp.",
+    ],
+  },
+  "motivo-de-perdida": {
+    term: "Lost reason",
+    short: "Why a deal was lost, such as “Price” or “Chose a competitor”; you pick it when you mark the deal as lost.",
+    body: [
+      "Recording why sales are lost shows what to fix: prices, response times, stock or follow-up.",
+      "In Whasalia, when you press “Mark lost” on a deal, you pick the reason in “Why was it lost?” and can add a comment; if you pick “Other”, the comment is required. Five reasons come by default: Price, Chose a competitor, No response, Bad timing and Other. An admin edits the list in Pipelines → “Manage pipeline” → “Lost reasons”, and “Restore defaults” brings back the original list.",
+      "Not to be confused with the close reason, which is picked when resolving a conversation in the inbox.",
+    ],
+  },
+  "valor-ponderado": {
+    term: "Weighted value",
+    short: "The revenue you can expect from a pipeline: each open deal's value multiplied by the probability of its stage.",
+    body: [
+      "A pipeline's total value adds up every opportunity as if all of them would close. The weighted value is more realistic, because a brand-new deal is worth less than one in negotiation.",
+      "In Whasalia it shows above the Pipelines board. The first stage counts about 10% and the probability rises with each stage up to 90%; won deals count 100% and lost deals are left out.",
+      "Next to it you see Total deals, Pipeline value, Avg deal size, Won this month and Lost this month.",
+    ],
+  },
+  "prioridad-de-conversacion": {
+    term: "Conversation priority",
+    short: "Low, Normal, High or Urgent: marks which chats to handle first in the inbox.",
+    body: [
+      "Priority helps the team handle important cases first, like a complaint or a big customer, even when they aren't the most recent.",
+      "In Whasalia you change it with “Change priority” in the conversation header. In the inbox list you can filter by priority and sort with “Priority (urgent first)”. The chat history shows who changed the priority.",
+      "Every conversation starts with Normal priority.",
+    ],
+  },
+  "atencion-requerida": {
+    term: "Attention needed",
+    short: "Chats waiting for a person because the AI agent handed the conversation to the team.",
+    body: [
+      "When the AI can't solve something, or the customer asks to talk to a person, the conversation waits for someone on the team.",
+      "In Whasalia those chats are gathered in the inbox's Attention view. Under “Inbox”, in the side menu, “Attention needed” shows how many chats are waiting; pressing it opens that view. If the conversation is assigned to someone, that person gets the “AI asks for a person” notification; if not, the available people in its group or on the team get it.",
+      "The chat leaves that view when someone on the team replies or the conversation is resolved.",
+    ],
+  },
+  "agenda-automatica": {
+    term: "Automatic schedule (Send schedule)",
+    short: "Sending the customer the free days and times so they pick their booking by tapping options in the chat, without the AI and without credits.",
+    body: [
+      "The automatic schedule lets the customer book on their own, without back-and-forth messages to find a time.",
+      "In Whasalia, with bookings turned on, you press “Send schedule” in the chat's reply box. You choose the “Service” (or “Let the customer choose”) and “Attended by” (or “Anyone with free time”); in real estate, also “What is visited”. The customer taps the day and time, and the booking shows up in the chat and in your bookings.",
+      "It doesn't use the AI or spend credits. On WhatsApp it can only be sent within the 24-hour window.",
+    ],
+  },
+  "llamadas-de-whatsapp": {
+    term: "WhatsApp calls",
+    short: "Voice calls your customers make to your WhatsApp number, answered by your team from the browser.",
+    body: [
+      "With calls turned on, your customers see the call button in your WhatsApp chat, like with any contact.",
+      "In Whasalia an admin turns them on in Channels, in the “WhatsApp calls” box of the number's card, with “Turn on calls”. The call rings in the dashboard of the people who see that conversation, and the first one to press “Answer” takes it with their computer's microphone.",
+      "Meta only allows them on numbers connected to the API alone (not in coexistence) and with a messaging limit of 2,000 unique recipients a day or more.",
     ],
   },
   // Sales
@@ -1272,21 +1335,42 @@ export const HELP_EN: Record<string, HelpText> = {
   },
   "atender-en-la-bandeja": {
     title: "Work in the shared inbox",
-    summary: "How to answer, sort and close conversations in the Inbox: statuses, notes, mentions, transfers, close reasons, snooze, search and bulk actions.",
+    summary: "How to answer, sort and close conversations in the Inbox: views, filters, priority, tags, notes, mentions, transfers, close reasons, snooze, files, search and bulk actions.",
     sections: [
       {
         heading: "Views and statuses",
         bullets: [
           "Views: All, Mine, Unassigned, Attention (chats waiting for a person), Snoozed and Resolved.",
+          "When chats are waiting for a person, “Attention needed” shows under “Inbox” in the side menu, with how many there are. Pressing it opens the Attention view.",
           "Conversation statuses: Open, Pending and Resolved. If the customer writes in a resolved one, it reopens by itself.",
-          "Filter by tags and priority, and sort by most recent, priority or waiting for a reply.",
+        ],
+      },
+      {
+        heading: "Filter and sort",
+        bullets: [
+          "By channel: “All channels” or one connected account.",
+          "By status: “Open and pending”, Open only or Pending only.",
+          "By “Tags”. With “Include contact tags”, chats whose customer has that tag show up too.",
+          "By “Priority”.",
+          "Sort by “Most recent”, “Priority (urgent first)” or “Waiting for reply (oldest first)”.",
+        ],
+      },
+      {
+        heading: "Chat priority and tags",
+        bullets: [
+          "In the conversation header, “Change priority” sets Low, Normal, High or Urgent. Every chat starts at Normal.",
+          "With the “Tags” button, below the header, you add or remove tags. Every tag you add to the chat also goes on the customer, and if you remove it from the chat, it's removed from the customer.",
+          "To create a new tag from there, type its name in “Search or create a tag”. Only admins can create them.",
         ],
       },
       {
         heading: "Reply and collaborate",
         bullets: [
-          "Type in the reply box. Type / to insert a quick reply.",
+          "Type in the reply box. Type / to insert a quick reply. Shift+Enter adds a line break.",
+          "The paperclip attaches images, video, audio or PDF up to 16 MB.",
+          "On a message you can “Reply” quoting it, “Copy” its text and, on WhatsApp and Instagram, “React” with an emoji.",
           "Switch to “Internal note” to leave a message only your team sees. Type @ to mention a teammate; they get a notification.",
+          "If you use bookings, the “Send schedule” button in the reply box sends the customer the free times so they pick their booking by tapping options, without the AI and without credits.",
           "If the 24-hour window has expired, press “Send template” and choose an approved template.",
           "To pass the chat to another person or a group, press “Transfer” and, if you like, write a reason.",
         ],
@@ -1301,9 +1385,16 @@ export const HELP_EN: Record<string, HelpText> = {
         paragraphs: ["Close reasons are created by an admin in Settings → Inbox groups → Close reasons, and Reports counts how many times each was used."],
       },
       {
-        heading: "Search inside a conversation",
+        heading: "Files and search inside a conversation",
         paragraphs: [
+          "The “Files” tab, next to “Chat”, gathers all the images, videos, audios and documents of the conversation, with who sent them. You can “Open” or “Download” each one.",
           "Press “Search this conversation” and type. Accents and capitals don't matter: “credito” finds “Crédito”. Enter goes to the previous (older) match and Shift+Enter to the next (newer) one. Esc closes the search.",
+        ],
+      },
+      {
+        heading: "When the WhatsApp number is no longer connected",
+        paragraphs: [
+          "If the chat belonged to a WhatsApp number you disconnected, a notice above the conversation shows “Continue from” and the connected number you choose. Pressing it opens the chat with the same customer on that number; if more than 24 hours have passed since their last message, the template list opens. The old chat stays as history.",
         ],
       },
       {
@@ -1317,7 +1408,7 @@ export const HELP_EN: Record<string, HelpText> = {
       {
         heading: "Notifications",
         paragraphs: [
-          "The bell shows mentions, assignments, transfers, access requests and AI notices. “See all notifications” opens the full page, with filters by period (Today, Last 7 days, Last 30 days, All or Pick dates), by type and “Unread only”.",
+          "The bell shows mentions, assignments, transfers, access requests, AI notices and more. From there you turn on sound and desktop alerts. “See all notifications” opens the full page, with filters by period, by type and “Unread only”.",
         ],
       },
     ],
@@ -1490,36 +1581,256 @@ export const HELP_EN: Record<string, HelpText> = {
   },
   "embudos-negocios-y-tareas": {
     title: "Sales pipelines, deals and tasks",
-    summary: "Follow each sales opportunity on a board by stage and schedule tasks so no follow-up is forgotten.",
+    summary: "Follow each sales opportunity on a board by stage, see how much is at stake and schedule tasks so no follow-up is forgotten.",
     sections: [
       {
-        heading: "Create a pipeline",
+        heading: "Create and manage a pipeline",
         steps: [
           "Go to Pipelines and press “Add pipeline”.",
-          "Name it. The default stages are created, from New lead to Won.",
-          "Use “Manage pipeline” to rename, add or delete stages.",
+          "Name it. The default stages are created: New lead, Qualified, Proposal sent, Negotiation and Won.",
+          "Use “Manage pipeline” to rename the pipeline and each stage, change each stage's color, add or delete stages and drag them to change the order.",
         ],
-        paragraphs: ["If you delete a stage that has deals, move or delete them first."],
+        bullets: [
+          "Only admins create, change and delete pipelines and stages.",
+          "If you delete a stage that has deals, move or delete them first.",
+          "“Delete pipeline” also deletes all its deals and can't be undone.",
+          "In real estate, “Create real estate pipeline” sets up a pipeline with the stages New lead, Qualified, Viewing scheduled, Viewed, Negotiation / Offer, Reservation and Closed won, with its own lost reasons.",
+        ],
+      },
+      {
+        heading: "Let the AI and your sales move deals",
+        paragraphs: [
+          "In “Manage pipeline”, tap ✨ on a stage. In “What “[stage name]” means for the AI” you describe when a customer moves to that stage; the AI agent reads it if “Register in the CRM” is on.",
+          "In the same section, “Move here automatically when they” takes the customer's deal to that stage when they book an appointment, complete an appointment, place an order or pay an order. If the customer has no open deal in that pipeline, one is created. A deal is never moved backwards, and this doesn't apply to the real estate pipeline.",
+        ],
       },
       {
         heading: "Create and move deals",
         steps: [
           "From a chat, in the contact panel, press “New” under Deals; or on the board press “Add deal”.",
-          "Enter the title and choose the contact, the stage and the value.",
+          "Enter the title and choose the contact, the stage and the value. You can also set the currency, “Expected close”, “Owner” and notes.",
           "Drag the card between stages as it moves forward.",
-          "At the end, press “Mark won” or “Mark lost” and write the reason.",
+          "At the end, press “Mark won” or “Mark lost”. If it was lost, pick the reason in “Why was it lost?”.",
         ],
-        paragraphs: ["If you turn on “Register in the CRM” in your AI agent, the AI also opens and moves deals forward based on what the customer says."],
+        paragraphs: [
+          "A won or lost deal can be opened again with “Reopen deal”. Above the board, “Show deals” filters between Open, Won, Lost or All.",
+          "If you turn on “Register in the CRM” in your AI agent, the AI also opens and moves deals forward based on what the customer says.",
+        ],
+      },
+      {
+        heading: "Lost reasons",
+        paragraphs: [
+          "An admin edits the list in “Manage pipeline” → “Lost reasons”: add or remove reasons and press “Save reasons”. “Restore defaults” brings back Price, Chose a competitor, No response, Bad timing and Other. When “Other” is picked, the details must be written.",
+        ],
+      },
+      {
+        heading: "Pipeline metrics",
+        bullets: [
+          "Total deals: every deal in the pipeline except lost ones.",
+          "Pipeline value: the sum of their values, without lost ones.",
+          "Avg deal size: the pipeline value divided by the number of deals.",
+          "Weighted value: each open deal's value times its stage probability, from about 10% at the first stage up to 90%; won deals count 100%.",
+          "Won this month and Lost this month: since the first day of the month.",
+        ],
       },
       {
         heading: "Tasks",
         steps: [
           "Go to Tasks and type in “New task…”, or in a chat press “Create task”.",
-          "Set the due date, priority, owner and, if you like, contact and deal.",
+          "Set the due date (with “Quick dates”: In 1 hour, Today, Tomorrow or In a week), priority, assignee and, if you like, contact and deal.",
           "Check your tasks in Pending, Overdue, Today, Upcoming and Completed.",
-          "When completing one, write the result and, if needed, use “Schedule a follow-up”.",
+          "When completing one, write the outcome and, if needed, use “Schedule a follow-up”.",
         ],
-        paragraphs: ["You get a notice when a task is about to be due or is overdue."],
+        bullets: [
+          "Admins can switch between “My tasks” and “Everyone” in “Show tasks for”.",
+          "When you open a task you can “Cancel task”, “Reopen” a completed one or “Delete task”.",
+          "You get a notice when a task is about to be due or is overdue.",
+        ],
+      },
+    ],
+  },
+  "contactos-importar-editar-y-unir": {
+    title: "Contacts: add, import, edit, merge and delete",
+    summary: "How to manage your customer list in Contacts: create one by hand, import a CSV, check their record, merge duplicates and delete.",
+    sections: [
+      {
+        heading: "The contact list",
+        paragraphs: [
+          "In Contacts you see all your customers in a table with Name, Phone, Email, Company, Tags and the date it was created. Search by name, phone or email. Contacts are also created by themselves when someone writes to you on a channel.",
+          "Admins always see Contacts; an agent sees it if they have the Contacts section in their permissions.",
+        ],
+      },
+      {
+        heading: "Add a contact",
+        steps: [
+          "Press “Add contact”.",
+          "Enter the phone with the country code, for example +51 for Peru. It's the only required field.",
+          "If you like, add name, email, company and tags, and press “Create”.",
+        ],
+      },
+      {
+        heading: "Import from a CSV file",
+        steps: [
+          "Prepare a comma-separated CSV with a “phone” (or “telefono”) column. Name, email and company columns are optional; headers can be in English or Spanish.",
+          "In Contacts press “Import” and upload the file.",
+          "Check the preview and press “Import N contacts”.",
+          "When it finishes you see how many were imported and how many had an error.",
+        ],
+        paragraphs: ["Importing creates new contacts: it doesn't update the ones that already exist. If a customer was already there, you can merge both contacts afterwards."],
+      },
+      {
+        heading: "The contact record",
+        paragraphs: [
+          "Tap a contact in the list to open their record. “Copy phone” copies their number. The record has five tabs:",
+        ],
+        bullets: [
+          "Details: name, phone, email and company. Change what you need and press “Save changes”.",
+          "Tags: tap a tag to add it or remove it.",
+          "Notes: notes about the customer that the whole team sees. They're the same notes as in the chat's contact panel.",
+          "Custom fields: your business's own data, such as birthday or district.",
+          "Deals: the customer's sales opportunities.",
+        ],
+      },
+      {
+        heading: "Merge two contacts of the same customer",
+        steps: [
+          "On the row of the contact that stays, open the actions menu and choose “Merge with another contact”.",
+          "Search the other contact by name, phone, email or username.",
+          "For each field, tap the value you want to keep: the one from “This contact (stays)” or from “The other one (deleted)”.",
+          "Press “Merge contacts”.",
+        ],
+        paragraphs: [
+          "The other contact's conversations, tags, accounts, notes, deals, orders, bookings and tasks move to the one that stays. Each conversation stays separate by account. Admins and agents with the Contacts section can merge contacts.",
+        ],
+      },
+      {
+        heading: "Edit and delete",
+        bullets: [
+          "“Edit”, in the row's actions menu, changes the details and tags.",
+          "“Delete” removes the contact. It asks you to confirm and can't be undone.",
+          "The Contacts list has no export button. To get a copy of your contacts, an admin downloads a backup in Settings → Backup, included in the monthly plan.",
+        ],
+      },
+    ],
+  },
+  "el-panel-del-contacto-en-el-chat": {
+    title: "The contact panel in the chat",
+    summary: "What you see and can do in the right-hand panel of each conversation: customer details, tags, notes, deals, tasks, bookings and orders.",
+    sections: [
+      {
+        heading: "At the top of the panel",
+        paragraphs: [
+          "When you open a conversation in the Inbox, on the right you see the customer's name and company, who handles the chat (“Handled by”), its group and the “Transfer” button. Below there are two tabs: Contact and CRM.",
+        ],
+      },
+      {
+        heading: "Contact tab",
+        bullets: [
+          "Details: Name, Phone, Email and Company. Press “Edit”, change what you need and press “Save”.",
+          "“Customer origin”: “Came from” shows the ad, post or campaign link they arrived through, or “Organic” if they wrote directly. Below, “Every arrival”.",
+          "“Channels”: the customer's accounts on each channel, for example their WhatsApp and their Instagram if you already merged their contacts.",
+          "“Tags”: the customer's tags and the open conversation's. Use “+ Add tag” to add another or the x to remove one.",
+          "“Notes”: notes about the customer that stay on their record and the whole team sees. They're different from internal notes, which stay inside the conversation.",
+        ],
+      },
+      {
+        heading: "CRM tab",
+        bullets: [
+          "“Deals”: the customer's open opportunities. “New” creates one; you can also change its stage or mark it won or lost.",
+          "“Tasks”: the to-dos with this customer. “New” creates a task linked to the contact and the conversation, and “See all my tasks” takes you to Tasks.",
+          "Bookings: if you use bookings, you see the customer's upcoming appointments, create one with “New” and open earlier ones with “View history”.",
+          "“Custom fields”: fill in your business's own data and press “Save fields”.",
+          "“Orders”: if you use orders, you see the open cart and the latest orders with their status and payment status.",
+          "In real estate, “Lead profile”: what the customer is looking for, their score out of 100 and the “Matches” with your listings, which you can send with “Send to chat”.",
+        ],
+      },
+      {
+        heading: "Chat tags and customer tags",
+        paragraphs: [
+          "In the conversation header, the “Tags” button tags the chat. Every tag you add there also goes on the customer, and if you remove it from the chat, it's removed from the customer. That way the tag shows up in Contacts and can be used to choose who gets a broadcast.",
+          "Anyone on the team can add existing tags. To create a new one from the chat, type its name in “Search or create a tag”; only admins can create them.",
+        ],
+      },
+    ],
+  },
+  "llamadas-de-whatsapp": {
+    title: "WhatsApp calls: answer from the inbox",
+    summary: "Turn on calls on your WhatsApp number so your customers can call you and your team answers from the browser.",
+    sections: [
+      {
+        heading: "Requirements",
+        bullets: [
+          "A WhatsApp number connected to the API alone. Meta doesn't allow calls in coexistence (with the WhatsApp Business app).",
+          "The number must have a messaging limit of 2,000 unique recipients a day or more. If it's on a lower tier, the card tells you.",
+          "Being an admin to turn them on.",
+          "To answer: a computer with a microphone and browser permission to use it.",
+        ],
+      },
+      {
+        heading: "Turn on calls",
+        steps: [
+          "Go to Channels and find your WhatsApp number's card.",
+          "In the “WhatsApp calls” box, press “Turn on calls”.",
+          "If you only want calls during your hours, tick “Only during business hours”. Outside those hours WhatsApp invites the customer to send a message.",
+        ],
+        paragraphs: ["From then on your customers see the call button in your WhatsApp chat. “Turn off” removes it."],
+      },
+      {
+        heading: "Answer a call",
+        bullets: [
+          "The call rings on any page of the dashboard for the people who see that conversation in their inbox.",
+          "Press “Answer” or “Decline”. If someone else answered first, you'll see “Someone else on the team already answered.”",
+          "During the call you can “Mute”, open the conversation and “Hang up”. If you leave the dashboard, the call drops.",
+          "If the browser asks for microphone permission, accept it; without it you can't answer.",
+        ],
+      },
+      {
+        heading: "After the call",
+        paragraphs: [
+          "The conversation history shows each call: who answered and how long it lasted, or whether it was missed or declined. In Reports, the “WhatsApp calls” section shows calls received, answered and missed, and time on calls.",
+        ],
+      },
+    ],
+  },
+  notificaciones: {
+    title: "Notifications: bell, sound and desktop alerts",
+    summary: "What Whasalia notifies you about, how to check your notifications and how to turn on sound and desktop alerts.",
+    sections: [
+      {
+        heading: "The bell",
+        paragraphs: [
+          "The bell, in the dashboard header, shows how many unread notifications you have. Open it to see the latest; tap one to go to the chat or page it's about. “Mark all as read” clears the counter, and “See all notifications” opens the full page.",
+        ],
+      },
+      {
+        heading: "What it tells you",
+        bullets: [
+          "Mentions: someone mentioned you with @ in an internal note.",
+          "Assignments and Transfers: a conversation was assigned or passed to you.",
+          "AI asks for a person: an AI agent handed a chat to the team.",
+          "Access requests: someone wants to write in a chat assigned to you.",
+          "Orders: an order arrived from your online store, if you see the Orders section.",
+          "Billing and credits: notices about your plan and credits, for admins only.",
+          "Reports: your PDF report is ready to download.",
+          "System: among others, “Task due soon” and “Task overdue” for your tasks.",
+        ],
+      },
+      {
+        heading: "Sound and desktop alerts",
+        steps: [
+          "Open the bell.",
+          "Use “Sound on” / “Sound off” to switch the sound.",
+          "Press “Turn on desktop alerts” and accept the browser permission.",
+        ],
+        paragraphs: [
+          "Mentions, assignments, transfers, AI requests for a person and access requests make a sound and show on the desktop. The desktop alert appears when Whasalia isn't the tab in front of you. Both settings are saved in each browser. If it says “Desktop alerts blocked by the browser”, allow them in your browser's site settings.",
+        ],
+      },
+      {
+        heading: "The notifications page",
+        paragraphs: [
+          "It shows all your notifications in the business. Filter by period (Today, Last 7 days, Last 30 days, All or Pick dates), by type and with “Unread only”.",
+        ],
       },
     ],
   },
