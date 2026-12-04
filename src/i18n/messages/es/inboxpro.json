@@ -344,7 +344,9 @@
       "close": "Resolver",
       "cancel": "Cancelar",
       "done": "Listo: {n} conversaciones actualizadas",
-      "partial": "Se actualizaron {ok} de {n}. Algunas no se pudieron cambiar."
+      "partial": "Se actualizaron {ok} de {n}. Algunas no se pudieron cambiar.",
+      "unread": "Marcar no leídas",
+      "read": "Marcar leídas"
     },
     "snooze": {
       "button": "Posponer",
@@ -365,6 +367,11 @@
       "woken": "La conversación volvió a la bandeja",
       "failed": "No se pudo posponer",
       "banner": "Pospuesta hasta {when}. Vuelve antes si el cliente escribe."
+    },
+    "unread": {
+      "mark": "Marcar como no leído",
+      "done": "Marcada como no leída",
+      "failed": "No se pudo marcar como no leída"
     },
     "closeReasons": {
       "title": "Motivos de cierre",
