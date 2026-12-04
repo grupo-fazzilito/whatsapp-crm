@@ -1,7 +1,7 @@
 import 'server-only'
 import { prisma } from '@/lib/db/prisma'
 import { tenantDb } from '@/lib/db/tenant'
-import { parseInboxSettings, pickRoundRobin, type AssignCandidate } from './assignment'
+import { parseInboxSettings, pickLeastOpen, pickRoundRobin, type AssignCandidate } from './assignment'
 import { notificationText, snippet } from './texts'
 import type { ConversationEventType, NotificationType } from './types'
 import { memberSees } from '@/lib/workspace/sections'
@@ -128,8 +128,9 @@ export async function teamOf(workspaceId: string, teamId: string): Promise<{ id:
 }
 
 /**
- * Round-robin candidate among available active members — of `teamId`
- * when given, else of the whole workspace.
+ * Candidate among available active members — of `teamId` when given, else
+ * of the whole workspace — by the workspace's mode: fewest open
+ * conversations ('least_open'), otherwise by turn (round robin).
  */
 export async function pickAssignee(workspaceId: string, teamId: string | null, exclude: string[] = []): Promise<string | null> {
   let memberIds: string[] | null = null
@@ -146,7 +147,24 @@ export async function pickAssignee(workspaceId: string, teamId: string | null, e
     [],
   )
   // Never hand a chat to someone whose inbox is closed.
-  return pickRoundRobin(data.filter((m) => memberSees(m, 'inbox')) as unknown as AssignCandidate[], exclude)
+  const candidates = data.filter((m) => memberSees(m, 'inbox')) as unknown as AssignCandidate[]
+  const ws = await quiet(tenantDb(workspaceId).workspaces.findFirst({ where: { id: workspaceId }, select: { settings: true } }), null)
+  if (parseInboxSettings(ws?.settings).auto_assign === 'least_open') {
+    const ids = candidates.map((c) => c.user_id)
+    const rows = ids.length
+      ? await quiet(
+          tenantDb(workspaceId).conversations.groupBy({
+            by: ['assigned_agent_id'],
+            where: { assigned_agent_id: { in: ids }, status: { in: ['open', 'pending'] } },
+            _count: { _all: true },
+          }),
+          [],
+        )
+      : []
+    const open = new Map(rows.map((r) => [r.assigned_agent_id as string, r._count._all]))
+    return pickLeastOpen(candidates, open, exclude)
+  }
+  return pickRoundRobin(candidates, exclude)
 }
 
 export async function markAssigned(workspaceId: string, userId: string): Promise<void> {
@@ -176,7 +194,7 @@ export async function contactNameOf(conversationId: string): Promise<string | nu
 }
 
 /**
- * Auto-assignment (workspaces.settings.inbox.auto_assign = 'round_robin'):
+ * Auto-assignment (workspaces.settings.inbox.auto_assign = 'round_robin' | 'least_open'):
  * gives an unassigned conversation to the next available member of the
  * conversation's team, else the default team, else everyone. Records an
  * 'assigned' event and notifies the member. Returns the assignee, or
@@ -195,7 +213,7 @@ export async function autoAssignConversation(
     ])
     if (!ws || !conv || conv.assigned_agent_id) return null
     const settings = parseInboxSettings(ws.settings)
-    if (settings.auto_assign !== 'round_robin') return null
+    if (settings.auto_assign === 'off') return null
 
     let teamId = conv.team_id ?? settings.default_team_id
     if (teamId && !(await teamOf(workspaceId, teamId))) teamId = null
@@ -298,7 +316,7 @@ export async function handOverConversation(input: HandoverInput): Promise<string
         teamId = settings.default_team_id
       }
       // A team was chosen for the AI, or the workspace hands out conversations.
-      if (target.handover_mode === 'team' || settings.auto_assign === 'round_robin') {
+      if (target.handover_mode === 'team' || settings.auto_assign !== 'off') {
         assignee = await pickAssignee(workspaceId, teamId)
         assignedNow = !!assignee
       }

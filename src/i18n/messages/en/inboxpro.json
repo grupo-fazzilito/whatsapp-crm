@@ -261,14 +261,15 @@
       "adminOnly": "Only admins can change these settings.",
       "autoAssign": {
         "title": "Auto-assignment",
-        "description": "Share new conversations out among available people.",
+        "description": "Hands out new conversations, and those the AI passes to a person, among whoever is available: by turn, or to whoever has the fewest open conversations.",
         "mode": "Mode",
         "off": "Off",
         "round_robin": "Round robin",
         "defaultTeam": "Group that receives conversations",
         "allMembers": "All members",
         "help": "It runs when a new conversation gets its first message and no AI agent handles it, or when the AI hands it over to a person. Whoever has gone longest without an assignment goes first.",
-        "saved": "Auto-assignment updated"
+        "saved": "Auto-assignment updated",
+        "least_open": "Whoever has the fewest open conversations"
       },
       "availability": {
         "title": "Availability",
