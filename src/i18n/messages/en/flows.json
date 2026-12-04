@@ -242,7 +242,6 @@
           "company": "company"
         },
         "varPlaceholder": "e.g. email",
-        "tagUuid": "tag UUID",
         "operator": "Operator",
         "opPresent": "is present",
         "opAbsent": "is absent",
@@ -258,7 +257,7 @@
         "remove": "Remove tag",
         "tag": "Tag",
         "pickTag": "Pick a tag…",
-        "uuid": "Tag UUID",
+        "noTags": "You have no tags yet. Create them in Settings → Tags and come back here.",
         "thenAdvance": "Then advance to"
       },
       "insertHere": "Insert node here",

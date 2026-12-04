@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { isUuid } from '@/lib/workspace/constants'
 import { clip, owns } from '@/lib/crm/server'
+import { addContactTags } from '@/lib/automations/events'
 
 /** GET /api/crm/contacts/[id] — any member. → { contact } (all columns). */
 export async function GET(_request: Request, ctx: { params: Promise<{ id: string }> }) {
@@ -42,10 +43,9 @@ export async function PATCH(request: Request, ctx: { params: Promise<{ id: strin
     })
     if (!count) return NextResponse.json({ error: 'not_found' }, { status: 404 })
     if (Array.isArray(tagIds)) {
-      await db.contact_tags.deleteMany({ where: { contact_id: id } })
-      if (tagIds.length) {
-        await db.contact_tags.createMany({ data: [...new Set(tagIds as string[])].map((tag_id) => ({ workspace_id: workspace.id, contact_id: id, tag_id })) })
-      }
+      // Tags the contact keeps stay as they are; only the new ones fire tag_added.
+      await db.contact_tags.deleteMany({ where: { contact_id: id, tag_id: { notIn: tagIds as string[] } } })
+      await addContactTags({ workspaceId: workspace.id, contactId: id, tagIds: tagIds as string[] })
     }
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 })

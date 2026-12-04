@@ -83,17 +83,17 @@
       "conversation_assigned": {
         "pill": "Conversation Assigned",
         "label": "Conversation Assigned",
-        "hint": "When assigned to an agent"
+        "hint": "When a conversation is assigned to someone on your team (by hand, by transfer or by automatic assignment)"
       },
       "tag_added": {
         "pill": "Tag Added",
         "label": "Tag Added",
-        "hint": "When a tag is added to a contact"
+        "hint": "When the tag is added to a contact or to one of their conversations"
       },
       "time_based": {
         "pill": "Time-Based",
         "label": "Time-Based",
-        "hint": "On a recurring schedule"
+        "hint": "Runs on the days and at the time you choose"
       }
     },
     "steps": {
@@ -122,8 +122,6 @@
       "saveDraft": "Save Draft",
       "trigger": "Trigger",
       "triggerType": "Trigger type",
-      "tagIdPlaceholder": "Tag id",
-      "schedulePlaceholder": "Cron expression or HH:mm",
       "keywords": "Keywords (comma-separated)",
       "matchType": "Match type",
       "matchContains": "Contains",
@@ -139,20 +137,14 @@
       "addStep": "Add step",
       "messageText": "Message text",
       "messagePlaceholder": "Hi! Thanks for reaching out…",
-      "templateName": "Template name",
-      "language": "Language",
-      "tagId": "Tag id",
       "mode": "Mode",
       "roundRobin": "Round-robin",
       "specificAgent": "Specific agent",
-      "agentId": "Agent id",
       "field": "Field",
       "fieldName": "Name",
       "fieldEmail": "Email",
       "fieldCompany": "Company",
       "value": "Value",
-      "pipelineId": "Pipeline id",
-      "stageId": "Stage id",
       "title": "Title",
       "amount": "Amount",
       "unit": "Unit",
@@ -168,16 +160,15 @@
         "message_content": "Message content",
         "time_of_day": "Time of day"
       },
-      "operand": "Operand",
-      "operandContactField": "name / email / company",
-      "operandTag": "tag id",
       "url": "URL",
-      "bodyTemplate": "Body template (JSON)",
+      "bodyTemplate": "Request body (optional)",
       "closeHelp": "Sets the conversation status to \"closed\". No configuration needed.",
       "previewNoText": "no text yet",
       "previewPickTemplate": "pick a template",
       "previewWhen": "when {subject}",
-      "previewNoUrl": "no url"
+      "previewNoUrl": "no url",
+      "bodyTemplatePlaceholder": "{\"message\": \"{{message.text}}\"}",
+      "bodyTemplateHint": "Leave it empty to send the event data as JSON. You can use {{message.text}}."
     },
     "templates": {
       "welcome_message": {
@@ -216,6 +207,72 @@
         "message": "Hello! 🏥 Thank you for contacting our clinic. To request an appointment, please reply with:\n\n1. Patient's Full Name\n2. Preferred Specialty / Doctor\n3. Preferred Date & Time\n\nYou can also view our schedule and book directly here: https://example.com/booking",
         "keywords": "book, appointment, doctor, slot, clinic, visit, checkup"
       }
+    },
+    "pickers": {
+      "tag": "Tag",
+      "pickTag": "Choose a tag…",
+      "noTags": "You have no tags yet. Create them in Settings → Tags.",
+      "member": "Team member",
+      "pickMember": "Choose a team member…",
+      "assignedTo": "Assigned to",
+      "anyMember": "Anyone on the team",
+      "pipeline": "Pipeline",
+      "pickPipeline": "Choose a pipeline…",
+      "noPipelines": "You have no pipelines yet. Create them in Pipelines.",
+      "stage": "Stage",
+      "pickStage": "Choose a stage…",
+      "pickPipelineFirst": "Choose a pipeline first",
+      "template": "WhatsApp template",
+      "pickTemplate": "Choose an approved template…",
+      "noTemplates": "You have no templates approved by WhatsApp. Create them in Settings → Templates.",
+      "templateNotApproved": "{name} (not approved or no longer exists)",
+      "missing": "No longer exists: choose another option",
+      "loading": "Loading…",
+      "pickField": "Choose a field…",
+      "fields": {
+        "name": "Name",
+        "phone": "Phone",
+        "email": "Email",
+        "company": "Company"
+      },
+      "from": "From",
+      "to": "To"
+    },
+    "schedule": {
+      "repeat": "Repeats",
+      "weekly": "Every week",
+      "once": "Only once",
+      "time": "Time",
+      "date": "Date",
+      "days": "Days",
+      "everyDay": "Every day",
+      "someDays": "Only the selected days",
+      "dayShort": {
+        "0": "S",
+        "1": "M",
+        "2": "T",
+        "3": "W",
+        "4": "T",
+        "5": "F",
+        "6": "S"
+      },
+      "dayNames": {
+        "0": "Sunday",
+        "1": "Monday",
+        "2": "Tuesday",
+        "3": "Wednesday",
+        "4": "Thursday",
+        "5": "Friday",
+        "6": "Saturday"
+      },
+      "timeZoneHint": "We use your business time zone.",
+      "audience": "For whom?",
+      "noAudience": "No one in particular (business actions only)",
+      "audienceHint": "Runs for each contact with this tag (up to 200 each time). Every message sent uses credits.",
+      "noAudienceHint": "Runs once, without a contact: good for webhooks or creating deals. To message your customers, choose a tag.",
+      "legacyUnreadable": "We could not read the previous schedule (\"{value}\"). Choose a new one and save.",
+      "notSet": "No schedule",
+      "summaryOnce": "On {date} at {time}"
     }
   }
 }

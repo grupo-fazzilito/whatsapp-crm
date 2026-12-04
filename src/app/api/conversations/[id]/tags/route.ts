@@ -3,15 +3,7 @@ import { requireWorkspace } from '@/lib/workspace/context'
 import { hasRole, isUuid } from '@/lib/workspace/constants'
 import { recordEvent } from '@/lib/inbox/server'
 import { isPrismaError } from '@/lib/db/errors'
-import type { TenantDb } from '@/lib/db/tenant'
-
-async function tagContact(db: TenantDb, workspaceId: string, contactId: string, tagId: string) {
-  try {
-    await db.contact_tags.create({ data: { workspace_id: workspaceId, contact_id: contactId, tag_id: tagId } })
-  } catch (err) {
-    if (!isPrismaError(err, 'P2002')) throw err
-  }
-}
+import { addContactTags, emitTagAdded } from '@/lib/automations/events'
 
 const COLOR_RE = /^#[0-9a-f]{6}$/i
 
@@ -72,10 +64,17 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   }
 
   // A chat's tags are its customer's tags too (CRM, broadcasts, automations read those).
-  if (conv.contact_id) await tagContact(db, workspace.id, conv.contact_id, tag!.id)
+  const contactTagged = conv.contact_id
+    ? (await addContactTags({ workspaceId: workspace.id, contactId: conv.contact_id, tagIds: [tag!.id], emit: false })).length > 0
+    : false
+  // tag_added fires once, whether the tag was new on the contact, the chat or both.
+  const fire = () => void emitTagAdded({ workspaceId: workspace.id, contactId: conv.contact_id, tagId: tag!.id, conversationId: id })
 
   const existingLink = await db.conversation_tags.findFirst({ select: { id: true, tag_id: true }, where: { conversation_id: id, tag_id: tag!.id } })
-  if (existingLink) return NextResponse.json({ conversation_tag: existingLink, tag })
+  if (existingLink) {
+    if (contactTagged) fire()
+    return NextResponse.json({ conversation_tag: existingLink, tag })
+  }
 
   let link: { id: string; tag_id: string }
   try {
@@ -84,9 +83,15 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       select: { id: true, tag_id: true },
     })
   } catch (error) {
+    if (contactTagged) fire()
+    if (isPrismaError(error, 'P2002')) {
+      const raced = await db.conversation_tags.findFirst({ select: { id: true, tag_id: true }, where: { conversation_id: id, tag_id: tag!.id } })
+      if (raced) return NextResponse.json({ conversation_tag: raced, tag })
+    }
     console.error('[conversation tags] apply failed:', error instanceof Error ? error.message : error)
     return NextResponse.json({ error: 'Failed to apply tag' }, { status: 500 })
   }
+  fire()
 
   await recordEvent({
     workspaceId: workspace.id,

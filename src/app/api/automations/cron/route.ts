@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db/prisma'
 import { resumePendingExecution } from '@/lib/automations/engine'
 import type { AutomationContext } from '@/lib/automations/engine'
 import { processDueFollowups } from '@/lib/automations/followups'
+import { processScheduledAutomations } from '@/lib/automations/scheduled'
 import { remindAbandonedCarts } from '@/lib/orders/abandoned'
 import { remindDueTasks } from '@/lib/crm/reminders'
 import { processPropertyMatchJobs } from '@/lib/real-estate/leads/alerts'
@@ -23,7 +24,8 @@ import { closeInactiveConversations } from '@/lib/inbox/auto-close'
 
 /**
  * Drain due `automation_pending_executions` rows, then fire due
- * follow-up schedules (no_reply trigger, `followup_schedules`). Meant to be hit
+ * follow-up schedules (no_reply trigger, `followup_schedules`) and due
+ * «Programada» automations (time_based). Meant to be hit
  * on a schedule (Vercel Cron / external pinger) — requires a shared
  * secret via the `x-cron-secret` header to match
  * `AUTOMATION_CRON_SECRET`.
@@ -81,6 +83,14 @@ export async function GET(request: Request) {
     followups = await processDueFollowups()
   } catch (err) {
     followups = { error: err instanceof Error ? err.message : String(err) }
+  }
+
+  // «Programada» automations whose time came (workspace time zone).
+  let scheduled: Awaited<ReturnType<typeof processScheduledAutomations>> | { error: string }
+  try {
+    scheduled = await processScheduledAutomations()
+  } catch (err) {
+    scheduled = { error: err instanceof Error ? err.message : String(err) }
   }
 
   let abandonedCarts: { reminded: number; skipped: number } | { error: string }
@@ -204,5 +214,5 @@ export async function GET(request: Request) {
     autoClosed = { error: err instanceof Error ? err.message : String(err) }
   }
 
-  return NextResponse.json({ processed, followups, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, commerce, snoozes, autoClosed, assistantChats })
+  return NextResponse.json({ processed, followups, scheduled, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, commerce, snoozes, autoClosed, assistantChats })
 }

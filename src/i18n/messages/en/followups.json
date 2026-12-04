@@ -44,7 +44,10 @@
       "no_reply_channels": "The channel list is not valid.",
       "no_reply_both_filters": "Choose \"only AI\" or \"only people\", not both.",
       "ai_followup_agent": "The selected agent is not valid.",
-      "ai_followup_instructions_long": "Instructions are too long (max 1000 characters)."
+      "ai_followup_instructions_long": "Instructions are too long (max 1000 characters).",
+      "schedule_required": "Choose the time (and the date, if it runs only once).",
+      "schedule_needs_audience": "This step needs a contact: in the trigger, choose the tag of the contacts it runs for.",
+      "schedule_window": "It only reaches contacts who wrote in the last 24 h; use «Send template» for the rest."
     },
     "panel": {
       "title": "Messaging window check",

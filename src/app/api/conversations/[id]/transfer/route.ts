@@ -14,6 +14,7 @@ import {
   teamOf,
 } from '@/lib/inbox/server'
 import { notificationText } from '@/lib/inbox/texts'
+import { emitConversationAssigned } from '@/lib/automations/events'
 
 /**
  * POST /api/conversations/[id]/transfer
@@ -91,7 +92,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: 'Failed to transfer conversation' }, { status: 500 })
   }
 
-  if (toUser) await markAssigned(workspace.id, toUser)
+  if (toUser) {
+    await markAssigned(workspace.id, toUser)
+    void emitConversationAssigned({ workspaceId: workspace.id, conversationId: id, agentId: toUser, previousAgentId: current.assigned_agent_id, contactId: data.contact_id })
+  }
   await recordEvent({
     workspaceId: workspace.id,
     conversationId: id,

@@ -14,6 +14,7 @@ import {
 import { notificationText } from '@/lib/inbox/texts'
 import { cleanReason } from '@/lib/inbox/close-reasons'
 import { maybeSendCsat } from '@/lib/inbox/csat'
+import { emitConversationAssigned } from '@/lib/automations/events'
 
 /**
  * PATCH /api/conversations/[id]
@@ -183,6 +184,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     if (to) {
       await recordEvent({ ...base, type: 'assigned', toUser: to })
       await markAssigned(workspace.id, to)
+      void emitConversationAssigned({ workspaceId: workspace.id, conversationId: id, agentId: to, previousAgentId: current.assigned_agent_id, contactId: data.contact_id })
       if (to !== user.id) {
         const [names, contact] = await Promise.all([memberNames([user.id]), contactNameOf(id)])
         await notify([

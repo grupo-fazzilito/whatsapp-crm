@@ -393,9 +393,25 @@ export interface TagTriggerConfig {
   tag_id: string;
 }
 
+/** conversation_assigned: optionally only when a given member gets it. */
+export interface ConversationAssignedTriggerConfig {
+  /** User id of the member; missing / empty = anyone. */
+  agent_id?: string;
+}
+
+/** time_based («Programada»); see src/lib/automations/schedule.ts. */
 export interface TimeBasedTriggerConfig {
-  /** Cron expression or simple HH:mm string; engine can accept either. */
-  schedule: string;
+  repeat?: 'weekly' | 'once';
+  /** HH:mm in the workspace time zone. */
+  time?: string;
+  /** 0 = Sunday … 6 = Saturday; empty = every day. */
+  days?: number[];
+  /** YYYY-MM-DD, for repeat = 'once'. */
+  date?: string;
+  /** Runs for every contact with this tag; missing = one run without a contact. */
+  tag_id?: string;
+  /** Legacy: "HH:mm" or a 5-field cron expression. */
+  schedule?: string;
   timezone?: string;
 }
 
@@ -417,6 +433,7 @@ export type AutomationTriggerConfig =
   | NoReplyTriggerConfig
   | KeywordMatchTriggerConfig
   | TagTriggerConfig
+  | ConversationAssignedTriggerConfig
   | TimeBasedTriggerConfig
   | Record<string, unknown>;
 

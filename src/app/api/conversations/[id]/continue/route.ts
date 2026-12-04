@@ -5,6 +5,7 @@ import { tenantDb } from '@/lib/db/tenant'
 import { loadChannel } from '@/lib/channels/store'
 import { findOrCreateConversationOnChannel } from '@/lib/messaging/conversations'
 import { windowState } from '@/lib/automations/followup-rules'
+import { emitConversationAssigned } from '@/lib/automations/events'
 
 /**
  * A WhatsApp chat whose number was deleted or disconnected: carry on with
@@ -103,7 +104,7 @@ export async function POST(request: Request, { params }: Params) {
   if (!before && targetId !== src.conv.id) {
     // A new chat: same owner, team and priority as the old one, so it stays
     // in the same inboxes (and in this member's).
-    await tenantDb(ws).conversations.updateMany({
+    const copied = await tenantDb(ws).conversations.updateMany({
       where: { id: targetId, assigned_agent_id: null },
       data: {
         assigned_agent_id: src.conv.assigned_agent_id,
@@ -111,6 +112,9 @@ export async function POST(request: Request, { params }: Params) {
         priority: src.conv.priority,
       },
     })
+    if (copied.count) {
+      void emitConversationAssigned({ workspaceId: ws, conversationId: targetId, agentId: src.conv.assigned_agent_id, previousAgentId: null, contactId: src.conv.contact_id })
+    }
   }
 
   const target = await tenantDb(ws).conversations.findFirst({ where: { id: targetId }, select: { last_customer_message_at: true } })

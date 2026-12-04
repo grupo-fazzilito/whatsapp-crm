@@ -3,6 +3,7 @@ import { requireWorkspace } from '@/lib/workspace/context'
 import { isUuid } from '@/lib/workspace/constants'
 import { isPrismaError } from '@/lib/db/errors'
 import { owns } from '@/lib/crm/server'
+import { addContactTags } from '@/lib/automations/events'
 
 /** GET /api/crm/contacts/[id]/tags — any member. → { tag_ids } */
 export async function GET(_request: Request, ctx: { params: Promise<{ id: string }> }) {
@@ -24,7 +25,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
   const tagId = typeof body?.tag_id === 'string' ? body.tag_id : ''
   if (!(await owns(db, 'contacts', id)) || !(await owns(db, 'tags', tagId))) return NextResponse.json({ error: 'not_found' }, { status: 404 })
   try {
-    await db.contact_tags.create({ data: { workspace_id: workspace.id, contact_id: id, tag_id: tagId } })
+    await addContactTags({ workspaceId: workspace.id, contactId: id, tagIds: [tagId] })
   } catch (err) {
     if (!isPrismaError(err, 'P2002')) return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 })
   }
