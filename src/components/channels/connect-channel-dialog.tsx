@@ -153,10 +153,11 @@ export function ConnectChannelDialog({ open, onOpenChange, features, agents, onC
               </p>
             )}
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {CHANNEL_ORDER.map((ct) => {
+              {/* TikTok shows only once the platform has it enabled: no «coming soon». */}
+              {CHANNEL_ORDER.filter((ct) => ct !== 'tiktok' || tiktokAvailable).map((ct) => {
                 const s = CHANNEL_STYLE[ct];
                 const limited = usedTypes.includes(ct);
-                const disabled = limited || (ct === 'tiktok' && !tiktokAvailable);
+                const disabled = limited;
                 return (
                   <button
                     key={ct}
@@ -174,7 +175,7 @@ export function ConnectChannelDialog({ open, onOpenChange, features, agents, onC
                     <span className="min-w-0">
                       <span className="block text-sm font-medium text-foreground">{t(`channels.type.${ct}`)}</span>
                       <span className="block text-xs text-muted-foreground">
-                        {limited ? t('channels.plan.oneAccount') : disabled ? t('channels.tiktok.soon') : t(`channels.typeHint.${ct}`)}
+                        {limited ? t('channels.plan.oneAccount') : t(`channels.typeHint.${ct}`)}
                       </span>
                     </span>
                   </button>
