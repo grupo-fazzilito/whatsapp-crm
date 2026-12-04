@@ -316,6 +316,16 @@
       "locked": "Someone else is attending this chat. Ask for access to write.",
       "someone": "Someone"
     },
+    "search": {
+      "open": "Search this conversation",
+      "label": "Search the conversation",
+      "placeholder": "Search this conversation…",
+      "count": "{n} of {total}",
+      "none": "No results",
+      "older": "Previous (older)",
+      "newer": "Next (newer)",
+      "close": "Close search"
+    },
     "bulk": {
       "select": "Select",
       "toolbar": "Actions on the selected conversations",

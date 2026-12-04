@@ -316,6 +316,16 @@
       "locked": "Este chat lo atiende otra persona. Pide acceso para escribir.",
       "someone": "Alguien"
     },
+    "search": {
+      "open": "Buscar en esta conversación",
+      "label": "Buscar en la conversación",
+      "placeholder": "Buscar en esta conversación…",
+      "count": "{n} de {total}",
+      "none": "Sin resultados",
+      "older": "Anterior (más antiguo)",
+      "newer": "Siguiente (más reciente)",
+      "close": "Cerrar búsqueda"
+    },
     "bulk": {
       "select": "Seleccionar",
       "toolbar": "Acciones con las conversaciones seleccionadas",
