@@ -344,7 +344,9 @@
       "close": "Resolve",
       "cancel": "Cancel",
       "done": "Done: {n} conversations updated",
-      "partial": "{ok} of {n} were updated. Some couldn't be changed."
+      "partial": "{ok} of {n} were updated. Some couldn't be changed.",
+      "unread": "Mark unread",
+      "read": "Mark read"
     },
     "snooze": {
       "button": "Snooze",
@@ -365,6 +367,11 @@
       "woken": "The conversation is back in the inbox",
       "failed": "Couldn't snooze",
       "banner": "Snoozed until {when}. It comes back earlier if the customer writes."
+    },
+    "unread": {
+      "mark": "Mark as unread",
+      "done": "Marked as unread",
+      "failed": "Couldn't mark as unread"
     }
   }
 }

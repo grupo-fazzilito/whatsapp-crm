@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRightLeft, CheckCheck, ChevronDown, CircleDot, Tag as TagIcon, UserCheck, X } from "lucide-react";
+import { ArrowRightLeft, CheckCheck, ChevronDown, CircleDot, MailOpen, MailWarning, Tag as TagIcon, UserCheck, X } from "lucide-react";
 import { toast } from "sonner";
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,8 @@ type Action =
   | { kind: "assign"; userId: string | null }
   | { kind: "team"; teamId: string }
   | { kind: "tag"; tagId: string }
-  | { kind: "status"; status: "open" | "pending" | "closed" };
+  | { kind: "status"; status: "open" | "pending" | "closed" }
+  | { kind: "read"; unread: boolean };
 
 const CONCURRENCY = 4;
 
@@ -40,6 +41,8 @@ function request(id: string, action: Action): Promise<Response> {
       return json(`/api/conversations/${id}/transfer`, "POST", { team_id: action.teamId });
     case "tag":
       return json(`/api/conversations/${id}/tags`, "POST", { tag_id: action.tagId });
+    case "read":
+      return json(`/api/inbox/conversations/${id}/read`, "POST", { unread: action.unread });
   }
 }
 
@@ -178,6 +181,15 @@ export function BulkActionsBar({
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
+
+        <button type="button" className={triggerClass} disabled={!n || busy} onClick={() => void run({ kind: "read", unread: true })}>
+          <MailWarning className="h-3 w-3" aria-hidden="true" />
+          {t("inboxpro.bulk.unread")}
+        </button>
+        <button type="button" className={triggerClass} disabled={!n || busy} onClick={() => void run({ kind: "read", unread: false })}>
+          <MailOpen className="h-3 w-3" aria-hidden="true" />
+          {t("inboxpro.bulk.read")}
+        </button>
 
         <button type="button" className={triggerClass} disabled={!n || busy} onClick={() => void run({ kind: "status", status: "closed" })}>
           <CheckCheck className="h-3 w-3" aria-hidden="true" />

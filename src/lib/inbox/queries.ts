@@ -65,6 +65,14 @@ export async function markConversationRead(db: TenantDb, conversationId: string)
   return count > 0
 }
 
+/** "Mark as unread": shows the unread badge again (1 when it was read). */
+export async function markConversationUnread(db: TenantDb, conversationId: string): Promise<boolean> {
+  const exists = await db.conversations.findFirst({ where: { id: conversationId }, select: { id: true } })
+  if (!exists) return false
+  await db.conversations.updateMany({ where: { id: conversationId, unread_count: { lt: 1 } }, data: { unread_count: 1 } })
+  return true
+}
+
 /** Deletes a failed message (the composer's "retry" resends it). */
 export async function deleteFailedMessage(db: TenantDb, messageId: string): Promise<boolean> {
   const { count } = await db.messages.deleteMany({ where: { id: messageId, status: 'failed' } })
