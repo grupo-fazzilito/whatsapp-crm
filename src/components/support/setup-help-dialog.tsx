@@ -7,24 +7,28 @@ import { useAuth } from '@/hooks/use-auth';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { SETUP_HELP_PRICE, setupHelpWhatsAppUrl } from '@/lib/support/setup-offer';
+import { setupHelpWhatsAppUrl } from '@/lib/support/setup-offer';
 import { useInCheckout } from '@/lib/billing/checkout-mode';
 
-/** Support WhatsApp number set in the admin panel (null when unset). */
-async function supportWhatsApp(): Promise<string | null> {
+/** Support WhatsApp number and assisted-setup price, set in the admin panel (null when unset). */
+async function supportConfig(): Promise<{ whatsapp: string | null; setupPrice: number | null }> {
   const res = await fetch('/api/support/config', { cache: 'no-store' }).catch(() => null);
-  const cfg = (res?.ok ? await res.json() : null) as { whatsapp: string | null } | null;
-  return cfg?.whatsapp || null;
+  const cfg = (res?.ok ? await res.json() : null) as { whatsapp?: string | null; setupPrice?: number | null } | null;
+  return { whatsapp: cfg?.whatsapp || null, setupPrice: typeof cfg?.setupPrice === 'number' ? cfg.setupPrice : null };
 }
+const supportWhatsApp = async () => (await supportConfig()).whatsapp;
+
+const soles = (n: number) => n.toLocaleString('es-PE', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 
 function useSetupMessage() {
   const { t } = useI18n();
   const { workspace } = useWorkspace();
-  return t('setupHelp.message', { business: workspace?.name ?? '', price: SETUP_HELP_PRICE });
+  return t('setupHelp.message', { business: workspace?.name ?? '' });
 }
 
 /**
- * One-time offer of assisted setup (S/ 250 over Google Meet), shown to owners
+ * One-time offer of assisted setup over Google Meet (price edited in
+ * Superadmin → Facturación; hidden when 0), shown to owners
  * and admins once the guided tour is done. The only action is opening a
  * WhatsApp chat with the platform team; nothing is filled in here.
  */
@@ -34,6 +38,7 @@ export function SetupHelpOffer() {
   const { role } = useWorkspace();
   const message = useSetupMessage();
   const [whatsapp, setWhatsapp] = useState<string | null>(null);
+  const [price, setPrice] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
 
   const paying = useInCheckout();
@@ -43,9 +48,10 @@ export function SetupHelpOffer() {
     if (!eligible) return;
     let alive = true;
     const timer = setTimeout(async () => {
-      const number = await supportWhatsApp();
-      if (!alive || !number) return;
-      setWhatsapp(number);
+      const cfg = await supportConfig();
+      if (!alive || !cfg.whatsapp) return;
+      setWhatsapp(cfg.whatsapp);
+      setPrice(cfg.setupPrice);
       setOpen(true);
     }, 1200);
     return () => {
@@ -76,9 +82,11 @@ export function SetupHelpOffer() {
             </li>
           ))}
         </ul>
-        <p className="text-sm">
-          <span className="text-2xl font-bold">S/ {SETUP_HELP_PRICE}</span> <span className="text-muted-foreground">{t('setupHelp.once')}</span>
-        </p>
+        {price !== null && (
+          <p className="text-sm">
+            <span className="text-2xl font-bold">S/ {soles(price)}</span> <span className="text-muted-foreground">{t('setupHelp.once')}</span>
+          </p>
+        )}
         <DialogFooter className="gap-2 sm:gap-2">
           <Button variant="ghost" onClick={() => void answer()}>{t('setupHelp.dismiss')}</Button>
           <a

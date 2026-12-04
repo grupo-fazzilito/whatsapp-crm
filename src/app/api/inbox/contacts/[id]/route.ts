@@ -8,13 +8,13 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const guard = await requireWorkspace('agent')
   if (!guard.ok) return guard.response
   const { id } = await params
-  if (!isUuid(id)) return NextResponse.json({ error: 'Invalid id' }, { status: 400 })
+  if (!isUuid(id)) return NextResponse.json({ error: 'El identificador no es válido.' }, { status: 400 })
   try {
     const panel = await contactPanel(guard.ctx.db, id)
-    if (!panel) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    if (!panel) return NextResponse.json({ error: 'No encontrado.' }, { status: 404 })
     return NextResponse.json(panel)
   } catch (err) {
     console.error('[inbox] contact panel failed:', err instanceof Error ? err.message : err)
-    return NextResponse.json({ error: 'Failed to load contact' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudo cargar el contacto.' }, { status: 500 })
   }
 }

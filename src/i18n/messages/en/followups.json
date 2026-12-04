@@ -30,7 +30,7 @@
       "agentDisabled": "disabled",
       "instructions": "Instructions (optional)",
       "instructionsPlaceholder": "E.g. remind them the promotion ends today",
-      "help": "The AI writes a short message from the conversation, with the agent's personality and tone. It is only sent while the messaging window is still open.",
+      "help": "The AI writes a short message from the conversation, with the AI agent's personality and tone. It is only sent while the messaging window is still open.",
       "previewDefault": "The AI writes the follow-up"
     },
     "issues": {

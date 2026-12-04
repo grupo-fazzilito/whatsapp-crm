@@ -2,7 +2,7 @@
   "catalog": {
     "description": "Manage your {products}: prices, photos, stock and attributes. Your AI agents use them to answer and send photos.",
     "readOnly": "Read-only: workspace admins can edit the catalog.",
-    "moduleOff": "The “{module}” module is off for this business. Turn it on in Business setup → Industry.",
+    "moduleOff": "The “{module}” module is off for this business. Turn it on in Settings → Business setup → Industry & modules.",
     "emptyTitle": "No {products} yet",
     "emptyDescription": "Add your {products} with a photo and price so the AI can recommend them and send them in chat.",
     "noResults": "No results for these filters.",

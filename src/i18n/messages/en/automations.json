@@ -2,7 +2,7 @@
   "automations": {
     "list": {
       "title": "Automations",
-      "subtitle": "Build workflows that react to WhatsApp® events automatically.",
+      "subtitle": "Build workflows that react automatically to what happens on your channels: WhatsApp®, Instagram, Messenger, Telegram and web chat.",
       "create": "Create Automation",
       "templatesTitle": "Quick-start templates",
       "emptyTitle": "No automations yet",

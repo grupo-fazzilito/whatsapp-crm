@@ -11,7 +11,6 @@ import { useTour } from '@/components/tour/guided-tour';
 import { CreateTicketDialog } from './create-ticket-dialog';
 import { openSupportChat } from './support-chat';
 import { useSetupHelpUrl } from './setup-help-dialog';
-import { SETUP_HELP_PRICE } from '@/lib/support/setup-offer';
 
 const iconBtn =
   'flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
@@ -77,7 +76,7 @@ export function HelpMenu() {
           {setupUrl && (
             <DropdownMenuItem render={<a href={setupUrl} target="_blank" rel="noopener noreferrer" />}>
               <CalendarCheck className="size-4" aria-hidden />
-              {t('setupHelp.menu', { price: SETUP_HELP_PRICE })}
+              {t('setupHelp.menu')}
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator className="bg-border" />

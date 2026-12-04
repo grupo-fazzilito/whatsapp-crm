@@ -106,7 +106,7 @@ export function ProfileForm({ workspace, readOnly }: { workspace: Workspace; rea
       toast.error(t('business.setup.profile.invalidTimezone'));
       return;
     }
-    if (!tz) tz = 'UTC';
+    if (!tz) tz = 'America/Lima';
     setSaving(true);
     try {
       // The server drops the AI's cached business context.

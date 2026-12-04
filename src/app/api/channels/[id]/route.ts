@@ -35,18 +35,18 @@ export async function PATCH(request: Request, { params }: Params) {
   const guard = await requireWorkspace('admin')
   if (!guard.ok) return guard.response
   const wsId = guard.ctx.workspace.id
-  if (!isUuid(id)) return bad('Not found', 404)
+  if (!isUuid(id)) return bad('No encontrado.', 404)
 
   const channel = await loadChannel(wsId, id)
-  if (!channel) return bad('Not found', 404)
+  if (!channel) return bad('No encontrado.', 404)
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
-  if (!body) return bad('Invalid JSON body')
+  if (!body) return bad('La solicitud no es válida.')
 
   if (body.resync_webhook === true) {
-    if (channel.type !== 'telegram' || businessConnectionId(channel.settings)) return bad('Only Telegram bot channels have a webhook to update')
+    if (channel.type !== 'telegram' || businessConnectionId(channel.settings)) return bad('Solo los canales de bot de Telegram tienen un webhook que actualizar.')
     const err = skipVerify(request) ? null : await resyncBotWebhook(channel, telegramWebhookUrl(publicOrigin(request), channel.external_id))
-    if (err) return bad(`Telegram did not accept the webhook: ${err}`, 502)
+    if (err) return bad(`Telegram no aceptó el webhook: ${err}`, 502)
     return NextResponse.json({ channel: stripSecrets(channel) })
   }
 
@@ -54,7 +54,7 @@ export async function PATCH(request: Request, { params }: Params) {
 
   if ('name' in body) {
     const name = str(body.name, 80)
-    if (!name) return bad('name cannot be empty')
+    if (!name) return bad('El nombre del canal no puede quedar vacío.')
     patch.name = name
   }
   if ('purpose' in body) patch.purpose = str(body.purpose, 80)
@@ -62,14 +62,14 @@ export async function PATCH(request: Request, { params }: Params) {
   if ('ai_agent_id' in body) {
     const agentId = body.ai_agent_id === null || body.ai_agent_id === '' ? null : str(body.ai_agent_id, 64)
     if (agentId && !(await assertAgentInWorkspace(wsId, agentId))) {
-      return bad('ai_agent_id does not belong to this workspace')
+      return bad('Ese agente IA no es de este negocio.')
     }
     patch.ai_agent_id = agentId
   }
 
   if ('status' in body) {
     if (body.status !== 'connected' && body.status !== 'disconnected') {
-      return bad("status must be 'connected' or 'disconnected'")
+      return bad('El estado del canal no es válido.')
     }
     // An account the free plan disconnected comes back only with the plan.
     if (body.status === 'connected' && planDisabled(channel) && !(await unlimitedAccounts(wsId))) return bad(PLAN_LIMIT, 402)
@@ -80,7 +80,7 @@ export async function PATCH(request: Request, { params }: Params) {
 
   if ('settings' in body) {
     if (!body.settings || typeof body.settings !== 'object' || Array.isArray(body.settings)) {
-      return bad('settings must be an object')
+      return bad('Los ajustes del canal no son válidos.')
     }
     const incoming = { ...(body.settings as Record<string, unknown>) }
 
@@ -125,34 +125,34 @@ export async function PATCH(request: Request, { params }: Params) {
   const verifyToken = str(body.verify_token, 200)
   // Own Meta app (manual setup): its App Secret verifies that app's webhooks. null removes it.
   const appSecret = body.app_secret === null ? null : str(body.app_secret, 200)
-  if ((appSecret || verifyToken) && (channel.type === 'webchat' || channel.type === 'tiktok' || channel.type === 'telegram')) return bad('This channel type has no Meta webhook credentials')
-  if (accessToken && channel.type === 'webchat') return bad('webchat channels have no access token')
+  if ((appSecret || verifyToken) && (channel.type === 'webchat' || channel.type === 'tiktok' || channel.type === 'telegram')) return bad('Este tipo de canal no usa credenciales de webhook de Meta.')
+  if (accessToken && channel.type === 'webchat') return bad('El chat web no usa token de acceso.')
   if (accessToken && channel.type === 'whatsapp' && !skipVerify(request)) {
     try {
       const info = await verifyPhoneNumber({ phoneNumberId: channel.external_id, accessToken })
       patch.display_handle = info.display_phone_number ?? channel.display_handle
     } catch (err) {
-      return bad(`Could not verify the new token with Meta: ${err instanceof Error ? err.message : 'unknown error'}`)
+      return bad(`No pudimos verificar el token nuevo con Meta: ${err instanceof Error ? err.message : 'error desconocido'}`)
     }
   }
   // Telegram: a new token (revoked in @BotFather) must be the same bot; the webhook is set again.
   let webhookSecret: string | undefined
   if (accessToken && channel.type === 'telegram' && businessConnectionId(channel.settings)) {
-    return bad('This channel uses its bot’s token: change it on the bot’s channel')
+    return bad('Este canal usa el token de su bot: cámbialo en el canal del bot.')
   }
   if (accessToken && channel.type === 'telegram') {
-    if (!looksLikeBotToken(accessToken)) return bad('access_token looks invalid (copy the whole token @BotFather gave you)')
+    if (!looksLikeBotToken(accessToken)) return bad('El token no parece válido (copia el token completo que te dio @BotFather).')
     webhookSecret = newWebhookSecret()
     if (!skipVerify(request)) {
       try {
         const bot = await getBot(accessToken)
-        if (bot.id !== channel.external_id) return bad('This token belongs to another bot. Connect it as a new channel instead.')
+        if (bot.id !== channel.external_id) return bad('Ese token es de otro bot. Conéctalo como un canal nuevo.')
         patch.display_handle = bot.username ? `@${bot.username}` : channel.display_handle
       } catch (err) {
-        return bad(`Could not verify the new token with Telegram: ${err instanceof Error ? err.message : 'unknown error'}`)
+        return bad(`No pudimos verificar el token nuevo con Telegram: ${err instanceof Error ? err.message : 'error desconocido'}`)
       }
       const hookErr = await setBotWebhook(accessToken, telegramWebhookUrl(publicOrigin(request), channel.external_id), webhookSecret)
-      if (hookErr) return bad(`Telegram did not accept the webhook: ${hookErr}`)
+      if (hookErr) return bad(`Telegram no aceptó el webhook: ${hookErr}`)
     }
   }
   if (accessToken || verifyToken || 'app_secret' in body) {
@@ -164,7 +164,7 @@ export async function PATCH(request: Request, { params }: Params) {
         ...('app_secret' in body ? { app_secret: appSecret } : {}),
       })
     } catch (err) {
-      return bad(err instanceof Error ? err.message : 'Could not save credentials', 500)
+      return bad(err instanceof Error ? err.message : 'No se pudieron guardar las credenciales.', 500)
     }
     if (accessToken && !('status' in body)) {
       patch.status = 'connected'
@@ -180,7 +180,7 @@ export async function PATCH(request: Request, { params }: Params) {
     if (accessToken || verifyToken) {
       return NextResponse.json({ channel: stripSecrets(channel) })
     }
-    return bad('Nothing to update')
+    return bad('No hay nada que actualizar.')
   }
 
   try {
@@ -191,7 +191,7 @@ export async function PATCH(request: Request, { params }: Params) {
     })
     return NextResponse.json({ channel: data })
   } catch (error) {
-    return bad(error instanceof Error ? error.message : 'Could not update the channel', 500)
+    return bad(error instanceof Error ? error.message : 'No se pudo actualizar el canal.', 500)
   }
 }
 
@@ -200,15 +200,15 @@ export async function DELETE(_request: Request, { params }: Params) {
   const guard = await requireWorkspace('admin')
   if (!guard.ok) return guard.response
   const wsId = guard.ctx.workspace.id
-  if (!isUuid(id)) return bad('Not found', 404)
+  if (!isUuid(id)) return bad('No encontrado.', 404)
 
   const channel = await loadChannel(wsId, id)
-  if (!channel) return bad('Not found', 404)
+  if (!channel) return bad('No encontrado.', 404)
 
   try {
     await guard.ctx.db.channels.deleteMany({ where: { id, workspace_id: wsId } })
   } catch (error) {
-    return bad(error instanceof Error ? error.message : 'Could not delete the channel', 500)
+    return bad(error instanceof Error ? error.message : 'No se pudo eliminar el canal.', 500)
   }
 
   // The bot stops sending updates here (it can be connected again later);

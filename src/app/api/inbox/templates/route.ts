@@ -8,11 +8,11 @@ export async function GET(request: Request) {
   const guard = await requireWorkspace('agent')
   if (!guard.ok) return guard.response
   const channelId = new URL(request.url).searchParams.get('channel_id')
-  if (channelId && !isUuid(channelId)) return NextResponse.json({ error: 'Invalid channel_id' }, { status: 400 })
+  if (channelId && !isUuid(channelId)) return NextResponse.json({ error: 'El canal no es válido.' }, { status: 400 })
   try {
     return NextResponse.json({ templates: await approvedTemplates(guard.ctx.db, channelId || null) })
   } catch (err) {
     console.error('[inbox] templates failed:', err instanceof Error ? err.message : err)
-    return NextResponse.json({ error: 'Failed to load templates' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudieron cargar las plantillas.' }, { status: 500 })
   }
 }

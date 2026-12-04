@@ -134,7 +134,7 @@
     "nextRenewal": "{credits} créditos se renuevan el {date}",
     "abuse": {
       "title": "Créditos retirados",
-      "body": "Detectamos un abuso: los mismos canales (WhatsApp, Instagram, Facebook o TikTok) se conectaron en varias cuentas distintas para recibir más créditos gratis. Por eso retiramos los créditos de esta cuenta.",
+      "body": "Detectamos un abuso: los mismos canales (WhatsApp, Instagram o Facebook) se conectaron en varias cuentas distintas para recibir más créditos gratis. Por eso retiramos los créditos de esta cuenta.",
       "next": "Puedes seguir usando la plataforma. Con el plan pago recibes tus créditos cada mes y no se retira nada.",
       "ok": "Entendido",
       "subscribe": "Ver el plan"
@@ -188,6 +188,8 @@
       "step_price": "Créditos adicionales (S/ por bloque)",
       "step_tokens": "Créditos por bloque adicional"
     },
+    "setupHelpPrice": "Configuración asistida (S/ pago único)",
+    "setupHelpPriceHint": "Lo que ven los negocios en la oferta de configuración por Google Meet. 0 = no mostrar precio.",
     "rules": "Reglas de los créditos",
     "culqi": {
       "live": "Culqi en producción",

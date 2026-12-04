@@ -112,7 +112,6 @@
       "notEnabled": "Direct Facebook and Instagram connection isn't enabled on this platform yet. The Whasalia administrator needs to set up the Meta app (App ID and login configuration)."
     },
     "tiktok": {
-      "soon": "Coming soon / requires TikTok approval",
       "oauthIntro": "Log in to TikTok and authorize Whasalia on your business account. Whasalia will then be able to:",
       "useProfile": "Show your account's name and picture.",
       "useVideos": "List your videos, so a rule can answer on one of them.",

@@ -8,7 +8,7 @@
     "list": {
       "title": "Flows",
       "beta": "Beta",
-      "subtitle": "Build branching, button-driven WhatsApp conversations. Useful for menus, FAQs, and triage before a human steps in.",
+      "subtitle": "Build branching, button-driven conversations for all your channels. Useful for menus, FAQs, and triage before a human steps in.",
       "newFlow": "New flow",
       "loadError": "Couldn't load flows.",
       "createError": "Couldn't create flow.",
@@ -44,7 +44,7 @@
       "templates": {
         "welcome_menu": {
           "name": "Welcome menu",
-          "description": "Greet customers who type a keyword and route them to the right agent based on whether they're new or existing."
+          "description": "Greet customers who type a keyword and hand them to your team, noting whether they're new or existing."
         },
         "faq_bot": {
           "name": "FAQ bot",
@@ -65,7 +65,7 @@
       "loadError": "Couldn't load runs.",
       "title": "Runs",
       "subtitle": "The 50 most recent times this flow ran. Expand a row to see the engine's per-step log.",
-      "empty": "No runs yet. Trigger the flow from a personal WhatsApp number to see it appear here.",
+      "empty": "No runs yet. Message one of your channels the way a customer would (for example, from your personal WhatsApp) to see it appear here.",
       "status": {
         "active": "Active",
         "completed": "Completed",

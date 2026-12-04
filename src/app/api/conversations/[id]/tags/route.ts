@@ -22,22 +22,22 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const { db, user, workspace, role, sections } = guard.ctx
 
   const { id } = await params
-  if (!isUuid(id)) return NextResponse.json({ error: 'Invalid conversation id' }, { status: 400 })
+  if (!isUuid(id)) return NextResponse.json({ error: 'La conversación no es válida.' }, { status: 400 })
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
-  if (!body) return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
+  if (!body) return NextResponse.json({ error: 'La solicitud no es válida.' }, { status: 400 })
 
   const conv = await db.conversations.findFirst({ select: { id: true, contact_id: true }, where: { id, workspace_id: workspace.id } })
-  if (!conv) return NextResponse.json({ error: 'Conversation not found' }, { status: 404 })
+  if (!conv) return NextResponse.json({ error: 'No encontramos la conversación.' }, { status: 404 })
 
   let tag: { id: string; name: string; color: string } | null = null
   if (typeof body.tag_id === 'string') {
-    if (!isUuid(body.tag_id)) return NextResponse.json({ error: 'Invalid tag id' }, { status: 400 })
+    if (!isUuid(body.tag_id)) return NextResponse.json({ error: 'La etiqueta no es válida.' }, { status: 400 })
     const data = await db.tags.findFirst({ select: { id: true, name: true, color: true }, where: { id: body.tag_id, workspace_id: workspace.id } })
-    if (!data) return NextResponse.json({ error: 'Tag not found' }, { status: 404 })
+    if (!data) return NextResponse.json({ error: 'No encontramos la etiqueta.' }, { status: 404 })
     tag = data
   } else if (typeof body.name === 'string') {
     const name = body.name.trim().slice(0, 50)
-    if (!name) return NextResponse.json({ error: 'Tag name is required' }, { status: 400 })
+    if (!name) return NextResponse.json({ error: 'Escribe el nombre de la etiqueta.' }, { status: 400 })
     const color = typeof body.color === 'string' && COLOR_RE.test(body.color) ? body.color : '#3b82f6'
     // Reuse a tag with the same name instead of duplicating it.
     const existing = await db.tags.findFirst({
@@ -56,7 +56,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         })
       } catch (error) {
         console.error('[conversation tags] tag create failed:', error instanceof Error ? error.message : error)
-        return NextResponse.json({ error: 'Failed to create tag' }, { status: 500 })
+        return NextResponse.json({ error: 'No se pudo crear la etiqueta.' }, { status: 500 })
       }
     }
   } else {
@@ -110,14 +110,14 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
 
   const { id } = await params
   const tagId = new URL(request.url).searchParams.get('tag_id')
-  if (!isUuid(id) || !isUuid(tagId)) return NextResponse.json({ error: 'Invalid id' }, { status: 400 })
+  if (!isUuid(id) || !isUuid(tagId)) return NextResponse.json({ error: 'El identificador no es válido.' }, { status: 400 })
 
   let removed: number
   try {
     removed = (await db.conversation_tags.deleteMany({ where: { conversation_id: id, tag_id: tagId, workspace_id: workspace.id } })).count
   } catch (error) {
     console.error('[conversation tags] remove failed:', error instanceof Error ? error.message : error)
-    return NextResponse.json({ error: 'Failed to remove tag' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudo quitar la etiqueta.' }, { status: 500 })
   }
   // Taken off the chat = taken off the customer.
   const conv = await db.conversations.findFirst({ select: { contact_id: true }, where: { id } })

@@ -104,6 +104,11 @@ export function BillingCard() {
               <input id={`bill-sub-${k}`} type="number" min="0" step={k.endsWith("price") ? "0.01" : "100"} value={billing.subscription[k]} onChange={(e) => setSub(k, e.target.value)} className={inputCls} />
             </div>
           ))}
+          <div>
+            <label htmlFor="bill-setup-help" className={labelCls}>{t("billingAdmin.setupHelpPrice")}</label>
+            <input id="bill-setup-help" type="number" min="0" step="0.01" value={billing.setup_help_price} onChange={(e) => setBilling((b) => (b ? { ...b, setup_help_price: toNum(e.target.value) } : b))} aria-describedby="bill-setup-help-hint" className={inputCls} />
+            <p id="bill-setup-help-hint" className="mt-1 text-[11px] text-slate-500">{t("billingAdmin.setupHelpPriceHint")}</p>
+          </div>
         </div>
       </fieldset>
 

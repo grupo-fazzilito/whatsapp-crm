@@ -28,7 +28,7 @@
     "routing": {
       "tab": "Lead routing",
       "title": "Qualified lead routing",
-      "description": "When the AI qualifies a lead (operation, area and budget), the first active matching rule assigns the conversation to an agent or, for a team, in turns.",
+      "description": "When the AI qualifies a lead (operation, area and budget), the first active matching rule assigns the conversation to an agent or, for an inbox group, in turns.",
       "new": "New rule",
       "edit": "Edit rule",
       "delete": "Delete rule",
@@ -63,13 +63,13 @@
       "targetMember": "An agent",
       "team": "Team",
       "member": "Agent",
-      "noTeams": "No teams — create them in Settings › Teams",
+      "noTeams": "No inbox groups — create them in Settings → Inbox groups",
       "teamHelp": "Goes to the available team member who has waited longest for a conversation.",
       "errors": {
         "load": "Couldn't load the rules",
         "generic": "Couldn't save. Please try again.",
         "name_required": "Enter a name for the rule",
-        "target_required": "Choose a team or an agent",
+        "target_required": "Choose an inbox group or an agent",
         "invalid_team": "That team no longer exists",
         "invalid_member": "That agent is no longer an active member"
       }

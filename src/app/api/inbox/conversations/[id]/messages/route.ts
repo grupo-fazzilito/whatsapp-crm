@@ -11,13 +11,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const guard = await requireWorkspace('agent')
   if (!guard.ok) return guard.response
   const { id } = await params
-  if (!isUuid(id)) return NextResponse.json({ error: 'Invalid id' }, { status: 400 })
+  if (!isUuid(id)) return NextResponse.json({ error: 'El identificador no es válido.' }, { status: 400 })
   const files = new URL(request.url).searchParams.get('files') === '1'
   try {
     const messages = files ? await listConversationFiles(guard.ctx.db, id) : await listMessages(guard.ctx.db, id)
     return NextResponse.json({ messages })
   } catch (err) {
     console.error('[inbox] messages failed:', err instanceof Error ? err.message : err)
-    return NextResponse.json({ error: 'Failed to load messages' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudieron cargar los mensajes.' }, { status: 500 })
   }
 }

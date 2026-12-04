@@ -4,7 +4,7 @@
     "navBadge": "{count} pedidos nuevos",
     "title": "Pedidos",
     "description": "Pedidos que llegan por el chat o que registra tu equipo. Confírmalos, avanza su estado y verifica los pagos.",
-    "moduleOff": "El módulo de pedidos está desactivado para este negocio. Actívalo en Configuración del negocio → Industria.",
+    "moduleOff": "El módulo de pedidos está desactivado para este negocio. Actívalo en Ajustes → Configuración del negocio → Industria y módulos.",
     "truncated": "Se muestran los {limit} pedidos más recientes. Usa los filtros para ver otros.",
     "status": {
       "pending": "Nuevo",
@@ -282,9 +282,9 @@
     "preview": "Ver vista previa",
     "ready": {
       "title": "Para publicar tu tienda falta:",
-      "ordersModule": "Activar los pedidos (Configuración del negocio → Pedidos y pagos).",
+      "ordersModule": "Activar los pedidos (Ajustes → Configuración del negocio → Pedidos y pagos).",
       "shipping": "Un perfil de envío activo o el recojo en tienda.",
-      "payment": "Un método de pago activo (Configuración del negocio → Pedidos y pagos).",
+      "payment": "Un método de pago activo (Ajustes → Configuración del negocio → Pedidos y pagos).",
       "products": "Al menos un producto activo con precio o un servicio visible en la tienda.",
       "goShipping": "Crear perfil de envío",
       "goSetup": "Ir a Configuración del negocio",

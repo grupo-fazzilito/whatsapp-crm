@@ -2,12 +2,12 @@
   "inbox": {
     "banner": {
       "noChannels": "No channel is connected.",
-      "goToSettings": "Connect one in Settings"
+      "goToSettings": "Connect one in Channels"
     },
     "status": {
       "open": "Open",
       "pending": "Pending",
-      "closed": "Closed"
+      "closed": "Resolved"
     },
     "list": {
       "searchPlaceholder": "Search conversations...",

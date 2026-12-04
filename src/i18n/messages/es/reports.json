@@ -380,7 +380,7 @@
         "ai": {
           "short": "Lo que hizo la IA, cuántas veces pasó a una persona y cuántos créditos usó.",
           "intro": "Esta sección resume el trabajo de tus agentes de IA: cuántas respuestas enviaron, en cuántas conversaciones participaron, qué porcentaje derivaron a una persona y cuántos créditos de tu cuenta usaron.",
-          "how": "Una tasa de derivación alta puede indicar que a la IA le falta información: completa las preguntas frecuentes, el catálogo o las instrucciones del agente. Los mensajes enviados incluyen saludos, menús de bienvenida, fotos de productos y avisos fuera de horario, que no usan créditos; cada respuesta que la IA redacta usa 1 crédito, aunque llegue en varios mensajes."
+          "how": "Una tasa de derivación alta puede indicar que a la IA le falta información: completa las preguntas frecuentes, el catálogo o las instrucciones del agente IA. Los mensajes enviados incluyen saludos, menús de bienvenida, fotos de productos y avisos fuera de horario, que no usan créditos; cada respuesta que la IA redacta usa 1 crédito, aunque llegue en varios mensajes."
         },
         "sales": {
           "short": "Pedidos, ventas, reservas y cuántas conversaciones terminan en compra.",

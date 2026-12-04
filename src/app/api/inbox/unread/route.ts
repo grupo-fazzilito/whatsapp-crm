@@ -10,6 +10,6 @@ export async function GET() {
     return NextResponse.json({ conversations: await listUnreadCounts(guard.ctx.db) })
   } catch (err) {
     console.error('[inbox] unread failed:', err instanceof Error ? err.message : err)
-    return NextResponse.json({ error: 'Failed to load unread counts' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudieron cargar los no leídos.' }, { status: 500 })
   }
 }

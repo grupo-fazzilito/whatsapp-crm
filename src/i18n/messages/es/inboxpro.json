@@ -86,7 +86,7 @@
       "doneTeam": "Conversación transferida al grupo {name}",
       "failed": "No se pudo transferir: {reason}",
       "unavailable": "no disponible",
-      "noTeams": "Aún no hay grupos. Créalos en Configuración → Grupos de atención.",
+      "noTeams": "Aún no hay grupos. Créalos en Ajustes → Grupos de atención.",
       "you": "(tú)"
     },
     "events": {

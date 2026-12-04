@@ -313,7 +313,7 @@ export default function CommentRulesPage() {
 
           <ul className="space-y-1 text-xs text-muted-foreground">
             <li>{t("comments.reconnectTip")}</li>
-            <li>{t("comments.tiktokPublicOnly")}</li>
+            {data.channels.some((c) => c.type === "tiktok") && <li>{t("comments.tiktokPublicOnly")}</li>}
           </ul>
 
           {sandboxTiktok && isAdmin && (

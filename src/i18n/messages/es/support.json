@@ -163,7 +163,7 @@
     "once": "pago único",
     "cta": "Escríbenos por WhatsApp",
     "dismiss": "No, gracias",
-    "menu": "Configuración asistida (S/ {price})",
-    "message": "Hola, quiero la configuración asistida de S/ {price} para mi negocio {business} en Whasalia."
+    "menu": "Configuración asistida",
+    "message": "Hola, quiero la configuración asistida para mi negocio {business} en Whasalia."
   }
 }

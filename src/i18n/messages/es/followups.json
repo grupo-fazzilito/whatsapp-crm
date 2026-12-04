@@ -30,7 +30,7 @@
       "agentDisabled": "desactivado",
       "instructions": "Instrucciones (opcional)",
       "instructionsPlaceholder": "Ej.: recuérdale que la promoción termina hoy",
-      "help": "La IA escribe un mensaje corto a partir de la conversación, con la personalidad y el tono del agente. Solo se envía si la ventana de mensajería sigue abierta.",
+      "help": "La IA escribe un mensaje corto a partir de la conversación, con la personalidad y el tono del agente IA. Solo se envía si la ventana de mensajería sigue abierta.",
       "previewDefault": "La IA redacta el seguimiento"
     },
     "issues": {

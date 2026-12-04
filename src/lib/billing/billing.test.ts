@@ -12,7 +12,14 @@ describe('pricing', () => {
     expect(s.expiry_months).toBe(6)
     expect(s.action_costs.reply).toBe(3)
     expect(s.action_costs.vision).toBe(2)
-    expect(Object.keys(s).sort()).toEqual(['action_costs', 'enforce', 'expiry_months', 'low_credit_threshold', 'subscription', 'welcome_credits'])
+    expect(Object.keys(s).sort()).toEqual(['action_costs', 'enforce', 'expiry_months', 'low_credit_threshold', 'setup_help_price', 'subscription', 'welcome_credits'])
+  })
+
+  it('keeps the assisted-setup price editable, 0 hides it', () => {
+    expect(normalizeBilling({}).setup_help_price).toBe(250)
+    expect(normalizeBilling({ setup_help_price: 199.9 } as never).setup_help_price).toBe(199.9)
+    expect(normalizeBilling({ setup_help_price: 0 } as never).setup_help_price).toBe(0)
+    expect(normalizeBilling({ setup_help_price: -5 } as never).setup_help_price).toBe(250)
   })
 })
 

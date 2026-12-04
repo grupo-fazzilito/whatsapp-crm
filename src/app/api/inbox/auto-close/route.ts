@@ -20,7 +20,7 @@ export async function PUT(request: Request) {
   const body = (await request.json().catch(() => null)) as { hours?: unknown } | null
   if (!body || !('hours' in body)) return NextResponse.json({ error: 'hours is required' }, { status: 400 })
   const hours = body.hours === null ? null : cleanAutoCloseHours(body.hours)
-  if (body.hours !== null && hours === null) return NextResponse.json({ error: 'Invalid hours' }, { status: 400 })
+  if (body.hours !== null && hours === null) return NextResponse.json({ error: 'Las horas no son válidas.' }, { status: 400 })
   // Fresh read so concurrent edits of other settings keys aren't lost.
   const ws = await db.workspaces.findFirst({ select: { settings: true }, where: { id: workspace.id } }).catch(() => null)
   const settings = (ws?.settings ?? {}) as Record<string, unknown>
@@ -29,7 +29,7 @@ export async function PUT(request: Request) {
     await db.workspaces.updateMany({ where: { id: workspace.id }, data: { settings: { ...settings, inbox } as Prisma.InputJsonValue } })
   } catch (error) {
     console.error('[auto-close] update failed:', error instanceof Error ? error.message : error)
-    return NextResponse.json({ error: 'Failed to save' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudo guardar.' }, { status: 500 })
   }
   return NextResponse.json({ hours })
 }

@@ -60,18 +60,18 @@ export function parseWelcomeMenu(input: unknown): ParsedWelcomeMenu {
   for (let i = 0; i < rawOptions.length; i++) {
     const n = i + 1
     const o = rawOptions[i]
-    if (!o || typeof o !== 'object') return { ok: false, error: `Option ${n} is invalid` }
+    if (!o || typeof o !== 'object') return { ok: false, error: `La opción ${n} no es válida` }
     const opt = o as Record<string, unknown>
     const label = typeof opt.label === 'string' ? opt.label.trim() : ''
-    if (!label) return { ok: false, error: `Option ${n} needs a label` }
-    if (label.length > titleMax) return { ok: false, error: `Option ${n} label is over ${titleMax} characters` }
+    if (!label) return { ok: false, error: `La opción ${n} necesita un texto` }
+    if (label.length > titleMax) return { ok: false, error: `El texto de la opción ${n} pasa de ${titleMax} caracteres` }
     const description = typeof opt.description === 'string' ? opt.description.trim() : ''
-    if (description.length > L.description) return { ok: false, error: `Option ${n} description is over ${L.description} characters` }
+    if (description.length > L.description) return { ok: false, error: `La descripción de la opción ${n} pasa de ${L.description} caracteres` }
 
     let id = typeof opt.id === 'string' && opt.id.trim() ? opt.id.trim() : optionSlug(label)
-    if (!ID_RE.test(id)) return { ok: false, error: `Option ${n} id must be a short slug (a-z, 0-9, _ or -)` }
+    if (!ID_RE.test(id)) return { ok: false, error: `El ID de la opción ${n} debe ser corto (a-z, 0-9, _ o -)` }
     if (ids.has(id)) {
-      if (typeof opt.id === 'string' && opt.id.trim()) return { ok: false, error: `Duplicate option id "${id}"` }
+      if (typeof opt.id === 'string' && opt.id.trim()) return { ok: false, error: `El ID de opción «${id}» está repetido` }
       let k = 2
       while (ids.has(`${id.slice(0, 28)}_${k}`)) k++
       id = `${id.slice(0, 28)}_${k}`
@@ -81,7 +81,7 @@ export function parseWelcomeMenu(input: unknown): ParsedWelcomeMenu {
     const target = opt.target as Record<string, unknown> | undefined
     let parsedTarget: WelcomeMenuOption['target']
     if (target?.type === 'agent') {
-      if (typeof target.agent_id !== 'string' || !target.agent_id) return { ok: false, error: `Option ${n} needs an AI agent` }
+      if (typeof target.agent_id !== 'string' || !target.agent_id) return { ok: false, error: `La opción ${n} necesita un agente IA` }
       parsedTarget = { type: 'agent', agent_id: target.agent_id }
       agentIds.add(target.agent_id)
     } else if (target?.type === 'human') {
@@ -89,7 +89,7 @@ export function parseWelcomeMenu(input: unknown): ParsedWelcomeMenu {
       parsedTarget = { type: 'human', assignee_user_id: assignee }
       if (assignee) assigneeIds.add(assignee)
     } else {
-      return { ok: false, error: `Option ${n} target must be an AI agent or the human team` }
+      return { ok: false, error: `La opción ${n} debe ir a un agente IA o a tu equipo` }
     }
 
     options.push({ id, label, ...(description ? { description } : {}), target: parsedTarget })

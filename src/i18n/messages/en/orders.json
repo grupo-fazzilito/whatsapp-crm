@@ -4,7 +4,7 @@
     "navBadge": "{count} new orders",
     "title": "Orders",
     "description": "Orders placed through chat or entered by your team. Confirm them, move them along and verify payments.",
-    "moduleOff": "The orders module is off for this business. Turn it on in Business setup → Industry.",
+    "moduleOff": "The orders module is off for this business. Turn it on in Settings → Business setup → Industry & modules.",
     "truncated": "Showing the {limit} most recent orders. Use the filters to see others.",
     "status": {
       "pending": "New",
@@ -282,9 +282,9 @@
     "preview": "See preview",
     "ready": {
       "title": "To publish your store you still need:",
-      "ordersModule": "Turn on orders (Business setup → Orders & payments).",
+      "ordersModule": "Turn on orders (Settings → Business setup → Orders & payments).",
       "shipping": "An active shipping profile or store pickup.",
-      "payment": "An active payment method (Business setup → Orders & payments).",
+      "payment": "An active payment method (Settings → Business setup → Orders & payments).",
       "products": "At least one active product with a price or a service shown in the store.",
       "goShipping": "Create a shipping profile",
       "goSetup": "Go to Business setup",

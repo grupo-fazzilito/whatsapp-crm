@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json().catch(() => ({}))
   const name = String(body.name ?? '').trim()
-  if (!name) return NextResponse.json({ error: 'Name is required' }, { status: 400 })
+  if (!name) return NextResponse.json({ error: 'Escribe el nombre del negocio.' }, { status: 400 })
   const industry = INDUSTRY_IDS.includes(body.industry) ? body.industry : 'generic'
 
   // Platform client: the workspace does not exist yet.
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
         industry,
         country: body.country || null,
         currency: body.currency || 'USD',
-        timezone: body.timezone || 'UTC',
+        timezone: body.timezone || 'America/Lima',
         locale: body.locale === 'en' ? 'en' : 'es',
         created_by: user.id,
       },

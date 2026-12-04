@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const { workspaceId } = await req.json().catch(() => ({}))
-  if (!isUuid(workspaceId)) return NextResponse.json({ error: 'Invalid workspace' }, { status: 400 })
+  if (!isUuid(workspaceId)) return NextResponse.json({ error: 'El negocio no es válido.' }, { status: 400 })
 
   const memberships = await listMemberships(user.id)
   if (!memberships.some((m) => m.workspace.id === workspaceId)) {

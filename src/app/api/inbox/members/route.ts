@@ -10,6 +10,6 @@ export async function GET() {
     return NextResponse.json({ members: await activeMemberNames(guard.ctx.db) })
   } catch (err) {
     console.error('[inbox] members failed:', err instanceof Error ? err.message : err)
-    return NextResponse.json({ error: 'Failed to load members' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudo cargar el equipo.' }, { status: 500 })
   }
 }

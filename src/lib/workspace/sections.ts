@@ -50,8 +50,8 @@ export function normalizeSections(value: unknown): SectionKey[] | null {
 /** Error for a bad `sections` value (undefined = not sent, null = everything). */
 export function sectionsInvalid(sections: unknown): string | null {
   if (sections === undefined || sections === null) return null
-  if (!Array.isArray(sections) || sections.some((s) => !SECTIONS.includes(s))) return 'Invalid sections'
-  if (sections.length === 0) return 'Choose at least one section'
+  if (!Array.isArray(sections) || sections.some((s) => !SECTIONS.includes(s))) return 'Las secciones no son válidas.'
+  if (sections.length === 0) return 'Elige al menos una sección.'
   return null
 }
 

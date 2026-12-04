@@ -28,7 +28,7 @@ export async function PUT(request: Request) {
     await db.workspaces.updateMany({ where: { id: workspace.id }, data: { settings: { ...settings, inbox } as Prisma.InputJsonValue } })
   } catch (error) {
     console.error('[close-reasons] update failed:', error instanceof Error ? error.message : error)
-    return NextResponse.json({ error: 'Failed to save' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudo guardar.' }, { status: 500 })
   }
   return NextResponse.json({ reasons })
 }

@@ -75,7 +75,7 @@
       "description": "Connect one general Google Calendar for the business, or one per professional: {bookings} become events and busy times aren't offered to customers.",
       "needsBookings": "Google Calendar syncs your {bookings}. To use it, turn on «Bookings» in the business setup.",
       "openSetup": "Go to business settings",
-      "noStaff": "There are no {staffPlural} in My business yet. This lists the people who take bookings (My business → {staffPlural}), not the members in Settings → Members. Add them and link each to their user so they can connect their calendar:",
+      "noStaff": "There are no {staffPlural} yet. This lists the people who take bookings ({staffPlural} menu), not the members in Settings → Members. Add them and link each to their user so they can connect their calendar:",
       "businessTitle": "Business calendar",
       "businessHelp": "Each of your {bookings} is created there as an event, and busy times in that calendar aren't offered to customers.",
       "staffTitle": "Each professional's calendar ({staffPlural})",

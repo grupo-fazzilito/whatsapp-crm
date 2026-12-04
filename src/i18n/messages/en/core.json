@@ -118,7 +118,7 @@
       "settings": "Settings"
     },
     "sections": {
-      "dashboard": "Home",
+      "dashboard": "Dashboard",
       "inbox": "Inbox",
       "contacts": "Contacts",
       "pipelines": "Pipelines",
@@ -150,7 +150,7 @@
       "all": "All conversations",
       "assigned": "Only those assigned to them",
       "teams": "Those of their teams (and the ones assigned to them)",
-      "hint": "Also applies to counters, search, notifications, the mobile app and the MCP connector. Admins always see them all.",
+      "hint": "Also applies to counters, search, notifications and the MCP connector. Admins always see them all.",
       "short": {
         "assigned": "assigned only",
         "teams": "their teams"
