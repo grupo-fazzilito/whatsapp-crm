@@ -162,7 +162,7 @@
       },
       "url": "URL",
       "bodyTemplate": "Request body (optional)",
-      "closeHelp": "Sets the conversation status to \"closed\". No configuration needed.",
+      "closeHelp": "Sets the conversation status to \"Resolved\". No configuration needed.",
       "previewNoText": "no text yet",
       "previewPickTemplate": "pick a template",
       "previewWhen": "when {subject}",

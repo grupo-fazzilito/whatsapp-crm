@@ -444,7 +444,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "Una marca de color para clasificar contactos y conversaciones, como «VIP» o «Mayorista».",
     body: [
       "Las etiquetas agrupan clientes por cualquier criterio útil para tu negocio.",
-      "En Whasalia los administradores las crean en Ajustes → Etiquetas o al vuelo desde un chat, y todo el equipo puede ponerlas. Si le indicas a la IA cuándo usar cada una, el agente las pone solo. Puedes filtrar la bandeja por etiqueta, etiquetar varios chats a la vez y enviar difusiones por etiquetas.",
+      "En Whasalia las crean los administradores y quienes tienen el permiso «Etiquetas», en Ajustes → Etiquetas o al vuelo desde un chat, y todo el equipo puede ponerlas. Una etiqueta puesta en un chat queda también en el contacto, y si la quitas del chat se quita del contacto. Si le indicas a la IA cuándo usar cada una, el agente las pone solo. Puedes filtrar la bandeja por etiqueta, etiquetar varios chats a la vez y enviar difusiones por etiquetas.",
       "Una buena lista de etiquetas convierte tu base de contactos en segmentos listos para vender.",
     ],
   },

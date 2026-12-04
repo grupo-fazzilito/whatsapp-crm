@@ -63,7 +63,7 @@ export const GLOSSARY_META: GlossaryMeta[] = [
   { slug: 'tarifas-de-meta', category: 'billing', related: ['plantilla-de-whatsapp', 'ventana-de-24-horas', 'difusion'], help: 'difusiones-con-plantillas' },
   // CRM
   { slug: 'crm', category: 'crm', related: ['contacto', 'embudo-de-ventas', 'tarea'], help: 'embudos-negocios-y-tareas' },
-  { slug: 'contacto', category: 'crm', related: ['etiqueta', 'campo-personalizado', 'fusion-de-contactos', 'origen-del-cliente'] },
+  { slug: 'contacto', category: 'crm', related: ['etiqueta', 'campo-personalizado', 'fusion-de-contactos', 'origen-del-cliente'], help: 'contactos-importar-editar-y-unir' },
   { slug: 'etiqueta', category: 'crm', related: ['contacto', 'campo-personalizado', 'acciones-masivas', 'difusion'], help: 'etiquetas-y-campos-personalizados' },
   { slug: 'campo-personalizado', category: 'crm', related: ['contacto', 'difusion', 'etiqueta'], help: 'etiquetas-y-campos-personalizados' },
   { slug: 'embudo-de-ventas', category: 'crm', related: ['negocio', 'etapa', 'tarea'], help: 'embudos-negocios-y-tareas' },

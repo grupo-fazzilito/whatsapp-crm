@@ -89,7 +89,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       if (raced) return NextResponse.json({ conversation_tag: raced, tag })
     }
     console.error('[conversation tags] apply failed:', error instanceof Error ? error.message : error)
-    return NextResponse.json({ error: 'Failed to apply tag' }, { status: 500 })
+    return NextResponse.json({ error: 'No se pudo poner la etiqueta.' }, { status: 500 })
   }
   fire()
 
