@@ -66,9 +66,6 @@ export interface AiAgentRow {
   conversations: number
   handovers: number
   handoverRate: number | null
-  calls: number
-  /** Tokens the AI model used (input + output). The money cost is the platform's, never shown. */
-  tokens: number
 }
 
 export interface StatusRow {
@@ -128,8 +125,12 @@ export interface ReportPayload {
   /** Null in the personal view. */
   ai: {
     agents: AiAgentRow[]
-    totalTokens: number
-    calls: number
+    /**
+     * Credits spent in the range (whole account, filters don't apply):
+     * by the AI and in total. Set by the service. Never tokens or money:
+     * the AI's cost is the platform's.
+     */
+    credits: { ai: number; total: number }
   } | null
   /** WhatsApp calls in the range (set by the service; absent when there were none). */
   calls?: CallStats
