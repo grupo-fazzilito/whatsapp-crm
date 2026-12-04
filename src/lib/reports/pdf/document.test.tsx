@@ -21,6 +21,7 @@ const report: ReportPayload = {
     medianFirstResponseMs: 42_000, p90FirstResponseMs: 600_000, humanAnswered: 147, medianHumanResponseMs: 380_000, p90HumanResponseMs: 3_600_000,
     slaEligible: 520, withinSla: 461, slaRate: 461 / 520,
     resolution: { basis: 'events', resolved: 300, measured: 300, medianMs: 5_400_000, p90Ms: 86_400_000 },
+    closeReasons: [{ reason: 'Venta cerrada', count: 180 }, { reason: 'Consulta resuelta', count: 90 }, { reason: null, count: 30 }],
     unansweredNow: { count: 3, oldestSince: '2026-11-27T15:00:00Z', waiting: [{ conversationId: 'c1', since: '2026-11-27T15:00:00Z', contact: 'María Pérez 😊', channelName: 'WhatsApp Tienda', assignee: null }] },
   },
   volume: {

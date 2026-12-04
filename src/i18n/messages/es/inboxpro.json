@@ -372,6 +372,18 @@
       "mark": "Marcar como no leído",
       "done": "Marcada como no leída",
       "failed": "No se pudo marcar como no leída"
+    },
+    "closeReasons": {
+      "title": "Motivos de cierre",
+      "description": "Al resolver una conversación se elige por qué. Reportes muestra cuántas veces se usó cada motivo.",
+      "pick": "¿Por qué se resuelve?",
+      "none": "Resolver sin motivo",
+      "add": "Agregar",
+      "placeholder": "Nuevo motivo, por ejemplo «Pedido entregado»",
+      "remove": "Quitar «{reason}»",
+      "emptyList": "Sin motivos: se resuelve sin elegir uno.",
+      "saved": "Motivos guardados",
+      "failed": "No se pudieron guardar los motivos"
     }
   }
 }

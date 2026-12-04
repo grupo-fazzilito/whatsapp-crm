@@ -231,6 +231,13 @@ export function ReportDocument({ report: r, meta, businessName, t, numLocale, si
             </View>
           </Card>
         )}
+        <Card title={t('reports.closeReasons.title')} desc={t('reports.closeReasons.description')}>
+          {a.closeReasons.length ? (
+            <HBars width={W - 24} format={n} rows={a.closeReasons.map((x) => ({ label: x.reason ?? t('reports.closeReasons.none'), value: x.count }))} />
+          ) : (
+            <Text style={s.desc}>{t('reports.closeReasons.empty')}</Text>
+          )}
+        </Card>
         <Card title={t('reports.attention.waitingTitle')} desc={t('reports.attention.waitingDescription')}>
           <Table
             empty={t('reports.attention.nobodyWaiting')}

@@ -372,6 +372,18 @@
       "mark": "Mark as unread",
       "done": "Marked as unread",
       "failed": "Couldn't mark as unread"
+    },
+    "closeReasons": {
+      "title": "Close reasons",
+      "description": "When resolving a conversation, pick why. Reportes shows how often each reason was used.",
+      "pick": "Why is it resolved?",
+      "none": "Resolve without a reason",
+      "add": "Add",
+      "placeholder": "New reason, e.g. \"Order delivered\"",
+      "remove": "Remove \"{reason}\"",
+      "emptyList": "No reasons: conversations are resolved without picking one.",
+      "saved": "Reasons saved",
+      "failed": "Couldn't save the reasons"
     }
   }
 }

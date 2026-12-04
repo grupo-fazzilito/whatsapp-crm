@@ -231,6 +231,7 @@ export function assembleReport(i: AssembleInput): ReportPayload {
       withinSla: resp.withinSla,
       slaRate: resp.slaRate,
       resolution: { basis: i.basis, resolved: resol.resolved, measured: resol.measured, medianMs: resol.medianMs, p90Ms: resol.p90Ms },
+      closeReasons: countCloseReasons(i.closures, w),
       unansweredNow: {
         count: n(i.snapshot.unanswered),
         oldestSince: i.snapshot.oldest_waiting,
@@ -248,4 +249,17 @@ export function assembleReport(i: AssembleInput): ReportPayload {
     ai,
     sales,
   }
+}
+
+/** Closes inside the window by reason, most used first ("without a reason" last). */
+export function countCloseReasons(closures: Closure[], w: { from: number; to: number }): { reason: string | null; count: number }[] {
+  const counts = new Map<string | null, number>()
+  for (const c of closures) {
+    if (c.at < w.from || c.at >= w.to) continue
+    const key = c.reason ?? null
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
+  return [...counts.entries()]
+    .map(([reason, count]) => ({ reason, count }))
+    .sort((a, b) => (a.reason === null ? 1 : 0) - (b.reason === null ? 1 : 0) || b.count - a.count)
 }

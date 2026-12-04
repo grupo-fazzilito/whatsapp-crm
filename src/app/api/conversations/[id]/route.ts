@@ -12,6 +12,7 @@ import {
   teamOf,
 } from '@/lib/inbox/server'
 import { notificationText } from '@/lib/inbox/texts'
+import { cleanReason } from '@/lib/inbox/close-reasons'
 
 /**
  * PATCH /api/conversations/[id]
@@ -27,6 +28,8 @@ import { notificationText } from '@/lib/inbox/texts'
  *     channel's routing (welcome menu / channel agent).
  *   priority: 'low' | 'normal' | 'high' | 'urgent'
  *   team_id: string | null — team of the workspace
+ *   close_reason: string | null — why it was resolved (with status 'closed'; kept on the
+ *     conversation and in the 'resolved' event, which the reports count)
  * Any member (agent role) may call it. Changes of status, assignee and
  * priority are recorded in conversation_events; a new assignee gets a
  * notification. Returns { conversation }.
@@ -64,11 +67,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     if (body.status === 'closed' && current.status !== 'closed') {
       update.resolved_at = new Date().toISOString()
       update.resolved_by = user.id
+      update.close_reason = cleanReason(body.close_reason)
       // Resolved: nobody is waiting for a person any more.
       update.needs_human_since = null
     } else if (body.status !== 'closed' && current.status === 'closed') {
       update.resolved_at = null
       update.resolved_by = null
+      update.close_reason = null
     }
   }
 
@@ -157,7 +162,10 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   // Timeline + notifications (best effort).
   const base = { workspaceId: workspace.id, conversationId: id, fromUser: user.id }
   if ('status' in update && update.status !== current.status) {
-    if (update.status === 'closed') await recordEvent({ ...base, type: 'resolved' })
+    if (update.status === 'closed') {
+      const reason = (update.close_reason as string | null | undefined) ?? null
+      await recordEvent({ ...base, type: 'resolved', note: reason, data: reason ? { reason } : {} })
+    }
     else if (current.status === 'closed') await recordEvent({ ...base, type: 'reopened' })
   }
   if ('priority' in update && update.priority !== current.priority) {
