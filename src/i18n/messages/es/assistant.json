@@ -1,0 +1,49 @@
+{
+  "assistant": {
+    "name": "Marian",
+    "role": "Tu asistente",
+    "open": "Hablar con Marian",
+    "close": "Cerrar",
+    "greeting": "¡Hola, {name}! Soy Marian 😊 ¿En qué te ayudo hoy?",
+    "intro": "Pregúntame cómo va tu negocio o pídeme algo. Siempre te pido confirmar antes de cambiar algo.",
+    "placeholder": "Escríbele a Marian…",
+    "send": "Enviar",
+    "typing": "Marian está escribiendo…",
+    "newChat": "Nueva conversación",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "confirmAsk": "¿Confirmo esto?",
+    "cancelled": "Listo, no hice ningún cambio.",
+    "done": "¡Hecho! ✅",
+    "downloadPdf": "Descargar reporte en PDF",
+    "pdfFailed": "No pude generar el PDF ahora. Inténtalo en un momento.",
+    "freeNote": "1 crédito por pregunta en el plan gratis · gratis con tu plan",
+    "freeOnPlan": "Gratis con tu plan",
+    "suggestTitle": "Puedes preguntarme:",
+    "suggest": {
+      "admin": {
+        "day": "¿Cómo va mi día?",
+        "income": "¿Cuánto ingresó hoy?",
+        "orders": "Pedidos de hoy",
+        "leads": "Leads nuevos de hoy",
+        "pdf": "Reporte del día en PDF",
+        "unanswered": "¿Qué conversaciones siguen sin responder?"
+      },
+      "agent": {
+        "day": "¿Cómo va mi día?",
+        "chats": "Mis conversaciones pendientes",
+        "tasks": "Mis tareas de hoy",
+        "bookings": "Mis citas de hoy"
+      }
+    },
+    "errors": {
+      "no_credits": "Uy, se acabaron los créditos de tu plan gratis 😔 Con un plan pagado puedes hablar conmigo gratis.",
+      "billingLink": "Ver planes",
+      "rate_limited": "¡Vas muy rápido! 😅 Dame unos segundos y vuelve a preguntarme.",
+      "ai_unavailable": "Ahora mismo no puedo pensar bien 🙈 Inténtalo de nuevo en un momento.",
+      "generic": "Algo salió mal de mi lado. ¿Lo intentamos otra vez?",
+      "expired": "Esa acción ya venció. Pídemela de nuevo y te la preparo.",
+      "forbidden": "No tienes permiso para hacer eso."
+    }
+  }
+}
