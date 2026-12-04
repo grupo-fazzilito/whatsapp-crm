@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { CircleCheck, CircleSlash, ListChecks, Loader2, PenLine, Pencil, Plus, Shuffle, Star, Trash2, Users } from 'lucide-react';
+import { CircleCheck, CircleSlash, Clock, ListChecks, Loader2, PenLine, Pencil, Plus, Shuffle, Star, Trash2, Users } from 'lucide-react';
 import { CloseReasonsEditor } from '@/components/inbox/close-reasons';
 import { CsatSettingsEditor } from '@/components/inbox/csat-settings';
+import { AutoCloseSettings } from '@/components/inbox/auto-close-settings';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { useAuth } from '@/hooks/use-auth';
 import { useI18n } from '@/i18n/client';
@@ -269,6 +270,20 @@ export function TeamsManager() {
         </CardHeader>
         <CardContent>
           <CsatSettingsEditor canEdit={isAdmin} />
+        </CardContent>
+      </Card>
+
+      {/* Auto-close (see lib/inbox/auto-close-rules.ts) */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Clock className="size-4 text-primary" aria-hidden="true" />
+            {t('inboxpro.autoClose.title')}
+          </CardTitle>
+          <CardDescription>{t('inboxpro.autoClose.description')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <AutoCloseSettings canEdit={isAdmin} selectClass={selectClass} />
         </CardContent>
       </Card>
 

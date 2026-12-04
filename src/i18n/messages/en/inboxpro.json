@@ -119,7 +119,8 @@
       "unsnoozedMember": "{actor} woke the conversation",
       "unsnoozedCustomer": "Back from snooze: the customer wrote",
       "unsnoozedTime": "Back from snooze: time's up",
-      "csat": "The customer rated the attention: {rating}/5"
+      "csat": "The customer rated the attention: {rating}/5",
+      "autoClosed": "Resolved by itself: {hours} h with no reply from the customer"
     },
     "notes": {
       "label": "Internal note — only visible to your team",
@@ -444,6 +445,17 @@
       "saved": "Signature saved",
       "toggle": "Sign as {name}",
       "toggleHint": "Your replies start with your name. Click to send without signing."
+    },
+    "autoClose": {
+      "title": "Close inactive chats",
+      "description": "Resolves by themselves the conversations where the customer didn’t reply after a while, with the reason “No reply from the customer”.",
+      "label": "Close after",
+      "off": "Don’t close by themselves",
+      "hours": "{n} hours with no reply",
+      "days": "{n} days with no reply",
+      "help": "Only chats where the business spoke last are closed. If the customer wrote last, they are never closed: someone owes them an answer. Snoozed chats aren’t either. If the customer writes again, the chat reopens.",
+      "saved": "Auto-close saved",
+      "failed": "Could not save auto-close"
     }
   }
 }

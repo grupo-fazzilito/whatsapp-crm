@@ -71,7 +71,7 @@ export function describeEvent(e: ConversationEvent, t: T, nameOf: (userId: strin
         : t("inboxpro.events.transferredTeam", { actor, team: teamName(e.team_id) });
       break;
     case "resolved":
-      text = t("inboxpro.events.resolved", { actor });
+      text = data.auto ? t("inboxpro.events.autoClosed", { hours: String(data.hours ?? "") }) : t("inboxpro.events.resolved", { actor });
       break;
     case "reopened":
       text = data.by === "customer" ? t("inboxpro.events.reopenedByCustomer") : t("inboxpro.events.reopened", { actor });
