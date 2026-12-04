@@ -88,4 +88,4 @@ export function showDesktop(n: { id: string; title: string; body?: string | null
 }
 
 /** Notification types worth a sound: someone needs this person now. */
-export const ALERT_TYPES = new Set(['assigned', 'transferred', 'handover', 'mention'])
+export const ALERT_TYPES = new Set(['assigned', 'transferred', 'handover', 'mention', 'access'])

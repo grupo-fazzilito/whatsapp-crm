@@ -81,7 +81,7 @@ async function dispatch(raw: string) {
 }
 
 /** Tables whose rows belong to one conversation (the member's inbox scope applies). */
-const CONVERSATION_TABLES = new Set<RealtimeTable>(['messages', 'conversation_tags', 'conversation_events', 'message_reactions', 'whatsapp_calls'])
+const CONVERSATION_TABLES = new Set<RealtimeTable>(['messages', 'conversation_tags', 'conversation_events', 'message_reactions', 'whatsapp_calls', 'conversation_presence', 'conversation_access'])
 
 type Conv = { assigned_agent_id: string | null; team_id: string | null }
 

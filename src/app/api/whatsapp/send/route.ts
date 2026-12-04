@@ -7,6 +7,7 @@ import {
   rateLimitResponse,
   RATE_LIMITS,
 } from '@/lib/rate-limit'
+import { writeState } from '@/lib/inbox/collisions'
 
 const MEDIA_TYPES = ['image', 'video', 'audio', 'document'] as const
 type MediaType = (typeof MEDIA_TYPES)[number]
@@ -104,7 +105,7 @@ export async function POST(request: Request) {
     // Conversation must be visible to the caller (RLS + explicit scope).
     // A malformed id fails the query: same 404 as a missing row.
     const conversation = await db.conversations
-      .findFirst({ select: { id: true, contact_id: true }, where: { id: conversation_id, workspace_id: workspace.id } })
+      .findFirst({ select: { id: true, contact_id: true, assigned_agent_id: true }, where: { id: conversation_id, workspace_id: workspace.id } })
       .catch(() => null)
 
     if (!conversation) {
@@ -112,6 +113,12 @@ export async function POST(request: Request) {
         { error: 'Conversation not found' },
         { status: 404 }
       )
+    }
+
+    // Assigned to someone else: write only once they let you in (or you
+    // entered as an admin). Internal notes go through their own route.
+    if ((await writeState(db, conversation, user.id)) === 'locked') {
+      return NextResponse.json({ error: 'locked', code: 'conversation_locked' }, { status: 423 })
     }
 
     // The reply target must belong to this same conversation — otherwise a

@@ -293,6 +293,27 @@
       "team": "Team: {team}",
       "aiPaused": "AI paused until {time}: a person is handling it",
       "aiActive": "{name} replies automatically"
+    },
+    "collisions": {
+      "viewing": "{names} is viewing",
+      "viewingMany": "{names} are viewing",
+      "typing": "{name} is typing…",
+      "alsoTyping": "{name} is typing too. Agree on who answers so the customer doesn't get two replies.",
+      "lockedTitle": "{name} is attending this chat",
+      "lockedHint": "You can still leave an internal note without asking.",
+      "request": "Ask for access to write",
+      "requested": "Request sent. Waiting for {name}…",
+      "denied": "{name} turned down your request.",
+      "enter": "Enter without asking",
+      "requestFailed": "The request couldn't be sent",
+      "granted": "You can write: {name} let you in.",
+      "entered": "You joined the chat. We told {name}.",
+      "asks": "{name} wants to write in this chat",
+      "allow": "Allow",
+      "deny": "Decline",
+      "decideFailed": "Couldn't answer the request",
+      "locked": "Someone else is attending this chat. Ask for access to write.",
+      "someone": "Someone"
     }
   }
 }

@@ -2561,5 +2561,12 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "special_plans": {
       "rel": "special_plans"
     }
+  },
+  "conversation_presence": {
+    "updated_at": "timestamp"
+  },
+  "conversation_access": {
+    "created_at": "timestamp",
+    "decided_at": "timestamp"
   }
 }

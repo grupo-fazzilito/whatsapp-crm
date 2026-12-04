@@ -3065,3 +3065,32 @@ model special_plan_dues {
 
   @@index([workspace_id, period_start(sort: Desc)], map: "idx_special_plan_dues_ws")
 }
+
+/// Who has a conversation open and whether they are typing (heartbeat; stale after a minute).
+model conversation_presence {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id    String   @db.Uuid
+  conversation_id String   @db.Uuid
+  user_id         String   @db.Uuid
+  state           String   @default("viewing")
+  updated_at      DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([conversation_id, user_id])
+  @@index([conversation_id, updated_at(sort: Desc)], map: "idx_conversation_presence_conv")
+}
+
+/// Write access to a conversation assigned to someone else (request or direct entry).
+model conversation_access {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id    String    @db.Uuid
+  conversation_id String    @db.Uuid
+  user_id         String    @db.Uuid
+  assignee_id     String?   @db.Uuid
+  status          String    @default("pending")
+  decided_by      String?   @db.Uuid
+  created_at      DateTime  @default(now()) @db.Timestamptz(6)
+  decided_at      DateTime? @db.Timestamptz(6)
+
+  @@unique([conversation_id, user_id])
+  @@index([workspace_id, status], map: "idx_conversation_access_ws")
+}
