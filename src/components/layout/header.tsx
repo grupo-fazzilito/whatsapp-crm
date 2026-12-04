@@ -20,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { NotificationBell } from "@/components/notifications/notification-bell";
+import { MarianButton } from "@/components/assistant/marian-button";
 import { HelpMenu, TourButton } from "@/components/support/help-menu";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { AvailabilityMenuItem } from "@/components/notifications/availability-toggle";
@@ -101,6 +102,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
+        <MarianButton />
         <TourButton />
         <HelpMenu />
         <NotificationBell />
