@@ -193,7 +193,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
           part of the main flex row there. */}
       <button
         type="button"
-        aria-label="Close menu"
+        aria-label={t("common.closeMenu")}
         onClick={onClose}
         className={cn(
           "fixed inset-0 z-30 bg-slate-950/40 backdrop-blur-xs transition-opacity lg:hidden",
@@ -213,7 +213,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
           "lg:static lg:z-0 lg:translate-x-0 lg:transition-[width] lg:duration-200",
           collapsed ? "lg:w-16" : "lg:w-60",
         )}
-        aria-label="Primary"
+        aria-label={t("nav.primary")}
       >
         {/* Logo row. On mobile we put a close button here; on desktop the
             close button is hidden since the sidebar is always-visible. */}
@@ -242,7 +242,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close menu"
+            aria-label={t("common.closeMenu")}
             className="flex h-9 w-9 items-center justify-center rounded-md text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground lg:hidden"
           >
             <X className="h-5 w-5" />
@@ -279,7 +279,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                     <span className={cn("flex-1", collapsed && "lg:sr-only")}>{t(item.label)}</span>
                     {item.beta && (
                       <span
-                        aria-label="Beta feature"
+                        aria-label={t("nav.betaFeature")}
                         className={cn("rounded-full border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-300", collapsed && "lg:hidden")}
                       >
                         Beta
@@ -287,7 +287,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                     )}
                     {showUnreadDot && (
                       <span
-                        aria-label={`${totalUnread} unread conversation${totalUnread === 1 ? "" : "s"}`}
+                        aria-label={t(`nav.unreadConversations.${totalUnread === 1 ? "one" : "other"}`, { count: totalUnread })}
                         className="relative flex h-2 w-2"
                       >
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />

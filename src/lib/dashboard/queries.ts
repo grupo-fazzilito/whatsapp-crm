@@ -255,6 +255,9 @@ export async function loadActivity({ db }: DashboardScope, limit = 20): Promise<
       id: `msg-${m.id}`,
       kind: 'message',
       text: `New message from ${who}`,
+      i18n: contact?.name || contact?.phone
+        ? { key: 'dash.activity.message', vars: { who: contact?.name || contact?.phone || '' } }
+        : { key: 'dash.activity.messageUnknown', vars: {} },
       at: iso(m.created_at),
       href: `/inbox?c=${m.conversation_id}`,
     })
@@ -265,6 +268,7 @@ export async function loadActivity({ db }: DashboardScope, limit = 20): Promise<
       id: `contact-${c.id}`,
       kind: 'contact',
       text: `New contact: ${c.name || c.phone}`,
+      i18n: { key: 'dash.activity.contact', vars: { who: c.name || c.phone || '' } },
       at: iso(c.created_at),
       href: '/contacts',
     })
@@ -276,6 +280,9 @@ export async function loadActivity({ db }: DashboardScope, limit = 20): Promise<
       id: `deal-${d.id}`,
       kind: 'deal',
       text: stage?.name ? `Deal "${d.title}" in ${stage.name}` : `Deal "${d.title}" updated`,
+      i18n: stage?.name
+        ? { key: 'dash.activity.dealStage', vars: { title: d.title, stage: stage.name } }
+        : { key: 'dash.activity.dealUpdated', vars: { title: d.title } },
       at: iso(d.updated_at),
       href: '/pipelines',
     })
@@ -290,6 +297,9 @@ export async function loadActivity({ db }: DashboardScope, limit = 20): Promise<
       id: `broadcast-${b.id}`,
       kind: 'broadcast',
       text: `Broadcast "${b.name}" ${label}`,
+      i18n: b.status === 'sent'
+        ? { key: 'dash.activity.broadcastSent', vars: { name: b.name, count: b.total_recipients ?? 0 } }
+        : { key: 'dash.activity.broadcastStatus', vars: { name: b.name, status: String(b.status), count: b.total_recipients ?? 0 } },
       at: iso(b.created_at),
       href: '/broadcasts',
     })
@@ -302,6 +312,10 @@ export async function loadActivity({ db }: DashboardScope, limit = 20): Promise<
       id: `auto-${l.id}`,
       kind: 'automation',
       text: `Automation "${autoName}" ${l.status === 'failed' ? 'failed for' : 'triggered for'} ${who}`,
+      i18n: {
+        key: l.status === 'failed' ? 'dash.activity.automationFailed' : 'dash.activity.automationTriggered',
+        vars: { name: l.automations?.name || '', who: l.contacts?.name || l.contacts?.phone || '' },
+      },
       at: iso(l.created_at),
     })
   }

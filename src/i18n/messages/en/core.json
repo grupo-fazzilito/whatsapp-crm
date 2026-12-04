@@ -20,7 +20,15 @@
       "empty": "No tags yet.",
       "create": "Create tags",
       "askAdmin": "Ask an admin to create them."
-    }
+    },
+    "close": "Close",
+    "closeMenu": "Close menu",
+    "unknownError": "Something went wrong",
+    "active": "Active",
+    "emailPlaceholder": "you@example.com",
+    "confirm": "Confirm",
+    "processing": "Processing...",
+    "networkError": "Network error. Check your connection and try again."
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -53,7 +61,13 @@
     "darkMode": "Switch to dark mode",
     "lightMode": "Switch to light mode",
     "openSectionMenu": "Open this section’s menu",
-    "sectionMenu": "Section menu"
+    "sectionMenu": "Section menu",
+    "betaFeature": "Beta feature",
+    "unreadConversations": {
+      "one": "{count} unread conversation",
+      "other": "{count} unread conversations"
+    },
+    "primary": "Primary"
   },
   "workspace": {
     "switch": "Switch business",
@@ -70,7 +84,8 @@
   "roles": {
     "owner": "Owner",
     "admin": "Admin",
-    "agent": "Agent"
+    "agent": "Agent",
+    "user": "User"
   },
   "team": {
     "tab": "Members",
@@ -187,5 +202,103 @@
     },
     "conversationsOptions": "Conversation options",
     "noneSelected": "Choose at least one thing to include."
+  },
+  "profileForm": {
+    "title": "Profile",
+    "description": "How you show up across the app. Your photo and name appear in the header, the sidebar and anywhere your teammates see you.",
+    "unsupportedType": "Unsupported image type",
+    "unsupportedTypeHint": "Use PNG, JPG, WebP or GIF.",
+    "tooLarge": "Image is too large",
+    "tooLargeHint": "Maximum 2 MB.",
+    "nameRequired": "Display name is required",
+    "invalidEmail": "Enter a valid email address",
+    "uploadFailed": "Upload failed: {error}",
+    "saveFailed": "Save failed: {error}",
+    "saved": "Profile saved",
+    "emailFailed": "Email change failed: {error}",
+    "avatarAlt": "Profile photo",
+    "changePhoto": "Change photo",
+    "uploadPhoto": "Upload photo",
+    "remove": "Remove",
+    "photoHint": "PNG, JPG, WebP or GIF. Up to 2 MB.",
+    "displayName": "Display name",
+    "namePlaceholder": "Ana Pérez",
+    "email": "Email",
+    "checkInbox": "Check the inbox for {oldEmail} and {newEmail}: both need to confirm before the change takes effect.",
+    "accountDetails": "Account details",
+    "role": "Role",
+    "joined": "Joined",
+    "userId": "User ID",
+    "loading": "Loading your profile…",
+    "saving": "Saving…",
+    "save": "Save changes"
+  },
+  "passwordForm": {
+    "noEmail": "Cannot change password without a current email",
+    "tooShort": "Password must be at least {min} characters",
+    "mismatch": "New password and confirmation do not match",
+    "wrongCurrent": "Current password is incorrect",
+    "updateFailed": "Password update failed: {error}",
+    "updated": "Password updated",
+    "title": "Password",
+    "description": "Use at least {min} characters. You will stay signed in on this device after changing it.",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "updating": "Updating…",
+    "submit": "Update password"
+  },
+  "appearancePanel": {
+    "modeTitle": "Theme mode",
+    "modeDescription": "Choose whether the dashboard should be light or dark. Saved to this device.",
+    "light": "Light mode",
+    "lightHint": "Clean, high-contrast visual style.",
+    "dark": "Dark mode",
+    "darkHint": "Deep, premium dark visual style.",
+    "active": "Active",
+    "accentTitle": "Accent color",
+    "accentDescription": "Pick the primary color used across the app for buttons, links, active items and badges. Saved to this device.",
+    "useTheme": "Use the {name} theme",
+    "themeId": "Theme id: {id}",
+    "themes": {
+      "violet": {
+        "name": "Violet",
+        "tagline": "Confident, slightly playful."
+      },
+      "emerald": {
+        "name": "Emerald",
+        "tagline": "Fresh and growth-minded, great for messaging."
+      },
+      "cobalt": {
+        "name": "Cobalt",
+        "tagline": "Clean, calm and professional blue."
+      },
+      "amber": {
+        "name": "Amber",
+        "tagline": "Warm and friendly, great for small businesses."
+      },
+      "rose": {
+        "name": "Rose",
+        "tagline": "Bold and modern, for brands with style."
+      }
+    }
+  },
+  "sessionsCard": {
+    "signOutFailed": "Sign-out failed: {error}",
+    "title": "Active sessions",
+    "description": "Sign out of every device where you're logged in, including this one. Useful if you lost a laptop or shared your password.",
+    "button": "Sign out of all devices",
+    "confirmTitle": "Sign out everywhere?",
+    "confirmDescription": "Every device logged into this account will be signed out and will need to log in again. You will be redirected to the login page.",
+    "cancel": "Cancel",
+    "signingOut": "Signing out…",
+    "confirm": "Sign out everywhere"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or is no longer available. Check the link or go back home.",
+    "home": "Return home",
+    "listingTitle": "Property not available",
+    "listingBody": "This property is no longer listed or the link is not correct."
   }
 }

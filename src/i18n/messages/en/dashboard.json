@@ -187,6 +187,69 @@
       "connect": "Connect",
       "manage": "Manage channels",
       "more": "+{n} more"
+    },
+    "charts": {
+      "conversationsTitle": "Conversations over time",
+      "conversationsSubtitle": "Daily message volume by direction",
+      "days": "{n} days",
+      "noActivity": "No message activity in this range",
+      "noActivityHint": "Send or receive messages to start populating this chart.",
+      "incoming": "Incoming",
+      "outgoing": "Outgoing",
+      "incomingCount": "{n} incoming",
+      "outgoingCount": "{n} outgoing",
+      "perDayLabel": "Conversations per day",
+      "pipelineTitle": "Pipeline value",
+      "pipelineSubtitle": "Open deals by stage",
+      "noDeals": "No open deals yet",
+      "noDealsHint": "Create deals in Pipelines to see stage breakdowns here.",
+      "dealCount": {
+        "one": "{n} deal",
+        "other": "{n} deals"
+      },
+      "pipelineLabel": "Pipeline value by stage",
+      "total": "Total",
+      "responseTitle": "Average first response time",
+      "responseSubtitle": "Minutes to reply to a customer's first unreplied message, by weekday",
+      "thisWeek": "This week:",
+      "lastWeek": "Last week:",
+      "noReplies": "No replies recorded yet",
+      "noRepliesHint": "This chart fills in as you reply to customer messages.",
+      "target": "target {n}m",
+      "noSamples": "no samples",
+      "avgMinutes": "{n} min avg",
+      "samples": {
+        "one": "({n} sample)",
+        "other": "({n} samples)"
+      }
+    },
+    "activity": {
+      "title": "Recent activity",
+      "viewAll": "View all →",
+      "empty": "No activity yet",
+      "emptyHint": "Activity from messages, deals, broadcasts and automations will appear here.",
+      "showing": "Showing {shown} of {total}",
+      "show": "Show",
+      "secondsAgo": "{n}s ago",
+      "minutesAgo": "{n}m ago",
+      "hoursAgo": "{n}h ago",
+      "daysAgo": "{n}d ago",
+      "message": "New message from {who}",
+      "messageUnknown": "New message",
+      "contact": "New contact: {who}",
+      "dealStage": "Deal \"{title}\" in {stage}",
+      "dealUpdated": "Deal \"{title}\" updated",
+      "broadcastSent": "Broadcast \"{name}\" sent to {count} contacts",
+      "broadcastStatus": "Broadcast \"{name}\": {status} ({count} recipients)",
+      "automationFailed": "Automation \"{name}\" failed for {who}",
+      "automationTriggered": "Automation \"{name}\" triggered for {who}",
+      "automationDefault": "Automation",
+      "someContact": "a contact"
+    },
+    "quick": {
+      "newContact": "New contact",
+      "newDeal": "New deal",
+      "newAutomation": "New automation"
     }
   }
 }

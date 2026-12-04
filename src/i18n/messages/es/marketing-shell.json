@@ -142,7 +142,12 @@
         "description": "Registra un reclamo o una queja sobre Whasalia en nuestro Libro de Reclamaciones virtual."
       }
     },
-    "signUp": "Regístrate gratis"
+    "signUp": "Regístrate gratis",
+    "themeToggle": {
+      "label": "Elegir tema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    }
   },
   "mktChangelog": {
     "badge": "Novedades",

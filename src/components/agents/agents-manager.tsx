@@ -46,13 +46,13 @@ export function AgentsManager() {
     try {
       const res = await fetch('/api/agents', { cache: 'no-store' }).catch(() => null);
       const body = ((await res?.json().catch(() => null)) ?? {}) as { agents?: AiAgent[]; channels?: AgentChannelRef[]; error?: string };
-      if (!res?.ok) toast.error(body.error ?? (res ? `HTTP ${res.status}` : 'Network error'));
+      if (!res?.ok) toast.error(body.error ?? (res ? `HTTP ${res.status}` : t('common.networkError')));
       setAgents(body.agents ?? []);
       setChannels(body.channels ?? []);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     if (workspace) load();

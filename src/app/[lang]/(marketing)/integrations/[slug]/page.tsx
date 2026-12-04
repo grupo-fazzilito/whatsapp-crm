@@ -83,7 +83,7 @@ export default async function IntegrationDetailPage({ params }: Props) {
     <div className="mx-auto w-full max-w-5xl space-y-14 px-4 py-16 md:px-6 md:py-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
-      <nav aria-label="breadcrumb">
+      <nav aria-label={t('mktIntPages.ui.breadcrumb')}>
         <Link href={lp('/integrations')} className="inline-flex items-center gap-1 text-sm text-[var(--m-text-tertiary)] hover:text-emerald-500">
           <ArrowLeft className="size-4" aria-hidden /> {t('mktIntPages.ui.back')}
         </Link>

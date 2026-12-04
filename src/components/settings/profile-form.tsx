@@ -6,6 +6,7 @@ import { Loader2, Upload, Trash2, Mail, CircleAlert } from 'lucide-react';
 
 import { uploadFile } from '@/lib/storage/client';
 import { useAuth } from '@/hooks/use-auth';
+import { useI18n } from '@/i18n/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -37,6 +38,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function ProfileForm() {
   const { user, profile, refreshProfile } = useAuth();
+  const { t, locale } = useI18n();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [fullName, setFullName] = useState('');
@@ -74,14 +76,14 @@ export function ProfileForm() {
     if (!file) return;
 
     if (!ALLOWED_MIME.has(file.type)) {
-      toast.error('Unsupported image type', {
-        description: 'Use PNG, JPG, WebP, or GIF.',
+      toast.error(t('profileForm.unsupportedType'), {
+        description: t('profileForm.unsupportedTypeHint'),
       });
       return;
     }
     if (file.size > MAX_AVATAR_BYTES) {
-      toast.error('Image is too large', {
-        description: 'Maximum 2 MB.',
+      toast.error(t('profileForm.tooLarge'), {
+        description: t('profileForm.tooLargeHint'),
       });
       return;
     }
@@ -105,12 +107,12 @@ export function ProfileForm() {
 
     const trimmedName = fullName.trim();
     if (!trimmedName) {
-      toast.error('Display name is required');
+      toast.error(t('profileForm.nameRequired'));
       return;
     }
     const trimmedEmail = email.trim();
     if (!EMAIL_RE.test(trimmedEmail)) {
-      toast.error('Enter a valid email address');
+      toast.error(t('profileForm.invalidEmail'));
       return;
     }
 
@@ -128,7 +130,7 @@ export function ProfileForm() {
           nextAvatarUrl = url;
         } catch (uploadError) {
           throw new Error(
-            `Upload failed: ${uploadError instanceof Error ? uploadError.message : String(uploadError)}`,
+            t('profileForm.uploadFailed', { error: uploadError instanceof Error ? uploadError.message : String(uploadError) }),
           );
         }
       } else if (removeAvatar) {
@@ -146,7 +148,7 @@ export function ProfileForm() {
       });
       if (!updateRes.ok) {
         const body = await updateRes.json().catch(() => ({}));
-        throw new Error(`Save failed: ${body?.error ?? `HTTP ${updateRes.status}`}`);
+        throw new Error(t('profileForm.saveFailed', { error: body?.error ?? `HTTP ${updateRes.status}` }));
       }
 
       // Email change: updates the login email and the profile right away.
@@ -159,8 +161,8 @@ export function ProfileForm() {
         if (!emailRes.ok) {
           const body = await emailRes.json().catch(() => ({}));
           // Partial success: name/avatar saved but email didn't.
-          toast.success('Profile saved');
-          toast.error(`Email change failed: ${body?.error ?? `HTTP ${emailRes.status}`}`);
+          toast.success(t('profileForm.saved'));
+          toast.error(t('profileForm.emailFailed', { error: body?.error ?? `HTTP ${emailRes.status}` }));
           setSaving(false);
           await refreshProfile();
           return;
@@ -173,9 +175,9 @@ export function ProfileForm() {
       setRemoveAvatar(false);
       await refreshProfile();
 
-      toast.success('Profile saved');
+      toast.success(t('profileForm.saved'));
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Unknown error';
+      const msg = err instanceof Error ? err.message : t('common.unknownError');
       toast.error(msg);
     } finally {
       setSaving(false);
@@ -190,20 +192,22 @@ export function ProfileForm() {
       removeAvatar);
 
   const joined = user?.created_at
-    ? new Date(user.created_at).toLocaleDateString(undefined, {
+    ? new Date(user.created_at).toLocaleDateString(locale === 'en' ? 'en-US' : 'es-PE', {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
       })
     : '—';
 
+  const roleKey = `roles.${profile?.role ?? 'user'}`;
+  const roleLabel = t(roleKey) === roleKey ? profile?.role ?? '' : t(roleKey);
+
   return (
     <Card className="bg-slate-900/40 border-slate-800">
       <CardHeader>
-        <CardTitle className="text-white">Profile</CardTitle>
+        <CardTitle className="text-white">{t('profileForm.title')}</CardTitle>
         <CardDescription className="text-slate-400">
-          How you show up across the app. Your avatar and name appear in the
-          header, sidebar, and anywhere your teammates see you.
+          {t('profileForm.description')}
         </CardDescription>
       </CardHeader>
 
@@ -213,7 +217,7 @@ export function ProfileForm() {
           <div className="flex flex-wrap items-center gap-5">
             <Avatar size="lg" className="size-16">
               {currentAvatar ? (
-                <AvatarImage src={currentAvatar} alt={fullName || 'Avatar'} />
+                <AvatarImage src={currentAvatar} alt={fullName || t('profileForm.avatarAlt')} />
               ) : null}
               <AvatarFallback className="bg-primary/10 text-base text-primary">
                 {initial}
@@ -235,7 +239,7 @@ export function ProfileForm() {
                 disabled={saving}
               >
                 <Upload className="size-4" />
-                {currentAvatar ? 'Change photo' : 'Upload photo'}
+                {currentAvatar ? t('profileForm.changePhoto') : t('profileForm.uploadPhoto')}
               </Button>
               {currentAvatar && (
                 <Button
@@ -246,11 +250,11 @@ export function ProfileForm() {
                   className="text-slate-400 hover:text-white"
                 >
                   <Trash2 className="size-4" />
-                  Remove
+                  {t('profileForm.remove')}
                 </Button>
               )}
               <p className="w-full text-xs text-slate-500">
-                PNG, JPG, WebP, or GIF. Up to 2 MB.
+                {t('profileForm.photoHint')}
               </p>
             </div>
           </div>
@@ -258,13 +262,13 @@ export function ProfileForm() {
           {/* Name */}
           <div className="space-y-2">
             <Label htmlFor="profile-full-name" className="text-slate-200">
-              Display name
+              {t('profileForm.displayName')}
             </Label>
             <Input
               id="profile-full-name"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              placeholder="Ada Lovelace"
+              placeholder={t('profileForm.namePlaceholder')}
               maxLength={120}
               disabled={saving}
               required
@@ -274,7 +278,7 @@ export function ProfileForm() {
           {/* Email */}
           <div className="space-y-2">
             <Label htmlFor="profile-email" className="text-slate-200">
-              Email
+              {t('profileForm.email')}
             </Label>
             <Input
               id="profile-email"
@@ -288,9 +292,7 @@ export function ProfileForm() {
               <p className="flex items-start gap-2 rounded-md border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-300">
                 <Mail className="mt-0.5 size-3.5 shrink-0" />
                 <span>
-                  Check the inbox for <strong>{profile?.email}</strong> and{' '}
-                  <strong>{email}</strong> — both need to confirm before the
-                  change takes effect.
+                  {t('profileForm.checkInbox', { oldEmail: profile?.email ?? '', newEmail: email })}
                 </span>
               </p>
             )}
@@ -299,21 +301,21 @@ export function ProfileForm() {
           {/* Read-only block */}
           <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-4">
             <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Account details
+              {t('profileForm.accountDetails')}
             </p>
             <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-slate-500">Role</dt>
-                <dd className="mt-0.5 font-mono text-slate-200">
-                  {profile?.role ?? 'user'}
+                <dt className="text-slate-500">{t('profileForm.role')}</dt>
+                <dd className="mt-0.5 text-slate-200">
+                  {roleLabel}
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Joined</dt>
+                <dt className="text-slate-500">{t('profileForm.joined')}</dt>
                 <dd className="mt-0.5 text-slate-200">{joined}</dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-slate-500">User ID</dt>
+                <dt className="text-slate-500">{t('profileForm.userId')}</dt>
                 <dd className="mt-0.5 break-all font-mono text-xs text-slate-400">
                   {user?.id ?? '—'}
                 </dd>
@@ -324,7 +326,7 @@ export function ProfileForm() {
           {!profile && (
             <p className="flex items-center gap-2 text-sm text-slate-400">
               <CircleAlert className="size-4" />
-              Loading your profile…
+              {t('profileForm.loading')}
             </p>
           )}
 
@@ -333,10 +335,10 @@ export function ProfileForm() {
               {saving ? (
                 <>
                   <Loader2 className="size-4 animate-spin" />
-                  Saving…
+                  {t('profileForm.saving')}
                 </>
               ) : (
-                'Save changes'
+                t('profileForm.save')
               )}
             </Button>
           </div>

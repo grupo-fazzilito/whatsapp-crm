@@ -142,7 +142,12 @@
         "description": "File a claim or complaint about Whasalia in our virtual Complaints Book (Libro de Reclamaciones)."
       }
     },
-    "signUp": "Sign up free"
+    "signUp": "Sign up free",
+    "themeToggle": {
+      "label": "Theme selection",
+      "light": "Light",
+      "dark": "Dark"
+    }
   },
   "mktChangelog": {
     "badge": "Changelog",

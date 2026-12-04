@@ -12,7 +12,8 @@
       "more": "Ver integración",
       "docs": "Ver documentación",
       "sectionTitle": "Integraciones",
-      "sectionSubtitle": "Conecta tus canales, tu agenda, tu tienda, tu ERP y tu CRM con Whasalia."
+      "sectionSubtitle": "Conecta tus canales, tu agenda, tu tienda, tu ERP y tu CRM con Whasalia.",
+      "breadcrumb": "Ruta de navegación"
     },
     "whatsapp": {
       "name": "WhatsApp Business",

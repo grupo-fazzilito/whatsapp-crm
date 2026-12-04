@@ -5,13 +5,15 @@ import { Sun, Moon } from "lucide-react";
 import { motion } from "framer-motion";
 import { useMarketingTheme } from "./marketing-theme-provider";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n/client";
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { mode, setMode } = useMarketingTheme();
+  const t = useT();
 
   const options = [
-    { value: "light" as const, icon: Sun, label: "Light" },
-    { value: "dark" as const, icon: Moon, label: "Dark" },
+    { value: "light" as const, icon: Sun, label: t("mktShell.themeToggle.light") },
+    { value: "dark" as const, icon: Moon, label: t("mktShell.themeToggle.dark") },
   ];
 
   return (
@@ -21,7 +23,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         className
       )}
       role="radiogroup"
-      aria-label="Theme selection"
+      aria-label={t("mktShell.themeToggle.label")}
     >
       {options.map((opt) => {
         const Icon = opt.icon;

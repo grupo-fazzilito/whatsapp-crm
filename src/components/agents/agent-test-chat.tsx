@@ -145,7 +145,7 @@ export function AgentTestChat({ agent }: { agent: AiAgent }) {
                 channel === c ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
               )}
             >
-              {SKINS[c].label}
+              {t(`channels.type.${c}`)}
             </button>
           ))}
         </div>

@@ -15,16 +15,16 @@ import {
 import { AdminNotificationBell } from "./notification-bell";
 
 const NAV = [
-  { href: "/admin-panel",          label: "Overview",  icon: BarChart2  },
-  { href: "/admin-panel/clients",  label: "Clients",   icon: Users      },
-  { href: "/admin-panel/subscriptions", label: "Subscriptions", icon: CreditCard },
-  { href: "/admin-panel/plans",    label: "Special plans", icon: Crown  },
-  { href: "/admin-panel/billing",  label: "Tokens",    icon: Coins      },
-  { href: "/admin-panel/channel-abuse", label: "Reused channels", icon: ShieldAlert },
-  { href: "/admin-panel/support",  label: "Support",   icon: LifeBuoy   },
-  { href: "/admin-panel/complaints", label: "Complaints", icon: BookOpen },
-  { href: "/admin-panel/webhooks", label: "Webhooks",  icon: Webhook    },
-  { href: "/admin-panel/settings", label: "Settings",  icon: Settings   },
+  { href: "/admin-panel",          label: "overview",  icon: BarChart2  },
+  { href: "/admin-panel/clients",  label: "clients",   icon: Users      },
+  { href: "/admin-panel/subscriptions", label: "subscriptions", icon: CreditCard },
+  { href: "/admin-panel/plans",    label: "plans", icon: Crown  },
+  { href: "/admin-panel/billing",  label: "tokens",    icon: Coins      },
+  { href: "/admin-panel/channel-abuse", label: "channelAbuse", icon: ShieldAlert },
+  { href: "/admin-panel/support",  label: "support",   icon: LifeBuoy   },
+  { href: "/admin-panel/complaints", label: "complaints", icon: BookOpen },
+  { href: "/admin-panel/webhooks", label: "webhooks",  icon: Webhook    },
+  { href: "/admin-panel/settings", label: "settings",  icon: Settings   },
 ];
 
 async function logout() {
@@ -88,12 +88,13 @@ function UserMenu() {
 
 function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const pathname = usePathname();
+  const { t } = useI18n();
 
   return (
     <>
       {/* Mobile backdrop */}
       <button
-        aria-label="Close menu"
+        aria-label={t("common.closeMenu")}
         onClick={onClose}
         className={cn(
           "fixed inset-0 z-30 bg-black/50 backdrop-blur-sm lg:hidden transition-opacity",
@@ -110,11 +111,11 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
           <Link href="/admin-panel" className="flex items-center gap-2.5">
             <img
               src="/images/logo/whasalia-logo.png"
-              alt="Whasalia Logo"
+              alt={t("admin.shell.logoAlt")}
               className="h-10 w-auto object-contain"
             />
           </Link>
-          <button onClick={onClose} className="lg:hidden text-slate-500 hover:text-white transition-colors">
+          <button onClick={onClose} aria-label={t("common.closeMenu")} className="lg:hidden text-slate-500 hover:text-white transition-colors">
             <X className="size-4" />
           </button>
         </div>
@@ -133,7 +134,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
                 )}
               >
                 <item.icon className="size-4 shrink-0" />
-                {item.label}
+                {t(`admin.nav.${item.label}`)}
                 {isActive && <ChevronRight className="size-3 ml-auto" />}
               </Link>
             );
@@ -149,6 +150,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+  const { t } = useI18n();
 
   // Redirect login page away from shell
   if (pathname === "/admin-panel/login") return <>{children}</>;
@@ -160,16 +162,21 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         {/* Top header */}
         <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-800 bg-slate-950 px-4 lg:px-6">
           <div className="flex items-center gap-3">
-            <button onClick={() => setSidebarOpen(true)}
+            <button onClick={() => setSidebarOpen(true)} aria-label={t("admin.shell.openMenu")}
               className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">
               <Menu className="size-5" />
             </button>
             <div className="flex items-center gap-1.5 text-xs text-slate-500">
               <Building2 className="size-3.5" />
-              <span>Agency</span>
+              <span>{t("admin.shell.agency")}</span>
               <ChevronRight className="size-3" />
               <span className="text-white font-medium capitalize">
-                {pathname.split("/").pop()?.replace("-", " ") || "Overview"}
+                {(() => {
+                  const seg = pathname.split("/")[2] ?? "";
+                  const key = seg === "" ? "overview" : seg === "billing" ? "tokens" : seg.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+                  const label = t(`admin.nav.${key}`);
+                  return label === `admin.nav.${key}` ? seg.replace("-", " ") : label;
+                })()}
               </span>
             </div>
           </div>

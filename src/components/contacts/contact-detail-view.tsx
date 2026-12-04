@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { apiJson } from '@/lib/crm/api-client';
-import { useT } from '@/i18n/client';
+import { useI18n } from '@/i18n/client';
 import { NoTagsHint } from '@/components/tags/no-tags-hint';
 import { ContactOrigin } from '@/components/origin/contact-origin';
 import { CustomFieldInput } from '@/components/crm/custom-field-input';
@@ -55,7 +55,8 @@ export function ContactDetailView({
   contactId,
   onUpdated,
 }: ContactDetailViewProps) {
-  const t = useT();
+  const { t, locale } = useI18n();
+  const intlLocale = locale === 'en' ? 'en-US' : 'es-PE';
   const { role, sections } = useWorkspace();
   const canMerge = mayMergeContacts(role, sections);
   const [mergeOpen, setMergeOpen] = useState(false);
@@ -177,7 +178,7 @@ export function ContactDetailView({
 
   async function saveDetails() {
     if (!contactId || !editPhone.trim()) {
-      toast.error('Phone number is required');
+      toast.error(t('crm.contactDetail.phoneRequired'));
       return;
     }
 
@@ -196,9 +197,9 @@ export function ContactDetailView({
     );
 
     if (!ok) {
-      toast.error('Failed to update contact');
+      toast.error(t('crm.contactDetail.updateFailed'));
     } else {
-      toast.success('Contact updated');
+      toast.success(t('crm.contactDetail.updated'));
       fetchContact();
       onUpdated();
     }
@@ -243,11 +244,11 @@ export function ContactDetailView({
     );
 
     if (!ok) {
-      toast.error('Failed to add note');
+      toast.error(t('crm.contactDetail.noteAddFailed'));
     } else {
       setNewNote('');
       fetchNotes();
-      toast.success('Note added');
+      toast.success(t('crm.contactDetail.noteAdded'));
     }
     setSavingNote(false);
   }
@@ -259,10 +260,10 @@ export function ContactDetailView({
     );
 
     if (!ok) {
-      toast.error('Failed to delete note');
+      toast.error(t('crm.contactDetail.noteDeleteFailed'));
     } else {
       setNotes((prev) => prev.filter((n) => n.id !== noteId));
-      toast.success('Note deleted');
+      toast.success(t('crm.contactDetail.noteDeleted'));
     }
   }
 
@@ -274,9 +275,9 @@ export function ContactDetailView({
       // Replaces every value of the contact.
       await apiJson(`/api/crm/contacts/${contactId}/custom-values`, { method: 'PUT', body: { values: customValues } });
 
-      toast.success('Custom fields saved');
+      toast.success(t('crm.contactDetail.customSaved'));
     } catch {
-      toast.error('Failed to save custom fields');
+      toast.error(t('crm.contactDetail.customSaveFailed'));
     }
     setSavingCustom(false);
   }
@@ -313,14 +314,15 @@ export function ContactDetailView({
                 </Avatar>
                 <div className="flex-1 min-w-0">
                   <SheetTitle className="text-white truncate">
-                    {contact.name || 'Unknown'}
+                    {contact.name || t('crm.contactDetail.unknown')}
                   </SheetTitle>
                   <SheetDescription className="text-slate-400 text-xs mt-0.5">
-                    Contact details
+                    {t('crm.contactDetail.subtitle')}
                   </SheetDescription>
                   <div className="flex flex-wrap items-center gap-3 mt-1.5 text-xs text-slate-400">
                     <button
                       onClick={copyPhone}
+                      aria-label={t('crm.contactDetail.copyPhone')}
                       className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer"
                     >
                       <Phone className="size-3" />
@@ -355,31 +357,31 @@ export function ContactDetailView({
                   value="details"
                   className="data-active:bg-white dark:data-active:bg-slate-800 data-active:text-primary text-slate-600 dark:text-slate-400 data-active:shadow-sm px-3 transition-all duration-200"
                 >
-                  Details
+                  {t('crm.contactDetail.tabDetails')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="tags"
                   className="data-active:bg-white dark:data-active:bg-slate-800 data-active:text-primary text-slate-600 dark:text-slate-400 data-active:shadow-sm px-3 transition-all duration-200"
                 >
-                  Tags
+                  {t('crm.contactDetail.tabTags')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="notes"
                   className="data-active:bg-white dark:data-active:bg-slate-800 data-active:text-primary text-slate-600 dark:text-slate-400 data-active:shadow-sm px-3 transition-all duration-200"
                 >
-                  Notes
+                  {t('crm.contactDetail.tabNotes')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="custom"
                   className="data-active:bg-white dark:data-active:bg-slate-800 data-active:text-primary text-slate-600 dark:text-slate-400 data-active:shadow-sm px-3 transition-all duration-200"
                 >
-                  Custom Fields
+                  {t('crm.contactDetail.tabCustom')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="deals"
                   className="data-active:bg-white dark:data-active:bg-slate-800 data-active:text-primary text-slate-600 dark:text-slate-400 data-active:shadow-sm px-3 transition-all duration-200"
                 >
-                  Deals
+                  {t('crm.contactDetail.tabDeals')}
                 </TabsTrigger>
               </TabsList>
 
@@ -387,7 +389,7 @@ export function ContactDetailView({
               <TabsContent value="details" className="flex-1 overflow-y-auto px-4 py-3">
                 <div className="space-y-3">
                   <div className="space-y-1.5">
-                    <Label className="text-slate-400 text-xs">Name</Label>
+                    <Label className="text-slate-400 text-xs">{t('crm.contactDetail.name')}</Label>
                     <Input
                       value={editName}
                       onChange={(e) => setEditName(e.target.value)}
@@ -396,7 +398,7 @@ export function ContactDetailView({
                   </div>
                   <div className="space-y-1.5">
                     <Label className="text-slate-400 text-xs">
-                      Phone <span className="text-red-400">*</span>
+                      {t('crm.contactDetail.phone')} <span className="text-red-400">*</span>
                     </Label>
                     <Input
                       value={editPhone}
@@ -405,7 +407,7 @@ export function ContactDetailView({
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-slate-400 text-xs">Email</Label>
+                    <Label className="text-slate-400 text-xs">{t('crm.contactDetail.email')}</Label>
                     <Input
                       value={editEmail}
                       onChange={(e) => setEditEmail(e.target.value)}
@@ -413,7 +415,7 @@ export function ContactDetailView({
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-slate-400 text-xs">Company</Label>
+                    <Label className="text-slate-400 text-xs">{t('crm.contactDetail.company')}</Label>
                     <Input
                       value={editCompany}
                       onChange={(e) => setEditCompany(e.target.value)}
@@ -431,7 +433,7 @@ export function ContactDetailView({
                     ) : (
                       <Save className="size-3.5" />
                     )}
-                    Save Changes
+                    {t('crm.contactDetail.saveChanges')}
                   </Button>
                   {canMerge && (
                     <Button
@@ -452,7 +454,7 @@ export function ContactDetailView({
               <TabsContent value="tags" className="flex-1 overflow-y-auto px-4 py-3">
                 <div className="space-y-3">
                   <p className="text-xs text-slate-400">
-                    Click a tag to add or remove it from this contact.
+                    {t('crm.contactDetail.tagsHint')}
                   </p>
                   {allTags.length === 0 ? (
                     <NoTagsHint className="text-sm" />
@@ -491,7 +493,7 @@ export function ContactDetailView({
                   <Textarea
                     value={newNote}
                     onChange={(e) => setNewNote(e.target.value)}
-                    placeholder="Write a note..."
+                    placeholder={t('crm.contactDetail.notePlaceholder')}
                     className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-500 min-h-[60px] text-sm resize-none"
                   />
                   <Button
@@ -505,7 +507,7 @@ export function ContactDetailView({
                     ) : (
                       <Plus className="size-3.5" />
                     )}
-                    Add Note
+                    {t('crm.contactDetail.addNote')}
                   </Button>
                 </div>
 
@@ -516,7 +518,7 @@ export function ContactDetailView({
                     </div>
                   ) : notes.length === 0 ? (
                     <p className="text-sm text-slate-500 text-center py-8">
-                      No notes yet.
+                      {t('crm.contactDetail.noNotes')}
                     </p>
                   ) : (
                     notes.map((note) => (
@@ -530,13 +532,14 @@ export function ContactDetailView({
                           </p>
                           <button
                             onClick={() => deleteNote(note.id)}
+                            aria-label={t('crm.contactDetail.deleteNote')}
                             className="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-red-400 transition-all cursor-pointer shrink-0"
                           >
                             <Trash2 className="size-3.5" />
                           </button>
                         </div>
                         <p className="text-xs text-slate-500 mt-1.5">
-                          {new Date(note.created_at).toLocaleDateString('en-US', {
+                          {new Date(note.created_at).toLocaleDateString(intlLocale, {
                             month: 'short',
                             day: 'numeric',
                             year: 'numeric',
@@ -602,7 +605,7 @@ export function ContactDetailView({
                     <Loader2 className="size-5 animate-spin text-primary" />
                   </div>
                 ) : deals.length === 0 ? (
-                  <p className="text-xs text-slate-500">No deals yet</p>
+                  <p className="text-xs text-slate-500">{t('crm.contactDetail.noDeals')}</p>
                 ) : (
                   <div className="space-y-2">
                     {deals.map((deal) => (
@@ -629,7 +632,7 @@ export function ContactDetailView({
                         <div className="mt-1.5 flex items-center justify-between text-xs text-slate-400">
                           <span className="flex items-center gap-1">
                             <DollarSign className="size-3" />
-                            {new Intl.NumberFormat('en-US', {
+                            {new Intl.NumberFormat(intlLocale, {
                               style: 'currency',
                               currency: deal.currency || 'USD',
                               maximumFractionDigits: 0,
@@ -643,7 +646,7 @@ export function ContactDetailView({
                                   : 'text-red-400'
                               }
                             >
-                              {deal.status}
+                              {t(`crm.deals.status.${deal.status}`)}
                             </span>
                           )}
                         </div>

@@ -18,6 +18,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Loader2 } from 'lucide-react';
 import { NoTagsHint } from '@/components/tags/no-tags-hint';
+import { useT } from '@/i18n/client';
 
 interface ContactFormProps {
   open: boolean;
@@ -34,6 +35,7 @@ export function ContactForm({
   contactTags = [],
   onSaved,
 }: ContactFormProps) {
+  const t = useT();
   const isEdit = !!contact;
 
   const [name, setName] = useState('');
@@ -76,7 +78,7 @@ export function ContactForm({
     e.preventDefault();
 
     if (!phone.trim()) {
-      toast.error('Phone number is required');
+      toast.error(t('crm.contactForm.phoneRequired'));
       return;
     }
 
@@ -97,11 +99,11 @@ export function ContactForm({
         await apiJson('/api/crm/contacts', { method: 'POST', body: fields });
       }
 
-      toast.success(isEdit ? 'Contact updated' : 'Contact created');
+      toast.success(isEdit ? t('crm.contactForm.updated') : t('crm.contactForm.created'));
       onOpenChange(false);
       onSaved();
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Failed to save contact';
+      const message = err instanceof Error ? err.message : t('crm.contactForm.saveFailed');
       toast.error(message);
     } finally {
       setSaving(false);
@@ -113,78 +115,78 @@ export function ContactForm({
       <DialogContent className="bg-slate-900 border-slate-700 text-slate-200 sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-white">
-            {isEdit ? 'Edit Contact' : 'Add Contact'}
+            {isEdit ? t('crm.contactForm.editTitle') : t('crm.contactForm.addTitle')}
           </DialogTitle>
           <DialogDescription className="text-slate-400">
             {isEdit
-              ? 'Update the contact details below.'
-              : 'Fill in the details to create a new contact.'}
+              ? t('crm.contactForm.editDescription')
+              : t('crm.contactForm.addDescription')}
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="cf-name" className="text-slate-300">
-              Name
+              {t('crm.contactForm.name')}
             </Label>
             <Input
               id="cf-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="John Doe"
+              placeholder={t('crm.contactForm.namePlaceholder')}
               className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-500"
             />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="cf-phone" className="text-slate-300">
-              Phone <span className="text-red-400">*</span>
+              {t('crm.contactForm.phone')} <span className="text-red-400">*</span>
             </Label>
             <Input
               id="cf-phone"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="+1 234 567 8900"
+              placeholder={t('crm.contactForm.phonePlaceholder')}
               className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-500"
             />
             <p className="text-xs text-slate-500">
-              Include country code, e.g. +1 for US
+              {t('crm.contactForm.phoneHint')}
             </p>
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="cf-email" className="text-slate-300">
-              Email
+              {t('crm.contactForm.email')}
             </Label>
             <Input
               id="cf-email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="john@example.com"
+              placeholder={t('crm.contactForm.emailPlaceholder')}
               className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-500"
             />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="cf-company" className="text-slate-300">
-              Company
+              {t('crm.contactForm.company')}
             </Label>
             <Input
               id="cf-company"
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              placeholder="Acme Inc."
+              placeholder={t('crm.contactForm.companyPlaceholder')}
               className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-500"
             />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-slate-300">Tags</Label>
+            <Label className="text-slate-300">{t('crm.contactForm.tags')}</Label>
             {loadingTags ? (
               <div className="flex items-center gap-2 text-slate-500 text-sm">
                 <Loader2 className="size-3 animate-spin" />
-                Loading tags...
+                {t('crm.contactForm.loadingTags')}
               </div>
             ) : tags.length === 0 ? (
               <NoTagsHint />
@@ -223,7 +225,7 @@ export function ContactForm({
               onClick={() => onOpenChange(false)}
               className="border-slate-700 text-slate-300 hover:bg-slate-800"
             >
-              Cancel
+              {t('crm.contactForm.cancel')}
             </Button>
             <Button
               type="submit"
@@ -231,7 +233,7 @@ export function ContactForm({
               className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               {saving && <Loader2 className="size-4 animate-spin" />}
-              {isEdit ? 'Update' : 'Create'}
+              {isEdit ? t('crm.contactForm.update') : t('crm.contactForm.create')}
             </Button>
           </DialogFooter>
         </form>

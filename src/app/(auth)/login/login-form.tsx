@@ -83,7 +83,7 @@ export function LoginForm({ providers, socialError, next }: { providers: SocialP
               <Input
                 id="email"
                 type="email"
-                placeholder="you@example.com"
+                placeholder={t("common.emailPlaceholder")}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required

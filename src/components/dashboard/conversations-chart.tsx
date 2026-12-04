@@ -6,6 +6,7 @@ import type { ConversationsSeriesPoint } from '@/lib/dashboard/types'
 import { EmptyState } from './empty-state'
 import { Skeleton } from './skeleton'
 import { cn } from '@/lib/utils'
+import { useI18n } from '@/i18n/client'
 
 type RangeDays = 7 | 30 | 90
 
@@ -28,6 +29,7 @@ const VB_H = 240
 const PADDING = { top: 16, right: 16, bottom: 28, left: 40 }
 
 export function ConversationsChart({ series, loading, range, onRangeChange }: ConversationsChartProps) {
+  const { t } = useI18n()
   const data = series[range]
 
   // Memoise the max so per-day hover math doesn't recompute it.
@@ -49,8 +51,8 @@ export function ConversationsChart({ series, loading, range, onRangeChange }: Co
     <section className="flex h-full flex-col rounded-xl border border-border bg-card">
       <header className="flex items-center justify-between border-b border-border px-5 py-4">
         <div>
-          <h2 className="text-sm font-semibold text-foreground">Conversations Over Time</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">Daily message volume by direction</p>
+          <h2 className="text-sm font-semibold text-foreground">{t('dash.charts.conversationsTitle')}</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">{t('dash.charts.conversationsSubtitle')}</p>
         </div>
         <div className="flex items-center gap-1 rounded-lg bg-muted p-1">
           {[7, 30, 90].map((r) => (
@@ -65,7 +67,7 @@ export function ConversationsChart({ series, loading, range, onRangeChange }: Co
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >
-              {r} days
+              {t('dash.charts.days', { n: r })}
             </button>
           ))}
         </div>
@@ -77,8 +79,8 @@ export function ConversationsChart({ series, loading, range, onRangeChange }: Co
         ) : data.every((p) => p.incoming === 0 && p.outgoing === 0) ? (
           <EmptyState
             icon={MessageSquare}
-            title="No message activity in this range"
-            hint="Send or receive messages to start populating this chart."
+            title={t('dash.charts.noActivity')}
+            hint={t('dash.charts.noActivityHint')}
           />
         ) : (
           <LineSvg data={data} maxY={maxY} ticks={niceTicks} />
@@ -86,8 +88,8 @@ export function ConversationsChart({ series, loading, range, onRangeChange }: Co
       </div>
 
       <footer className="flex items-center gap-4 border-t border-border px-5 py-3 text-xs text-muted-foreground">
-        <LegendDot color="#14b8a6" label="Incoming" />
-        <LegendDot color="#10b981" label="Outgoing" />
+        <LegendDot color="#14b8a6" label={t('dash.charts.incoming')} />
+        <LegendDot color="#10b981" label={t('dash.charts.outgoing')} />
       </footer>
     </section>
   )
@@ -106,6 +108,8 @@ function LineSvg({
   maxY: number
   ticks: number[]
 }) {
+  const { t, locale } = useI18n()
+  const intlLocale = locale === 'en' ? 'en-US' : 'es-PE'
   // Hover state: both the snapped index AND the tooltip's pixel
   // offset inside the wrapper div. They're stored together so the
   // tooltip positions against the chart's actual rendered pixels,
@@ -195,13 +199,13 @@ function LineSvg({
         viewBox={`0 0 ${VB_W} ${VB_H}`}
         className="h-[240px] w-full"
         role="img"
-        aria-label="Conversations per day"
+        aria-label={t('dash.charts.perDayLabel')}
       >
         {/* Y-axis gridlines + labels */}
-        {ticks.map((t) => {
-          const y = yFor(t)
+        {ticks.map((tick) => {
+          const y = yFor(tick)
           return (
-            <g key={t}>
+            <g key={tick}>
               <line
                 x1={PADDING.left}
                 x2={VB_W - PADDING.right}
@@ -218,7 +222,7 @@ function LineSvg({
                 dominantBaseline="middle"
                 className="fill-slate-500 text-[10px]"
               >
-                {t}
+                {tick}
               </text>
             </g>
           )
@@ -234,7 +238,7 @@ function LineSvg({
               textAnchor="middle"
               className="fill-slate-500 text-[10px]"
             >
-              {shortDayLabel(p.day)}
+              {shortDayLabel(p.day, intlLocale)}
             </text>
           ) : null,
         )}
@@ -284,15 +288,15 @@ function LineSvg({
           className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-md border border-border bg-popover px-2.5 py-1.5 text-[11px] shadow-lg"
           style={{ left: `${hover.tooltipLeftPx}px` }}
         >
-          <div className="font-medium text-popover-foreground">{longDayLabel(hovered.day)}</div>
+          <div className="font-medium text-popover-foreground">{longDayLabel(hovered.day, intlLocale)}</div>
           <div className="mt-1 flex flex-col gap-0.5">
             <span className="flex items-center gap-1.5 text-teal-300">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-teal-500" />
-              {hovered.incoming} incoming
+              {t('dash.charts.incomingCount', { n: hovered.incoming })}
             </span>
             <span className="flex items-center gap-1.5 text-primary">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" />
-              {hovered.outgoing} outgoing
+              {t('dash.charts.outgoingCount', { n: hovered.outgoing })}
             </span>
           </div>
         </div>
@@ -310,18 +314,18 @@ function LegendDot({ color, label }: { color: string; label: string }) {
   )
 }
 
-function shortDayLabel(key: string): string {
+function shortDayLabel(key: string, locale: string): string {
   // key is YYYY-MM-DD; return "Apr 17"-style. Using Date with an
   // appended time avoids timezone-shift surprises across midnight.
   const [y, m, d] = key.split('-').map(Number)
   const date = new Date(y, m - 1, d)
-  return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+  return date.toLocaleDateString(locale, { month: 'short', day: 'numeric' })
 }
 
-function longDayLabel(key: string): string {
+function longDayLabel(key: string, locale: string): string {
   const [y, m, d] = key.split('-').map(Number)
   const date = new Date(y, m - 1, d)
-  return date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
+  return date.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric' })
 }
 
 /**

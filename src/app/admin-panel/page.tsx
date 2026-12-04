@@ -9,6 +9,9 @@ import {
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { AdminShell } from "./admin-shell";
+import { useI18n } from "@/i18n/client";
+
+const EN_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
 interface Stats {
   totalUsers: number;
@@ -37,6 +40,13 @@ const STATUS_STYLE: Record<string, string> = {
 };
 
 export default function AdminOverviewPage() {
+  const { t, locale } = useI18n();
+  const intlLocale = locale === "en" ? "en-US" : "es-PE";
+  // The API labels months in English ("Jan"); show them in the app language.
+  const monthLabel = (m: string) => {
+    const i = EN_MONTHS.indexOf(m);
+    return i < 0 ? m : new Date(2000, i, 1).toLocaleString(intlLocale, { month: "short" });
+  };
   const [stats,   setStats]   = useState<Stats | null>(null);
   const [clients, setClients] = useState<Client[]>([]);
   const [loading, setLoading] = useState(true);
@@ -55,18 +65,18 @@ export default function AdminOverviewPage() {
   const maxSignup = Math.max(...signups.map(m => m.count), 1);
 
   const STAT_CARDS = stats ? [
-    { label: "Total Users",        value: String(stats.totalUsers),              sub: `${stats.confirmedUsers} confirmed`,    icon: Users,        accent: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" },
-    { label: "WA Connected",       value: String(stats.activeUsers),             sub: "active integrations",                  icon: CheckCircle,  accent: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" },
-    { label: "Total Contacts",     value: stats.totalContacts.toLocaleString(),  sub: "across all accounts",                  icon: Users,        accent: "text-teal-400 bg-teal-500/10 border-teal-500/20" },
-    { label: "Open Conversations", value: String(stats.openConversations),       sub: `${stats.totalConversations} total`,    icon: MessageSquare,accent: "text-amber-400 bg-amber-500/10 border-amber-500/20" },
+    { label: t("admin.overview.totalUsers"),        value: String(stats.totalUsers),              sub: t("admin.overview.confirmed", { count: stats.confirmedUsers }),    icon: Users,        accent: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" },
+    { label: t("admin.overview.waConnected"),       value: String(stats.activeUsers),             sub: t("admin.overview.activeIntegrations"),                  icon: CheckCircle,  accent: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" },
+    { label: t("admin.overview.totalContacts"),     value: stats.totalContacts.toLocaleString(intlLocale),  sub: t("admin.overview.acrossAccounts"),                  icon: Users,        accent: "text-teal-400 bg-teal-500/10 border-teal-500/20" },
+    { label: t("admin.overview.openConversations"), value: String(stats.openConversations),       sub: t("admin.overview.totalCount", { count: stats.totalConversations }),    icon: MessageSquare,accent: "text-amber-400 bg-amber-500/10 border-amber-500/20" },
   ] : [];
 
   return (
     <AdminShell>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-white">Overview</h1>
-          <p className="mt-1 text-sm text-slate-400">Live agency-wide metrics from the database.</p>
+          <h1 className="text-2xl font-bold text-white">{t("admin.overview.title")}</h1>
+          <p className="mt-1 text-sm text-slate-400">{t("admin.overview.subtitle")}</p>
         </div>
 
         {loading ? (
@@ -101,12 +111,12 @@ export default function AdminOverviewPage() {
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     <p className="text-sm font-semibold text-white flex items-center gap-2">
-                      <TrendingUp className="size-4 text-emerald-400" /> User Signups
+                      <TrendingUp className="size-4 text-emerald-400" /> {t("admin.overview.signups")}
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">Last 12 months</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{t("admin.overview.last12")}</p>
                   </div>
                   <span className="text-xs bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full font-bold">
-                    {stats?.totalUsers} total
+                    {t("admin.overview.totalCount", { count: stats?.totalUsers ?? 0 })}
                   </span>
                 </div>
                 <div className="flex items-end gap-1.5 h-28">
@@ -120,26 +130,26 @@ export default function AdminOverviewPage() {
                   ))}
                 </div>
                 <div className="flex justify-between mt-2 text-[10px] text-slate-600">
-                  {signups.map(m => <span key={m.month}>{m.month}</span>)}
+                  {signups.map(m => <span key={m.month}>{monthLabel(m.month)}</span>)}
                 </div>
               </div>
 
               <div className="rounded-xl border border-slate-800 bg-slate-900 p-5">
                 <p className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
-                  <Activity className="size-4 text-emerald-400" /> Platform Stats
+                  <Activity className="size-4 text-emerald-400" /> {t("admin.overview.platformStats")}
                 </p>
                 <div className="space-y-4">
                   {[
-                    { label: "Total Users",        value: stats?.totalUsers ?? 0,         color: "bg-emerald-500" },
-                    { label: "WA Connected",       value: stats?.activeUsers ?? 0,        color: "bg-emerald-500" },
-                    { label: "Email Confirmed",    value: stats?.confirmedUsers ?? 0,     color: "bg-teal-500" },
-                    { label: "Total Contacts",     value: stats?.totalContacts ?? 0,      color: "bg-amber-500" },
-                    { label: "Open Conversations", value: stats?.openConversations ?? 0,  color: "bg-teal-600" },
+                    { label: t("admin.overview.totalUsers"),        value: stats?.totalUsers ?? 0,         color: "bg-emerald-500" },
+                    { label: t("admin.overview.waConnected"),       value: stats?.activeUsers ?? 0,        color: "bg-emerald-500" },
+                    { label: t("admin.overview.emailConfirmed"),    value: stats?.confirmedUsers ?? 0,     color: "bg-teal-500" },
+                    { label: t("admin.overview.totalContacts"),     value: stats?.totalContacts ?? 0,      color: "bg-amber-500" },
+                    { label: t("admin.overview.openConversations"), value: stats?.openConversations ?? 0,  color: "bg-teal-600" },
                   ].map(s => (
                     <div key={s.label}>
                       <div className="flex items-center justify-between text-xs mb-1">
                         <span className="text-slate-300">{s.label}</span>
-                        <span className="text-slate-400 font-mono">{s.value.toLocaleString()}</span>
+                        <span className="text-slate-400 font-mono">{s.value.toLocaleString(intlLocale)}</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-slate-800">
                         <div className={cn("h-full rounded-full", s.color)}
@@ -155,18 +165,18 @@ export default function AdminOverviewPage() {
             <div className="rounded-xl border border-slate-800 bg-slate-900 overflow-hidden">
               <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
                 <p className="text-sm font-semibold text-white flex items-center gap-2">
-                  <Users className="size-4 text-emerald-400" /> Recent Users
+                  <Users className="size-4 text-emerald-400" /> {t("admin.overview.recentUsers")}
                 </p>
                 <Link href="/admin-panel/clients" className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">
-                  View all →
+                  {t("admin.overview.viewAll")}
                 </Link>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-slate-800 bg-slate-900/60">
-                      {["User","Email","Status","Contacts","Conversations","Joined"].map(h=>(
-                        <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">{h}</th>
+                      {["colUser","colEmail","colStatus","colContacts","colConversations","colJoined"].map(h=>(
+                        <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">{t(`admin.overview.${h}`)}</th>
                       ))}
                     </tr>
                   </thead>
@@ -184,18 +194,18 @@ export default function AdminOverviewPage() {
                         <td className="px-4 py-3 text-slate-400 truncate max-w-[160px]">{c.email}</td>
                         <td className="px-4 py-3">
                           <span className={cn("text-[10px] font-bold px-2 py-0.5 rounded-full border", STATUS_STYLE[c.status] ?? STATUS_STYLE.inactive)}>
-                            {c.wa_connected ? "Connected" : "No WA"}
+                            {c.wa_connected ? t("admin.overview.connected") : t("admin.overview.noWa")}
                           </span>
                         </td>
                         <td className="px-4 py-3 text-slate-400 tabular-nums">{c.contacts}</td>
                         <td className="px-4 py-3 text-slate-400 tabular-nums">{c.conversations}</td>
                         <td className="px-4 py-3 text-slate-500 whitespace-nowrap">
-                          {new Date(c.joined_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
+                          {new Date(c.joined_at).toLocaleDateString(intlLocale,{month:"short",day:"numeric",year:"numeric"})}
                         </td>
                       </tr>
                     ))}
                     {clients.length === 0 && (
-                      <tr><td colSpan={6} className="px-4 py-8 text-center text-sm text-slate-500">No users found.</td></tr>
+                      <tr><td colSpan={6} className="px-4 py-8 text-center text-sm text-slate-500">{t("admin.overview.noUsers")}</td></tr>
                     )}
                   </tbody>
                 </table>

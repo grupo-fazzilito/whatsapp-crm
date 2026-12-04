@@ -3,12 +3,14 @@
 import Link from 'next/link'
 import { UserPlus, Briefcase, Zap } from 'lucide-react'
 import type { ComponentType } from 'react'
+import { useT } from '@/i18n/client'
 
 // Quick-action shortcuts. Each navigates to the page that owns the
 // relevant "create" flow. We deliberately don't try to auto-open any
 // modal on the target page — that'd require touching those pages,
 // which is out of scope here.
 interface Action {
+  /** Translation key. */
   label: string
   href: string
   icon: ComponentType<{ className?: string }>
@@ -16,12 +18,13 @@ interface Action {
 }
 
 const ACTIONS: Action[] = [
-  { label: 'New Contact', href: '/contacts', icon: UserPlus, tint: 'text-primary' },
-  { label: 'New Deal', href: '/pipelines', icon: Briefcase, tint: 'text-teal-400' },
-  { label: 'New Automation', href: '/automations/new', icon: Zap, tint: 'text-primary' },
+  { label: 'dash.quick.newContact', href: '/contacts', icon: UserPlus, tint: 'text-primary' },
+  { label: 'dash.quick.newDeal', href: '/pipelines', icon: Briefcase, tint: 'text-teal-400' },
+  { label: 'dash.quick.newAutomation', href: '/automations/new', icon: Zap, tint: 'text-primary' },
 ]
 
 export function QuickActions() {
+  const t = useT()
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {ACTIONS.map((a) => {
@@ -35,7 +38,7 @@ export function QuickActions() {
             <div className={`flex h-9 w-9 items-center justify-center rounded-lg bg-muted ${a.tint}`}>
               <Icon className="h-4 w-4" />
             </div>
-            <span className="text-sm font-medium text-foreground">{a.label}</span>
+            <span className="text-sm font-medium text-foreground">{t(a.label)}</span>
           </Link>
         )
       })}

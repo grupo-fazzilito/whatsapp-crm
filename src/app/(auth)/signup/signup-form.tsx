@@ -425,7 +425,7 @@ export function SignupForm({ providers, socialError, next = null }: { providers:
                       <Input
                         id="email"
                         type="email"
-                        placeholder="you@example.com"
+                        placeholder={t("common.emailPlaceholder")}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         readOnly={!!inviteToken}

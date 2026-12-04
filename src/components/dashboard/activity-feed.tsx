@@ -15,6 +15,8 @@ import type { ActivityItem, ActivityKind } from '@/lib/dashboard/types'
 import { cn } from '@/lib/utils'
 import { EmptyState } from './empty-state'
 import { Skeleton } from './skeleton'
+import { useI18n } from '@/i18n/client'
+import type { Translator } from '@/i18n/translate'
 
 interface ActivityFeedProps {
   items: ActivityItem[] | null
@@ -43,6 +45,7 @@ export function ActivityFeed({ items, loading }: ActivityFeedProps) {
   // dominating vertical real estate. User expands explicitly via the
   // footer control when they want deeper history.
   const [pageSize, setPageSize] = useState<PageSize>(5)
+  const { t, locale } = useI18n()
 
   const totalLoaded = items?.length ?? 0
   const visible = items?.slice(0, pageSize) ?? []
@@ -56,12 +59,12 @@ export function ActivityFeed({ items, loading }: ActivityFeedProps) {
   return (
     <section className="rounded-xl border border-border bg-card">
       <header className="flex items-center justify-between border-b border-border px-5 py-4">
-        <h2 className="text-sm font-semibold text-foreground">Recent Activity</h2>
+        <h2 className="text-sm font-semibold text-foreground">{t('dash.activity.title')}</h2>
         <Link
           href="/inbox"
           className="text-xs font-medium text-primary hover:text-primary/80"
         >
-          View all →
+          {t('dash.activity.viewAll')}
         </Link>
       </header>
 
@@ -75,8 +78,8 @@ export function ActivityFeed({ items, loading }: ActivityFeedProps) {
         <div className="p-5">
           <EmptyState
             icon={Inbox}
-            title="No activity yet"
-            hint="Activity from messages, deals, broadcasts, and automations will appear here."
+            title={t('dash.activity.empty')}
+            hint={t('dash.activity.emptyHint')}
           />
         </div>
       ) : (
@@ -92,10 +95,10 @@ export function ActivityFeed({ items, loading }: ActivityFeedProps) {
                     <Icon className="h-3.5 w-3.5" />
                   </span>
                   <span className="min-w-0 flex-1 truncate text-sm text-foreground">
-                    {it.text}
+                    {itemText(it, t)}
                   </span>
                   <span className="flex-shrink-0 text-xs text-muted-foreground tabular-nums">
-                    {relativeTime(it.at)}
+                    {relativeTime(it.at, t, locale)}
                   </span>
                 </div>
               )
@@ -114,11 +117,10 @@ export function ActivityFeed({ items, loading }: ActivityFeedProps) {
           </ul>
           <footer className="flex items-center justify-between border-t border-border px-5 py-3 text-xs">
             <span className="text-muted-foreground tabular-nums">
-              Showing {visible.length} of {totalLoaded}
-              {totalLoaded === 50 ? '+' : ''}
+              {t('dash.activity.showing', { shown: visible.length, total: `${totalLoaded}${totalLoaded === 50 ? '+' : ''}` })}
             </span>
             <div className="flex items-center gap-1">
-              <span className="mr-1 text-muted-foreground">Show</span>
+              <span className="mr-1 text-muted-foreground">{t('dash.activity.show')}</span>
               {PAGE_SIZES.map((size, i) => {
                 const disabled = !isSizeUseful(size, i)
                 return (
@@ -147,13 +149,27 @@ export function ActivityFeed({ items, loading }: ActivityFeedProps) {
   )
 }
 
-function relativeTime(iso: string): string {
+/** The row's line in the viewer's language; `text` is the English fallback. */
+function itemText(it: ActivityItem, t: Translator): string {
+  if (!it.i18n) return it.text
+  const vars: Record<string, string | number> = { ...it.i18n.vars }
+  if (vars.name === '') vars.name = t('dash.activity.automationDefault')
+  if (vars.who === '') vars.who = t('dash.activity.someContact')
+  if (typeof vars.status === 'string') {
+    const key = `bc.status.${vars.status}`
+    const label = t(key)
+    if (label !== key) vars.status = label
+  }
+  return t(it.i18n.key, vars)
+}
+
+function relativeTime(iso: string, t: Translator, locale: string): string {
   const then = new Date(iso).getTime()
   if (Number.isNaN(then)) return ''
   const diffSec = Math.round((Date.now() - then) / 1000)
-  if (diffSec < 60) return `${Math.max(1, diffSec)}s ago`
-  if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`
-  if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`
-  if (diffSec < 2_592_000) return `${Math.floor(diffSec / 86400)}d ago`
-  return new Date(iso).toLocaleDateString()
+  if (diffSec < 60) return t('dash.activity.secondsAgo', { n: Math.max(1, diffSec) })
+  if (diffSec < 3600) return t('dash.activity.minutesAgo', { n: Math.floor(diffSec / 60) })
+  if (diffSec < 86400) return t('dash.activity.hoursAgo', { n: Math.floor(diffSec / 3600) })
+  if (diffSec < 2_592_000) return t('dash.activity.daysAgo', { n: Math.floor(diffSec / 86400) })
+  return new Date(iso).toLocaleDateString(locale === 'en' ? 'en-US' : 'es-PE')
 }
