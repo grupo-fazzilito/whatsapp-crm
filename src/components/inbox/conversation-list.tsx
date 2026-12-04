@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useWorkspace } from "@/hooks/use-workspace";
 import { cn } from "@/lib/utils";
 import type { Conversation, ConversationStatus, Profile, Tag } from "@/types";
 import { Search, ChevronDown, ArrowUpDown, Tag as TagIcon, Flag, Hand, X, ListChecks, Check } from "lucide-react";
@@ -122,6 +124,7 @@ export function ConversationList({
   teams = EMPTY_TEAMS,
 }: ConversationListProps) {
   const { t } = useI18n();
+  const canManageTags = useWorkspace().can("admin");
   // Bulk selection: in this mode a click ticks a conversation instead of opening it.
   const [selecting, setSelecting] = useState(false);
   const [picked, setPicked] = useState<Set<string>>(() => new Set());
@@ -405,9 +408,16 @@ export function ConversationList({
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="max-h-80 w-60 border-slate-700 bg-slate-800">
               {tags.length === 0 ? (
-                <DropdownMenuItem disabled className="text-sm text-slate-400">
-                  {t("inboxpro.filters.noTags")}
-                </DropdownMenuItem>
+                <>
+                  <DropdownMenuItem disabled className="text-sm text-slate-400">
+                    {t("inboxpro.filters.noTags")}
+                  </DropdownMenuItem>
+                  {canManageTags && (
+                    <DropdownMenuItem render={<Link href="/settings?tab=tags" />} className="text-sm text-primary">
+                      {t("inboxpro.tags.createFirst")}
+                    </DropdownMenuItem>
+                  )}
+                </>
               ) : (
                 tags.map((tag) => (
                   <DropdownMenuCheckboxItem

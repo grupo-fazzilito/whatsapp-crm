@@ -50,7 +50,10 @@
       "empty": "No hay etiquetas que coincidan.",
       "remove": "Quitar etiqueta {name}",
       "failed": "No se pudo actualizar la etiqueta: {reason}",
-      "more": "+{n}"
+      "more": "+{n}",
+      "noneCreate": "Aún no hay etiquetas. Escribe un nombre arriba para crear la primera.",
+      "manage": "Administrar etiquetas",
+      "createFirst": "Crear etiquetas"
     },
     "header": {
       "resolve": "Resolver",

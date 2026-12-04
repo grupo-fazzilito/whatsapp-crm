@@ -20,6 +20,11 @@ import { POST as quickRepliesPOST } from '@/app/api/quick-replies/route'
 import { POST as commentRulesPOST } from '@/app/api/comment-rules/route'
 import { PUT as buttonRulesPUT } from '@/app/api/whatsapp/templates/[id]/button-rules/route'
 import { PATCH as conversationPATCH } from '@/app/api/conversations/[id]/route'
+import { POST as tagsPOST } from '@/app/api/tags/route'
+import { PATCH as tagPATCH } from '@/app/api/tags/[id]/route'
+import { POST as pipelinesPOST } from '@/app/api/pipelines/route'
+import { POST as teamsPOST } from '@/app/api/teams/route'
+import { POST as productsPOST } from '@/app/api/catalog/products/route'
 import { callRoute, errorOf, type InternalResult } from './internal'
 import { ToolError, apiContextOf, defineTool } from './tool-kit'
 import { logActivity, restoreData, type UndoModel } from './activity'
@@ -148,7 +153,7 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
 
   defineTool(server, p,
     'tag_contact',
-    { title: 'Tag a contact', description: 'Adds a tag (by id, or by name: created if missing) to a contact.', write: true, input: z.object({ contact_id: id, tag_id: id.optional(), name: z.string().max(50).optional(), color: z.string().max(20).optional() }) },
+    { title: 'Tag a contact', description: 'Adds a tag (by id, or by name: created if missing) to a contact. To only create a tag, use create_tag.', write: true, input: z.object({ contact_id: id, tag_id: id.optional(), name: z.string().max(50).optional(), color: z.string().max(20).optional() }) },
     async ({ contact_id, ...tag }) => {
       if (!tag.tag_id && !tag.name) throw new ToolError('Send tag_id or name.')
       const r = await addTag(ws.id, contact_id, tag)
@@ -162,6 +167,91 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     await logActivity(p, { tool: 'untag_contact', summary: 'Etiqueta quitada', targetType: 'contact', targetId: a.contact_id })
     return { ok: true }
   })
+
+  // ---------------- Standalone setup (no contact or conversation needed) ----------------
+
+  const color = z.string().regex(/^#[0-9a-f]{3,8}$/i).optional().describe('Hex color, e.g. #22c55e.')
+
+  defineTool(server, p,
+    'create_tag',
+    {
+      title: 'Create a tag',
+      description: 'New tag for the business, to use later on contacts and conversations. No contact needed.',
+      write: true,
+      input: z.object({ name: z.string().min(1).max(100), color, ai_hint: z.string().max(300).optional().describe('When the AI agent should apply it.') }),
+    },
+    async (a) => {
+      const { tag } = must(await callRoute<{ tag: { id: string } }>(tagsPOST, { method: 'POST', path: '/api/tags', body: a }))
+      await logActivity(p, { tool: 'create_tag', summary: `Etiqueta creada: ${a.name}`, targetType: 'tag', targetId: tag.id, undo: { kind: 'delete', model: 'tags', id: tag.id } })
+      return { tag }
+    },
+  )
+
+  defineTool(server, p,
+    'update_tag',
+    { title: 'Update a tag', description: "Rename a tag or change its color or AI hint.", write: true, role: 'admin', input: z.object({ tag_id: id, name: z.string().min(1).max(100).optional(), color, ai_hint: z.string().max(300).optional() }) },
+    async ({ tag_id, ...body }) => {
+      const res = must(await callRoute(tagPATCH, { method: 'PATCH', path: `/api/tags/${tag_id}`, params: { id: tag_id }, body }))
+      await logActivity(p, { tool: 'update_tag', summary: `Etiqueta editada: ${body.name ?? tag_id}`, targetType: 'tag', targetId: tag_id })
+      return res
+    },
+  )
+
+  defineTool(server, p,
+    'create_pipeline',
+    {
+      title: 'Create a pipeline',
+      description: 'New sales pipeline with its stages in order (e.g. Nuevo, Cotizado, Ganado). Deals are added later.',
+      write: true,
+      role: 'admin',
+      input: z.object({ name: z.string().min(1).max(200), stages: z.array(z.object({ name: z.string().min(1).max(200), color })).max(20).optional() }),
+    },
+    async (a) => {
+      const { pipeline } = must(await callRoute<{ pipeline: { id: string } }>(pipelinesPOST, { method: 'POST', path: '/api/pipelines', body: a }))
+      await logActivity(p, { tool: 'create_pipeline', summary: `Embudo creado: ${a.name}`, targetType: 'pipeline', targetId: pipeline.id, undo: { kind: 'delete', model: 'pipelines', id: pipeline.id } })
+      return { pipeline }
+    },
+  )
+
+  defineTool(server, p,
+    'create_team',
+    {
+      title: 'Create a team',
+      description: 'New team of people (e.g. Ventas, Soporte) to route conversations to. Members are optional (ids from list_members).',
+      write: true,
+      role: 'admin',
+      input: z.object({ name: z.string().min(1).max(80), description: z.string().max(300).optional(), member_ids: z.array(id).max(200).optional() }),
+    },
+    async (a) => {
+      const { team } = must(await callRoute<{ team: { id: string } }>(teamsPOST, { method: 'POST', path: '/api/teams', body: a }))
+      await logActivity(p, { tool: 'create_team', summary: `Equipo creado: ${a.name}`, targetType: 'team', targetId: team.id })
+      return { team }
+    },
+  )
+
+  defineTool(server, p,
+    'create_product',
+    {
+      title: 'Create a product',
+      description: 'New catalog product (price in the business currency). Photos and variants are added from the panel (Catálogo).',
+      write: true,
+      role: 'admin',
+      module: 'products',
+      input: z.object({
+        name: z.string().min(1).max(200),
+        price: z.number().min(0),
+        description: z.string().max(5000).optional(),
+        compare_at_price: z.number().min(0).optional().describe('Price before a discount.'),
+        stock: z.number().int().min(0).optional().describe('Units in stock; omit when not tracked.'),
+      }),
+    },
+    async (a) => {
+      const product = { ...a, compare_at_price: a.compare_at_price ?? null, stock: a.stock ?? null, images: [], tags: [] }
+      const { id: productId } = must(await callRoute<{ id: string }>(productsPOST, { method: 'POST', path: '/api/catalog/products', body: { product, variants: [] } }))
+      await logActivity(p, { tool: 'create_product', summary: `Producto creado: ${a.name}`, targetType: 'product', targetId: productId })
+      return { product: { id: productId, name: a.name, price: a.price } }
+    },
+  )
 
   defineTool(server, p,
     'merge_contacts',

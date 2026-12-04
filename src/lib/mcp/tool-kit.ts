@@ -47,7 +47,7 @@ export interface ToolDef<S extends z.ZodObject> {
  */
 export function toolAllowed(p: McpPrincipal, def: Pick<ToolDef<z.ZodObject>, 'role' | 'module'>, name?: string): boolean {
   if (!hasRole(p.actor.role, def.role ?? 'agent')) return false
-  if (name && !toolSectionAllowed(p.actor.sections, name)) return false
+  if (name && !toolSectionAllowed(p.actor.sections, name, p.actor.role)) return false
   if (def.module) {
     const { modules } = resolveIndustry(p.actor.workspace.industry, p.actor.workspace.settings)
     if (!modules[def.module]) return false

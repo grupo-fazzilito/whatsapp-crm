@@ -1351,6 +1351,7 @@ export function MessageThread({
           tags={tags}
           tagsById={tagsById}
           canCreate
+          canManage={can("admin")}
           onLinksChange={handleTagLinksChange}
           onTagCreated={(tag) => onTagCreated?.(tag)}
         />
