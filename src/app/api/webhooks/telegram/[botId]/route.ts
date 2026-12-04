@@ -1,5 +1,5 @@
 import { NextResponse, after } from 'next/server'
-import { findChannelByExternalId } from '@/lib/channels/store'
+import { findChannelByExternalId, isPaused } from '@/lib/channels/store'
 import { parseTelegramUpdate, type TgUpdate } from '@/lib/channels/parsers/telegram'
 import { answerCallbackQuery, applyBusinessConnection, fetchBusinessConnection, resolveHashedReplies, secretMatches } from '@/lib/channels/telegram-server'
 import { findOrCreateContact, ingestEvents } from '@/lib/messaging/ingest'
@@ -61,7 +61,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ bot
 
 /** The bot itself, or one of its business-account channels (same workspace only). */
 async function channelFor(bot: LoadedChannel, externalId: string): Promise<LoadedChannel | null> {
-  if (externalId === bot.external_id) return bot
+  if (externalId === bot.external_id) return isPaused(bot) ? null : bot
   let channel = await findChannelByExternalId('telegram', externalId)
   // Connected before the bot listened to Business updates: ask Telegram for the connection.
   if (!channel && externalId.startsWith(`${bot.external_id}:`)) {
@@ -75,5 +75,6 @@ async function channelFor(bot: LoadedChannel, externalId: string): Promise<Loade
     console.warn(`[telegram] no business channel ${externalId}; ignoring`)
     return null
   }
-  return channel
+  // Paused by the business (or switched off in Telegram): nothing comes in.
+  return isPaused(channel) ? null : channel
 }

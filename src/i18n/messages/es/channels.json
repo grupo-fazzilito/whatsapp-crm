@@ -48,7 +48,8 @@
       "editWidget": "Configurar widget",
       "pause": "Pausar",
       "resume": "Reactivar",
-      "delete": "Eliminar"
+      "delete": "Eliminar",
+      "pausedNote": "En pausa: Whasalia no recibe ni responde mensajes por este canal (ni la IA, ni flujos, ni automatizaciones) y no se puede enviar desde la bandeja. Usa «Reactivar» para volver."
     },
     "connect": {
       "title": "Conectar canal",

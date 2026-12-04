@@ -7,7 +7,7 @@ import { decrypt } from '@/lib/whatsapp/encryption'
 import { parseTemplateStatusUpdates, parseWhatsAppCoexistence, parseWhatsAppWebhook, type CoexBatch, type WaWebhookBody } from '@/lib/channels/parsers/whatsapp'
 import { applyTemplateStatusUpdate } from '@/lib/templates/meta'
 import { parseMetaMessagingWebhook, type MetaMessagingBody } from '@/lib/channels/parsers/meta-messaging'
-import { findChannelByExternalId } from '@/lib/channels/store'
+import { findChannelByExternalId, isPaused } from '@/lib/channels/store'
 import { ingestEvents } from '@/lib/messaging/ingest'
 import { parseOptins } from '@/lib/messenger-marketing/model'
 import { applyOptins, maybeAutoInvite } from '@/lib/messenger-marketing/server'
@@ -88,6 +88,8 @@ async function dispatch(type: ChannelType, events: InboundEvent[]) {
       console.warn(`[webhook] no ${type} channel for external id ${externalId}; ignoring ${list.length} event(s)`)
       continue
     }
+    // Paused by the business: nothing comes in, nothing is answered.
+    if (isPaused(channel)) continue
     await ingestEvents(channel, list)
     // Messenger: ask new customers whether they want offers (when the business turned it on).
     if (type === 'messenger') await maybeAutoInvite(channel, list.flatMap((e) => (e.kind === 'message' ? [e.from.externalId] : [])))
@@ -103,7 +105,7 @@ async function dispatchComments(events: CommentEvent[]) {
   }
   for (const list of byChannel.values()) {
     const channel = await findChannelByExternalId(list[0].channelType, list[0].channelExternalId)
-    if (channel) await handleComments(channel, list)
+    if (channel && !isPaused(channel)) await handleComments(channel, list)
   }
 }
 
@@ -113,6 +115,7 @@ async function dispatchCalls(events: CallEvent[]) {
   for (const ev of events) byNumber.set(ev.phoneNumberId, [...(byNumber.get(ev.phoneNumberId) ?? []), ev])
   for (const [phoneNumberId, list] of byNumber) {
     const channel = await findChannelByExternalId('whatsapp', phoneNumberId)
+    if (channel && isPaused(channel)) continue
     if (channel) await handleCallEvents(channel, list)
     else console.warn(`[webhook] no whatsapp channel for ${phoneNumberId}; ignoring ${list.length} call event(s)`)
   }
