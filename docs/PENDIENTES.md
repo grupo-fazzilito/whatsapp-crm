@@ -169,6 +169,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] Probar mensajes directos con la cuenta real: recibir texto e imagen, responder desde la Bandeja, agente de IA, y ver en los logs que llega `im_receive_msg` — 🧑🤖
 - [ ] TikTok pide **Advanced Access** o **cuenta de empresa verificada** para mensajes (`has_advanced_access` en `/business/get/`), y una revisión de seguridad y privacidad de datos para cuentas fuera de EE. UU.; confirmar si aplica a @fazzilwood si los mensajes no llegan — 🧑
 - [ ] Tras la aprobación: volver a mencionar TikTok en la web (portada, features y precios; se quitó el "TikTok, próximamente" el 2026-10-15 porque los revisores rechazan sitios con "coming soon") — 🤖
+- [ ] Tras la aprobación: artículo del centro de ayuda «Conectar TikTok» (es/en) con los pasos reales, término «TikTok» en el glosario, y volver a ponerlo en `llms.txt` y en el texto del plan gratis («1 TikTok»), de donde se quitó el 2026-12-04 — 🤖
 - [ ] Cuenta de TikTok **Business** de prueba, fuera de la UE/Reino Unido, con "recibir mensajes de todos" activado — 🧑
 
 ## 8b. Telegram
@@ -244,6 +245,10 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [x] "Estado preparado": destino «Estado de WhatsApp» en Publicaciones (te llega la foto/video con el texto y una página para compartir en el estado) — 🤖 (2026-11-06)
 
 ## 9. Mantenimiento
+
+- [ ] **«Pausar» un canal no detiene WhatsApp, Instagram, Messenger ni Telegram**: el código solo bloquea los canales pausados del chat web; en los demás los mensajes siguen llegando y la IA sigue respondiendo. Revisar y bloquear igual en todos (encontrado al escribir la ayuda de canales, 2026-12-04) — 🤖
+- [ ] **Telegram Business en el plan gratis**: la cuenta personal cuenta como un segundo Telegram y, sin plan, el canal no se crea y no se avisa nada. Mostrar el aviso de «1 cuenta por servicio» como en los demás canales — 🤖
+- [ ] Dos errores de conexión salen en inglés al usuario en español («already connected» y «number registration failed»): traducirlos — 🤖
 
 - [x] Quitada la importación desde Mercado Libre y portales inmobiliarios; queda solo Catálogo → Importar (CSV / Excel) — 🤖 (2026-10-14, rama `feat/remove-portal-imports`)
 - [x] **Catálogo en PDF**: el administrador arma el diseño en Catálogo → Diseño del PDF (modal con vista previa en vivo, 3 diseños, 1/2/3/4/6/9 por hoja o lista, qué se ve, foto principal y extras por producto, texto y campos propios, logo, color, fondo, portada, encabezado, pie, textos, formas de pago con QR) o sube su propio PDF (hasta 20 MB). El equipo solo descarga (Descargar PDF). El PDF se guarda ya generado y se regenera solo cuando cambian productos, diseño o datos del negocio, así la descarga es inmediata. A4 — 🤖 (2026-12-01)

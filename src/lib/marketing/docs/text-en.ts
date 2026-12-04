@@ -67,20 +67,56 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
   },
   "instagram-y-messenger": {
     term: "Instagram and Messenger",
-    short: "Direct messages from your professional Instagram account and your Facebook page, answered in the Whasalia inbox.",
+    short: "Direct messages from your professional Instagram account and your Facebook page, connected together with Facebook and answered in the Whasalia inbox.",
     body: [
       "Instagram Direct and Messenger are the private messages of Instagram and of Facebook pages. Both connect through Meta's official API.",
-      "In Whasalia you connect them in Channels → Connect channel with “Continue with Facebook”: you pick the pages and Instagram accounts and press “Connect selected”. Instagram must be a professional account linked to a page, and in the Instagram app you must turn on “Allow access to messages”.",
-      "This way you answer Instagram and Facebook next to WhatsApp, with the same team, the same AI agents and automatic comment replies.",
+      "In Whasalia both connect with the same button, “Continue with Facebook”: in “Choose what to connect” you tick the pages (Messenger) and the Instagram accounts linked to them, and press “Connect selected”. Each page and each Instagram account becomes its own channel, with its own AI agent.",
+      "This way you answer Instagram and Facebook next to WhatsApp and Telegram, with the same team, the same AI agents and automatic comment replies.",
+    ],
+  },
+  "instagram-direct": {
+    term: "Instagram Direct",
+    short: "The direct messages of your professional Instagram account, answered in the Whasalia inbox.",
+    body: [
+      "Instagram Direct is Instagram's private message inbox. A business can connect it to a system through Meta's official API, as long as the account is professional and linked to a Facebook page.",
+      "In Whasalia you connect it in Channels → Connect channel → Instagram, with “Continue with Facebook”. First, in the Instagram app, turn on “Allow access to messages”. You receive text, photos, videos, audio and reactions, and answer from the inbox with your team or an AI agent.",
+      "You can send free-form replies up to 24 hours after the customer's last message. Instagram has no templates: after that, you have to wait for the customer to write again.",
+    ],
+  },
+  messenger: {
+    term: "Messenger",
+    short: "The private messages of your Facebook page, answered in the Whasalia inbox.",
+    body: [
+      "Messenger is Facebook's chat. When someone writes to your page, the message arrives through Messenger. It connects to a system through Meta's official API.",
+      "In Whasalia you connect it in Channels → Connect channel → Messenger, with “Continue with Facebook”: you pick the pages you manage and press “Connect selected”. Each page is a channel with its own AI agent.",
+      "As on Instagram, you can send free-form replies up to 24 hours after the customer's last message. You can also answer the comments on your Facebook posts automatically and message the person who commented privately.",
     ],
   },
   "bot-de-telegram": {
     term: "Telegram bot",
     short: "Your business's Telegram bot connected to Whasalia to receive and answer messages from the inbox.",
     body: [
-      "Telegram lets you create bots for free with @BotFather. Each bot has a link your customers open to write to you.",
-      "In Whasalia you connect it in Channels → Connect channel → Telegram: you create the bot in @BotFather, copy the token it gives you and paste it. With Telegram Premium you can also answer your personal account's chats through the bot (Telegram Business).",
-      "It's a channel with no approvals and no message costs, useful if your customers already use Telegram.",
+      "Telegram lets you create bots for free with @BotFather. Each bot has a link (t.me/…) your customers open to write to you.",
+      "In Whasalia you connect it in Channels → Connect channel → Telegram: you create the bot in @BotFather, copy the token it gives you, paste it in “Bot token” and press “Connect”. You receive text, photos, audio, documents and more, and answer from the inbox with your team or an AI agent. With Telegram Premium you can also answer your personal account's chats through the bot (Telegram Business).",
+      "It's a channel with no approvals, no cost per message and no 24-hour window. One catch: a bot can't write first, so the customer has to open the bot and message it.",
+    ],
+  },
+  "telegram-business": {
+    term: "Telegram Business",
+    short: "The Telegram Premium feature that lets your bot answer the chats of your personal Telegram account.",
+    body: [
+      "Telegram Business is part of Telegram Premium. It lets you connect a bot to your personal account so it handles your chats on your behalf.",
+      "In Whasalia you turn on Business Mode in @BotFather and then, in Telegram, go to Settings → Telegram Business → Chatbots and add your bot. Your chats reach the inbox as a separate channel called “Personal account” and replies go out with your name. What you type on your phone also shows in the inbox and pauses the AI in that chat.",
+      "The personal account counts as a second Telegram account, so you need the monthly plan. The bot only sees new messages, not earlier chats.",
+    ],
+  },
+  "menu-de-bienvenida": {
+    term: "Welcome menu",
+    short: "The options a customer gets when they first write to a channel, so the right AI agent or person handles them.",
+    body: [
+      "A welcome menu asks customers what they need (for example Products, Support or Appointments) before anyone answers. That way each case reaches the right place.",
+      "In Whasalia it is set per channel: in Channels, on the channel card, press “Configure” under “Welcome menu”. You write the question and up to 10 options, and choose who handles each one: an AI agent or your human team. On WhatsApp, up to 3 options go as buttons and 4 to 10 as a list. On Telegram they go as buttons. On Instagram, Messenger and the web chat it adapts to quick replies or a numbered menu.",
+      "When it's on, the menu takes priority over the channel's agent in new conversations.",
     ],
   },
   // Inbox
@@ -327,7 +363,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "In Whasalia you only pay for what's automatic, and it's measured in credits. Answering by hand never costs anything, however many people are on your team.",
       "Credits are used by: AI replies and actions (replies, AI follow-ups, summaries, suggested replies, audio transcription, image reading, data saved to the CRM), each automatically answered comment (1 credit, always), each flow run by a customer (1 credit, however many steps), each automation message (1 credit) and each appointment reminder (1 credit). The full list with each action's cost is in Settings → Billing → “See usage”.",
-      "The free plan includes welcome credits to try the AI and the monthly plan includes 1,000 credits a month. If they run out, the AI pauses and messages reach the inbox for your team.",
+      "The free plan includes welcome credits to try the AI and the monthly plan includes a bundle of credits each month (the current amount is on the Pricing page). If they run out, the AI pauses and messages reach the inbox for your team.",
     ],
   },
   "creditos-adicionales": {
@@ -359,10 +395,10 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
   },
   "plan-mensual": {
     term: "Monthly plan",
-    short: "Whasalia's paid plan in Peruvian soles: 1,000 credits a month, unlimited accounts per service and extra credits if they run out.",
+    short: "Whasalia's paid plan in Peruvian soles: a bundle of credits each month, unlimited accounts per service and extra credits if they run out.",
     body: [
       "The monthly plan is paid in soles by card, through Culqi, and renews every month. The current price is on the Pricing page.",
-      "It includes 1,000 credits a month, unlimited accounts of each service, Marian with no cost per question, CSV exports and backups. If credits run out, extra credits follow and are billed proportionally on the next invoice, up to your extra usage limit. You subscribe with the “Subscribe” button in the top bar or in Settings → Billing.",
+      "It includes a bundle of credits each month (the current amount is on the Pricing page), unlimited accounts of each service, Marian with no cost per question, CSV exports and backups. If credits run out, extra credits follow and are billed proportionally on the next invoice, up to your extra usage limit. You subscribe with the “Subscribe” button in the top bar or in Settings → Billing.",
       "There's no per-user charge. You can cancel at any time and the plan stays active until the end of the paid period.",
     ],
   },
@@ -736,22 +772,24 @@ export const HELP_EN: Record<string, HelpText> = {
   },
   "conectar-whatsapp": {
     title: "Connect WhatsApp (coexistence and new number)",
-    summary: "Connect your WhatsApp number to Whasalia through Meta's official API, keeping the phone app (coexistence) or as an API-only number.",
+    summary: "Connect your WhatsApp number to Whasalia through Meta's official API: keeping the WhatsApp Business app on your phone (coexistence) or as an API-only number.",
     sections: [
       {
         heading: "Before you start",
         bullets: [
           "You need to be an admin of the business in Whasalia.",
-          "Have your Facebook account at hand: Meta will ask you to sign in.",
+          "Have your Facebook account at hand: Meta will ask you to sign in and choose or create your WhatsApp Business account.",
           "Whasalia uses only Meta's official API (Cloud API) with its embedded signup. It doesn't use WhatsApp Web or unofficial apps.",
-          "On the free plan you can connect 1 WhatsApp number; on the monthly plan, as many as you want.",
+          "A number can be connected to only one Whasalia business at a time.",
+          "On the free plan you can connect 1 WhatsApp number. On the monthly plan you connect as many as you want: each number has its own card in Channels, its own AI agent and its own welcome menu.",
         ],
       },
       {
         heading: "Choose how to connect your number",
         bullets: [
-          "Coexistence: for the number you already use in the WhatsApp Business app. It keeps working on the phone and also reaches Whasalia. You bring your contacts and chat history (up to 6 months). You need WhatsApp Business app 2.24.17 or later and must open it at least once every 14 days. WhatsApp calls keep ringing on the phone.",
-          "WhatsApp API only (Cloud API): the number works only in Whasalia, without the app. You receive and answer WhatsApp calls from the inbox and get more sending capacity. It's verified with a code by SMS or call. If the number is already on WhatsApp, you must first delete that account in the app; the phone's history isn't brought over.",
+          "Coexistence: WhatsApp Business app + Whasalia. For the number you already use in the WhatsApp Business app. It keeps working on the phone and also reaches Whasalia. You bring your contacts and chat history (up to 6 months). You need WhatsApp Business app 2.24.17 or later and must open it at least once every 14 days.",
+          "Meta's limits in coexistence: WhatsApp calls keep ringing on the phone; at most 20 messages per second; groups, disappearing and view-once messages don't sync; broadcast lists become read-only; and linked devices such as WhatsApp Web are unlinked.",
+          "WhatsApp API only (Cloud API): the number works only in Whasalia, without the app. You can receive and answer WhatsApp calls from the inbox and get more sending capacity (up to 80 messages per second). It's verified with a code by SMS or call. If the number is already on WhatsApp, you must first delete that account in the app; the phone's history isn't brought over.",
         ],
       },
       {
@@ -760,51 +798,192 @@ export const HELP_EN: Record<string, HelpText> = {
           "Go to Channels and press “Connect channel”.",
           "Choose WhatsApp.",
           "In “How do you want to connect your number?”, choose “Coexistence: WhatsApp Business app + Whasalia” or “WhatsApp API only (Cloud API)”.",
-          "Optional: enter the 6-digit two-step verification PIN if your number already has one.",
+          "API only: if your number already has two-step verification, enter its 6-digit PIN in “Two-step verification PIN (optional)”. If it doesn't, Whasalia creates one and stores it encrypted.",
+          "Optional: in “AI agent” choose the agent that will answer on this number, or leave “No agent (humans only)”.",
           "Press “Connect WhatsApp”. A Meta window opens: sign in with Facebook and choose or create your WhatsApp Business account and the number.",
-          "For coexistence, scan the QR code Meta shows you with the WhatsApp Business app. For a new number, enter the code that arrives by SMS or call.",
-          "When you finish, the number shows as connected in Channels.",
+          "For coexistence, scan the QR code Meta shows you with the WhatsApp Business app. For API only, enter the code that arrives by SMS or call.",
+          "When you finish, Whasalia confirms the connection and the number shows up in Channels.",
         ],
       },
       {
         heading: "After connecting",
         bullets: [
-          "In coexistence, what you send from the phone shows in the inbox as “Sent from the phone” and the AI agent pauses in that conversation. Keep the app open for a few minutes so your contacts and history arrive.",
+          "In coexistence, keep the app open for a few minutes: your contacts and chat history arrive, marked as “Imported history”. What you send from the phone shows in the inbox as “Sent from the phone (WhatsApp Business)”.",
+          "AI agent: on the number's card, choose it under “AI agent”. With “No agent (humans only)” only your team answers. When someone replies from the inbox or, in coexistence, from the phone, the AI pauses in that conversation.",
+          "Welcome menu: press “Configure” on the card so customers pick an option when they first write and the agent or person you chose handles them.",
           "To send templates, add a payment method in WhatsApp Manager. Meta charges for templates at its official rates; Whasalia adds no markup.",
-          "For the AI to answer, edit the channel in Channels and choose an AI agent.",
+          "Calls: on an API-only number, the “WhatsApp calls” box on the card has “Turn on calls”. Calls ring in the inbox and are answered from the browser. Meta requires the number to have a messaging limit of 2,000 unique recipients a day or more.",
+          "With “Edit”, in the card menu, you change the channel name and purpose (for example Sales or Support).",
+        ],
+      },
+      {
+        heading: "What you receive and can send",
+        bullets: [
+          "You receive text, photos, videos, audio and voice notes, documents, stickers, locations, button replies, reactions and orders placed from the WhatsApp catalog.",
+          "From the inbox you send text, images, videos, audio and PDFs up to 16 MB, and you can react to messages.",
+          "Messages with options, such as the welcome menu, go out as WhatsApp buttons or lists.",
+          "If the customer comes from a click-to-WhatsApp ad or a campaign link, Whasalia saves that source on the contact.",
+        ],
+      },
+      {
+        heading: "24-hour window and templates",
+        paragraphs: [
+          "You can send free-form messages up to 24 hours after the customer's last message. In the conversation you see how much time is left.",
+          "When the window expires, the reply box shows “Window expired: use a template”. Press “Send template”, choose an approved template and fill in its variables. Templates are created in Settings → Templates and Meta reviews them before approving them. They also let you write to a customer first and send broadcasts.",
+        ],
+      },
+      {
+        heading: "Disconnect and common problems",
+        bullets: [
+          "To disconnect a number, open its card menu and press “Delete”. Conversations are kept and marked “account disconnected”; if you connect the same number again, they come back to it.",
+          "“The Facebook SDK couldn't load”: turn off your ad or content blocker for Whasalia and try again.",
+          "“The Facebook connection was cancelled” or “We didn't receive the WhatsApp account from Facebook”: the Meta window closed before finishing. Start again and complete every step.",
+          "The number is already connected: a number can be in only one Whasalia business. Remove it from the other business first.",
+          "The card shows “Error” with a notice that the number couldn't be registered: check the two-step verification PIN, delete the channel and connect it again.",
+          "Coexistence: if you see “Chat history couldn't be requested”, new messages still arrive. Remember to open the app at least once every 14 days.",
+          "You can't send templates: check that they are approved in Settings → Templates and that your account has a payment method in WhatsApp Manager.",
         ],
       },
     ],
   },
-  "conectar-instagram-y-messenger": {
-    title: "Connect Instagram and Messenger",
-    summary: "Receive the direct messages of your professional Instagram account and your Facebook page in the Whasalia inbox.",
+  "conectar-instagram": {
+    title: "Connect Instagram",
+    summary: "Receive and answer the direct messages of your professional Instagram account in the Whasalia inbox, and answer the comments on your posts automatically.",
     sections: [
       {
         heading: "Requirements",
         bullets: [
-          "Be an admin of the business in Whasalia and manage the Facebook page.",
-          "Instagram must be a professional account linked to a Facebook page.",
+          "Be an admin of the business in Whasalia.",
+          "A professional Instagram account linked to a Facebook page you manage.",
           "In the Instagram app, on the business account, go to Settings → Messages and story replies → Connected tools and turn on “Allow access to messages”. Without this, direct messages don't reach Whasalia.",
+          "An Instagram account can be connected to only one Whasalia business at a time.",
+          "On the free plan you can connect 1 Instagram account; on the monthly plan, as many as you want.",
         ],
       },
       {
         heading: "Steps",
         steps: [
           "Go to Channels and press “Connect channel”.",
-          "Choose Instagram or Messenger.",
-          "Press “Continue with Facebook” and sign in.",
-          "Select the pages (Messenger) and Instagram accounts you want to answer.",
-          "Press “Connect selected”.",
+          "Choose Instagram.",
+          "Press “Continue with Facebook”, sign in and accept the permissions. If Facebook asks which pages to share, tick the page linked to your Instagram.",
+          "Back in Whasalia, in “Choose what to connect”, tick the account (it shows as Instagram @username under its page). If you want, also tick the page to answer Messenger.",
+          "Optional: write a purpose and choose the AI agent.",
+          "Press “Connect selected”. The account shows up in Channels.",
         ],
       },
       {
-        heading: "After connecting",
+        heading: "What you receive and can send",
         bullets: [
-          "Messages arrive in the Inbox next to WhatsApp and the other channels.",
-          "Choose an AI agent for each channel from Channels → Edit.",
-          "Set up automatic replies to your posts' comments in Automations → Comments. Each automatically answered comment uses 1 credit.",
-          "On the free plan you can connect 1 Instagram account and 1 Facebook page; on the monthly plan, as many as you want.",
+          "You receive text, photos, videos, audio, files and reactions. Replies to your stories arrive as text messages.",
+          "Whasalia shows the customer's name and @username when Meta shares them.",
+          "From the inbox you send text, images, videos, audio and PDFs up to 16 MB, and you can react to messages. Instagram shows text as is, without bold.",
+          "Messages with options, such as the welcome menu, show as quick replies (up to 13); with more options, as a numbered menu.",
+          "If the customer comes from an ad or a campaign link, Whasalia saves that source on the contact.",
+          "Comments: in Automations → Comments you create rules that answer the comments on your posts and message the person who commented privately. The private message is sent only once per comment, within 7 days (a Meta rule). Each automatically answered comment uses 1 credit.",
+        ],
+      },
+      {
+        heading: "24-hour window",
+        paragraphs: [
+          "You can send free-form replies up to 24 hours after the customer's last message. In the conversation you see how much time is left.",
+          "Instagram has no templates. When the window expires, the reply box shows “Window expired: wait for the customer to write”: you can only reply again once the customer writes.",
+        ],
+      },
+      {
+        heading: "AI agent and welcome menu",
+        bullets: [
+          "On the account's card, in Channels, choose the agent under “AI agent”. You can use a different agent on each channel, or “No agent (humans only)”.",
+          "With “Configure” under “Welcome menu”, customers pick an option when they first write and the agent or person you chose handles them.",
+          "When a team member replies, the AI pauses in that conversation.",
+        ],
+      },
+      {
+        heading: "Disconnect and reconnect",
+        bullets: [
+          "To disconnect, open the card menu and press “Delete”. Conversations are kept and marked “account disconnected”; if you connect the same account again, they come back to it. The comment rules of that account turn back on by themselves.",
+          "To reconnect, for example to grant a new permission, delete the account and connect it again with “Continue with Facebook”. While it's still connected it shows as “Already connected” and can't be ticked.",
+        ],
+      },
+      {
+        heading: "Common problems",
+        bullets: [
+          "Direct messages don't arrive: turn on “Allow access to messages” in the Instagram app (see the requirements).",
+          "“No professional Instagram account linked.”: switch the account to professional in Instagram and link it to your Facebook page. Then connect again.",
+          "“Your Facebook account doesn't manage any page (or you didn't select one).”: in the Facebook window tick the page linked to your Instagram, or ask for admin access to that page.",
+          "“You cancelled the login or didn't grant the required permissions.”: try again and accept every permission Facebook asks for.",
+          "“The Facebook session expired or no pages were found.”: you have 15 minutes to choose what to connect. Start again from “Connect channel”.",
+          "“Connected in another business”: that account is already in another Whasalia business. Remove it there first.",
+          "The card shows a webhook subscription notice, or messages stop going out with a token or permission error: delete the account and connect it again with “Continue with Facebook”.",
+          "Comment rules say “Missing permission: connect the account again in Channels.”: delete the account and connect it again to grant the comments permission.",
+        ],
+      },
+    ],
+  },
+  "conectar-messenger": {
+    title: "Connect Messenger (Facebook page)",
+    summary: "Receive and answer the messages of your Facebook page in the Whasalia inbox, and answer the comments on your posts automatically.",
+    sections: [
+      {
+        heading: "Requirements",
+        bullets: [
+          "Be an admin of the business in Whasalia.",
+          "Manage, on Facebook, the page you want to answer.",
+          "A page can be connected to only one Whasalia business at a time.",
+          "On the free plan you can connect 1 Facebook page; on the monthly plan, as many as you want.",
+        ],
+      },
+      {
+        heading: "Steps",
+        steps: [
+          "Go to Channels and press “Connect channel”.",
+          "Choose Messenger.",
+          "Press “Continue with Facebook”, sign in and accept the permissions. If Facebook asks which pages to share, tick the ones you want to answer.",
+          "Back in Whasalia, in “Choose what to connect”, tick Messenger on each page. If the page has a linked Instagram account, you can tick it too. “Select all” ticks every available one.",
+          "Optional: write a purpose and choose the AI agent.",
+          "Press “Connect selected”. Each page shows up in Channels as its own channel.",
+        ],
+      },
+      {
+        heading: "What you receive and can send",
+        bullets: [
+          "You receive text, photos, videos, audio, files and locations. Whasalia shows the customer's name when Meta shares it.",
+          "From the inbox you send text, images, videos, audio and PDFs up to 16 MB. Messenger shows text as is, without bold. On Messenger you can't react to messages from Whasalia.",
+          "Messages with options, such as the welcome menu, show as quick replies (up to 13); with more options, as a numbered menu.",
+          "If the customer comes from an ad or a campaign link, Whasalia saves that source on the contact.",
+          "Comments: in Automations → Comments you create rules that answer the comments on your Facebook posts and message the person who commented privately. The private message is sent only once per comment, within 7 days (a Meta rule). Each automatically answered comment uses 1 credit.",
+        ],
+      },
+      {
+        heading: "24-hour window",
+        paragraphs: [
+          "You can send free-form replies up to 24 hours after the customer's last message. In the conversation you see how much time is left.",
+          "Messenger has no templates in Whasalia. When the window expires, the reply box shows “Window expired: wait for the customer to write”: you can only reply again once the customer writes.",
+        ],
+      },
+      {
+        heading: "AI agent and welcome menu",
+        bullets: [
+          "On the page's card, in Channels, choose the agent under “AI agent”. Each page can have its own agent, or “No agent (humans only)”.",
+          "With “Configure” under “Welcome menu”, customers pick an option when they first write and the agent or person you chose handles them.",
+          "When a team member replies, the AI pauses in that conversation.",
+        ],
+      },
+      {
+        heading: "Disconnect and reconnect",
+        bullets: [
+          "To disconnect, open the card menu and press “Delete”. Conversations are kept and marked “account disconnected”; if you connect the same page again, they come back to it. The comment rules of that page turn back on by themselves.",
+          "To reconnect, for example to grant a new permission, delete the page and connect it again with “Continue with Facebook”. While it's still connected it shows as “Already connected” and can't be ticked.",
+        ],
+      },
+      {
+        heading: "Common problems",
+        bullets: [
+          "“Your Facebook account doesn't manage any page (or you didn't select one).”: in the Facebook window tick the page, or ask for admin access to that page.",
+          "“You cancelled the login or didn't grant the required permissions.”: try again and accept every permission Facebook asks for.",
+          "“The Facebook session expired or no pages were found.”: you have 15 minutes to choose what to connect. Start again from “Connect channel”.",
+          "“Connected in another business”: that page is already in another Whasalia business. Remove it there first.",
+          "The card shows a webhook subscription notice, or messages stop going out with a token or permission error: delete the page and connect it again with “Continue with Facebook”.",
+          "Comment rules say “Missing permission: connect the account again in Channels.”: delete the page and connect it again to grant the comments permission.",
         ],
       },
     ],
@@ -837,6 +1016,86 @@ export const HELP_EN: Record<string, HelpText> = {
           "Conversations arrive in the Inbox with the web chat icon.",
           "You can assign an AI agent to the channel so it answers at any hour.",
           "The details the form asks for are saved on the contact's record.",
+        ],
+      },
+    ],
+  },
+  "conectar-telegram": {
+    title: "Connect Telegram",
+    summary: "Connect your business's Telegram bot in minutes and answer its chats in the inbox. With Telegram Premium, also your personal account's chats (Telegram Business).",
+    sections: [
+      {
+        heading: "Requirements",
+        bullets: [
+          "Be an admin of the business in Whasalia.",
+          "A Telegram account to create the bot with @BotFather. It's free and needs no approvals.",
+          "A bot can be connected to only one Whasalia business at a time. If the bot was connected to another tool, it will stop receiving messages there.",
+          "On the free plan you can connect 1 Telegram account; on the monthly plan, as many as you want.",
+        ],
+      },
+      {
+        heading: "Create the bot and connect it",
+        steps: [
+          "In Telegram, open @BotFather and send /newbot. Whasalia has an “Open @BotFather” button.",
+          "Give it a name (e.g. “Ana's Store”) and a username ending in “bot” (e.g. AnasStoreBot).",
+          "BotFather replies with a token, similar to 123456789:AAH… Copy all of it.",
+          "In Whasalia go to Channels, press “Connect channel” and choose Telegram.",
+          "Paste the token in “Bot token”. Optional: change the name, write a purpose and choose the AI agent.",
+          "Press “Connect”. You'll see “Your bot's link” (t.me/…): share it on your website and social media so customers can write to you.",
+        ],
+      },
+      {
+        heading: "What you receive and can send",
+        bullets: [
+          "The customer opens your bot's link and writes to it. A bot can't write first: it only answers people who already messaged it.",
+          "You receive text, photos, videos, video messages, GIFs, voice notes, audio, documents, stickers, locations and shared contacts.",
+          "Only private chats are handled: messages from Telegram groups and channels don't reach the inbox.",
+          "From the inbox you send text, images, videos, audio and PDFs up to 16 MB. Bold and italics are kept.",
+          "Messages with options, such as the welcome menu, show as Telegram buttons.",
+        ],
+      },
+      {
+        heading: "No 24-hour window",
+        paragraphs: [
+          "Telegram has no reply window and no templates: you can answer a customer whenever you want, even days after they wrote. Telegram doesn't charge for messages.",
+          "If the customer blocked the bot, your messages aren't delivered.",
+        ],
+      },
+      {
+        heading: "AI agent and welcome menu",
+        bullets: [
+          "On the bot's card, in Channels, choose the agent under “AI agent”, or “No agent (humans only)”.",
+          "With “Configure” under “Welcome menu”, customers pick an option when they first write and the agent or person you chose handles them.",
+          "When a team member replies, the AI pauses in that conversation.",
+        ],
+      },
+      {
+        heading: "Reply from your personal account (Telegram Business)",
+        paragraphs: [
+          "With Telegram Premium, your bot can answer the chats of your personal Telegram account. Those chats reach the inbox as a separate channel called “Personal account”, and replies go out with your name.",
+        ],
+        steps: [
+          "On the bot's card, open “Reply from your personal account (Telegram Business)”.",
+          "In @BotFather, open your bot → Bot Settings → Business Mode and turn it on.",
+          "In your Telegram, go to Settings → Telegram Business → Chatbots, add your bot, choose which chats it handles and turn on “Reply to messages”.",
+          "Done: the “Personal account” channel shows up in Channels. If you connected the bot before this feature, first press “Update connection” on the bot's card.",
+        ],
+        bullets: [
+          "The personal account counts as a second Telegram account: you need the monthly plan. On the free plan that channel isn't created.",
+          "What you type on your phone also shows in the inbox and pauses the AI in that chat.",
+          "The bot only sees new messages, not earlier chats.",
+          "The channel starts with the bot's AI agent; you can change it on its card.",
+        ],
+      },
+      {
+        heading: "Disconnect and common problems",
+        bullets: [
+          "To disconnect, open the bot's card menu and press “Delete”. The bot stops sending messages to Whasalia and its “Personal account” channel is deleted too. Conversations are kept and marked “account disconnected”; if you connect the same bot again, they come back to it.",
+          "The token is invalid: copy the whole token @BotFather gave you, with the numbers, the colon and the rest.",
+          "You created a new token in @BotFather: on the bot's card press “Edit” and paste it in “New access token”. It must be the same bot; if it's another one, connect it as a new channel.",
+          "Your personal account's chats don't arrive: check that Business Mode is on in @BotFather and press “Update connection” on the bot's card.",
+          "The card says “The bot isn't allowed to reply”: in Telegram → Telegram Business → Chatbots, turn on “Reply to messages”.",
+          "A customer doesn't get your messages: they may have blocked the bot.",
         ],
       },
     ],
@@ -1090,7 +1349,7 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Test and assign to a channel",
         steps: [
           "In the Test tab, write as if you were a customer and choose the channel. Each test message uses credits.",
-          "Go to Channels, press Edit on the channel and choose the agent under “AI agent”.",
+          "Go to Channels and, on the channel card, choose the agent under “AI agent”.",
         ],
         paragraphs: [
           "When a team member replies in a chat, the AI pauses in that conversation. In AI agents → AI logs you see every answer the agent gave.",
@@ -1369,7 +1628,7 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Monthly plan",
         bullets: [
           "Paid in soles by card, through Culqi. The current price, including IGV, is on the Pricing page.",
-          "Includes 1,000 credits a month and unlimited accounts of each service.",
+          "Includes a bundle of credits each month (the current amount is on the Pricing page) and unlimited accounts of each service.",
           "Marian with no cost per question, CSV exports and backups.",
           "No per-user charge. You can cancel at any time: it stays active until the end of the paid month.",
         ],
