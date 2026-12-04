@@ -1,4 +1,5 @@
 import 'server-only'
+import { AI_ACTIONS } from '@/lib/billing/pricing'
 // Server side of /api/reports: runs the reports_* SQL functions (migration
 // 034) through raw SQL — every call carries the workspace id — and loads
 // resolution closures (tenant client), then hands everything to assembleReport.
@@ -213,7 +214,24 @@ export async function buildReport(req: ReportRequest): Promise<ReportResult> {
   })
   const calls = await callStats(db, { from, to, channelId: req.channelId, agentId })
   if (calls) report.calls = calls
+  if (report.ai) report.ai.credits = await creditsUsed(db, from, to)
   return { ok: true, report }
+}
+
+/** Credits the account spent in the range: by the AI, and in total. */
+async function creditsUsed(db: ReturnType<typeof tenantDb>, from: Date, to: Date): Promise<{ ai: number; total: number }> {
+  const rows = await db.credit_ledger
+    .groupBy({ by: ['action'], where: { kind: 'usage', created_at: { gte: from, lt: to } }, _sum: { credits: true } })
+    .catch(() => [])
+  const ai = new Set<string>(AI_ACTIONS)
+  let aiUsed = 0
+  let total = 0
+  for (const r of rows) {
+    const used = Math.abs(Number(r._sum.credits ?? 0))
+    total += used
+    if (r.action && ai.has(r.action)) aiUsed += used
+  }
+  return { ai: aiUsed, total }
 }
 
 /** WhatsApp calls received in the range; with an agent filter, only the ones they answered. */

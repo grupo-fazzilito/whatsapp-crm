@@ -262,12 +262,11 @@
       "replies": "Respuestas de la IA",
       "handoverRate": "Tasa de derivación a personas",
       "handoverSub": "{count} conversaciones derivadas",
-      "calls": "{count} llamadas al modelo",
       "byAgentTitle": "Por agente de IA",
       "noAgent": "Sin agente (seguimientos, pruebas)",
       "deletedAgent": "Agente eliminado",
-      "tokens": "Tokens de IA usados",
-      "tokensNote": "Tokens: el volumen de texto que leyó y escribió la IA. Tú no pagas por tokens: cada respuesta usa créditos."
+      "credits": "Créditos usados por la IA",
+      "creditsTotal": "{count} créditos usados en total por la cuenta"
     },
     "sales": {
       "orders": "Pedidos",
@@ -305,8 +304,7 @@
       "calls": "Llamadas",
       "status": "Estado",
       "count": "Cantidad",
-      "total": "Total",
-      "tokens": "Tokens"
+      "total": "Total"
     },
     "settings": {
       "button": "Ajustes",
@@ -377,9 +375,9 @@
           "how": "Una buena señal es que la IA resuelva sola la mayoría de las consultas simples y que las derivadas lleguen rápido a una persona. Revisa la primera respuesta mediana de cada agente para detectar demoras."
         },
         "ai": {
-          "short": "Lo que hizo la IA, cuántas veces pasó a una persona y cuántos tokens usó.",
-          "intro": "Esta sección resume el trabajo de tus agentes de IA: cuántas respuestas enviaron, en cuántas conversaciones participaron, qué porcentaje derivaron a una persona y cuántos tokens usaron.",
-          "how": "Una tasa de derivación alta puede indicar que a la IA le falta información: completa las preguntas frecuentes, el catálogo o las instrucciones del agente. Los tokens miden cuánto texto procesó la IA; tú pagas con créditos."
+          "short": "Lo que hizo la IA, cuántas veces pasó a una persona y cuántos créditos usó.",
+          "intro": "Esta sección resume el trabajo de tus agentes de IA: cuántas respuestas enviaron, en cuántas conversaciones participaron, qué porcentaje derivaron a una persona y cuántos créditos de tu cuenta usaron.",
+          "how": "Una tasa de derivación alta puede indicar que a la IA le falta información: completa las preguntas frecuentes, el catálogo o las instrucciones del agente. Los créditos son los de tu cuenta en el periodo."
         },
         "sales": {
           "short": "Pedidos, ventas, reservas y cuántas conversaciones terminan en compra.",

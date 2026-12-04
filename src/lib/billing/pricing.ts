@@ -7,6 +7,9 @@ import { DEFAULT_SUBSCRIPTION, normalizeSubscription, type SubscriptionPricing }
 export const BILLABLE_ACTIONS = ['reply', 'followup', 'summary', 'suggest', 'transcription', 'vision', 'comment_reply', 'reminder', 'playground', 'social_caption', 'crm_action', 'call_minute', 'mcp_reply', 'api_reply', 'automation_message', 'assistant'] as const
 export type BillableAction = (typeof BILLABLE_ACTIONS)[number]
 
+/** Actions where the AI did the work (reports: "credits used by the AI"). */
+export const AI_ACTIONS: readonly BillableAction[] = BILLABLE_ACTIONS.filter((a) => a !== 'reminder' && a !== 'automation_message')
+
 export interface BillingSettings {
   /** Months until credits expire. */
   expiry_months: number

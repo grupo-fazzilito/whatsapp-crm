@@ -173,23 +173,21 @@ export function assembleReport(i: AssembleInput): ReportPayload {
     const airow = (id: string | null) => {
       let r = rows.get(key(id))
       if (!r) {
-        r = { aiAgentId: id, name: id ? (aiName.get(id) ?? '') : '', replies: 0, conversations: 0, handovers: 0, handoverRate: null, calls: 0, tokens: 0 }
+        r = { aiAgentId: id, name: id ? (aiName.get(id) ?? '') : '', replies: 0, conversations: 0, handovers: 0, handoverRate: null }
         rows.set(key(id), r)
       }
       return r
     }
     for (const a of i.volume.by_ai_agent) Object.assign(airow(a.ai_agent_id), { replies: n(a.messages), conversations: n(a.conversations) })
     for (const h of i.business.handovers) airow(h.ai_agent_id).handovers = n(h.conversations)
-    for (const c of i.business.ai_cost) Object.assign(airow(c.ai_agent_id), { calls: n(c.calls), tokens: n(c.input_tokens) + n(c.output_tokens) })
     const list = [...rows.values()].map((r) => ({
       ...r,
       handoverRate: ratio(r.handovers, r.conversations),
     }))
-    list.sort((a, b) => b.replies - a.replies || b.tokens - a.tokens)
+    list.sort((a, b) => b.replies - a.replies)
     ai = {
       agents: list,
-      totalTokens: list.reduce((s, r) => s + r.tokens, 0),
-      calls: list.reduce((s, r) => s + r.calls, 0),
+      credits: { ai: 0, total: 0 },
     }
   }
 

@@ -347,11 +347,11 @@ export function ReportDocument({ report: r, meta, businessName, t, numLocale, si
             value: pct(r.ai.agents.reduce((x, g) => x + g.conversations, 0) ? r.ai.agents.reduce((x, g) => x + g.handovers, 0) / r.ai.agents.reduce((x, g) => x + g.conversations, 0) : null),
             sub: t('reports.ai.handoverSub', { count: n(r.ai.agents.reduce((x, g) => x + g.handovers, 0)) }),
           },
-          { label: t('reports.ai.tokens'), value: n(r.ai.totalTokens), sub: t('reports.ai.calls', { count: n(r.ai.calls) }) },
+          { label: t('reports.ai.credits'), value: n(r.ai.credits.ai), sub: t('reports.ai.creditsTotal', { count: n(r.ai.credits.total) }) },
         ])}
       {r.ai && (
         <Page size="A4" style={s.page}>
-          <Card title={t('reports.ai.byAgentTitle')} desc={t('reports.ai.tokensNote')}>
+          <Card title={t('reports.ai.byAgentTitle')}>
             <HBars width={W - 24} color={C.violet} format={n} rows={r.ai.agents.map((g) => ({ label: g.name || (g.aiAgentId ? t('reports.ai.deletedAgent') : t('reports.ai.noAgent')), value: g.replies }))} />
           </Card>
           <Card title={t('reports.pdf.aiDetail')}>
@@ -359,12 +359,11 @@ export function ReportDocument({ report: r, meta, businessName, t, numLocale, si
               empty={t('reports.empty')}
               rows={r.ai.agents}
               cols={[
-                { label: t('reports.cols.aiAgent'), w: 30, get: (g) => g.name || (g.aiAgentId ? t('reports.ai.deletedAgent') : t('reports.ai.noAgent')) },
+                { label: t('reports.cols.aiAgent'), w: 36, get: (g) => g.name || (g.aiAgentId ? t('reports.ai.deletedAgent') : t('reports.ai.noAgent')) },
                 { label: t('reports.cols.replies'), w: 12, align: 'right', get: (g) => n(g.replies) },
                 { label: t('reports.cols.conversations'), w: 13, align: 'right', get: (g) => n(g.conversations) },
                 { label: t('reports.cols.handovers'), w: 12, align: 'right', get: (g) => n(g.handovers) },
                 { label: t('reports.cols.handoverRate'), w: 15, align: 'right', get: (g) => pct(g.handoverRate) },
-                { label: t('reports.cols.tokens'), w: 18, align: 'right', get: (g) => n(g.tokens) },
               ]}
             />
           </Card>

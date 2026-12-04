@@ -86,13 +86,12 @@ describe('assembleReport', () => {
     expect(r.sales).toBeNull()
   })
 
-  it('AI rows count tokens (never money), including usage without an agent', () => {
+  it('AI rows show work and credits, never tokens or money', () => {
     const ai = assembleReport(input()).ai!
-    expect(ai.totalTokens).toBe(1050)
-    expect(JSON.stringify(ai)).not.toMatch(/cost/i)
+    expect(ai.credits).toEqual({ ai: 0, total: 0 })
+    expect(JSON.stringify(ai)).not.toMatch(/cost|token/i)
     const s = ai.agents.find((x) => x.aiAgentId === 'ai1')!
-    expect(s).toMatchObject({ name: 'Sofía', replies: 1, handovers: 1, handoverRate: 1, calls: 2 })
-    expect(ai.agents.find((x) => x.aiAgentId === null)?.tokens).toBe(50)
+    expect(s).toMatchObject({ name: 'Sofía', replies: 1, handovers: 1, handoverRate: 1 })
   })
 
   it('orders sorted by lifecycle; revenue excludes cancelled', () => {
