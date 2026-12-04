@@ -67,20 +67,56 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
   },
   "instagram-y-messenger": {
     term: "Instagram y Messenger",
-    short: "Los mensajes directos de tu cuenta profesional de Instagram y de tu página de Facebook, atendidos en la bandeja de Whasalia.",
+    short: "Los mensajes directos de tu cuenta profesional de Instagram y de tu página de Facebook, conectados juntos con Facebook y atendidos en la bandeja de Whasalia.",
     body: [
       "Instagram Direct y Messenger son los mensajes privados de Instagram y de las páginas de Facebook. Ambos se conectan con la API oficial de Meta.",
-      "En Whasalia los conectas en Canales → Conectar canal, con «Continuar con Facebook»: eliges las páginas y cuentas de Instagram y pulsas «Conectar seleccionados». Instagram debe ser una cuenta profesional vinculada a una página, y en la app de Instagram debes activar «Permitir acceso a los mensajes».",
-      "Así atiendes Instagram y Facebook junto a WhatsApp, con el mismo equipo, los mismos agentes de IA y las respuestas automáticas a comentarios.",
+      "En Whasalia los dos se conectan con el mismo botón, «Continuar con Facebook»: en «Elige qué conectar» marcas las páginas (Messenger) y las cuentas de Instagram vinculadas a ellas, y pulsas «Conectar seleccionados». Cada página y cada cuenta de Instagram queda como un canal aparte, con su propio agente de IA.",
+      "Así atiendes Instagram y Facebook junto a WhatsApp y Telegram, con el mismo equipo, los mismos agentes de IA y las respuestas automáticas a comentarios.",
+    ],
+  },
+  "instagram-direct": {
+    term: "Instagram Direct",
+    short: "Los mensajes directos de tu cuenta profesional de Instagram, atendidos en la bandeja de Whasalia.",
+    body: [
+      "Instagram Direct es la bandeja de mensajes privados de Instagram. Una empresa puede conectarla a un sistema con la API oficial de Meta, si la cuenta es profesional y está vinculada a una página de Facebook.",
+      "En Whasalia la conectas en Canales → Conectar canal → Instagram, con «Continuar con Facebook». Antes, en la app de Instagram, activa «Permitir acceso a los mensajes». Recibes textos, fotos, videos, audios y reacciones, y respondes desde la bandeja con tu equipo o un agente de IA.",
+      "Puedes responder con mensajes libres hasta 24 horas después del último mensaje del cliente. Instagram no tiene plantillas: pasado ese plazo, debes esperar a que el cliente vuelva a escribir.",
+    ],
+  },
+  messenger: {
+    term: "Messenger",
+    short: "Los mensajes privados de tu página de Facebook, atendidos en la bandeja de Whasalia.",
+    body: [
+      "Messenger es el chat de Facebook. Cuando alguien le escribe a tu página, el mensaje llega por Messenger. Se conecta a un sistema con la API oficial de Meta.",
+      "En Whasalia lo conectas en Canales → Conectar canal → Messenger, con «Continuar con Facebook»: eliges las páginas que administras y pulsas «Conectar seleccionados». Cada página es un canal con su propio agente de IA.",
+      "Como en Instagram, puedes responder con mensajes libres hasta 24 horas después del último mensaje del cliente. También puedes responder solo los comentarios de tus publicaciones de Facebook y escribirle por privado a quien comentó.",
     ],
   },
   "bot-de-telegram": {
     term: "Bot de Telegram",
     short: "Un bot de Telegram de tu negocio conectado a Whasalia para recibir y responder mensajes desde la bandeja.",
     body: [
-      "Telegram permite crear bots gratis con @BotFather. Cada bot tiene un enlace que tus clientes abren para escribirte.",
-      "En Whasalia lo conectas en Canales → Conectar canal → Telegram: creas el bot en @BotFather, copias el token que te da y lo pegas. Con Telegram Premium también puedes contestar los chats de tu cuenta personal a través del bot (Telegram Business).",
-      "Es un canal sin aprobaciones ni costos de mensajes, útil si tus clientes ya usan Telegram.",
+      "Telegram permite crear bots gratis con @BotFather. Cada bot tiene un enlace (t.me/…) que tus clientes abren para escribirte.",
+      "En Whasalia lo conectas en Canales → Conectar canal → Telegram: creas el bot en @BotFather, copias el token que te da, lo pegas en «Token del bot» y pulsas «Conectar». Recibes textos, fotos, audios, documentos y más, y respondes desde la bandeja con tu equipo o un agente de IA. Con Telegram Premium también puedes contestar los chats de tu cuenta personal a través del bot (Telegram Business).",
+      "Es un canal sin aprobaciones, sin costo por mensaje y sin ventana de 24 horas. Eso sí, un bot no puede escribir primero: el cliente debe abrir el bot y escribirle.",
+    ],
+  },
+  "telegram-business": {
+    term: "Telegram Business",
+    short: "La función de Telegram Premium que deja que tu bot conteste los chats de tu cuenta personal de Telegram.",
+    body: [
+      "Telegram Business es parte de Telegram Premium. Permite conectar un bot a tu cuenta personal para que atienda tus chats en tu nombre.",
+      "En Whasalia activas Business Mode en @BotFather y luego, en Telegram, vas a Ajustes → Telegram Business → Chatbots y agregas tu bot. Tus chats llegan a la bandeja como un canal aparte llamado «Cuenta personal» y las respuestas salen con tu nombre. Lo que escribes desde el celular también se ve en la bandeja y pausa a la IA en ese chat.",
+      "La cuenta personal cuenta como una segunda cuenta de Telegram, así que necesitas el plan mensual. El bot solo ve los mensajes nuevos, no los chats anteriores.",
+    ],
+  },
+  "menu-de-bienvenida": {
+    term: "Menú de bienvenida",
+    short: "Las opciones que recibe un cliente al escribir por primera vez a un canal, para que lo atienda el agente de IA o la persona correcta.",
+    body: [
+      "Un menú de bienvenida pregunta al cliente qué busca (por ejemplo Productos, Soporte o Citas) antes de atenderlo. Así cada caso llega a quien corresponde.",
+      "En Whasalia se configura por canal: en Canales, en la tarjeta del canal, pulsa «Configurar» en «Menú de bienvenida». Escribes la pregunta y hasta 10 opciones, y para cada una eliges quién la atiende: un agente de IA o tu equipo humano. En WhatsApp, hasta 3 opciones se envían como botones y de 4 a 10, como lista. En Telegram se envían como botones. En Instagram, Messenger y el chat web se adapta como respuestas rápidas o menú numerado.",
+      "Si está activo, el menú tiene prioridad sobre el agente del canal en las conversaciones nuevas.",
     ],
   },
   // Bandeja
@@ -327,7 +363,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "En Whasalia solo se paga lo automático, y se mide en créditos. Atender a mano nunca cuesta nada, sin importar cuántas personas tenga tu equipo.",
       "Usan créditos: las respuestas y acciones de la IA (respuestas, seguimientos con IA, resúmenes, respuestas sugeridas, transcripción de audios, lectura de imágenes, datos guardados en el CRM), cada comentario respondido automáticamente (1 crédito, siempre), cada flujo recorrido por un cliente (1 crédito, sin importar los pasos), cada mensaje de una automatización (1 crédito) y cada recordatorio de cita (1 crédito). La lista completa con el costo de cada acción está en Ajustes → Facturación → «Ver consumo».",
-      "El plan gratis trae créditos de regalo para probar la IA y el plan mensual incluye 1.000 créditos al mes. Si se acaban, la IA se pausa y los mensajes llegan a la bandeja para tu equipo.",
+      "El plan gratis trae créditos de regalo para probar la IA y el plan mensual incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios). Si se acaban, la IA se pausa y los mensajes llegan a la bandeja para tu equipo.",
     ],
   },
   "creditos-adicionales": {
@@ -359,10 +395,10 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
   },
   "plan-mensual": {
     term: "Plan mensual",
-    short: "El plan pago de Whasalia en soles: 1.000 créditos al mes, cuentas ilimitadas de cada servicio y créditos adicionales si se acaban.",
+    short: "El plan pago de Whasalia en soles: un paquete de créditos cada mes, cuentas ilimitadas de cada servicio y créditos adicionales si se acaban.",
     body: [
       "El plan mensual se paga en soles con tarjeta, a través de Culqi, y se renueva cada mes. El precio actual está en la página de Precios.",
-      "Incluye 1.000 créditos al mes, cuentas ilimitadas de cada servicio, Marian sin costo por pregunta, exportaciones a CSV y respaldos. Si se acaban los créditos, siguen créditos adicionales que se cobran proporcionalmente en la factura siguiente, hasta tu límite de consumo extra. Te suscribes con el botón «Suscribirme» de la barra superior o en Ajustes → Facturación.",
+      "Incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios), cuentas ilimitadas de cada servicio, Marian sin costo por pregunta, exportaciones a CSV y respaldos. Si se acaban los créditos, siguen créditos adicionales que se cobran proporcionalmente en la factura siguiente, hasta tu límite de consumo extra. Te suscribes con el botón «Suscribirme» de la barra superior o en Ajustes → Facturación.",
       "No se cobra por usuario. Puedes cancelar cuando quieras y el plan sigue activo hasta el fin del periodo pagado.",
     ],
   },
@@ -736,22 +772,24 @@ export const HELP_ES: Record<string, HelpText> = {
   },
   "conectar-whatsapp": {
     title: "Conectar WhatsApp (coexistencia y número nuevo)",
-    summary: "Conecta tu número de WhatsApp a Whasalia con la API oficial de Meta, conservando la app del celular (coexistencia) o como número solo API.",
+    summary: "Conecta tu número de WhatsApp a Whasalia con la API oficial de Meta: conservando la app WhatsApp Business del celular (coexistencia) o como número solo API.",
     sections: [
       {
         heading: "Antes de empezar",
         bullets: [
           "Necesitas ser administrador del negocio en Whasalia.",
-          "Ten a mano tu cuenta de Facebook: Meta te pedirá iniciar sesión.",
+          "Ten a mano tu cuenta de Facebook: Meta te pedirá iniciar sesión y elegir o crear tu cuenta de WhatsApp Business.",
           "Whasalia usa solo la API oficial de Meta (Cloud API) con su registro integrado. No usa WhatsApp Web ni apps no oficiales.",
-          "En el plan gratis puedes conectar 1 número de WhatsApp; con el plan mensual, los que quieras.",
+          "Un número solo puede estar conectado en un negocio de Whasalia a la vez.",
+          "En el plan gratis puedes conectar 1 número de WhatsApp. Con el plan mensual conectas los que quieras: cada número tiene su propia tarjeta en Canales, su agente de IA y su menú de bienvenida.",
         ],
       },
       {
         heading: "Elige cómo conectar tu número",
         bullets: [
-          "Coexistencia: para el número que ya usas en la app WhatsApp Business. Sigue funcionando en el celular y además llega a Whasalia. Traes tus contactos y el historial de chats (hasta 6 meses). Necesitas la app WhatsApp Business 2.24.17 o superior y abrirla al menos una vez cada 14 días. Las llamadas de WhatsApp siguen llegando al celular.",
-          "Solo API de WhatsApp (Cloud API): el número funciona solo en Whasalia, sin la app. Recibes y contestas llamadas de WhatsApp desde la bandeja y tienes más capacidad de envío. Se verifica con un código por SMS o llamada. Si el número ya está en WhatsApp, primero debes eliminar esa cuenta en la app; el historial del celular no se trae.",
+          "Coexistencia: app WhatsApp Business + Whasalia. Para el número que ya usas en la app WhatsApp Business. Sigue funcionando en el celular y además llega a Whasalia. Traes tus contactos y el historial de chats (hasta 6 meses). Necesitas la app WhatsApp Business 2.24.17 o superior y abrirla al menos una vez cada 14 días.",
+          "Límites de Meta en coexistencia: las llamadas de WhatsApp siguen llegando al celular; máximo 20 mensajes por segundo; no se sincronizan grupos, mensajes temporales ni de una sola vista; las listas de difusión quedan en solo lectura; y se desvinculan los dispositivos vinculados, como WhatsApp Web.",
+          "Solo API de WhatsApp (Cloud API): el número funciona solo en Whasalia, sin la app. Puedes recibir y contestar llamadas de WhatsApp desde la bandeja y tienes más capacidad de envío (hasta 80 mensajes por segundo). Se verifica con un código por SMS o llamada. Si el número ya está en WhatsApp, primero debes eliminar esa cuenta en la app; el historial del celular no se trae.",
         ],
       },
       {
@@ -760,51 +798,192 @@ export const HELP_ES: Record<string, HelpText> = {
           "Ve a Canales y pulsa «Conectar canal».",
           "Elige WhatsApp.",
           "En «¿Cómo quieres conectar tu número?», elige «Coexistencia: app WhatsApp Business + Whasalia» o «Solo API de WhatsApp (Cloud API)».",
-          "Opcional: escribe el PIN de verificación en dos pasos de 6 dígitos si tu número ya tiene uno.",
+          "Solo API: si tu número ya tiene verificación en dos pasos, escribe su PIN de 6 dígitos en «PIN de verificación en dos pasos (opcional)». Si no tiene, Whasalia crea uno y lo guarda cifrado.",
+          "Opcional: en «Agente de IA» elige el agente que responderá en este número, o deja «Sin agente (solo humanos)».",
           "Pulsa «Conectar WhatsApp». Se abre una ventana de Meta: inicia sesión con Facebook y elige o crea tu cuenta de WhatsApp Business y el número.",
-          "En coexistencia, escanea con la app WhatsApp Business el código QR que te muestra Meta. En número nuevo, escribe el código que llega por SMS o llamada.",
-          "Al terminar verás el número conectado en Canales.",
+          "En coexistencia, escanea con la app WhatsApp Business el código QR que te muestra Meta. En solo API, escribe el código que llega por SMS o llamada.",
+          "Al terminar, Whasalia confirma la conexión y el número aparece en Canales.",
         ],
       },
       {
         heading: "Después de conectar",
         bullets: [
-          "En coexistencia, lo que respondes desde el celular aparece en la bandeja como «Enviado desde el celular» y el agente de IA se pausa en esa conversación. Mantén la app abierta unos minutos para que lleguen los contactos y el historial.",
+          "En coexistencia, mantén la app abierta unos minutos: llegan tus contactos y el historial de chats, marcado como «Historial importado». Lo que respondes desde el celular aparece en la bandeja como «Enviado desde el celular (WhatsApp Business)».",
+          "Agente de IA: en la tarjeta del número, elígelo en «Agente de IA». Con «Sin agente (solo humanos)» atiende solo tu equipo. Cuando alguien responde desde la bandeja o, en coexistencia, desde el celular, la IA se pausa en esa conversación.",
+          "Menú de bienvenida: pulsa «Configurar» en la tarjeta para que el cliente elija una opción al escribir por primera vez y lo atienda el agente o la persona que elegiste.",
           "Para enviar plantillas, agrega un método de pago en WhatsApp Manager. Meta cobra las plantillas según sus tarifas oficiales; Whasalia no añade recargo.",
-          "Para que la IA responda, edita el canal en Canales y elige un agente de IA.",
+          "Llamadas: en un número solo API, el recuadro «Llamadas de WhatsApp» de la tarjeta tiene «Activar llamadas». Las llamadas suenan en la bandeja y se contestan desde el navegador. Meta pide que el número tenga un límite de mensajes de 2.000 destinatarios únicos al día o más.",
+          "Con «Editar», en el menú de la tarjeta, cambias el nombre y el propósito del canal (por ejemplo Ventas o Soporte).",
+        ],
+      },
+      {
+        heading: "Qué recibes y qué puedes enviar",
+        bullets: [
+          "Recibes textos, fotos, videos, audios y notas de voz, documentos, stickers, ubicaciones, respuestas a botones, reacciones y pedidos hechos desde el catálogo de WhatsApp.",
+          "Desde la bandeja envías texto, imágenes, videos, audios y PDF de hasta 16 MB, y puedes reaccionar a los mensajes.",
+          "Los mensajes con opciones, como el menú de bienvenida, se envían con botones o listas de WhatsApp.",
+          "Si el cliente llega desde un anuncio de clic a WhatsApp o desde un enlace de campaña, Whasalia guarda ese origen en el contacto.",
+        ],
+      },
+      {
+        heading: "Ventana de 24 horas y plantillas",
+        paragraphs: [
+          "Puedes escribir mensajes libres hasta 24 horas después del último mensaje del cliente. En la conversación ves cuánto tiempo queda.",
+          "Cuando la ventana vence, la caja de respuesta muestra «Ventana vencida: usa una plantilla». Pulsa «Enviar plantilla», elige una plantilla aprobada y completa sus variables. Las plantillas se crean en Ajustes → Plantillas y Meta las revisa antes de aprobarlas. También sirven para escribirle primero a un cliente y para las difusiones.",
+        ],
+      },
+      {
+        heading: "Desconectar y problemas comunes",
+        bullets: [
+          "Para desconectar un número, abre el menú de su tarjeta y pulsa «Eliminar». Las conversaciones se conservan marcadas como «cuenta desconectada»; si vuelves a conectar el mismo número, regresan a él.",
+          "«No se pudo cargar el SDK de Facebook»: desactiva el bloqueador de anuncios o de contenido en Whasalia y vuelve a intentarlo.",
+          "«Se canceló la conexión con Facebook» o «No recibimos la cuenta de WhatsApp desde Facebook»: la ventana de Meta se cerró antes de terminar. Empieza de nuevo y completa todos los pasos.",
+          "El número ya está conectado: un número solo puede estar en un negocio de Whasalia. Elimínalo primero del otro negocio.",
+          "La tarjeta muestra «Error» con un aviso de que no se pudo registrar el número: revisa el PIN de verificación en dos pasos, elimina el canal y vuelve a conectarlo.",
+          "Coexistencia: si ves «No se pudo solicitar el historial de chats», los mensajes nuevos igual llegan. Recuerda abrir la app al menos una vez cada 14 días.",
+          "No puedes enviar plantillas: revisa que estén aprobadas en Ajustes → Plantillas y que tu cuenta tenga un método de pago en WhatsApp Manager.",
         ],
       },
     ],
   },
-  "conectar-instagram-y-messenger": {
-    title: "Conectar Instagram y Messenger",
-    summary: "Recibe en la bandeja de Whasalia los mensajes directos de tu cuenta profesional de Instagram y de tu página de Facebook.",
+  "conectar-instagram": {
+    title: "Conectar Instagram",
+    summary: "Recibe y responde en la bandeja de Whasalia los mensajes directos de tu cuenta profesional de Instagram, y responde solo los comentarios de tus publicaciones.",
     sections: [
       {
         heading: "Requisitos",
         bullets: [
-          "Ser administrador del negocio en Whasalia y administrar la página de Facebook.",
-          "Instagram debe ser una cuenta profesional vinculada a una página de Facebook.",
+          "Ser administrador del negocio en Whasalia.",
+          "Una cuenta profesional de Instagram vinculada a una página de Facebook que tú administres.",
           "En la app de Instagram, con la cuenta del negocio, ve a Configuración → Mensajes y respuestas a historias → Herramientas conectadas y activa «Permitir acceso a los mensajes». Sin esto, los mensajes directos no llegan a Whasalia.",
+          "Una cuenta de Instagram solo puede estar conectada en un negocio de Whasalia a la vez.",
+          "En el plan gratis puedes conectar 1 cuenta de Instagram; con el plan mensual, las que quieras.",
         ],
       },
       {
         heading: "Pasos",
         steps: [
           "Ve a Canales y pulsa «Conectar canal».",
-          "Elige Instagram o Messenger.",
-          "Pulsa «Continuar con Facebook» e inicia sesión.",
-          "Selecciona las páginas (Messenger) y las cuentas de Instagram que quieres atender.",
-          "Pulsa «Conectar seleccionados».",
+          "Elige Instagram.",
+          "Pulsa «Continuar con Facebook», inicia sesión y acepta los permisos. Si Facebook te pregunta qué páginas compartir, marca la página vinculada a tu Instagram.",
+          "De vuelta en Whasalia, en «Elige qué conectar», marca la cuenta (aparece como Instagram @usuario debajo de su página). Si quieres, marca también la página para atender Messenger.",
+          "Opcional: escribe un propósito y elige el agente de IA.",
+          "Pulsa «Conectar seleccionados». La cuenta aparece en Canales.",
         ],
       },
       {
-        heading: "Después de conectar",
+        heading: "Qué recibes y qué puedes enviar",
         bullets: [
-          "Los mensajes llegan a la Bandeja junto a WhatsApp y los demás canales.",
-          "Elige un agente de IA para cada canal desde Canales → Editar.",
-          "Configura respuestas automáticas a los comentarios de tus publicaciones en Automatizaciones → Comentarios. Cada comentario respondido automáticamente usa 1 crédito.",
-          "En el plan gratis puedes conectar 1 cuenta de Instagram y 1 página de Facebook; con el plan mensual, las que quieras.",
+          "Recibes textos, fotos, videos, audios, archivos y reacciones. Las respuestas a tus historias llegan como mensajes de texto.",
+          "Whasalia muestra el nombre y el @usuario del cliente cuando Meta los comparte.",
+          "Desde la bandeja envías texto, imágenes, videos, audios y PDF de hasta 16 MB, y puedes reaccionar a los mensajes. Instagram muestra el texto tal cual, sin negritas.",
+          "Los mensajes con opciones, como el menú de bienvenida, se ven como respuestas rápidas (hasta 13); con más opciones, como un menú numerado.",
+          "Si el cliente llega desde un anuncio o un enlace de campaña, Whasalia guarda ese origen en el contacto.",
+          "Comentarios: en Automatizaciones → Comentarios creas reglas que responden los comentarios de tus publicaciones y le escriben por privado a quien comentó. El mensaje privado se envía una sola vez por comentario, dentro de los 7 días (regla de Meta). Cada comentario respondido automáticamente usa 1 crédito.",
+        ],
+      },
+      {
+        heading: "Ventana de 24 horas",
+        paragraphs: [
+          "Puedes responder con mensajes libres hasta 24 horas después del último mensaje del cliente. En la conversación ves cuánto tiempo queda.",
+          "Instagram no tiene plantillas. Cuando la ventana vence, la caja de respuesta muestra «Ventana vencida: espera a que el cliente escriba»: solo podrás responder cuando el cliente vuelva a escribir.",
+        ],
+      },
+      {
+        heading: "Agente de IA y menú de bienvenida",
+        bullets: [
+          "En la tarjeta de la cuenta, en Canales, elige el agente en «Agente de IA». Puedes usar un agente distinto en cada canal, o «Sin agente (solo humanos)».",
+          "Con «Configurar» en «Menú de bienvenida», el cliente elige una opción al escribir por primera vez y lo atiende el agente o la persona que elegiste.",
+          "Cuando alguien del equipo responde, la IA se pausa en esa conversación.",
+        ],
+      },
+      {
+        heading: "Desconectar y volver a conectar",
+        bullets: [
+          "Para desconectar, abre el menú de la tarjeta y pulsa «Eliminar». Las conversaciones se conservan marcadas como «cuenta desconectada»; si vuelves a conectar la misma cuenta, regresan a ella. Las reglas de comentarios de esa cuenta se reactivan solas.",
+          "Para volver a conectar, por ejemplo para dar un permiso nuevo, elimina la cuenta y conéctala otra vez con «Continuar con Facebook». Mientras siga conectada aparece como «Ya conectado» y no se puede marcar.",
+        ],
+      },
+      {
+        heading: "Problemas comunes",
+        bullets: [
+          "Los mensajes directos no llegan: activa «Permitir acceso a los mensajes» en la app de Instagram (mira los requisitos).",
+          "«Sin cuenta de Instagram profesional vinculada.»: cambia la cuenta a profesional en Instagram y vincúlala a tu página de Facebook. Luego conecta de nuevo.",
+          "«Tu cuenta de Facebook no administra ninguna página (o no la seleccionaste).»: en la ventana de Facebook marca la página vinculada a tu Instagram, o pide acceso de administrador a esa página.",
+          "«Cancelaste el inicio de sesión o no concediste los permisos necesarios.»: vuelve a intentarlo y acepta todos los permisos que pide Facebook.",
+          "«La sesión de Facebook expiró o no se encontraron páginas.»: tienes 15 minutos para elegir qué conectar. Empieza otra vez desde «Conectar canal».",
+          "«Conectado en otro negocio»: esa cuenta ya está en otro negocio de Whasalia. Elimínala allí primero.",
+          "La tarjeta muestra un aviso de suscripción del webhook, o los mensajes dejan de salir con un error de token o de permisos: elimina la cuenta y conéctala de nuevo con «Continuar con Facebook».",
+          "Las reglas de comentarios dicen «Falta permiso: vuelve a conectar la cuenta en Canales»: elimina la cuenta y conéctala de nuevo para dar el permiso de comentarios.",
+        ],
+      },
+    ],
+  },
+  "conectar-messenger": {
+    title: "Conectar Messenger (página de Facebook)",
+    summary: "Recibe y responde en la bandeja de Whasalia los mensajes de tu página de Facebook, y responde solo los comentarios de tus publicaciones.",
+    sections: [
+      {
+        heading: "Requisitos",
+        bullets: [
+          "Ser administrador del negocio en Whasalia.",
+          "Administrar en Facebook la página que quieres atender.",
+          "Una página solo puede estar conectada en un negocio de Whasalia a la vez.",
+          "En el plan gratis puedes conectar 1 página de Facebook; con el plan mensual, las que quieras.",
+        ],
+      },
+      {
+        heading: "Pasos",
+        steps: [
+          "Ve a Canales y pulsa «Conectar canal».",
+          "Elige Messenger.",
+          "Pulsa «Continuar con Facebook», inicia sesión y acepta los permisos. Si Facebook te pregunta qué páginas compartir, marca las que quieres atender.",
+          "De vuelta en Whasalia, en «Elige qué conectar», marca Messenger en cada página. Si la página tiene una cuenta de Instagram vinculada, también puedes marcarla. Con «Seleccionar todo» marcas todas las disponibles.",
+          "Opcional: escribe un propósito y elige el agente de IA.",
+          "Pulsa «Conectar seleccionados». Cada página aparece en Canales como un canal aparte.",
+        ],
+      },
+      {
+        heading: "Qué recibes y qué puedes enviar",
+        bullets: [
+          "Recibes textos, fotos, videos, audios, archivos y ubicaciones. Whasalia muestra el nombre del cliente cuando Meta lo comparte.",
+          "Desde la bandeja envías texto, imágenes, videos, audios y PDF de hasta 16 MB. Messenger muestra el texto tal cual, sin negritas. En Messenger no se puede reaccionar a los mensajes desde Whasalia.",
+          "Los mensajes con opciones, como el menú de bienvenida, se ven como respuestas rápidas (hasta 13); con más opciones, como un menú numerado.",
+          "Si el cliente llega desde un anuncio o un enlace de campaña, Whasalia guarda ese origen en el contacto.",
+          "Comentarios: en Automatizaciones → Comentarios creas reglas que responden los comentarios de tus publicaciones de Facebook y le escriben por privado a quien comentó. El mensaje privado se envía una sola vez por comentario, dentro de los 7 días (regla de Meta). Cada comentario respondido automáticamente usa 1 crédito.",
+        ],
+      },
+      {
+        heading: "Ventana de 24 horas",
+        paragraphs: [
+          "Puedes responder con mensajes libres hasta 24 horas después del último mensaje del cliente. En la conversación ves cuánto tiempo queda.",
+          "Messenger no tiene plantillas en Whasalia. Cuando la ventana vence, la caja de respuesta muestra «Ventana vencida: espera a que el cliente escriba»: solo podrás responder cuando el cliente vuelva a escribir.",
+        ],
+      },
+      {
+        heading: "Agente de IA y menú de bienvenida",
+        bullets: [
+          "En la tarjeta de la página, en Canales, elige el agente en «Agente de IA». Cada página puede tener su propio agente, o «Sin agente (solo humanos)».",
+          "Con «Configurar» en «Menú de bienvenida», el cliente elige una opción al escribir por primera vez y lo atiende el agente o la persona que elegiste.",
+          "Cuando alguien del equipo responde, la IA se pausa en esa conversación.",
+        ],
+      },
+      {
+        heading: "Desconectar y volver a conectar",
+        bullets: [
+          "Para desconectar, abre el menú de la tarjeta y pulsa «Eliminar». Las conversaciones se conservan marcadas como «cuenta desconectada»; si vuelves a conectar la misma página, regresan a ella. Las reglas de comentarios de esa página se reactivan solas.",
+          "Para volver a conectar, por ejemplo para dar un permiso nuevo, elimina la página y conéctala otra vez con «Continuar con Facebook». Mientras siga conectada aparece como «Ya conectado» y no se puede marcar.",
+        ],
+      },
+      {
+        heading: "Problemas comunes",
+        bullets: [
+          "«Tu cuenta de Facebook no administra ninguna página (o no la seleccionaste).»: en la ventana de Facebook marca la página, o pide acceso de administrador a esa página.",
+          "«Cancelaste el inicio de sesión o no concediste los permisos necesarios.»: vuelve a intentarlo y acepta todos los permisos que pide Facebook.",
+          "«La sesión de Facebook expiró o no se encontraron páginas.»: tienes 15 minutos para elegir qué conectar. Empieza otra vez desde «Conectar canal».",
+          "«Conectado en otro negocio»: esa página ya está en otro negocio de Whasalia. Elimínala allí primero.",
+          "La tarjeta muestra un aviso de suscripción del webhook, o los mensajes dejan de salir con un error de token o de permisos: elimina la página y conéctala de nuevo con «Continuar con Facebook».",
+          "Las reglas de comentarios dicen «Falta permiso: vuelve a conectar la cuenta en Canales»: elimina la página y conéctala de nuevo para dar el permiso de comentarios.",
         ],
       },
     ],
@@ -837,6 +1016,86 @@ export const HELP_ES: Record<string, HelpText> = {
           "Las conversaciones llegan a la Bandeja con el ícono del chat web.",
           "Puedes asignar un agente de IA al canal para que responda a cualquier hora.",
           "Los datos que pide el formulario quedan en la ficha del contacto.",
+        ],
+      },
+    ],
+  },
+  "conectar-telegram": {
+    title: "Conectar Telegram",
+    summary: "Conecta el bot de Telegram de tu negocio en minutos y atiende sus chats en la bandeja. Con Telegram Premium, también los chats de tu cuenta personal (Telegram Business).",
+    sections: [
+      {
+        heading: "Requisitos",
+        bullets: [
+          "Ser administrador del negocio en Whasalia.",
+          "Una cuenta de Telegram para crear el bot con @BotFather. Es gratis y no necesita aprobaciones.",
+          "Un bot solo puede estar conectado en un negocio de Whasalia a la vez. Si el bot estaba conectado a otro programa, dejará de recibir mensajes allí.",
+          "En el plan gratis puedes conectar 1 cuenta de Telegram; con el plan mensual, las que quieras.",
+        ],
+      },
+      {
+        heading: "Crear el bot y conectarlo",
+        steps: [
+          "En Telegram, abre @BotFather y escribe /newbot. En Whasalia tienes el botón «Abrir @BotFather».",
+          "Ponle un nombre (por ejemplo «Tienda Ana») y un usuario que termine en «bot» (por ejemplo TiendaAnaBot).",
+          "BotFather te responde con un token, parecido a 123456789:AAH… Cópialo completo.",
+          "En Whasalia ve a Canales, pulsa «Conectar canal» y elige Telegram.",
+          "Pega el token en «Token del bot». Opcional: cambia el nombre, escribe un propósito y elige el agente de IA.",
+          "Pulsa «Conectar». Verás el «Enlace de tu bot» (t.me/…): compártelo en tu web y redes para que tus clientes te escriban.",
+        ],
+      },
+      {
+        heading: "Qué recibes y qué puedes enviar",
+        bullets: [
+          "El cliente abre el enlace de tu bot y le escribe. Un bot no puede escribir primero: solo responde a quien ya le escribió.",
+          "Recibes textos, fotos, videos, videomensajes, GIF, notas de voz, audios, documentos, stickers, ubicaciones y contactos compartidos.",
+          "Solo se atienden chats privados: los mensajes de grupos y canales de Telegram no llegan a la bandeja.",
+          "Desde la bandeja envías texto, imágenes, videos, audios y PDF de hasta 16 MB. Se respetan las negritas y cursivas.",
+          "Los mensajes con opciones, como el menú de bienvenida, se ven como botones de Telegram.",
+        ],
+      },
+      {
+        heading: "Sin ventana de 24 horas",
+        paragraphs: [
+          "Telegram no tiene ventana de respuesta ni plantillas: puedes responder a un cliente cuando quieras, aunque haya escrito hace días. Telegram no cobra por los mensajes.",
+          "Si el cliente bloqueó el bot, tus mensajes no se entregan.",
+        ],
+      },
+      {
+        heading: "Agente de IA y menú de bienvenida",
+        bullets: [
+          "En la tarjeta del bot, en Canales, elige el agente en «Agente de IA», o «Sin agente (solo humanos)».",
+          "Con «Configurar» en «Menú de bienvenida», el cliente elige una opción al escribir por primera vez y lo atiende el agente o la persona que elegiste.",
+          "Cuando alguien del equipo responde, la IA se pausa en esa conversación.",
+        ],
+      },
+      {
+        heading: "Responder desde tu cuenta personal (Telegram Business)",
+        paragraphs: [
+          "Con Telegram Premium, tu bot puede contestar los chats de tu cuenta personal de Telegram. Esos chats llegan a la bandeja como un canal aparte llamado «Cuenta personal», y las respuestas salen con tu nombre.",
+        ],
+        steps: [
+          "En la tarjeta del bot, abre «Responder desde tu cuenta personal (Telegram Business)».",
+          "En @BotFather, abre tu bot → Bot Settings → Business Mode y actívalo.",
+          "En tu Telegram, ve a Ajustes → Telegram Business → Chatbots, agrega tu bot, elige qué chats atiende y activa «Responder a mensajes».",
+          "Listo: aparece el canal «Cuenta personal» en Canales. Si conectaste el bot antes de esta función, pulsa primero «Actualizar conexión» en la tarjeta del bot.",
+        ],
+        bullets: [
+          "La cuenta personal cuenta como una segunda cuenta de Telegram: necesitas el plan mensual. En el plan gratis no se crea ese canal.",
+          "Lo que escribes desde tu celular también se ve en la bandeja y pausa a la IA en ese chat.",
+          "El bot solo ve los mensajes nuevos, no los chats anteriores.",
+          "El canal empieza con el mismo agente de IA del bot; puedes cambiarlo en su tarjeta.",
+        ],
+      },
+      {
+        heading: "Desconectar y problemas comunes",
+        bullets: [
+          "Para desconectar, abre el menú de la tarjeta del bot y pulsa «Eliminar». El bot deja de enviar mensajes a Whasalia y también se elimina su canal «Cuenta personal». Las conversaciones se conservan marcadas como «cuenta desconectada»; si vuelves a conectar el mismo bot, regresan a él.",
+          "El token no es válido: copia el token completo que te dio @BotFather, con los números, los dos puntos y el resto.",
+          "Generaste un token nuevo en @BotFather: en la tarjeta del bot pulsa «Editar» y pégalo en «Nuevo token de acceso». Debe ser del mismo bot; si es de otro, conéctalo como un canal nuevo.",
+          "No llegan los chats de tu cuenta personal: revisa que Business Mode esté activo en @BotFather y pulsa «Actualizar conexión» en la tarjeta del bot.",
+          "La tarjeta dice «El bot no tiene permiso para responder»: en Telegram → Telegram Business → Chatbots, activa «Responder a mensajes».",
+          "Un cliente no recibe tus mensajes: puede que haya bloqueado el bot.",
         ],
       },
     ],
@@ -1090,7 +1349,7 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Probar y asignar a un canal",
         steps: [
           "En la pestaña Probar, escribe como si fueras un cliente y elige el canal. Cada mensaje de prueba usa créditos.",
-          "Ve a Canales, pulsa Editar en el canal y elige el agente en «Agente de IA».",
+          "Ve a Canales y, en la tarjeta del canal, elige el agente en «Agente de IA».",
         ],
         paragraphs: [
           "Cuando una persona del equipo responde en un chat, la IA se pausa en esa conversación. En Agentes IA → Registro de IA ves cada respuesta del agente.",
@@ -1369,7 +1628,7 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Plan mensual",
         bullets: [
           "Se paga en soles con tarjeta, a través de Culqi. El precio actual, con IGV, está en la página de Precios.",
-          "Incluye 1.000 créditos al mes y cuentas ilimitadas de cada servicio.",
+          "Incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios) y cuentas ilimitadas de cada servicio.",
           "Marian sin costo por pregunta, exportaciones a CSV y respaldos.",
           "No se cobra por usuario. Puedes cancelar cuando quieras: sigue activo hasta el fin del mes pagado.",
         ],

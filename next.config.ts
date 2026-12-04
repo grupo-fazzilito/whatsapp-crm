@@ -36,6 +36,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The joint Instagram + Messenger guide became one guide per channel.
+      {
+        source: "/:lang(es|en)/ayuda/conectar-instagram-y-messenger",
+        destination: "/:lang/ayuda/conectar-instagram",
+        permanent: true,
+      },
       {
         source: "/terms-of-service",
         destination: "/terms-and-conditions",
