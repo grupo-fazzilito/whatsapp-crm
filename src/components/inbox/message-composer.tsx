@@ -70,6 +70,10 @@ interface MessageComposerProps {
   quickReplyVars?: QuickReplyVars;
   /** Send a quick reply's stored attachments as media messages. */
   onSendQuickAttachments?: (attachments: QuickReplyAttachment[]) => Promise<void>;
+  /** Shown instead of the reply box while someone else is attending the chat (notes stay open). */
+  lockedSlot?: React.ReactNode;
+  /** Called as the user types (the thread throttles it into a presence heartbeat). */
+  onTyping?: (mode: ComposerMode) => void;
 }
 
 function formatBytes(n: number): string {
@@ -102,6 +106,8 @@ export function MessageComposer({
   quickReplies = EMPTY_REPLIES,
   quickReplyVars = EMPTY_VARS,
   onSendQuickAttachments,
+  lockedSlot,
+  onTyping,
 }: MessageComposerProps) {
   const { t } = useI18n();
   const menuId = useId();
@@ -337,8 +343,9 @@ export function MessageComposer({
       setCaret(e.target.selectionStart ?? e.target.value.length);
       setMenuIndex(0);
       adjustHeight();
+      if (e.target.value) onTyping?.(mode);
     },
-    [adjustHeight],
+    [adjustHeight, onTyping, mode],
   );
 
   const syncCaret = useCallback((e: React.SyntheticEvent<HTMLTextAreaElement>) => {
@@ -484,6 +491,9 @@ export function MessageComposer({
         </ul>
       )}
 
+      {lockedSlot && !isNote ? (
+        lockedSlot
+      ) : (
       <div className="relative flex items-end gap-2">
         {menu && (
           <div
@@ -662,6 +672,7 @@ export function MessageComposer({
           )}
         </Button>
       </div>
+      )}
     </div>
   );
 }

@@ -293,6 +293,27 @@
       "team": "Equipo: {team}",
       "aiPaused": "IA en pausa hasta las {time}: atiende una persona",
       "aiActive": "{name} responde automáticamente"
+    },
+    "collisions": {
+      "viewing": "{names} está viendo",
+      "viewingMany": "{names} están viendo",
+      "typing": "{name} está escribiendo…",
+      "alsoTyping": "{name} también está escribiendo. Pónganse de acuerdo para no responder dos veces.",
+      "lockedTitle": "{name} está atendiendo este chat",
+      "lockedHint": "Puedes dejar una nota interna sin pedir acceso.",
+      "request": "Pedir acceso para escribir",
+      "requested": "Solicitud enviada. Esperando a {name}…",
+      "denied": "{name} rechazó tu solicitud.",
+      "enter": "Entrar sin pedir",
+      "requestFailed": "No se pudo enviar la solicitud",
+      "granted": "Puedes escribir: {name} te dio acceso.",
+      "entered": "Entraste al chat. Avisamos a {name}.",
+      "asks": "{name} quiere escribir en este chat",
+      "allow": "Permitir",
+      "deny": "Rechazar",
+      "decideFailed": "No se pudo responder la solicitud",
+      "locked": "Este chat lo atiende otra persona. Pide acceso para escribir.",
+      "someone": "Alguien"
     }
   }
 }
