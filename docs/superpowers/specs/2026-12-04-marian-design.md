@@ -52,7 +52,7 @@ Both are the same assistant, **Marian**: friendly, charismatic, always willing t
   - tasks due.
 
   For members limited by inbox scope or sections, it only counts what they can see.
-- `day_report_pdf`: creates today's report PDF with the existing reports export (`src/lib/reports/exports.ts`) and returns a download link shown as a button. It is paid-plan only (exports are paid-only, a settled decision). On the free plan she says it's part of the paid plans and gives the summary as text.
+- `day_report_pdf`: creates today's report PDF with the existing reports export (`src/lib/reports/exports.ts`) and returns a download link shown as a button. It is **free on every plan, the free plan included** (the user's decision on 2026-12-04; the Reportes page export stays paid-only).
 
 **Confirmation of changes:**
 - When the model calls a write tool, it doesn't run. The server returns a pending action: a one-line description and its arguments.
