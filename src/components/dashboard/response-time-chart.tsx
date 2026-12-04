@@ -1,7 +1,7 @@
 "use client"
 
 import { Clock } from 'lucide-react'
-import { DOW_SHORT_MON_FIRST } from '@/lib/dashboard/date-utils'
+import { useI18n } from '@/i18n/client'
 import type { ResponseTimeSummary } from '@/lib/dashboard/types'
 import { EmptyState } from './empty-state'
 import { Skeleton } from './skeleton'
@@ -22,6 +22,7 @@ export function ResponseTimeChart({
   loading,
   thresholdMinutes = 5,
 }: ResponseTimeChartProps) {
+  const { t } = useI18n()
   const hasData = data?.buckets.some((b) => b.avgMinutes != null) ?? false
 
   return (
@@ -29,22 +30,22 @@ export function ResponseTimeChart({
       <header className="flex items-center justify-between border-b border-border px-5 py-4">
         <div>
           <h2 className="text-sm font-semibold text-foreground">
-            Average First Response Time
+            {t('dash.charts.responseTitle')}
           </h2>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            Minutes to reply to a customer&apos;s first unreplied message, by weekday
+            {t('dash.charts.responseSubtitle')}
           </p>
         </div>
         {data && (data.thisWeekAvg != null || data.lastWeekAvg != null) && (
           <div className="text-right text-xs">
             <div className="text-muted-foreground">
-              This week:{' '}
+              {t('dash.charts.thisWeek')}{' '}
               <span className="font-medium text-foreground tabular-nums">
                 {fmt(data.thisWeekAvg)}
               </span>
             </div>
             <div className="text-muted-foreground">
-              Last week:{' '}
+              {t('dash.charts.lastWeek')}{' '}
               <span className="tabular-nums">{fmt(data.lastWeekAvg)}</span>
             </div>
           </div>
@@ -57,8 +58,8 @@ export function ResponseTimeChart({
         ) : !hasData ? (
           <EmptyState
             icon={Clock}
-            title="No replies recorded yet"
-            hint="This chart fills in as you reply to customer messages."
+            title={t('dash.charts.noReplies')}
+            hint={t('dash.charts.noRepliesHint')}
           />
         ) : (
           <Bars data={data} thresholdMinutes={thresholdMinutes} />
@@ -75,6 +76,11 @@ function Bars({
   data: ResponseTimeSummary
   thresholdMinutes: number
 }) {
+  const { t, locale } = useI18n()
+  // Monday-first weekday names in the app language (2024-01-01 was a Monday).
+  const dow = Array.from({ length: 7 }, (_, i) =>
+    new Date(2024, 0, 1 + i).toLocaleDateString(locale === 'en' ? 'en-US' : 'es-PE', { weekday: 'short' }),
+  )
   const chartW = VB_W - PADDING.left - PADDING.right
   const chartH = VB_H - PADDING.top - PADDING.bottom
 
@@ -87,15 +93,15 @@ function Bars({
   const barSlot = chartW / 7
   const barW = Math.min(44, barSlot * 0.55)
 
-  const ticks = [0, maxY / 2, maxY].map((t) => Math.round(t))
+  const ticks = [0, maxY / 2, maxY].map((v) => Math.round(v))
 
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} className="h-[220px] w-full" role="img">
       {/* Y grid */}
-      {ticks.map((t) => {
-        const y = yFor(t)
+      {ticks.map((tick) => {
+        const y = yFor(tick)
         return (
-          <g key={t}>
+          <g key={tick}>
             <line
               x1={PADDING.left}
               x2={VB_W - PADDING.right}
@@ -112,7 +118,7 @@ function Bars({
               dominantBaseline="middle"
               className="fill-slate-500 text-[10px]"
             >
-              {t}m
+              {tick}m
             </text>
           </g>
         )
@@ -138,7 +144,7 @@ function Bars({
             textAnchor="end"
             className="fill-rose-300 text-[10px]"
           >
-            target {thresholdMinutes}m
+            {t('dash.charts.target', { n: thresholdMinutes })}
           </text>
         </g>
       )}
@@ -162,9 +168,9 @@ function Bars({
               opacity={muted ? 0.6 : 1}
             >
               <title>
-                {DOW_SHORT_MON_FIRST[i]}:{' '}
-                {b.avgMinutes == null ? 'no samples' : `${b.avgMinutes.toFixed(1)} min avg`}
-                {b.samples > 0 ? ` (${b.samples} sample${b.samples === 1 ? '' : 's'})` : ''}
+                {dow[i]}:{' '}
+                {b.avgMinutes == null ? t('dash.charts.noSamples') : t('dash.charts.avgMinutes', { n: b.avgMinutes.toFixed(1) })}
+                {b.samples > 0 ? ` ${t(`dash.charts.samples.${b.samples === 1 ? 'one' : 'other'}`, { n: b.samples })}` : ''}
               </title>
             </rect>
             <text
@@ -173,7 +179,7 @@ function Bars({
               textAnchor="middle"
               className="fill-slate-400 text-[11px]"
             >
-              {DOW_SHORT_MON_FIRST[i]}
+              {dow[i]}
             </text>
           </g>
         )

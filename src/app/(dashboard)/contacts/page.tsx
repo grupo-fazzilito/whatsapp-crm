@@ -46,7 +46,7 @@ import { ContactDetailView } from '@/components/contacts/contact-detail-view';
 import { ImportModal } from '@/components/contacts/import-modal';
 import { MergeContactDialog } from '@/components/contacts/merge-contact-dialog';
 import { useWorkspace } from '@/hooks/use-workspace';
-import { useT } from '@/i18n/client';
+import { useI18n } from '@/i18n/client';
 import { mayMergeContacts } from '@/lib/crm/merge-shared';
 
 const PAGE_SIZE = 25;
@@ -56,7 +56,7 @@ interface ContactWithTags extends Contact {
 }
 
 export default function ContactsPage() {
-  const t = useT();
+  const { t, locale } = useI18n();
   const { role, sections } = useWorkspace();
   const canMerge = mayMergeContacts(role, sections);
   const [mergeTarget, setMergeTarget] = useState<Contact | null>(null);
@@ -85,7 +85,7 @@ export default function ContactsPage() {
     const body = res?.ok ? await res.json().catch(() => null) : null;
     if (body?.tags) {
       const map: Record<string, Tag> = {};
-      (body.tags as Tag[]).forEach((t) => (map[t.id] = t));
+      (body.tags as Tag[]).forEach((tag) => (map[tag.id] = tag));
       setTagsMap(map);
     }
   }, []);
@@ -100,7 +100,7 @@ export default function ContactsPage() {
     const body = res?.ok ? await res.json().catch(() => null) : null;
 
     if (!body) {
-      toast.error('Failed to load contacts');
+      toast.error(t('crm.contactsPage.loadFailed'));
       setLoading(false);
       return;
     }
@@ -129,7 +129,7 @@ export default function ContactsPage() {
 
     setContacts(enriched);
     setLoading(false);
-  }, [page, search, tagsMap]);
+  }, [page, search, tagsMap, t]);
 
   // Load-once-on-mount-ish data fetches. Each setter inside runs
   // inside an async promise completion (fetch await), not
@@ -176,9 +176,9 @@ export default function ContactsPage() {
     const res = await fetch(`/api/contacts/${deleteTarget.id}`, { method: 'DELETE' }).catch(() => null);
 
     if (!res?.ok) {
-      toast.error('Failed to delete contact');
+      toast.error(t('crm.contactsPage.deleteFailed'));
     } else {
-      toast.success('Contact deleted');
+      toast.success(t('crm.contactsPage.deleted'));
       fetchContacts();
     }
 
@@ -196,9 +196,9 @@ export default function ContactsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Contacts</h1>
+          <h1 className="text-2xl font-bold text-white">{t('crm.contactsPage.title')}</h1>
           <p className="text-sm text-slate-400 mt-1">
-            Manage your contact list. {totalCount > 0 && `${totalCount} total contacts.`}
+            {t('crm.contactsPage.subtitle')} {totalCount > 0 && t('crm.contactsPage.total', { count: totalCount })}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -208,14 +208,14 @@ export default function ContactsPage() {
             className="border-slate-700 text-slate-300 hover:bg-slate-800"
           >
             <Upload className="size-4" />
-            Import
+            {t('crm.contactsPage.import')}
           </Button>
           <Button
             onClick={openAddForm}
             className="bg-primary hover:bg-primary/90 text-primary-foreground"
           >
             <Plus className="size-4" />
-            Add Contact
+            {t('crm.contactsPage.add')}
           </Button>
         </div>
       </div>
@@ -231,7 +231,7 @@ export default function ContactsPage() {
             // set shrinks/grows, page N may no longer be valid.
             setPage(0);
           }}
-          placeholder="Search by name, phone, or email..."
+          placeholder={t('crm.contactsPage.searchPlaceholder')}
           className="pl-8 bg-slate-900 border-slate-700 text-white placeholder:text-slate-500"
         />
       </div>
@@ -241,12 +241,12 @@ export default function ContactsPage() {
         <Table>
           <TableHeader>
             <TableRow className="border-slate-800 hover:bg-transparent">
-              <TableHead className="text-slate-400">Name</TableHead>
-              <TableHead className="text-slate-400">Phone</TableHead>
-              <TableHead className="text-slate-400 hidden md:table-cell">Email</TableHead>
-              <TableHead className="text-slate-400 hidden lg:table-cell">Company</TableHead>
-              <TableHead className="text-slate-400 hidden md:table-cell">Tags</TableHead>
-              <TableHead className="text-slate-400 hidden lg:table-cell">Created</TableHead>
+              <TableHead className="text-slate-400">{t('crm.contactsPage.colName')}</TableHead>
+              <TableHead className="text-slate-400">{t('crm.contactsPage.colPhone')}</TableHead>
+              <TableHead className="text-slate-400 hidden md:table-cell">{t('crm.contactsPage.colEmail')}</TableHead>
+              <TableHead className="text-slate-400 hidden lg:table-cell">{t('crm.contactsPage.colCompany')}</TableHead>
+              <TableHead className="text-slate-400 hidden md:table-cell">{t('crm.contactsPage.colTags')}</TableHead>
+              <TableHead className="text-slate-400 hidden lg:table-cell">{t('crm.contactsPage.colCreated')}</TableHead>
               <TableHead className="text-slate-400 w-12" />
             </TableRow>
           </TableHeader>
@@ -256,7 +256,7 @@ export default function ContactsPage() {
                 <TableCell colSpan={7} className="text-center py-12">
                   <div className="flex flex-col items-center gap-2">
                     <Loader2 className="size-6 animate-spin text-primary" />
-                    <p className="text-sm text-slate-500">Loading contacts...</p>
+                    <p className="text-sm text-slate-500">{t('crm.contactsPage.loading')}</p>
                   </div>
                 </TableCell>
               </TableRow>
@@ -266,7 +266,7 @@ export default function ContactsPage() {
                   <div className="flex flex-col items-center gap-2">
                     <Users className="size-8 text-slate-600" />
                     <p className="text-sm text-slate-500">
-                      {search ? 'No contacts match your search.' : 'No contacts yet.'}
+                      {search ? t('crm.contactsPage.noMatch') : t('crm.contactsPage.empty')}
                     </p>
                     {!search && (
                       <Button
@@ -276,7 +276,7 @@ export default function ContactsPage() {
                         className="mt-2 border-slate-700 text-slate-300 hover:bg-slate-800"
                       >
                         <Plus className="size-3.5" />
-                        Add your first contact
+                        {t('crm.contactsPage.addFirst')}
                       </Button>
                     )}
                   </div>
@@ -290,7 +290,7 @@ export default function ContactsPage() {
                   onClick={() => openDetail(contact.id)}
                 >
                   <TableCell className="text-white font-medium">
-                    {contact.name || <span className="text-slate-500 italic">Unnamed</span>}
+                    {contact.name || <span className="text-slate-500 italic">{t('crm.contactsPage.unnamed')}</span>}
                   </TableCell>
                   <TableCell className="text-slate-300 font-mono text-xs">
                     {contact.phone}
@@ -327,7 +327,7 @@ export default function ContactsPage() {
                     </div>
                   </TableCell>
                   <TableCell className="text-slate-500 text-xs hidden lg:table-cell">
-                    {new Date(contact.created_at).toLocaleDateString('en-US', {
+                    {new Date(contact.created_at).toLocaleDateString(locale === 'en' ? 'en-US' : 'es-PE', {
                       month: 'short',
                       day: 'numeric',
                       year: 'numeric',
@@ -341,6 +341,7 @@ export default function ContactsPage() {
                             variant="ghost"
                             size="icon-sm"
                             className="text-slate-400 hover:text-white"
+                            aria-label={t('crm.contactsPage.actions')}
                             onClick={(e) => e.stopPropagation()}
                           />
                         }
@@ -359,7 +360,7 @@ export default function ContactsPage() {
                           className="text-slate-300 focus:bg-slate-800 focus:text-white"
                         >
                           <Pencil className="size-4" />
-                          Edit
+                          {t('crm.contactsPage.edit')}
                         </DropdownMenuItem>
                         {canMerge && (
                           <DropdownMenuItem
@@ -382,7 +383,7 @@ export default function ContactsPage() {
                           }}
                         >
                           <Trash2 className="size-4" />
-                          Delete
+                          {t('crm.contactsPage.delete')}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -398,8 +399,11 @@ export default function ContactsPage() {
       {totalPages > 1 && (
         <div className="flex items-center justify-between">
           <p className="text-xs text-slate-500">
-            Showing {page * PAGE_SIZE + 1}-{Math.min((page + 1) * PAGE_SIZE, totalCount)} of{' '}
-            {totalCount}
+            {t('crm.contactsPage.showing', {
+              from: page * PAGE_SIZE + 1,
+              to: Math.min((page + 1) * PAGE_SIZE, totalCount),
+              total: totalCount,
+            })}
           </p>
           <div className="flex items-center gap-1">
             <Button
@@ -407,18 +411,20 @@ export default function ContactsPage() {
               size="icon-sm"
               disabled={!hasPrev}
               onClick={() => setPage((p) => p - 1)}
+              aria-label={t('crm.contactsPage.prevPage')}
               className="border-slate-700 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-30"
             >
               <ChevronLeft className="size-4" />
             </Button>
             <span className="text-xs text-slate-400 px-2">
-              Page {page + 1} of {totalPages}
+              {t('crm.contactsPage.pageOf', { page: page + 1, pages: totalPages })}
             </span>
             <Button
               variant="outline"
               size="icon-sm"
               disabled={!hasNext}
               onClick={() => setPage((p) => p + 1)}
+              aria-label={t('crm.contactsPage.nextPage')}
               className="border-slate-700 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-30"
             >
               <ChevronRight className="size-4" />
@@ -466,13 +472,9 @@ export default function ContactsPage() {
       <Dialog open={deleteConfirmOpen} onOpenChange={setDeleteConfirmOpen}>
         <DialogContent className="bg-slate-900 border-slate-700 text-slate-200 sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle className="text-white">Delete Contact</DialogTitle>
+            <DialogTitle className="text-white">{t('crm.contactsPage.deleteTitle')}</DialogTitle>
             <DialogDescription className="text-slate-400">
-              Are you sure you want to delete{' '}
-              <span className="text-slate-200 font-medium">
-                {deleteTarget?.name || deleteTarget?.phone}
-              </span>
-              ? This action cannot be undone.
+              {t('crm.contactsPage.deleteConfirm', { name: deleteTarget?.name || deleteTarget?.phone || '' })}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="bg-slate-900 border-slate-700">
@@ -481,7 +483,7 @@ export default function ContactsPage() {
               onClick={() => setDeleteConfirmOpen(false)}
               className="border-slate-700 text-slate-300 hover:bg-slate-800"
             >
-              Cancel
+              {t('crm.contactsPage.cancel')}
             </Button>
             <Button
               variant="destructive"
@@ -489,7 +491,7 @@ export default function ContactsPage() {
               disabled={deleting}
             >
               {deleting && <Loader2 className="size-4 animate-spin" />}
-              Delete
+              {t('crm.contactsPage.delete')}
             </Button>
           </DialogFooter>
         </DialogContent>

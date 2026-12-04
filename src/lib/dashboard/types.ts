@@ -60,6 +60,11 @@ export interface ActivityItem {
   kind: ActivityKind
   /** Primary line of text rendered in the feed. Pre-formatted. */
   text: string
+  /**
+   * Same line as a translation key + values, so the feed can show it in
+   * the viewer's language. `text` stays as the English fallback.
+   */
+  i18n?: { key: string; vars: Record<string, string | number> }
   /** ISO timestamp the item happened at, drives relative-time + sort. */
   at: string
   /** Optional deep-link for the whole row (not all items have a target). */

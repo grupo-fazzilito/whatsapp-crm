@@ -187,6 +187,69 @@
       "connect": "Conectar",
       "manage": "Administrar canales",
       "more": "+{n} más"
+    },
+    "charts": {
+      "conversationsTitle": "Conversaciones en el tiempo",
+      "conversationsSubtitle": "Mensajes por día, recibidos y enviados",
+      "days": "{n} días",
+      "noActivity": "No hubo mensajes en este periodo",
+      "noActivityHint": "Envía o recibe mensajes para ver datos en este gráfico.",
+      "incoming": "Recibidos",
+      "outgoing": "Enviados",
+      "incomingCount": "{n} recibidos",
+      "outgoingCount": "{n} enviados",
+      "perDayLabel": "Conversaciones por día",
+      "pipelineTitle": "Valor del embudo",
+      "pipelineSubtitle": "Negocios abiertos por etapa",
+      "noDeals": "Todavía no hay negocios abiertos",
+      "noDealsHint": "Crea negocios en tus embudos para ver aquí el detalle por etapa.",
+      "dealCount": {
+        "one": "{n} negocio",
+        "other": "{n} negocios"
+      },
+      "pipelineLabel": "Valor del embudo por etapa",
+      "total": "Total",
+      "responseTitle": "Tiempo promedio de primera respuesta",
+      "responseSubtitle": "Minutos para responder el primer mensaje sin respuesta de un cliente, por día de la semana",
+      "thisWeek": "Esta semana:",
+      "lastWeek": "Semana anterior:",
+      "noReplies": "Todavía no hay respuestas registradas",
+      "noRepliesHint": "Este gráfico se llena a medida que respondes los mensajes de tus clientes.",
+      "target": "meta {n} min",
+      "noSamples": "sin datos",
+      "avgMinutes": "{n} min en promedio",
+      "samples": {
+        "one": "({n} muestra)",
+        "other": "({n} muestras)"
+      }
+    },
+    "activity": {
+      "title": "Actividad reciente",
+      "viewAll": "Ver todo →",
+      "empty": "Todavía no hay actividad",
+      "emptyHint": "Aquí verás la actividad de mensajes, negocios, difusiones y automatizaciones.",
+      "showing": "Mostrando {shown} de {total}",
+      "show": "Ver",
+      "secondsAgo": "hace {n} s",
+      "minutesAgo": "hace {n} min",
+      "hoursAgo": "hace {n} h",
+      "daysAgo": "hace {n} d",
+      "message": "Nuevo mensaje de {who}",
+      "messageUnknown": "Nuevo mensaje",
+      "contact": "Nuevo contacto: {who}",
+      "dealStage": "Negocio «{title}» en {stage}",
+      "dealUpdated": "Negocio «{title}» actualizado",
+      "broadcastSent": "Difusión «{name}» enviada a {count} contactos",
+      "broadcastStatus": "Difusión «{name}»: {status} ({count} destinatarios)",
+      "automationFailed": "La automatización «{name}» falló para {who}",
+      "automationTriggered": "Se activó la automatización «{name}» para {who}",
+      "automationDefault": "Automatización",
+      "someContact": "un contacto"
+    },
+    "quick": {
+      "newContact": "Nuevo contacto",
+      "newDeal": "Nuevo negocio",
+      "newAutomation": "Nueva automatización"
     }
   }
 }

@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Upload, FileText, Loader2, CheckCircle, XCircle } from 'lucide-react';
+import { useT } from '@/i18n/client';
 
 interface ImportModalProps {
   open: boolean;
@@ -34,12 +35,14 @@ function parseCSV(text: string): ParsedRow[] {
   const headerLine = lines[0];
   const headers = headerLine.split(',').map((h) => h.trim().toLowerCase().replace(/["']/g, ''));
 
-  const phoneIdx = headers.indexOf('phone');
+  // English or Spanish headers are both accepted.
+  const col = (...names: string[]) => headers.findIndex((h) => names.includes(h));
+  const phoneIdx = col('phone', 'telefono', 'teléfono', 'celular');
   if (phoneIdx === -1) return [];
 
-  const nameIdx = headers.indexOf('name');
-  const emailIdx = headers.indexOf('email');
-  const companyIdx = headers.indexOf('company');
+  const nameIdx = col('name', 'nombre');
+  const emailIdx = col('email', 'correo');
+  const companyIdx = col('company', 'empresa');
 
   const rows: ParsedRow[] = [];
   for (let i = 1; i < lines.length; i++) {
@@ -78,6 +81,7 @@ function parseCSV(text: string): ParsedRow[] {
 }
 
 export function ImportModal({ open, onOpenChange, onImported }: ImportModalProps) {
+  const t = useT();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [file, setFile] = useState<File | null>(null);
@@ -108,7 +112,7 @@ export function ImportModal({ open, onOpenChange, onImported }: ImportModalProps
     const rows = parseCSV(text);
 
     if (rows.length === 0) {
-      toast.error('No valid rows found. Ensure CSV has a "phone" column header.');
+      toast.error(t('crm.contactImport.noRows'));
       setParsedRows([]);
       return;
     }
@@ -147,14 +151,14 @@ export function ImportModal({ open, onOpenChange, onImported }: ImportModalProps
 
       setResult({ imported, failed });
       if (imported > 0) {
-        toast.success(`${imported} contact${imported !== 1 ? 's' : ''} imported`);
+        toast.success(t(`crm.contactImport.importedToast.${imported === 1 ? 'one' : 'other'}`, { count: imported }));
         onImported();
       }
       if (failed > 0) {
-        toast.error(`${failed} contact${failed !== 1 ? 's' : ''} failed to import`);
+        toast.error(t(`crm.contactImport.failedToast.${failed === 1 ? 'one' : 'other'}`, { count: failed }));
       }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Import failed';
+      const message = err instanceof Error ? err.message : t('crm.contactImport.failed');
       toast.error(message);
     } finally {
       setImporting(false);
@@ -167,10 +171,9 @@ export function ImportModal({ open, onOpenChange, onImported }: ImportModalProps
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="bg-slate-900 border-slate-700 text-slate-200 sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="text-white">Import Contacts</DialogTitle>
+          <DialogTitle className="text-white">{t('crm.contactImport.title')}</DialogTitle>
           <DialogDescription className="text-slate-400">
-            Upload a CSV file with a &quot;phone&quot; column (required). Optional columns:
-            name, email, company.
+            {t('crm.contactImport.description')}
           </DialogDescription>
         </DialogHeader>
 
@@ -185,17 +188,17 @@ export function ImportModal({ open, onOpenChange, onImported }: ImportModalProps
                 <FileText className="size-8 text-primary" />
                 <p className="text-sm text-slate-300">{file.name}</p>
                 <p className="text-xs text-slate-500">
-                  {parsedRows.length} row{parsedRows.length !== 1 ? 's' : ''} detected
+                  {t(`crm.contactImport.rowsDetected.${parsedRows.length === 1 ? 'one' : 'other'}`, { count: parsedRows.length })}
                 </p>
               </>
             ) : (
               <>
                 <Upload className="size-8 text-slate-500" />
                 <p className="text-sm text-slate-400">
-                  Click to upload CSV file
+                  {t('crm.contactImport.clickToUpload')}
                 </p>
                 <p className="text-xs text-slate-500">
-                  CSV with &quot;phone&quot; column required
+                  {t('crm.contactImport.phoneColumnRequired')}
                 </p>
               </>
             )}
@@ -213,16 +216,16 @@ export function ImportModal({ open, onOpenChange, onImported }: ImportModalProps
           {preview.length > 0 && !result && (
             <div className="space-y-2">
               <p className="text-xs font-medium text-slate-400 uppercase tracking-wider">
-                Preview (first {preview.length} rows)
+                {t('crm.contactImport.preview', { count: preview.length })}
               </p>
               <div className="rounded-lg border border-slate-700 overflow-hidden">
                 <table className="w-full text-xs">
                   <thead>
                     <tr className="bg-slate-800">
-                      <th className="px-3 py-1.5 text-left text-slate-400 font-medium">Phone</th>
-                      <th className="px-3 py-1.5 text-left text-slate-400 font-medium">Name</th>
-                      <th className="px-3 py-1.5 text-left text-slate-400 font-medium">Email</th>
-                      <th className="px-3 py-1.5 text-left text-slate-400 font-medium">Company</th>
+                      <th className="px-3 py-1.5 text-left text-slate-400 font-medium">{t('crm.contactImport.colPhone')}</th>
+                      <th className="px-3 py-1.5 text-left text-slate-400 font-medium">{t('crm.contactImport.colName')}</th>
+                      <th className="px-3 py-1.5 text-left text-slate-400 font-medium">{t('crm.contactImport.colEmail')}</th>
+                      <th className="px-3 py-1.5 text-left text-slate-400 font-medium">{t('crm.contactImport.colCompany')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -239,7 +242,7 @@ export function ImportModal({ open, onOpenChange, onImported }: ImportModalProps
               </div>
               {parsedRows.length > 5 && (
                 <p className="text-xs text-slate-500">
-                  ...and {parsedRows.length - 5} more rows
+                  {t('crm.contactImport.moreRows', { count: parsedRows.length - 5 })}
                 </p>
               )}
             </div>
@@ -248,18 +251,18 @@ export function ImportModal({ open, onOpenChange, onImported }: ImportModalProps
           {/* Results */}
           {result && (
             <div className="rounded-lg border border-slate-700 p-4 space-y-2">
-              <p className="text-sm font-medium text-white">Import Complete</p>
+              <p className="text-sm font-medium text-white">{t('crm.contactImport.complete')}</p>
               <div className="flex items-center gap-4">
                 {result.imported > 0 && (
                   <div className="flex items-center gap-1.5 text-primary text-sm">
                     <CheckCircle className="size-4" />
-                    {result.imported} imported
+                    {t('crm.contactImport.importedCount', { count: result.imported })}
                   </div>
                 )}
                 {result.failed > 0 && (
                   <div className="flex items-center gap-1.5 text-red-400 text-sm">
                     <XCircle className="size-4" />
-                    {result.failed} failed
+                    {t('crm.contactImport.failedCount', { count: result.failed })}
                   </div>
                 )}
               </div>
@@ -274,7 +277,7 @@ export function ImportModal({ open, onOpenChange, onImported }: ImportModalProps
             onClick={() => handleOpenChange(false)}
             className="border-slate-700 text-slate-300 hover:bg-slate-800"
           >
-            {result ? 'Close' : 'Cancel'}
+            {result ? t('crm.contactImport.close') : t('crm.contactImport.cancel')}
           </Button>
           {!result && (
             <Button
@@ -284,7 +287,9 @@ export function ImportModal({ open, onOpenChange, onImported }: ImportModalProps
               className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               {importing && <Loader2 className="size-4 animate-spin" />}
-              Import {parsedRows.length > 0 ? `${parsedRows.length} Contacts` : ''}
+              {parsedRows.length > 0
+                ? t('crm.contactImport.importCount', { count: parsedRows.length })
+                : t('crm.contactImport.import')}
             </Button>
           )}
         </DialogFooter>

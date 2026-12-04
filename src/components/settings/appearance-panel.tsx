@@ -5,20 +5,22 @@ import { Check, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 import { THEMES, type ThemeId } from "@/lib/themes";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/i18n/client";
 
 /**
  * Appearance panel — color-theme and theme mode pickers.
  */
 export function AppearancePanel() {
   const { theme, setTheme, mode, setMode } = useTheme();
+  const { t } = useI18n();
   return (
     <section className="space-y-8">
       {/* Theme Mode Selection */}
       <div className="space-y-4">
         <div>
-          <h2 className="text-lg font-semibold text-foreground">Theme mode</h2>
+          <h2 className="text-lg font-semibold text-foreground">{t("appearancePanel.modeTitle")}</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Choose whether the dashboard should be light or dark. Saved to this device.
+            {t("appearancePanel.modeDescription")}
           </p>
         </div>
 
@@ -39,13 +41,13 @@ export function AppearancePanel() {
               <Sun className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-foreground">Light Mode</div>
-              <div className="mt-0.5 text-xs text-muted-foreground">Clean, high-contrast visual style.</div>
+              <div className="text-sm font-semibold text-foreground">{t("appearancePanel.light")}</div>
+              <div className="mt-0.5 text-xs text-muted-foreground">{t("appearancePanel.lightHint")}</div>
             </div>
             {mode === "light" && (
               <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-medium text-primary">
                 <Check className="h-3 w-3" />
-                Active
+                {t("appearancePanel.active")}
               </span>
             )}
           </button>
@@ -66,13 +68,13 @@ export function AppearancePanel() {
               <Moon className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-foreground">Dark Mode</div>
-              <div className="mt-0.5 text-xs text-muted-foreground">Deep, premium dark visual style.</div>
+              <div className="text-sm font-semibold text-foreground">{t("appearancePanel.dark")}</div>
+              <div className="mt-0.5 text-xs text-muted-foreground">{t("appearancePanel.darkHint")}</div>
             </div>
             {mode === "dark" && (
               <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-medium text-primary">
                 <Check className="h-3 w-3" />
-                Active
+                {t("appearancePanel.active")}
               </span>
             )}
           </button>
@@ -82,22 +84,22 @@ export function AppearancePanel() {
       {/* Accent Theme Selection */}
       <div className="space-y-4">
         <div>
-          <h2 className="text-lg font-semibold text-foreground">Accent color</h2>
+          <h2 className="text-lg font-semibold text-foreground">{t("appearancePanel.accentTitle")}</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Pick the primary color palette used across the app for buttons, links, active items, and badges. Saved to this device.
+            {t("appearancePanel.accentDescription")}
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {THEMES.map((t) => (
+          {THEMES.map((th) => (
             <ThemeCard
-              key={t.id}
-              id={t.id}
-              name={t.name}
-              tagline={t.tagline}
-              swatch={t.swatch}
-              isActive={t.id === theme}
-              onPick={() => setTheme(t.id)}
+              key={th.id}
+              id={th.id}
+              name={t(`appearancePanel.themes.${th.id}.name`)}
+              tagline={t(`appearancePanel.themes.${th.id}.tagline`)}
+              swatch={th.swatch}
+              isActive={th.id === theme}
+              onPick={() => setTheme(th.id)}
             />
           ))}
         </div>
@@ -121,12 +123,13 @@ function ThemeCard({
   isActive: boolean;
   onPick: () => void;
 }) {
+  const { t } = useI18n();
   return (
     <button
       type="button"
       onClick={onPick}
       aria-pressed={isActive}
-      aria-label={`Use ${name} theme`}
+      aria-label={t("appearancePanel.useTheme", { name })}
       className={cn(
         "flex flex-col gap-3 rounded-lg border bg-card p-4 text-left transition-colors",
         isActive
@@ -146,7 +149,7 @@ function ThemeCard({
         {isActive && (
           <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-medium text-primary">
             <Check className="h-3 w-3" />
-            Active
+            {t("appearancePanel.active")}
           </span>
         )}
       </div>
@@ -165,7 +168,7 @@ function ThemeCard({
         <span className="w-3 bg-slate-800" />
         <span className="w-3 bg-slate-900" />
       </div>
-      <span className="sr-only">Theme id: {id}</span>
+      <span className="sr-only">{t("appearancePanel.themeId", { id })}</span>
     </button>
   );
 }

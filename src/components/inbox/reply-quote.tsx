@@ -2,6 +2,8 @@
 
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n/client";
+import type { Translator } from "@/i18n/translate";
 import type { Message } from "@/types";
 
 interface ReplyQuoteProps {
@@ -21,6 +23,7 @@ export function ReplyQuote({
   preview,
   onDismiss,
 }: ReplyQuoteProps) {
+  const t = useT();
   const isChip = !!onDismiss;
   return (
     <div
@@ -41,7 +44,7 @@ export function ReplyQuote({
         <button
           type="button"
           onClick={onDismiss}
-          aria-label="Cancel reply"
+          aria-label={t("inbox.replyQuote.cancel")}
           className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-slate-400 hover:bg-slate-700 hover:text-white"
         >
           <X className="h-3.5 w-3.5" />
@@ -52,22 +55,17 @@ export function ReplyQuote({
 }
 
 /** Build the one-line preview text shown inside a reply quote. */
-export function buildReplyPreview(message: Message): string {
+export function buildReplyPreview(message: Message, t: Translator): string {
   if (message.content_text) return message.content_text;
   switch (message.content_type) {
     case "image":
-      return "[Image]";
     case "video":
-      return "[Video]";
     case "audio":
-      return "[Audio]";
     case "document":
-      return "[Document]";
     case "location":
-      return "[Location]";
     case "template":
-      return "[Template]";
+      return t(`inbox.replyQuote.${message.content_type}`);
     default:
-      return "[Message]";
+      return t("inbox.replyQuote.message");
   }
 }

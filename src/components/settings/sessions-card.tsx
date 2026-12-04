@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { Loader2, LogOut } from 'lucide-react';
 
 import { authClient } from '@/lib/auth/client';
+import { useI18n } from '@/i18n/client';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -23,6 +24,7 @@ import {
 } from '@/components/ui/dialog';
 
 export function SessionsCard() {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -35,13 +37,13 @@ export function SessionsCard() {
       // Revoke every session of this account (all devices), then this one.
       const { error } = await authClient.revokeSessions();
       if (error) {
-        toast.error(`Sign-out failed: ${error.message ?? ''}`);
+        toast.error(t('sessionsCard.signOutFailed', { error: error.message ?? '' }));
         return;
       }
       await authClient.signOut().catch(() => {});
       window.location.href = '/login';
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Unknown error';
+      const msg = err instanceof Error ? err.message : t('common.unknownError');
       toast.error(msg);
     } finally {
       setSigningOut(false);
@@ -54,11 +56,10 @@ export function SessionsCard() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-white">
             <LogOut className="size-4 text-primary" />
-            Active sessions
+            {t('sessionsCard.title')}
           </CardTitle>
           <CardDescription className="text-slate-400">
-            Sign out of every device where you&apos;re logged in — including
-            this one. Useful if you lost a laptop or shared your password.
+            {t('sessionsCard.description')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -68,7 +69,7 @@ export function SessionsCard() {
             onClick={() => setOpen(true)}
           >
             <LogOut className="size-4" />
-            Sign out of all devices
+            {t('sessionsCard.button')}
           </Button>
         </CardContent>
       </Card>
@@ -76,11 +77,9 @@ export function SessionsCard() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Sign out everywhere?</DialogTitle>
+            <DialogTitle>{t('sessionsCard.confirmTitle')}</DialogTitle>
             <DialogDescription>
-              Every device logged into this account will be signed out and
-              will need to log in again. You will be redirected to the login
-              page.
+              {t('sessionsCard.confirmDescription')}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -90,16 +89,16 @@ export function SessionsCard() {
               onClick={() => setOpen(false)}
               disabled={signingOut}
             >
-              Cancel
+              {t('sessionsCard.cancel')}
             </Button>
             <Button type="button" onClick={onConfirm} disabled={signingOut}>
               {signingOut ? (
                 <>
                   <Loader2 className="size-4 animate-spin" />
-                  Signing out…
+                  {t('sessionsCard.signingOut')}
                 </>
               ) : (
-                'Sign out everywhere'
+                t('sessionsCard.confirm')
               )}
             </Button>
           </DialogFooter>

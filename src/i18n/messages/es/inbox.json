@@ -211,6 +211,16 @@
     "bookings": {
       "noUpcoming": "No hay {bookings} por venir.",
       "history": "Ver historial ({count})"
+    },
+    "replyQuote": {
+      "cancel": "Cancelar respuesta",
+      "image": "[Imagen]",
+      "video": "[Video]",
+      "audio": "[Audio]",
+      "document": "[Documento]",
+      "location": "[Ubicación]",
+      "template": "[Plantilla]",
+      "message": "[Mensaje]"
     }
   }
 }

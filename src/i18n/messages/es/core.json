@@ -20,7 +20,15 @@
       "empty": "No hay etiquetas.",
       "create": "Crear etiquetas",
       "askAdmin": "Pídele a un administrador que las cree."
-    }
+    },
+    "close": "Cerrar",
+    "closeMenu": "Cerrar menú",
+    "unknownError": "Ocurrió un error inesperado",
+    "active": "Activo",
+    "emailPlaceholder": "tu@correo.com",
+    "confirm": "Confirmar",
+    "processing": "Procesando...",
+    "networkError": "Error de conexión. Revisa tu internet e inténtalo de nuevo."
   },
   "nav": {
     "dashboard": "Panel",
@@ -53,7 +61,13 @@
     "darkMode": "Cambiar a modo oscuro",
     "lightMode": "Cambiar a modo claro",
     "openSectionMenu": "Abrir el menú de esta sección",
-    "sectionMenu": "Menú de la sección"
+    "sectionMenu": "Menú de la sección",
+    "betaFeature": "Función en beta",
+    "unreadConversations": {
+      "one": "{count} conversación sin leer",
+      "other": "{count} conversaciones sin leer"
+    },
+    "primary": "Navegación principal"
   },
   "workspace": {
     "switch": "Cambiar de negocio",
@@ -70,7 +84,8 @@
   "roles": {
     "owner": "Propietario",
     "admin": "Administrador",
-    "agent": "Agente"
+    "agent": "Agente",
+    "user": "Usuario"
   },
   "team": {
     "tab": "Miembros",
@@ -187,5 +202,103 @@
     },
     "conversationsOptions": "Opciones de las conversaciones",
     "noneSelected": "Elige al menos una cosa para incluir."
+  },
+  "profileForm": {
+    "title": "Perfil",
+    "description": "Así te ve tu equipo. Tu foto y tu nombre aparecen en la cabecera, en el menú lateral y donde tus compañeros te vean.",
+    "unsupportedType": "Formato de imagen no permitido",
+    "unsupportedTypeHint": "Usa PNG, JPG, WebP o GIF.",
+    "tooLarge": "La imagen pesa demasiado",
+    "tooLargeHint": "Máximo 2 MB.",
+    "nameRequired": "Escribe tu nombre visible",
+    "invalidEmail": "Escribe un correo válido",
+    "uploadFailed": "No se pudo subir la foto: {error}",
+    "saveFailed": "No se pudo guardar: {error}",
+    "saved": "Perfil guardado",
+    "emailFailed": "No se pudo cambiar el correo: {error}",
+    "avatarAlt": "Foto de perfil",
+    "changePhoto": "Cambiar foto",
+    "uploadPhoto": "Subir foto",
+    "remove": "Quitar",
+    "photoHint": "PNG, JPG, WebP o GIF. Hasta 2 MB.",
+    "displayName": "Nombre visible",
+    "namePlaceholder": "Ana Pérez",
+    "email": "Correo",
+    "checkInbox": "Revisa la bandeja de {oldEmail} y de {newEmail}: ambos deben confirmar antes de que el cambio se aplique.",
+    "accountDetails": "Datos de la cuenta",
+    "role": "Rol",
+    "joined": "Miembro desde",
+    "userId": "ID de usuario",
+    "loading": "Cargando tu perfil…",
+    "saving": "Guardando…",
+    "save": "Guardar cambios"
+  },
+  "passwordForm": {
+    "noEmail": "No puedes cambiar la contraseña sin un correo registrado",
+    "tooShort": "La contraseña debe tener al menos {min} caracteres",
+    "mismatch": "La nueva contraseña y la confirmación no coinciden",
+    "wrongCurrent": "La contraseña actual no es correcta",
+    "updateFailed": "No se pudo cambiar la contraseña: {error}",
+    "updated": "Contraseña actualizada",
+    "title": "Contraseña",
+    "description": "Usa al menos {min} caracteres. Seguirás con tu sesión abierta en este dispositivo después de cambiarla.",
+    "current": "Contraseña actual",
+    "new": "Nueva contraseña",
+    "confirm": "Confirma la nueva contraseña",
+    "updating": "Actualizando…",
+    "submit": "Cambiar contraseña"
+  },
+  "appearancePanel": {
+    "modeTitle": "Modo de tema",
+    "modeDescription": "Elige si el panel se ve claro u oscuro. Se guarda en este dispositivo.",
+    "light": "Modo claro",
+    "lightHint": "Limpio y con alto contraste.",
+    "dark": "Modo oscuro",
+    "darkHint": "Oscuro, elegante y cómodo para la vista.",
+    "active": "Activo",
+    "accentTitle": "Color de acento",
+    "accentDescription": "Elige el color principal de la app para botones, enlaces, elementos activos y etiquetas. Se guarda en este dispositivo.",
+    "useTheme": "Usar el tema {name}",
+    "themeId": "ID del tema: {id}",
+    "themes": {
+      "violet": {
+        "name": "Violeta",
+        "tagline": "Seguro y con un toque divertido."
+      },
+      "emerald": {
+        "name": "Esmeralda",
+        "tagline": "Fresco y en crecimiento, ideal para mensajería."
+      },
+      "cobalt": {
+        "name": "Cobalto",
+        "tagline": "Azul limpio y sereno, muy profesional."
+      },
+      "amber": {
+        "name": "Ámbar",
+        "tagline": "Cálido y cercano, perfecto para negocios pequeños."
+      },
+      "rose": {
+        "name": "Rosa",
+        "tagline": "Audaz y moderno, para marcas con estilo."
+      }
+    }
+  },
+  "sessionsCard": {
+    "signOutFailed": "No se pudo cerrar la sesión: {error}",
+    "title": "Sesiones activas",
+    "description": "Cierra la sesión en todos los dispositivos donde entraste, incluido este. Útil si perdiste una laptop o compartiste tu contraseña.",
+    "button": "Cerrar sesión en todos los dispositivos",
+    "confirmTitle": "¿Cerrar sesión en todas partes?",
+    "confirmDescription": "Todos los dispositivos con esta cuenta abierta se desconectarán y tendrán que volver a entrar. Te llevaremos a la página de inicio de sesión.",
+    "cancel": "Cancelar",
+    "signingOut": "Cerrando sesión…",
+    "confirm": "Cerrar sesión en todas partes"
+  },
+  "notFound": {
+    "title": "No encontramos esta página",
+    "body": "La página que buscas no existe o ya no está disponible. Revisa el enlace o vuelve al inicio.",
+    "home": "Volver al inicio",
+    "listingTitle": "Propiedad no disponible",
+    "listingBody": "Esta propiedad ya no está publicada o el enlace no es correcto."
   }
 }

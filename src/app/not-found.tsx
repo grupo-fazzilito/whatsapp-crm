@@ -1,11 +1,10 @@
-"use client";
-
-import React from "react";
 import Link from "next/link";
-import { Bot, Home, AlertCircle, ArrowLeft } from "lucide-react";
+import { Home, AlertCircle } from "lucide-react";
 import { InteractiveGrid } from "@/components/marketing/interactive-grid";
+import { getT } from "@/i18n/server";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = await getT();
   return (
     <div className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[var(--m-bg-primary)] px-4 text-center overflow-hidden select-none">
       {/* Grid backdrops */}
@@ -19,9 +18,9 @@ export default function NotFound() {
 
         <div className="space-y-2">
           <h1 className="text-6xl font-extrabold text-[var(--m-text-heading)] tracking-tight font-mono">404</h1>
-          <h2 className="text-lg font-bold text-[var(--m-text-primary)]">Message Delivery Failed</h2>
+          <h2 className="text-lg font-bold text-[var(--m-text-primary)]">{t("notFound.title")}</h2>
           <p className="text-xs text-[var(--m-text-tertiary)] leading-relaxed max-w-sm mx-auto">
-            The conversation path you are looking for has expired or does not exist. We've returned a '404' delivery status receipt.
+            {t("notFound.body")}
           </p>
         </div>
 
@@ -30,7 +29,7 @@ export default function NotFound() {
             href="/"
             className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold px-5 py-2.5 rounded-xl transition-all shadow-[0_0_12px_rgba(16,185,129,0.2)] flex items-center gap-1.5"
           >
-            <Home className="size-3.5" /> Return Home
+            <Home className="size-3.5" /> {t("notFound.home")}
           </Link>
         </div>
       </div>

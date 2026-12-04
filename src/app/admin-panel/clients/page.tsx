@@ -10,7 +10,7 @@ import {
   Building2, MapPin, ShieldCheck, ShieldOff, Calendar,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useT } from "@/i18n/client";
+import { useI18n } from "@/i18n/client";
 import { AdminShell } from "../admin-shell";
 import { ChannelIcon } from "@/components/inbox/channel-badge";
 import { CHANNEL_TYPE_LABELS } from "@/lib/channels/capabilities";
@@ -89,10 +89,6 @@ const PLAN_CLS: Record<PlanState, string> = {
   free: "bg-slate-500/10 border-slate-500/20 text-slate-400",
 };
 
-function fmt(d: string | null) {
-  if (!d) return "Never";
-  return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-}
 
 function Avatar({ name, email }: { name: string; email: string }) {
   const ch = (name || email).charAt(0).toUpperCase();
@@ -122,7 +118,17 @@ export default function AdminClientsPage() {
   const [toggling, setToggling] = useState<string|null>(null);
   const [savingFlags, setSavingFlags] = useState(false);
   const [entering, setEntering] = useState<string|null>(null);
-  const t = useT();
+  const { t, locale } = useI18n();
+  const fmt = (d: string | null) => {
+    if (!d) return t("admin.clientsPage.never");
+    return new Date(d).toLocaleDateString(locale === "en" ? "en-US" : "es-PE", { month: "short", day: "numeric", year: "numeric" });
+  };
+  const roleLabel = (r: string | null | undefined) => {
+    if (!r) return "—";
+    const key = `roles.${r}`;
+    const v = t(key);
+    return v === key ? r : v;
+  };
 
   // "Entrar como cliente": opens the owner's account in this browser.
   const enterAs = useCallback(async (c: Client) => {
@@ -247,9 +253,9 @@ export default function AdminClientsPage() {
   };
 
   const statusBadge = (c: Client) => {
-    if (c.is_banned)   return { label: "Banned",    cls: "bg-red-500/10 border-red-500/20 text-red-400" };
-    if (c.is_active)   return { label: "Active",    cls: "bg-emerald-500/10 border-emerald-500/20 text-emerald-400" };
-    return               { label: "Unconfirmed", cls: "bg-slate-500/10 border-slate-500/20 text-slate-400" };
+    if (c.is_banned)   return { label: t("admin.clientsPage.banned"),    cls: "bg-red-500/10 border-red-500/20 text-red-400" };
+    if (c.is_active)   return { label: t("admin.clientsPage.active"),    cls: "bg-emerald-500/10 border-emerald-500/20 text-emerald-400" };
+    return               { label: t("admin.clientsPage.unconfirmed"), cls: "bg-slate-500/10 border-slate-500/20 text-slate-400" };
   };
 
   return (
@@ -259,14 +265,14 @@ export default function AdminClientsPage() {
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
             <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-              <Users className="size-6 text-emerald-400"/> Clients
+              <Users className="size-6 text-emerald-400"/> {t("admin.clientsPage.title")}
             </h1>
             <p className="mt-1 text-sm text-slate-400">
-              {clients.length} registered · {clients.filter(c=>c.is_active&&!c.is_banned).length} active · {CHANNEL_ORDER.slice(0, 3).map((type) => `${clients.filter((c) => connectedTypes(c).includes(type)).length} ${CHANNEL_TYPE_LABELS[type]}`).join(" · ")}
+              {t("admin.clientsPage.registered", { count: clients.length })} · {t("admin.clientsPage.activeCount", { count: clients.filter(c=>c.is_active&&!c.is_banned).length })} · {CHANNEL_ORDER.slice(0, 3).map((type) => `${clients.filter((c) => connectedTypes(c).includes(type)).length} ${CHANNEL_TYPE_LABELS[type]}`).join(" · ")}
             </p>
           </div>
           <button onClick={load} className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-700 text-slate-400 hover:text-white hover:bg-slate-800 text-xs font-semibold transition-colors">
-            <RefreshCw className="size-3.5"/> Refresh
+            <RefreshCw className="size-3.5"/> {t("admin.clientsPage.refresh")}
           </button>
         </div>
 
@@ -274,15 +280,15 @@ export default function AdminClientsPage() {
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-500"/>
-            <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search name or email..."
+            <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={t("admin.clientsPage.searchPlaceholder")} aria-label={t("admin.clientsPage.searchPlaceholder")}
               className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"/>
           </div>
-          <select value={statusF} onChange={e=>setStatusF(e.target.value as FilterStatus)}
+          <select value={statusF} onChange={e=>setStatusF(e.target.value as FilterStatus)} aria-label={t("admin.clientsPage.statusFilter")}
             className="px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
-            <option value="all">All Clients</option>
-            <option value="active">Active</option>
-            <option value="inactive">Unconfirmed</option>
-            <option value="banned">Banned</option>
+            <option value="all">{t("admin.clientsPage.allClients")}</option>
+            <option value="active">{t("admin.clientsPage.active")}</option>
+            <option value="inactive">{t("admin.clientsPage.unconfirmed")}</option>
+            <option value="banned">{t("admin.clientsPage.banned")}</option>
           </select>
           <select value={channelF} onChange={e=>setChannelF(e.target.value as ChannelFilter)} aria-label={t("admin.clients.channelFilter")}
             className="px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
@@ -310,10 +316,10 @@ export default function AdminClientsPage() {
                 <thead>
                   <tr className="border-b border-slate-800 bg-slate-900/60">
                     {([
-                      ["name","Client",true],["email","Email",true],
-                      ["status","Status",false],["plan",t("adminSubs.planBadge"),false],["channels",t("admin.clients.channels"),false],
-                      ["contacts","Contacts",true],["conversations","Convos",true],
-                      ["joined_at","Joined",true],["last_sign_in","Last Login",true],
+                      ["name",t("admin.clientsPage.colClient"),true],["email",t("admin.clientsPage.colEmail"),true],
+                      ["status",t("admin.clientsPage.colStatus"),false],["plan",t("adminSubs.planBadge"),false],["channels",t("admin.clients.channels"),false],
+                      ["contacts",t("admin.clientsPage.colContacts"),true],["conversations",t("admin.clientsPage.colConvos"),true],
+                      ["joined_at",t("admin.clientsPage.colJoined"),true],["last_sign_in",t("admin.clientsPage.colLastLogin"),true],
                     ] as [SortKey|string,string,boolean][]).map(([k,label,sortable])=>(
                       <th key={k} className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide whitespace-nowrap">
                         {sortable
@@ -327,7 +333,7 @@ export default function AdminClientsPage() {
                 <tbody>
                   <AnimatePresence initial={false}>
                     {filtered.length === 0 ? (
-                      <tr><td colSpan={10} className="px-4 py-12 text-center text-sm text-slate-500">No clients found.</td></tr>
+                      <tr><td colSpan={10} className="px-4 py-12 text-center text-sm text-slate-500">{t("admin.clientsPage.noClients")}</td></tr>
                     ) : filtered.map((c, i) => {
                       const sb = statusBadge(c);
                       return (
@@ -377,6 +383,7 @@ export default function AdminClientsPage() {
                                 setMenuPos({ top: rect.bottom + 6, right: window.innerWidth - rect.right });
                                 setOpenMenu(openMenu === c.id ? null : c.id);
                               }}
+                              aria-label={t("admin.clientsPage.actions")}
                               className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-700 hover:text-white transition-colors"
                             >
                               <MoreVertical className="size-4"/>
@@ -391,9 +398,9 @@ export default function AdminClientsPage() {
             </div>
           )}
           <div className="px-4 py-3 border-t border-slate-800 bg-slate-900/60 rounded-b-xl flex items-center justify-between text-xs text-slate-500">
-            <span>Showing {filtered.length} of {clients.length} clients</span>
+            <span>{t("admin.clientsPage.showing", { shown: filtered.length, total: clients.length })}</span>
             <button onClick={()=>{setSearch("");setStatusF("all");}} className="flex items-center gap-1 hover:text-white transition-colors">
-              <RefreshCw className="size-3"/>Reset
+              <RefreshCw className="size-3"/>{t("admin.clientsPage.reset")}
             </button>
           </div>
         </div>
@@ -431,13 +438,13 @@ export default function AdminClientsPage() {
                         c.is_banned ? "text-emerald-400 hover:bg-emerald-500/10" : "text-amber-400 hover:bg-amber-500/10")}
                     >
                       {toggling === c.id ? <Loader2 className="size-3.5 animate-spin"/> : c.is_banned ? <ShieldCheck className="size-3.5"/> : <ShieldOff className="size-3.5"/>}
-                      {c.is_banned ? "Activate" : "Deactivate"}
+                      {c.is_banned ? t("admin.clientsPage.activate") : t("admin.clientsPage.deactivate")}
                     </button>
                     <button
                       onClick={() => { setDelId(c.id); setOpenMenu(null); }}
                       className="flex items-center gap-2 w-full px-3 py-2.5 text-xs font-semibold text-red-400 hover:bg-red-500/10 transition-colors"
                     >
-                      <Trash2 className="size-3.5"/> Delete
+                      <Trash2 className="size-3.5"/> {t("admin.clientsPage.delete")}
                     </button>
                   </motion.div>
                 );
@@ -459,8 +466,8 @@ export default function AdminClientsPage() {
                 onClick={e=>e.stopPropagation()}
               >
                 <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 sticky top-0 bg-slate-900 z-10">
-                  <h3 className="font-bold text-white">Client Profile</h3>
-                  <button onClick={()=>setDetail(null)} className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-800 transition-colors">
+                  <h3 className="font-bold text-white">{t("admin.clientsPage.profileTitle")}</h3>
+                  <button onClick={()=>setDetail(null)} aria-label={t("admin.clientsPage.close")} className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-800 transition-colors">
                     <X className="size-4"/>
                   </button>
                 </div>
@@ -488,11 +495,11 @@ export default function AdminClientsPage() {
                   {/* Stats grid */}
                   <div className="grid grid-cols-3 gap-2">
                     {[
-                      { label:"Contacts",    value:detail.contacts,      icon:Users },
-                      { label:"Convos",      value:detail.conversations, icon:MessageSquare },
-                      { label:"Broadcasts",  value:detail.broadcasts,    icon:Radio },
-                      { label:"Automations", value:detail.automations,   icon:Zap },
-                      { label:"Open Convos", value:detail.open_conversations, icon:MessageSquare },
+                      { label:t("admin.clientsPage.statContacts"),    value:detail.contacts,      icon:Users },
+                      { label:t("admin.clientsPage.statConvos"),      value:detail.conversations, icon:MessageSquare },
+                      { label:t("admin.clientsPage.statBroadcasts"),  value:detail.broadcasts,    icon:Radio },
+                      { label:t("admin.clientsPage.statAutomations"), value:detail.automations,   icon:Zap },
+                      { label:t("admin.clientsPage.statOpenConvos"), value:detail.open_conversations, icon:MessageSquare },
                     ].map(m=>(
                       <div key={m.label} className="rounded-xl border border-slate-800 bg-slate-800/50 p-2.5 text-center">
                         <p className="text-[9px] text-slate-500 uppercase tracking-wide">{m.label}</p>
@@ -503,13 +510,13 @@ export default function AdminClientsPage() {
 
                   {/* Account info */}
                   <div className="space-y-2.5">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Account</p>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{t("admin.clientsPage.account")}</p>
                     {[
-                      { label:"Provider",   value:detail.provider },
-                      { label:"Role",       value:detail.role },
-                      { label:"Confirmed",  value:detail.confirmed ? "✓ Yes" : "✗ No" },
-                      { label:"Joined",     value:fmt(detail.joined_at) },
-                      { label:"Last Login", value:fmt(detail.last_sign_in) },
+                      { label:t("admin.clientsPage.provider"),   value:detail.provider },
+                      { label:t("admin.clientsPage.role"),       value:roleLabel(detail.role) },
+                      { label:t("admin.clientsPage.confirmed"),  value:detail.confirmed ? t("admin.clientsPage.yes") : t("admin.clientsPage.no") },
+                      { label:t("admin.clientsPage.joined"),     value:fmt(detail.joined_at) },
+                      { label:t("admin.clientsPage.lastLogin"),  value:fmt(detail.last_sign_in) },
                     ].map(r=>(
                       <div key={r.label} className="flex items-center justify-between text-xs">
                         <span className="text-slate-400">{r.label}</span>
@@ -568,10 +575,10 @@ export default function AdminClientsPage() {
                     <div className="space-y-2.5">
                       <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{t("admin.clients.business")}</p>
                       {[
-                        { label:"Name",  value:detail.clinic_name },
-                        { label:"Type",  value:detail.clinic_type ?? "—" },
-                        { label:"City",  value:detail.clinic_city ?? "—" },
-                        { label:"Phone", value:detail.clinic_phone ?? "—" },
+                        { label:t("admin.clientsPage.bizName"),  value:detail.clinic_name },
+                        { label:t("admin.clientsPage.bizType"),  value:detail.clinic_type ?? "—" },
+                        { label:t("admin.clientsPage.bizCity"),  value:detail.clinic_city ?? "—" },
+                        { label:t("admin.clientsPage.bizPhone"), value:detail.clinic_phone ?? "—" },
                       ].map(r=>(
                         <div key={r.label} className="flex items-center justify-between text-xs">
                           <span className="text-slate-400">{r.label}</span>
@@ -606,11 +613,11 @@ export default function AdminClientsPage() {
                       {toggling===detail.id
                         ? <Loader2 className="size-3.5 animate-spin"/>
                         : detail.is_banned ? <ShieldCheck className="size-3.5"/> : <ShieldOff className="size-3.5"/>}
-                      {detail.is_banned ? "Activate Client" : "Deactivate Client"}
+                      {detail.is_banned ? t("admin.clientsPage.activateClient") : t("admin.clientsPage.deactivateClient")}
                     </button>
                     <button onClick={()=>{setDelId(detail.id);setDetail(null);}}
                       className="w-full py-2.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold hover:bg-red-500/20 transition-colors flex items-center justify-center gap-2">
-                      <Trash2 className="size-3.5"/>Delete Client
+                      <Trash2 className="size-3.5"/>{t("admin.clientsPage.deleteClient")}
                     </button>
                   </div>
                 </div>

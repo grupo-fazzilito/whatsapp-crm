@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
+import { useT } from "@/i18n/client"
 
 interface ConfirmationDialogProps {
   isOpen: boolean
@@ -20,11 +21,12 @@ export function ConfirmationDialog({
   onOpenChange,
   title,
   description,
-  confirmText = "Confirm",
-  cancelText = "Cancel",
+  confirmText,
+  cancelText,
   onConfirm,
   variant = "default",
 }: ConfirmationDialogProps) {
+  const t = useT()
   const [loading, setLoading] = React.useState(false)
 
   const handleConfirm = async () => {
@@ -58,7 +60,7 @@ export function ConfirmationDialog({
             onClick={() => onOpenChange(false)}
             className="border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl px-4 h-10"
           >
-            {cancelText}
+            {cancelText ?? t("common.cancel")}
           </Button>
           <Button
             type="button"
@@ -70,7 +72,7 @@ export function ConfirmationDialog({
                 : "bg-primary hover:bg-primary/95 shadow-md shadow-primary/10"
             }`}
           >
-            {loading ? "Processing..." : confirmText}
+            {loading ? t("common.processing") : confirmText ?? t("common.confirm")}
           </Button>
         </DialogFooter>
       </DialogContent>

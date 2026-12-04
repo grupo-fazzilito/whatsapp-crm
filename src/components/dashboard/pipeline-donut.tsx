@@ -4,6 +4,7 @@ import { GitBranch } from 'lucide-react'
 import type { PipelineDonutData } from '@/lib/dashboard/types'
 import { EmptyState } from './empty-state'
 import { Skeleton } from './skeleton'
+import { useT } from '@/i18n/client'
 
 interface PipelineDonutProps {
   data: PipelineDonutData | null
@@ -11,12 +12,13 @@ interface PipelineDonutProps {
 }
 
 export function PipelineDonut({ data, loading }: PipelineDonutProps) {
+  const t = useT()
   return (
     <section className="flex h-full flex-col rounded-xl border border-border bg-card">
       <header className="border-b border-border px-5 py-4">
-        <h2 className="text-sm font-semibold text-foreground">Pipeline Value</h2>
+        <h2 className="text-sm font-semibold text-foreground">{t('dash.charts.pipelineTitle')}</h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
-          Open deals by stage
+          {t('dash.charts.pipelineSubtitle')}
         </p>
       </header>
 
@@ -26,8 +28,8 @@ export function PipelineDonut({ data, loading }: PipelineDonutProps) {
         ) : data.stages.length === 0 ? (
           <EmptyState
             icon={GitBranch}
-            title="No open deals yet"
-            hint="Create deals in Pipelines to see stage breakdowns here."
+            title={t('dash.charts.noDeals')}
+            hint={t('dash.charts.noDealsHint')}
           />
         ) : (
           <>
@@ -42,7 +44,7 @@ export function PipelineDonut({ data, loading }: PipelineDonutProps) {
                   />
                   <span className="flex-1 truncate text-foreground">{s.name}</span>
                   <span className="text-muted-foreground tabular-nums">
-                    {s.dealCount} deal{s.dealCount === 1 ? '' : 's'}
+                    {t(`dash.charts.dealCount.${s.dealCount === 1 ? 'one' : 'other'}`, { n: s.dealCount })}
                   </span>
                   <span className="w-20 text-right text-foreground tabular-nums">
                     {formatCurrencyShort(s.totalValue)}
@@ -64,6 +66,7 @@ export function PipelineDonut({ data, loading }: PipelineDonutProps) {
 // them for a cleaner look.
 // ------------------------------------------------------------
 function Donut({ data }: { data: PipelineDonutData }) {
+  const t = useT()
   const size = 200
   const r = 80
   const ringWidth = 18
@@ -93,7 +96,7 @@ function Donut({ data }: { data: PipelineDonutData }) {
 
   return (
     <div className="flex items-center justify-center">
-      <svg viewBox={`0 0 ${size} ${size}`} className="h-48 w-48" role="img" aria-label="Pipeline value by stage">
+      <svg viewBox={`0 0 ${size} ${size}`} className="h-48 w-48" role="img" aria-label={t('dash.charts.pipelineLabel')}>
         {/* background ring */}
         <circle cx={cx} cy={cy} r={r} fill="none" stroke="rgb(30 41 59)" strokeWidth={ringWidth} />
         {segments.map((seg) => (
@@ -113,7 +116,7 @@ function Donut({ data }: { data: PipelineDonutData }) {
           textAnchor="middle"
           className="fill-slate-500 text-[11px]"
         >
-          Total
+          {t('dash.charts.total')}
         </text>
         <text
           x={cx}
