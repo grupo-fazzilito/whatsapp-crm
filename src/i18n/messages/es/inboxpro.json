@@ -119,7 +119,8 @@
       "unsnoozedMember": "{actor} reactivó la conversación",
       "unsnoozedCustomer": "Volvió de pospuesta: el cliente escribió",
       "unsnoozedTime": "Volvió de pospuesta: llegó la hora",
-      "csat": "El cliente calificó la atención: {rating}/5"
+      "csat": "El cliente calificó la atención: {rating}/5",
+      "autoClosed": "Se resolvió sola: {hours} h sin respuesta del cliente"
     },
     "notes": {
       "label": "Nota interna — solo visible para el equipo",
@@ -444,6 +445,17 @@
       "saved": "Firma guardada",
       "toggle": "Firmar como {name}",
       "toggleHint": "Tus respuestas empiezan con tu nombre. Púlsalo para enviar sin firma."
+    },
+    "autoClose": {
+      "title": "Cerrar chats inactivos",
+      "description": "Resuelve solas las conversaciones en las que el cliente no respondió después de un tiempo, con el motivo «Sin respuesta del cliente».",
+      "label": "Cerrar después de",
+      "off": "No cerrar solas",
+      "hours": "{n} horas sin respuesta",
+      "days": "{n} días sin respuesta",
+      "help": "Solo se cierran los chats donde el negocio habló último. Si el cliente escribió último, nunca se cierran: alguien le debe una respuesta. Los pospuestos tampoco. Si el cliente vuelve a escribir, el chat se reabre.",
+      "saved": "Cierre automático guardado",
+      "failed": "No se pudo guardar el cierre automático"
     }
   }
 }

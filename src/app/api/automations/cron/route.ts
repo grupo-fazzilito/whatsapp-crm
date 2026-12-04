@@ -18,6 +18,7 @@ import { runSocialCron } from '@/lib/social/server'
 import { runMessengerBroadcasts } from '@/lib/messenger-marketing/server'
 import { runCommerceCron } from '@/lib/commerce/sync'
 import { wakeDueSnoozes } from '@/lib/inbox/snooze'
+import { closeInactiveConversations } from '@/lib/inbox/auto-close'
 
 /**
  * Drain due `automation_pending_executions` rows, then fire due
@@ -189,5 +190,13 @@ export async function GET(request: Request) {
     snoozes = { error: err instanceof Error ? err.message : String(err) }
   }
 
-  return NextResponse.json({ processed, followups, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, commerce, snoozes })
+  // Quiet conversations the customer never answered close by themselves (businesses that turned it on).
+  let autoClosed: number | { error: string }
+  try {
+    autoClosed = await closeInactiveConversations()
+  } catch (err) {
+    autoClosed = { error: err instanceof Error ? err.message : String(err) }
+  }
+
+  return NextResponse.json({ processed, followups, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, commerce, snoozes, autoClosed })
 }
