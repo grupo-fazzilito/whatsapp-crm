@@ -39,7 +39,7 @@ const report: ReportPayload = {
     agents: [{ userId: 'u1', name: 'Ana Torres', conversations: 90, messages: 700, firstResponses: 80, medianFirstResponseMs: 240_000, resolved: 60, open: 4, pending: 2 }],
     mix: { agentReplies: 1830, botReplies: 3120, aiOnly: 250, humanOnly: 60, both: 80, noReply: 22, handedOver: 74 },
   },
-  ai: { agents: [{ aiAgentId: 'x', name: 'Sofía', replies: 3120, conversations: 330, handovers: 74, handoverRate: 74 / 330 }], credits: { ai: 3120, total: 3400 } },
+  ai: { agents: [{ aiAgentId: 'x', name: 'Sofía', replies: 3120, conversations: 330, handovers: 74, handoverRate: 74 / 330 }], automatic: { messages: 210, conversations: 90 }, credits: { ai: 3120, total: 3400 } },
   calls: { total: 20, answered: 15, missed: 5, rejected: 1, talkSeconds: 3600, medianSeconds: 180 },
   sales: {
     modules: { orders: true, bookings: true },
