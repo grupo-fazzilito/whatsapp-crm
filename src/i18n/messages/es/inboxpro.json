@@ -115,7 +115,8 @@
       "snoozed": "{actor} pospuso la conversación hasta {when}",
       "unsnoozedMember": "{actor} reactivó la conversación",
       "unsnoozedCustomer": "Volvió de pospuesta: el cliente escribió",
-      "unsnoozedTime": "Volvió de pospuesta: llegó la hora"
+      "unsnoozedTime": "Volvió de pospuesta: llegó la hora",
+      "csat": "El cliente calificó la atención: {rating}/5"
     },
     "notes": {
       "label": "Nota interna — solo visible para el equipo",
@@ -384,6 +385,21 @@
       "emptyList": "Sin motivos: se resuelve sin elegir uno.",
       "saved": "Motivos guardados",
       "failed": "No se pudieron guardar los motivos"
+    },
+    "csat": {
+      "title": "Encuesta de satisfacción",
+      "description": "Al resolver una conversación, se le pregunta al cliente cómo calificaría la atención, del 1 al 5. Reportes muestra el resultado.",
+      "loading": "Cargando…",
+      "enabled": "Enviar la encuesta al resolver",
+      "enabledHelp": "Apagada, no se envía nada. Actívala solo si te sirve para tu negocio.",
+      "question": "Pregunta",
+      "questionHelp": "Vacía, se usa la pregunta de ejemplo. El cliente responde tocando una opción del 1 al 5 o escribiendo el número.",
+      "save": "Guardar pregunta",
+      "saved": "Encuesta guardada",
+      "failed": "No se pudo guardar la encuesta",
+      "ruleWindow": "Solo se envía si el cliente escribió en las últimas 24 horas.",
+      "ruleHuman": "No se envía si nadie del equipo respondió (solo la IA) ni si el motivo de cierre es spam.",
+      "ruleFree": "Es gratis: no usa créditos."
     },
     "signature": {
       "title": "Firma del agente",

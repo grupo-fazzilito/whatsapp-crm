@@ -20,7 +20,8 @@ import {
 import type { ReportRange } from './range'
 import { reportSettings } from './settings'
 import type { Closure } from './sessions'
-import type { CallStats, ChannelRef, NamedRef, ReportPayload, ReportScope, ResolutionBasis } from './types'
+import type { CallStats, ChannelRef, CsatStats, NamedRef, ReportPayload, ReportScope, ResolutionBasis } from './types'
+import { summarizeCsat } from './csat'
 
 export const STREAM_LIMIT = 100_000
 const PAGE = 1000
@@ -218,6 +219,16 @@ export async function buildReport(req: ReportRequest): Promise<ReportResult> {
   })
   const calls = await callStats(db, { from, to, channelId: req.channelId, agentId })
   if (calls) report.calls = calls
+  const csat = await csatStats(db, {
+    from,
+    to,
+    channelId: req.channelId,
+    agentId,
+    // A team filter: only surveys of conversations in the filtered stream.
+    conversations: teamId ? new Set(stream.rows.map((r) => r[0])) : null,
+    agentName: (id) => options.agents.find((a) => a.id === id)?.name ?? null,
+  })
+  if (csat) report.csat = csat
   if (report.ai) report.ai.credits = await creditsUsed(db, from, to)
   return { ok: true, report }
 }
@@ -236,6 +247,26 @@ async function creditsUsed(db: ReturnType<typeof tenantDb>, from: Date, to: Date
     if (r.action && ai.has(r.action)) aiUsed += used
   }
   return { ai: aiUsed, total }
+}
+
+/** Satisfaction surveys sent in the range (undefined when none). */
+async function csatStats(
+  db: ReturnType<typeof tenantDb>,
+  f: { from: Date; to: Date; channelId: string | null; agentId: string | null; conversations: Set<string> | null; agentName: (id: string) => string | null },
+): Promise<CsatStats | undefined> {
+  const rows = await db.csat_surveys
+    .findMany({
+      where: {
+        sent_at: { gte: f.from, lt: f.to },
+        ...(f.channelId ? { channel_id: f.channelId } : {}),
+        ...(f.agentId ? { agent_id: f.agentId } : {}),
+      },
+      select: { conversation_id: true, agent_id: true, rating: true, comment: true, answered_at: true },
+    })
+    .catch(() => [])
+  const scoped = f.conversations ? rows.filter((r) => f.conversations!.has(r.conversation_id)) : rows
+  if (!scoped.length) return undefined
+  return summarizeCsat(scoped, f.agentName)
 }
 
 /** WhatsApp calls received in the range; with an agent filter, only the ones they answered. */

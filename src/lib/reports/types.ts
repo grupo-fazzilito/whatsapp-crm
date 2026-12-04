@@ -136,6 +136,8 @@ export interface ReportPayload {
   } | null
   /** WhatsApp calls in the range (set by the service; absent when there were none). */
   calls?: CallStats
+  /** Satisfaction survey (set by the service; absent when none was sent in the range). */
+  csat?: CsatStats
   /** Null in the personal view or when neither orders nor bookings are enabled. */
   sales: {
     modules: { orders: boolean; bookings: boolean }
@@ -159,3 +161,20 @@ export interface CallStats {
   medianSeconds: number | null
 }
 
+
+export interface CsatStats {
+  /** Surveys sent in the range. */
+  sent: number
+  answered: number
+  responseRate: number | null
+  /** Average rating 1–5, one decimal. */
+  average: number | null
+  /** Rated 4 or 5. */
+  satisfied: number
+  satisfiedRate: number | null
+  /** Answers per rating: [1★, 2★, 3★, 4★, 5★]. */
+  byRating: number[]
+  byAgent: { agentId: string; name: string | null; answered: number; average: number | null; satisfiedRate: number }[]
+  /** Latest comments, newest first. */
+  comments: { conversationId: string; rating: number; comment: string; at: string; agent: string | null }[]
+}

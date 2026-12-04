@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server'
+import { after, NextResponse } from 'next/server'
 import type { Prisma } from '@/generated/prisma/client'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { isUuid } from '@/lib/workspace/constants'
@@ -13,6 +13,7 @@ import {
 } from '@/lib/inbox/server'
 import { notificationText } from '@/lib/inbox/texts'
 import { cleanReason } from '@/lib/inbox/close-reasons'
+import { maybeSendCsat } from '@/lib/inbox/csat'
 
 /**
  * PATCH /api/conversations/[id]
@@ -165,6 +166,12 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     if (update.status === 'closed') {
       const reason = (update.close_reason as string | null | undefined) ?? null
       await recordEvent({ ...base, type: 'resolved', note: reason, data: reason ? { reason } : {} })
+      // Satisfaction survey to the customer, when the business turned it on.
+      after(() =>
+        maybeSendCsat({ workspaceId: workspace.id, conversationId: id, resolvedBy: user.id, reason, locale: workspace.locale }).catch((err) =>
+          console.error('[conversations/patch] csat failed:', err instanceof Error ? err.message : err),
+        ),
+      )
     }
     else if (current.status === 'closed') await recordEvent({ ...base, type: 'reopened' })
   }

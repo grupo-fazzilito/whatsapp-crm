@@ -399,6 +399,23 @@
       "description": "Por qué se resolvieron las conversaciones del periodo.",
       "none": "Sin motivo",
       "empty": "No se resolvieron conversaciones en este periodo."
+    },
+    "csat": {
+      "title": "Satisfacción del cliente",
+      "description": "Encuesta del 1 al 5 que recibe el cliente al resolver su conversación. Satisfechos = calificaron 4 o 5.",
+      "satisfied": "Clientes satisfechos",
+      "satisfiedSub": "{count} de {answered} respuestas con 4 o 5",
+      "average": "Calificación promedio",
+      "sent": "Encuestas enviadas",
+      "responseRate": "Tasa de respuesta",
+      "responseRateSub": "{answered} respondieron",
+      "byRating": "Respuestas por calificación",
+      "stars": "{rating} de 5",
+      "byAgent": "Satisfacción por agente",
+      "agent": "Agente",
+      "answered": "Respuestas",
+      "comments": "Últimos comentarios",
+      "empty": "Sin respuestas en este periodo."
     }
   }
 }

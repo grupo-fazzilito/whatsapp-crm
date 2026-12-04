@@ -115,7 +115,8 @@
       "snoozed": "{actor} snoozed the conversation until {when}",
       "unsnoozedMember": "{actor} woke the conversation",
       "unsnoozedCustomer": "Back from snooze: the customer wrote",
-      "unsnoozedTime": "Back from snooze: time's up"
+      "unsnoozedTime": "Back from snooze: time's up",
+      "csat": "The customer rated the attention: {rating}/5"
     },
     "notes": {
       "label": "Internal note — only visible to your team",
@@ -384,6 +385,21 @@
       "emptyList": "No reasons: conversations are resolved without picking one.",
       "saved": "Reasons saved",
       "failed": "Couldn't save the reasons"
+    },
+    "csat": {
+      "title": "Satisfaction survey",
+      "description": "When a conversation is resolved, the customer is asked to rate the attention from 1 to 5. Reports shows the result.",
+      "loading": "Loading…",
+      "enabled": "Send the survey when resolving",
+      "enabledHelp": "Off, nothing is sent. Turn it on only if it is useful for your business.",
+      "question": "Question",
+      "questionHelp": "Left empty, the sample question is used. The customer answers by tapping an option from 1 to 5 or typing the number.",
+      "save": "Save question",
+      "saved": "Survey saved",
+      "failed": "Could not save the survey",
+      "ruleWindow": "It is only sent if the customer wrote in the last 24 hours.",
+      "ruleHuman": "It is not sent if nobody on the team replied (only the AI) or if the close reason is spam.",
+      "ruleFree": "It is free: it uses no credits."
     },
     "signature": {
       "title": "Agent signature",
