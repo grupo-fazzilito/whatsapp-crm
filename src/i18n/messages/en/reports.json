@@ -259,7 +259,7 @@
       "csvMinutes": "Times in the CSV are in minutes."
     },
     "ai": {
-      "replies": "Messages sent by the AI",
+      "replies": "AI messages",
       "handoverRate": "Handover rate to people",
       "handoverSub": "{count} conversations handed over",
       "byAgentTitle": "By AI agent",
@@ -267,7 +267,9 @@
       "deletedAgent": "Deleted agent",
       "credits": "Credits used by the AI",
       "creditsTotal": "{count} credits used in total by the account",
-      "repliesSub": "Greetings, menus and product photos don't use credits"
+      "repliesSub": "What your AI agents send. Greetings, menus and product photos don't use credits",
+      "automatic": "Automatic messages",
+      "automaticSub": "Booking and order notices, comment replies, automations and flows"
     },
     "sales": {
       "orders": "Orders",

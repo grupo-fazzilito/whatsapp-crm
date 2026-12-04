@@ -126,7 +126,10 @@ export interface ReportPayload {
   }
   /** Null in the personal view. */
   ai: {
+    /** Messages sent by each AI agent (failed sends excluded). */
     agents: AiAgentRow[]
+    /** Bot messages no AI agent wrote: booking and order notices, comment replies, automations, flows. */
+    automatic: { messages: number; conversations: number }
     /**
      * Credits spent in the range (whole account, filters don't apply):
      * by the AI and in total. Set by the service. Never tokens or money:

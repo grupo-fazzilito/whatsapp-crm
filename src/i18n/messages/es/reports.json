@@ -259,7 +259,7 @@
       "csvMinutes": "En el CSV los tiempos están en minutos."
     },
     "ai": {
-      "replies": "Mensajes enviados por la IA",
+      "replies": "Mensajes de la IA",
       "handoverRate": "Tasa de derivación a personas",
       "handoverSub": "{count} conversaciones derivadas",
       "byAgentTitle": "Por agente de IA",
@@ -267,7 +267,9 @@
       "deletedAgent": "Agente eliminado",
       "credits": "Créditos usados por la IA",
       "creditsTotal": "{count} créditos usados en total por la cuenta",
-      "repliesSub": "Saludos, menús y fotos de productos no usan créditos"
+      "repliesSub": "Lo que envían tus agentes de IA. Saludos, menús y fotos de productos no usan créditos",
+      "automatic": "Mensajes automáticos",
+      "automaticSub": "Avisos de reservas y pedidos, respuestas a comentarios, automatizaciones y flujos"
     },
     "sales": {
       "orders": "Pedidos",

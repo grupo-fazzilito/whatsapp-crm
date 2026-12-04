@@ -28,6 +28,8 @@ export interface VolumeDoc {
   heatmap: { dow: number; hour: number; inbound: number }[]
   by_agent: { user_id: string; messages: number; conversations: number }[]
   by_ai_agent: { ai_agent_id: string | null; messages: number; conversations: number }[]
+  /** Bot messages no AI agent sent: booking/order notices, comment replies, automations, flows. */
+  automatic?: { messages: number; conversations: number } | null
   mix: { ai_only: number; human_only: number; both: number; no_reply: number }
   conversations_started: number
 }
@@ -187,6 +189,7 @@ export function assembleReport(i: AssembleInput): ReportPayload {
     list.sort((a, b) => b.replies - a.replies)
     ai = {
       agents: list,
+      automatic: { messages: n(i.volume.automatic?.messages), conversations: n(i.volume.automatic?.conversations) },
       credits: { ai: 0, total: 0 },
     }
   }
