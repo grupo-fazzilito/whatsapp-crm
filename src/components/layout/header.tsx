@@ -42,6 +42,7 @@ function getPageTitle(pathname: string, t: T, label: Label): string {
     ["/flows", t("nav.flows")],
     ["/reports", t("reports.navTitle")],
     ["/support", t("support.page.title")],
+    ["/notifications", t("inboxpro.notifications.title")],
     ["/settings", t("nav.settings")],
     ["/channels", t("channels.navTitle")],
     ["/agents", t("agents.navTitle")],

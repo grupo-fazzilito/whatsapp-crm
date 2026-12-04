@@ -173,7 +173,36 @@
       "soundOff": "Sound off",
       "enableDesktop": "Turn on desktop alerts",
       "desktopOn": "Desktop alerts on",
-      "desktopBlocked": "Desktop alerts blocked by the browser"
+      "desktopBlocked": "Desktop alerts blocked by the browser",
+      "seeAll": "See all notifications",
+      "pageHelp": "All your notifications in this business. Unread: {n}.",
+      "emptyFiltered": "No notifications match these filters.",
+      "failed": "Could not load the notifications.",
+      "loadMore": "Load more",
+      "filters": {
+        "period": "Period",
+        "today": "Today",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days",
+        "all": "All",
+        "custom": "Pick dates",
+        "from": "From",
+        "to": "To",
+        "type": "Type",
+        "allTypes": "All types",
+        "unread": "Unread only"
+      },
+      "types": {
+        "mention": "Mentions",
+        "assigned": "Assignments",
+        "transferred": "Transfers",
+        "handover": "AI asks for a person",
+        "access": "Access requests",
+        "order": "Orders",
+        "billing": "Billing and credits",
+        "report": "Reports",
+        "system": "System"
+      }
     },
     "availability": {
       "label": "Available",

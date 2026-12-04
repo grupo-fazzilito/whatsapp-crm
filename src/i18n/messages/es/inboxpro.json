@@ -173,7 +173,36 @@
       "soundOff": "Sonido apagado",
       "enableDesktop": "Activar avisos en el escritorio",
       "desktopOn": "Avisos del escritorio activados",
-      "desktopBlocked": "Avisos del escritorio bloqueados en el navegador"
+      "desktopBlocked": "Avisos del escritorio bloqueados en el navegador",
+      "seeAll": "Ver todas las notificaciones",
+      "pageHelp": "Todas tus notificaciones de este negocio. Sin leer: {n}.",
+      "emptyFiltered": "No hay notificaciones con estos filtros.",
+      "failed": "No se pudieron cargar las notificaciones.",
+      "loadMore": "Cargar más",
+      "filters": {
+        "period": "Periodo",
+        "today": "Hoy",
+        "7d": "Últimos 7 días",
+        "30d": "Últimos 30 días",
+        "all": "Todo",
+        "custom": "Elegir fechas",
+        "from": "Desde",
+        "to": "Hasta",
+        "type": "Tipo",
+        "allTypes": "Todos los tipos",
+        "unread": "Solo sin leer"
+      },
+      "types": {
+        "mention": "Menciones",
+        "assigned": "Asignaciones",
+        "transferred": "Transferencias",
+        "handover": "La IA pide una persona",
+        "access": "Pedidos de acceso",
+        "order": "Pedidos",
+        "billing": "Facturación y créditos",
+        "report": "Reportes",
+        "system": "Sistema"
+      }
     },
     "availability": {
       "label": "Disponible",
