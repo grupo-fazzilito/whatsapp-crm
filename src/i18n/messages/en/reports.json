@@ -262,15 +262,12 @@
       "replies": "AI replies",
       "handoverRate": "Handover rate to people",
       "handoverSub": "{count} conversations handed over",
-      "costUsd": "Internal AI cost (USD)",
-      "costLocal": "Internal AI cost ({currency})",
       "calls": "{count} model calls",
-      "rate": "Exchange rate: {rate} {currency} per USD",
-      "noRate": "Set the exchange rate in Report settings.",
       "byAgentTitle": "By AI agent",
-      "internalCost": "Internal cost: what the AI model costs the platform, not what your customer pays.",
       "noAgent": "No agent (follow-ups, tests)",
-      "deletedAgent": "Deleted agent"
+      "deletedAgent": "Deleted agent",
+      "tokens": "AI tokens used",
+      "tokensNote": "Tokens: the amount of text the AI read and wrote. You don't pay per token: each reply uses credits."
     },
     "sales": {
       "orders": "Orders",
@@ -306,20 +303,19 @@
       "handovers": "Handovers",
       "handoverRate": "Handover rate",
       "calls": "Calls",
-      "costUsd": "Cost USD",
-      "costLocal": "Cost {currency}",
       "status": "Status",
       "count": "Count",
-      "total": "Total"
+      "total": "Total",
+      "tokens": "Tokens"
     },
     "settings": {
       "button": "Settings",
       "title": "Report settings",
-      "description": "First-response target and exchange rate for the internal AI cost.",
+      "description": "First-response target and exchange rate for the estimated WhatsApp costs.",
       "sla": "First-response target (minutes)",
       "slaHint": "Between {min} and {max} minutes. Default 15.",
       "usdRate": "Exchange rate ({currency} per 1 USD)",
-      "usdRateHint": "Converts the AI cost (in USD) to {currency}. Leave empty to use the default.",
+      "usdRateHint": "Converts the estimated WhatsApp costs (in USD) to {currency}. Leave empty to use the default.",
       "save": "Save",
       "cancel": "Cancel",
       "saved": "Settings saved"
@@ -381,9 +377,9 @@
           "how": "A good sign is the AI solving most simple questions alone and handed-over chats reaching a person fast. Check each agent's median first reply to spot delays."
         },
         "ai": {
-          "short": "What the AI did, how often it handed over and its cost.",
-          "intro": "This section sums up your AI agents' work: replies sent, conversations involved, share handed to a person and the AI model's internal cost.",
-          "how": "A high handover rate may mean the AI lacks information: complete the FAQs, catalog or agent instructions. The internal cost is a reference; you pay with credits."
+          "short": "What the AI did, how often it handed over and how many tokens it used.",
+          "intro": "This section sums up your AI agents' work: replies sent, conversations involved, share handed to a person and tokens used.",
+          "how": "A high handover rate may mean the AI lacks information: complete the FAQs, catalog or agent instructions. Tokens measure how much text the AI processed; you pay with credits."
         },
         "sales": {
           "short": "Orders, revenue, bookings and how many chats end in a purchase.",

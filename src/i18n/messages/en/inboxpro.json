@@ -261,14 +261,15 @@
       "adminOnly": "Only admins can change these settings.",
       "autoAssign": {
         "title": "Auto-assignment",
-        "description": "Share new conversations out among available people.",
+        "description": "Hands out new conversations, and those the AI passes to a person, among whoever is available: by turn, or to whoever has the fewest open conversations.",
         "mode": "Mode",
         "off": "Off",
         "round_robin": "Round robin",
         "defaultTeam": "Group that receives conversations",
         "allMembers": "All members",
         "help": "It runs when a new conversation gets its first message and no AI agent handles it, or when the AI hands it over to a person. Whoever has gone longest without an assignment goes first.",
-        "saved": "Auto-assignment updated"
+        "saved": "Auto-assignment updated",
+        "least_open": "Whoever has the fewest open conversations"
       },
       "availability": {
         "title": "Availability",
@@ -293,6 +294,27 @@
       "team": "Team: {team}",
       "aiPaused": "AI paused until {time}: a person is handling it",
       "aiActive": "{name} replies automatically"
+    },
+    "collisions": {
+      "viewing": "{names} is viewing",
+      "viewingMany": "{names} are viewing",
+      "typing": "{name} is typing…",
+      "alsoTyping": "{name} is typing too. Agree on who answers so the customer doesn't get two replies.",
+      "lockedTitle": "{name} is attending this chat",
+      "lockedHint": "You can still leave an internal note without asking.",
+      "request": "Ask for access to write",
+      "requested": "Request sent. Waiting for {name}…",
+      "denied": "{name} turned down your request.",
+      "enter": "Enter without asking",
+      "requestFailed": "The request couldn't be sent",
+      "granted": "You can write: {name} let you in.",
+      "entered": "You joined the chat. We told {name}.",
+      "asks": "{name} wants to write in this chat",
+      "allow": "Allow",
+      "deny": "Decline",
+      "decideFailed": "Couldn't answer the request",
+      "locked": "Someone else is attending this chat. Ask for access to write.",
+      "someone": "Someone"
     },
     "bulk": {
       "select": "Select",

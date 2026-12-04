@@ -347,12 +347,11 @@ export function ReportDocument({ report: r, meta, businessName, t, numLocale, si
             value: pct(r.ai.agents.reduce((x, g) => x + g.conversations, 0) ? r.ai.agents.reduce((x, g) => x + g.handovers, 0) / r.ai.agents.reduce((x, g) => x + g.conversations, 0) : null),
             sub: t('reports.ai.handoverSub', { count: n(r.ai.agents.reduce((x, g) => x + g.handovers, 0)) }),
           },
-          { label: t('reports.ai.costUsd'), value: usd(r.ai.totalCostUsd), sub: t('reports.ai.calls', { count: n(r.ai.calls) }) },
-          { label: t('reports.ai.costLocal', { currency: r.settings.currency }), value: r.ai.totalCostLocal === null ? '—' : money(r.ai.totalCostLocal), sub: r.settings.usdRate ? t('reports.ai.rate', { rate: r.settings.usdRate, currency: r.settings.currency }) : t('reports.ai.noRate') },
+          { label: t('reports.ai.tokens'), value: n(r.ai.totalTokens), sub: t('reports.ai.calls', { count: n(r.ai.calls) }) },
         ])}
       {r.ai && (
         <Page size="A4" style={s.page}>
-          <Card title={t('reports.ai.byAgentTitle')} desc={t('reports.ai.internalCost')}>
+          <Card title={t('reports.ai.byAgentTitle')} desc={t('reports.ai.tokensNote')}>
             <HBars width={W - 24} color={C.violet} format={n} rows={r.ai.agents.map((g) => ({ label: g.name || (g.aiAgentId ? t('reports.ai.deletedAgent') : t('reports.ai.noAgent')), value: g.replies }))} />
           </Card>
           <Card title={t('reports.pdf.aiDetail')}>
@@ -360,13 +359,12 @@ export function ReportDocument({ report: r, meta, businessName, t, numLocale, si
               empty={t('reports.empty')}
               rows={r.ai.agents}
               cols={[
-                { label: t('reports.cols.aiAgent'), w: 26, get: (g) => g.name || (g.aiAgentId ? t('reports.ai.deletedAgent') : t('reports.ai.noAgent')) },
+                { label: t('reports.cols.aiAgent'), w: 30, get: (g) => g.name || (g.aiAgentId ? t('reports.ai.deletedAgent') : t('reports.ai.noAgent')) },
                 { label: t('reports.cols.replies'), w: 12, align: 'right', get: (g) => n(g.replies) },
                 { label: t('reports.cols.conversations'), w: 13, align: 'right', get: (g) => n(g.conversations) },
                 { label: t('reports.cols.handovers'), w: 12, align: 'right', get: (g) => n(g.handovers) },
-                { label: t('reports.cols.handoverRate'), w: 12, align: 'right', get: (g) => pct(g.handoverRate) },
-                { label: t('reports.cols.costUsd'), w: 13, align: 'right', get: (g) => usd(g.costUsd) },
-                { label: t('reports.cols.costLocal', { currency: r.settings.currency }), w: 12, align: 'right', get: (g) => (g.costLocal === null ? '—' : money(g.costLocal)) },
+                { label: t('reports.cols.handoverRate'), w: 15, align: 'right', get: (g) => pct(g.handoverRate) },
+                { label: t('reports.cols.tokens'), w: 18, align: 'right', get: (g) => n(g.tokens) },
               ]}
             />
           </Card>

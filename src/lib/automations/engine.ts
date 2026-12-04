@@ -19,6 +19,7 @@ import type { Prisma } from '@/generated/prisma/client'
 import { prisma } from '@/lib/db/prisma'
 import type { AiAgentRow } from '@/lib/ai/types'
 import { tenantDb } from '@/lib/db/tenant'
+import { markAssigned, pickAssignee } from '@/lib/inbox/server'
 import { engineSendText, engineSendTemplate } from './meta-send'
 import { conversationWindow, loadConversationInfo, type ConversationInfo } from './followups'
 import { supportsTemplates, windowClosedMessage } from './followup-rules'
@@ -449,17 +450,9 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
       const cfg = step.step_config as AssignConversationStepConfig
       if (!args.contactId) throw new Error('assign_conversation needs a contact')
       let agentId = cfg.agent_id
-      if (cfg.mode === 'round_robin') {
-        const members = await db.workspace_members
-          .findMany({
-            select: { user_id: true },
-            where: { workspace_id: args.automation.workspace_id, status: 'active' },
-            orderBy: { created_at: 'asc' },
-            take: 1,
-          })
-          .catch(() => null)
-        agentId = members?.[0]?.user_id
-      }
+      // Automatic: the next available person, by the workspace's mode
+      // (by turn, or fewest open conversations).
+      if (cfg.mode === 'round_robin') agentId = (await pickAssignee(args.automation.workspace_id, null).catch(() => null)) ?? undefined
       if (!agentId) return 'no agent resolved'
       await quiet(
         db.conversations.updateMany({
@@ -467,6 +460,7 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
           data: { assigned_agent_id: agentId },
         }),
       )
+      if (cfg.mode === 'round_robin') await markAssigned(args.automation.workspace_id, agentId)
       return `assigned to ${agentId}`
     }
 

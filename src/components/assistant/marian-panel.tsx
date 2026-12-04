@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/
 import { useI18n } from "@/i18n/client";
 import { useAuth } from "@/hooks/use-auth";
 import { useWorkspace } from "@/hooks/use-workspace";
+import { usePaidPlan } from "@/hooks/use-paid-plan";
 import { hasRole } from "@/lib/workspace/constants";
 
 // Marian's chat, in a right-hand sidebar. The conversation lives in the
@@ -66,6 +67,7 @@ export function MarianPanel({ open, onOpenChange }: { open: boolean; onOpenChang
   const { t, locale } = useI18n();
   const { profile } = useAuth();
   const { workspace, role } = useWorkspace();
+  const paid = usePaidPlan();
   const storageKey = workspace ? `marian:${workspace.id}` : null;
   const [lines, setLines] = useState<Line[]>([]);
   const [input, setInput] = useState("");
@@ -275,7 +277,8 @@ export function MarianPanel({ open, onOpenChange }: { open: boolean; onOpenChang
               {busy ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
             </button>
           </div>
-          <p className="mt-1.5 text-center text-[10px] text-muted-foreground">{t("assistant.freeNote")}</p>
+          {/* Only the free plan pays per question; with a paid plan there is nothing to say. */}
+          {paid === false && <p className="mt-1.5 text-center text-[10px] text-muted-foreground">{t("assistant.freeNote")}</p>}
         </form>
       </SheetContent>
     </Sheet>

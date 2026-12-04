@@ -60,7 +60,7 @@ export interface QuickReply {
   updated_at: string
 }
 
-export type NotificationType = 'mention' | 'assigned' | 'transferred' | 'system' | 'billing' | 'handover' | 'order' | 'report'
+export type NotificationType = 'mention' | 'assigned' | 'transferred' | 'system' | 'billing' | 'handover' | 'order' | 'report' | 'access'
 
 export interface AppNotification {
   id: string
@@ -86,7 +86,8 @@ export interface Team {
   member_ids?: string[]
 }
 
-export type AutoAssignMode = 'off' | 'round_robin'
+/** off · round_robin (by turn) · least_open (fewest open conversations). */
+export type AutoAssignMode = 'off' | 'round_robin' | 'least_open'
 
 export interface InboxSettings {
   auto_assign: AutoAssignMode

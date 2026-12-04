@@ -11,6 +11,8 @@ export const REALTIME_TABLES = [
   'bookings',
   'lead_profiles',
   'whatsapp_calls',
+  'conversation_presence',
+  'conversation_access',
 ] as const
 export type RealtimeTable = (typeof REALTIME_TABLES)[number]
 

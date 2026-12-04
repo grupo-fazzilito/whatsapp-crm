@@ -191,6 +191,7 @@ export function TeamsManager() {
             >
               <option value="off">{t('inboxpro.teams.autoAssign.off')}</option>
               <option value="round_robin">{t('inboxpro.teams.autoAssign.round_robin')}</option>
+              <option value="least_open">{t('inboxpro.teams.autoAssign.least_open')}</option>
             </select>
           </div>
           <div className="grid gap-1.5">
