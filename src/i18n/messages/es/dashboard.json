@@ -25,7 +25,7 @@
     },
     "w": {
       "tokens": {
-        "title": "Tokens de IA",
+        "title": "Créditos de IA",
         "desc": "Saldo de créditos, cuándo vencen y acceso a tu plan."
       },
       "connected_accounts": {
@@ -69,10 +69,10 @@
       },
       "ai_today": {
         "title": "IA hoy",
-        "desc": "Respuestas de tus agentes, derivaciones a humanos y tokens usados hoy.",
+        "desc": "Respuestas de tus agentes, derivaciones a humanos y créditos usados hoy.",
         "replies": "respuestas",
         "handovers": "Derivadas a humano",
-        "tokens": "Tokens usados"
+        "tokens": "Créditos usados"
       },
       "open_deals": {
         "title": "Negocios abiertos",

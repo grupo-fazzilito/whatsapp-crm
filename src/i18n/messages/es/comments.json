@@ -90,7 +90,7 @@
         "partial": "En parte",
         "failed": "Falló",
         "skipped": "Ya respondido antes",
-        "no_tokens": "Sin tokens"
+        "no_tokens": "Sin créditos"
       }
     },
     "bubble": "Respuesta automática a su comentario: «{text}»",
@@ -103,7 +103,7 @@
     },
     "viewer": {
       "title": "Comentarios de tus publicaciones",
-      "subtitle": "Elige una cuenta y una publicación para ver sus comentarios al momento, responderlos como tu cuenta u ocultarlos. Responder a mano no usa tokens.",
+      "subtitle": "Elige una cuenta y una publicación para ver sus comentarios al momento, responderlos como tu cuenta u ocultarlos. Responder a mano no usa créditos.",
       "account": "Cuenta",
       "pickAccount": "Elige una cuenta",
       "post": "Publicación",

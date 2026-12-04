@@ -90,7 +90,7 @@
         "partial": "Partly",
         "failed": "Failed",
         "skipped": "Already replied",
-        "no_tokens": "No tokens"
+        "no_tokens": "No credits"
       }
     },
     "bubble": "Automatic reply to their comment: “{text}”",
@@ -103,7 +103,7 @@
     },
     "viewer": {
       "title": "Comments on your posts",
-      "subtitle": "Pick an account and a post to see its comments live, reply as your account or hide them. Manual replies use no tokens.",
+      "subtitle": "Pick an account and a post to see its comments live, reply as your account or hide them. Manual replies use no credits.",
       "account": "Account",
       "pickAccount": "Pick an account",
       "post": "Post",

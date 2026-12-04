@@ -421,7 +421,7 @@
       "pickColor": "Color {color}",
       "hint": "When the AI adds it",
       "hintPlaceholder": "E.g.: the customer asks about braces",
-      "hintHelp": "Left empty, the agent only adds it when the name makes it obvious. Each tag it adds uses AI tokens.",
+      "hintHelp": "Left empty, the agent only adds it when the name makes it obvious. Each tag it adds uses AI credits.",
       "nameRequired": "Give the tag a name.",
       "created": "Tag created",
       "saved": "Tag saved",

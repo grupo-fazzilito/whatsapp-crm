@@ -84,16 +84,16 @@
       "greeting": "Greeting when answering",
       "greetingPlaceholder": "Hi, thanks for calling {business}. How can I help you?",
       "greetingHelp": "Leave it empty to use a greeting with the business and agent names. {business} is replaced by the business name.",
-      "noteCost": "Each minute the AI answers costs {n} tokens (a started minute counts as a full one).",
+      "noteCost": "Each minute the AI answers costs {n} credits (a started minute counts as a full one).",
       "noteTools": "The AI can check times, book and cancel appointments, and look up products if the agent has those skills. Confirmations also reach the customer on WhatsApp.",
       "noteHuman": "If the customer asks for a person, the AI hands the conversation to your team and creates the task \"Call the customer back\".",
       "noteTranscript": "After the call, the transcript and a summary are left as an internal note in the conversation.",
-      "noteFallback": "If the AI can't answer (no tokens or the service is down), the call rings in the inbox.",
+      "noteFallback": "If the AI can't answer (no credits or the service is down), the call rings in the inbox.",
       "block": {
         "no_service": "The AI voice service isn't active on the platform yet. Meanwhile, calls ring in the inbox.",
         "no_key": "The OpenAI key isn't set up on the platform. Meanwhile, calls ring in the inbox.",
         "no_agent": "Pick an active AI agent.",
-        "no_tokens": "You're out of AI tokens. Meanwhile, calls ring in the inbox."
+        "no_tokens": "You're out of AI credits. Meanwhile, calls ring in the inbox."
       }
     }
   }

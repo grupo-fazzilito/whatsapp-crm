@@ -22,7 +22,7 @@
     },
     "category": {
       "technical": "Technical issue",
-      "billing": "Payments and tokens",
+      "billing": "Payments and credits",
       "whatsapp": "WhatsApp and channels",
       "ai": "AI agents",
       "account": "Account and users",
@@ -76,7 +76,7 @@
     },
     "dashboard": {
       "title": "Dashboard",
-      "body": "Your business at a glance: conversations, contacts, sales and your AI tokens."
+      "body": "Your business at a glance: conversations, contacts, sales and your AI credits."
     },
     "inbox": {
       "title": "Inbox",

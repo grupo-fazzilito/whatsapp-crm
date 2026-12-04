@@ -17,7 +17,7 @@ const inter = Inter({
 
 // Default title and description (app pages; public pages set their own per language).
 const SITE_TITLE = "Whasalia — CRM gratis para WhatsApp, Instagram y Messenger con IA";
-const SITE_DESCRIPTION = "CRM gratuito para siempre: bandeja compartida, agentes de IA, flujos, ventas y reservas para WhatsApp, Instagram y Messenger. Solo pagas los tokens de IA que usas.";
+const SITE_DESCRIPTION = "CRM gratuito para siempre: bandeja compartida, agentes de IA, flujos, ventas y reservas para WhatsApp, Instagram y Messenger. Solo pagas los créditos de IA que usas.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

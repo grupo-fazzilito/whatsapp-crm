@@ -22,7 +22,7 @@
     },
     "category": {
       "technical": "Problema técnico",
-      "billing": "Pagos y tokens",
+      "billing": "Pagos y créditos",
       "whatsapp": "WhatsApp y canales",
       "ai": "Agentes de IA",
       "account": "Cuenta y usuarios",
@@ -76,7 +76,7 @@
     },
     "dashboard": {
       "title": "Panel",
-      "body": "El resumen de tu negocio: conversaciones, contactos, ventas y tus tokens de IA."
+      "body": "El resumen de tu negocio: conversaciones, contactos, ventas y tus créditos de IA."
     },
     "inbox": {
       "title": "Bandeja",
