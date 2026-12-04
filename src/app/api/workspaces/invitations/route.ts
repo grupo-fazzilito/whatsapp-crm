@@ -9,7 +9,7 @@ import { sendEmail } from '@/lib/email/send'
 import { publicOrigin } from '@/lib/site-origin'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const INVITATION_COLUMNS = { id: true, workspace_id: true, email: true, role: true, sections: true, expires_at: true, accepted_at: true, created_at: true } as const
+const INVITATION_COLUMNS = { id: true, workspace_id: true, email: true, role: true, sections: true, can_see_contact_data: true, expires_at: true, accepted_at: true, created_at: true } as const
 
 export async function GET() {
   const g = await requireWorkspace('admin')
@@ -26,7 +26,7 @@ export async function GET() {
   }
 }
 
-// POST {email, role, sections?} — creates (or refreshes) an invitation and
+// POST {email, role, sections?, can_see_contact_data?} — creates (or refreshes) an invitation and
 // emails the link. sections: what an agent may open (null/all = everything).
 export async function POST(req: NextRequest) {
   const g = await requireWorkspace('admin')
@@ -38,6 +38,8 @@ export async function POST(req: NextRequest) {
   const sectionsError = sectionsInvalid(body.sections)
   if (sectionsError) return NextResponse.json({ error: sectionsError }, { status: 400 })
   const sections = role === 'agent' ? normalizeSections(body.sections) : null
+  // Owners and admins always see customers' phone and email.
+  const canSeeContactData = role !== 'agent' || body.can_see_contact_data !== false
   if (role === 'admin' && !hasRole(g.ctx.role, 'owner')) {
     return NextResponse.json({ error: 'Only owners can invite admins' }, { status: 403 })
   }
@@ -63,7 +65,7 @@ export async function POST(req: NextRequest) {
   let inv
   try {
     inv = await db.workspace_invitations.create({
-      data: { workspace_id: g.ctx.workspace.id, email, role, sections: sections ?? Prisma.DbNull, token_hash: hash, invited_by: g.ctx.user.id },
+      data: { workspace_id: g.ctx.workspace.id, email, role, sections: sections ?? Prisma.DbNull, can_see_contact_data: canSeeContactData, token_hash: hash, invited_by: g.ctx.user.id },
       select: INVITATION_COLUMNS,
     })
   } catch (err) {

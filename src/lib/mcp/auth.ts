@@ -39,7 +39,7 @@ async function actorFor(userId: string, workspaceId: string): Promise<McpActor |
 export async function memberActor(userId: string, workspaceId: string, opts: { requireMcp: boolean }): Promise<McpActor | null> {
   const [user, member, workspace] = await Promise.all([
     prisma.users.findUnique({ where: { id: userId }, select: { id: true, email: true, name: true, email_verified: true, banned: true } }).catch(() => null),
-    prisma.workspace_members.findFirst({ where: { user_id: userId, workspace_id: workspaceId, status: 'active' }, select: { role: true, sections: true, inbox_scope: true } }).catch(() => null),
+    prisma.workspace_members.findFirst({ where: { user_id: userId, workspace_id: workspaceId, status: 'active' }, select: { role: true, sections: true, inbox_scope: true, can_see_contact_data: true } }).catch(() => null),
     prisma.workspaces.findFirst({ where: { id: workspaceId } }).catch(() => null),
   ])
   if (!user || user.banned || !member || !workspace) return null
@@ -52,6 +52,7 @@ export async function memberActor(userId: string, workspaceId: string, opts: { r
     role,
     sections: effectiveSections(role, member.sections),
     inbox: await resolveInboxAccess(workspaceId, userId, role, member.inbox_scope),
+    contactData: role !== 'agent' || member.can_see_contact_data !== false,
   }
 }
 

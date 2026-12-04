@@ -182,6 +182,7 @@ describe.skipIf(!pg)('inbox scope on PostgreSQL', async () => {
       role: 'agent' as const,
       sections: null,
       inbox: await resolveInboxAccess(a.workspaceId, agent.userId, 'agent', 'assigned'),
+      contactData: true,
     }
     await runAsMcpActor(actor, async () => {
       await expect(publicConversations.getConversation(a.workspaceId, conv.other)).rejects.toThrow()

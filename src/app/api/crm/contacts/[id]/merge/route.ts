@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { maskDeep } from '@/lib/contacts/mask'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { MergeError, mergeContacts, mergePreview, parseChoices } from '@/lib/crm/merge'
 import { mayMergeContacts } from '@/lib/crm/merge-shared'
@@ -22,7 +23,9 @@ export async function GET(request: Request, ctx: { params: Promise<{ id: string 
   const { id } = await ctx.params
   const source = new URL(request.url).searchParams.get('source') ?? ''
   try {
-    return NextResponse.json({ preview: await mergePreview(guard.ctx.workspace.id, id, source) })
+    const preview = await mergePreview(guard.ctx.workspace.id, id, source)
+    // Without the contact-data permission, phone and email go out masked.
+    return NextResponse.json({ preview: guard.ctx.contactData ? preview : maskDeep(preview, null) })
   } catch (err) {
     return fail(err)
   }
@@ -43,7 +46,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
   if (!choices) return NextResponse.json({ error: 'invalid' }, { status: 400 })
   try {
     const result = await mergeContacts(guard.ctx.workspace.id, { targetId: id, sourceId: body.source_id, choices, actorUserId: guard.ctx.user.id })
-    return NextResponse.json(result)
+    return NextResponse.json(guard.ctx.contactData ? result : maskDeep(result, null))
   } catch (err) {
     return fail(err)
   }

@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import type { SectionKey } from '@/lib/workspace/sections';
 import { INBOX_SCOPES, type InboxScope } from '@/lib/inbox/scope';
 import { SectionPicker, initialSections, sectionsPayload } from './section-picker';
@@ -32,10 +33,12 @@ export function TeamManager() {
   const [inviting, setInviting] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [inviteSections, setInviteSections] = useState<Set<SectionKey>>(new Set());
+  const [inviteContactData, setInviteContactData] = useState(true);
   // Permissions dialog of an existing agent.
   const [editing, setEditing] = useState<WorkspaceMember | null>(null);
   const [editSections, setEditSections] = useState<Set<SectionKey>>(new Set());
   const [editInboxScope, setEditInboxScope] = useState<InboxScope>('all');
+  const [editContactData, setEditContactData] = useState(true);
   const [savingAccess, setSavingAccess] = useState(false);
   const [shareLink, setShareLink] = useState<string | null>(null);
 
@@ -80,6 +83,7 @@ export function TeamManager() {
           email,
           role: inviteRole,
           sections: inviteRole === 'agent' ? sectionsPayload(inviteSections, modules) : null,
+          can_see_contact_data: inviteRole === 'agent' ? inviteContactData : true,
         }),
       });
       const data = await res.json();
@@ -110,6 +114,7 @@ export function TeamManager() {
   const openAccess = (m: WorkspaceMember) => {
     setEditSections(initialSections(m.sections, modules));
     setEditInboxScope(m.inbox_scope ?? 'all');
+    setEditContactData(m.can_see_contact_data !== false);
     setEditing(m);
   };
 
@@ -125,7 +130,7 @@ export function TeamManager() {
       const res = await fetch('/api/workspaces/members', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ memberId: editing.id, sections: sectionsPayload(editSections, modules), inbox_scope: editInboxScope }),
+        body: JSON.stringify({ memberId: editing.id, sections: sectionsPayload(editSections, modules), inbox_scope: editInboxScope, can_see_contact_data: editContactData }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -139,9 +144,10 @@ export function TeamManager() {
     }
   };
 
-  const accessLabel = (sections: SectionKey[] | null | undefined, inboxScope?: InboxScope) =>
+  const accessLabel = (sections: SectionKey[] | null | undefined, inboxScope?: InboxScope, contactData?: boolean) =>
     (sections ? t('team.seesSome', { count: sections.length }) : t('team.seesAll')) +
-    (inboxScope && inboxScope !== 'all' ? ` · ${t(`team.inboxScope.short.${inboxScope}`)}` : '');
+    (inboxScope && inboxScope !== 'all' ? ` · ${t(`team.inboxScope.short.${inboxScope}`)}` : '') +
+    (contactData === false ? ` · ${t('team.contactData.short')}` : '');
 
   const removeMember = async (m: WorkspaceMember) => {
     const name = m.profile?.full_name || m.profile?.email || '';
@@ -230,7 +236,7 @@ export function TeamManager() {
                     <p className="truncate text-xs text-muted-foreground">
                       {m.profile?.email}
                       {m.status === 'disabled' && ` · ${t('team.disabled')}`}
-                      {m.role === 'agent' && ` · ${accessLabel(m.sections, m.inbox_scope)}`}
+                      {m.role === 'agent' && ` · ${accessLabel(m.sections, m.inbox_scope, m.can_see_contact_data)}`}
                     </p>
                   </div>
                   {canEdit ? (
@@ -330,7 +336,10 @@ export function TeamManager() {
             <div className="grid gap-2">
               <p className="text-sm font-medium text-foreground">{t('team.access')}</p>
               {inviteRole === 'agent' ? (
-                <SectionPicker value={inviteSections} onChange={setInviteSections} />
+                <>
+                  <SectionPicker value={inviteSections} onChange={setInviteSections} />
+                  <ContactDataSwitch id="invite-contact-data" checked={inviteContactData} onChange={setInviteContactData} />
+                </>
               ) : (
                 <p className="text-sm text-muted-foreground">{t('team.accessAdmin')}</p>
               )}
@@ -376,6 +385,7 @@ export function TeamManager() {
                 <p className="text-xs text-muted-foreground">{t('team.inboxScope.hint')}</p>
               </div>
             )}
+            <ContactDataSwitch id="edit-contact-data" checked={editContactData} onChange={setEditContactData} />
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setEditing(null)}>
                 {t('common.cancel')}
@@ -388,6 +398,20 @@ export function TeamManager() {
           </form>
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+/** "Ver teléfono y correo de los clientes" (agents; admins always see them). */
+function ContactDataSwitch({ id, checked, onChange }: { id: string; checked: boolean; onChange: (v: boolean) => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="flex items-start justify-between gap-4 rounded-lg border border-border p-3">
+      <div>
+        <Label htmlFor={id}>{t('team.contactData.label')}</Label>
+        <p className="mt-1 text-xs text-muted-foreground">{t('team.contactData.hint')}</p>
+      </div>
+      <Switch id={id} checked={checked} onCheckedChange={(v) => onChange(v === true)} />
     </div>
   );
 }
