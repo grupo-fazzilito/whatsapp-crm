@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { Check, Plus, Tag as TagIcon } from "lucide-react";
+import Link from "next/link";
+import { Check, Plus, Settings2, Tag as TagIcon } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/client";
@@ -23,6 +24,8 @@ interface ConversationTagsProps {
   tagsById: Map<string, Tag>;
   /** Admins may create new tags inline. */
   canCreate: boolean;
+  /** Shows the link to Settings → Tags (admins). */
+  canManage?: boolean;
   onLinksChange: (conversationId: string, links: ConversationTagLink[]) => void;
   onTagCreated: (tag: Tag) => void;
 }
@@ -34,6 +37,7 @@ export function ConversationTags({
   tags,
   tagsById,
   canCreate,
+  canManage = false,
   onLinksChange,
   onTagCreated,
 }: ConversationTagsProps) {
@@ -154,7 +158,7 @@ export function ConversationTags({
           <div className="max-h-56 overflow-y-auto" role="group" aria-label={t("inboxpro.tags.button")}>
             {visible.length === 0 && (
               <p className="px-1 py-2 text-xs text-slate-400">
-                {tags.length ? t("inboxpro.tags.empty") : t("inboxpro.tags.none")}
+                {tags.length ? t("inboxpro.tags.empty") : canCreate ? t("inboxpro.tags.noneCreate") : t("inboxpro.tags.none")}
               </p>
             )}
             {visible.map((tg) => {
@@ -194,6 +198,15 @@ export function ConversationTags({
                 {t("inboxpro.tags.createAdminOnly")}
               </p>
             )
+          )}
+          {canManage && (
+            <Link
+              href="/settings?tab=tags"
+              className="mt-1 flex items-center gap-2 rounded border-t border-slate-700 px-2 py-1.5 text-xs text-slate-300 hover:bg-slate-700 hover:text-white"
+            >
+              <Settings2 className="h-3.5 w-3.5" aria-hidden="true" />
+              {t("inboxpro.tags.manage")}
+            </Link>
           )}
         </PopoverContent>
       </Popover>

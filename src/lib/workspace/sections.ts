@@ -234,6 +234,11 @@ const TOOL_SECTIONS: Record<string, SectionKey> = {
   tag_contact: 'contacts',
   untag_contact: 'contacts',
   merge_contacts: 'contacts',
+  create_tag: 'tags',
+  update_tag: 'tags',
+  create_team: 'teams',
+  create_product: 'catalog',
+  create_pipeline: 'pipelines',
   list_bookings: 'bookings',
   list_orders: 'orders',
   list_products: 'catalog',
@@ -262,7 +267,9 @@ const TOOL_SECTIONS: Record<string, SectionKey> = {
   create_comment_rule: 'automations',
 }
 
-export function toolSectionAllowed(sections: SectionKey[] | null | undefined, tool: string): boolean {
+export function toolSectionAllowed(sections: SectionKey[] | null | undefined, tool: string, role?: WorkspaceRole | null): boolean {
   const s = TOOL_SECTIONS[tool]
-  return !s || canSee(sections, s)
+  if (!s) return true
+  // Settings sections (tags, teams...): admins always, agents when given.
+  return isManage(s) ? canManage(role, sections, s) : canSee(sections, s)
 }

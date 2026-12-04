@@ -50,7 +50,10 @@
       "empty": "No matching tags.",
       "remove": "Remove tag {name}",
       "failed": "Couldn't update the tag: {reason}",
-      "more": "+{n}"
+      "more": "+{n}",
+      "noneCreate": "No tags yet. Type a name above to create the first one.",
+      "manage": "Manage tags",
+      "createFirst": "Create tags"
     },
     "header": {
       "resolve": "Resolve",

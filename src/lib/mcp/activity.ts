@@ -16,6 +16,7 @@ const UNDOABLE = {
   comment_rules: [] as string[],
   message_templates: ['button_rules'],
   tags: [] as string[],
+  pipelines: [] as string[],
 } as const
 
 export type UndoModel = keyof typeof UNDOABLE

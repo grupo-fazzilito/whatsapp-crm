@@ -65,6 +65,9 @@ export const MCP_TOOL_GROUPS: McpToolGroup[] = [
       { name: 'update_contact', role: 'agent', desc: { es: 'Cambia nombre, teléfono, correo o empresa.', en: 'Changes name, phone, email or company.' } },
       { name: 'tag_contact', role: 'agent', desc: { es: 'Agrega una etiqueta (la crea si no existe).', en: 'Adds a tag (creates it if missing).' } },
       { name: 'untag_contact', role: 'agent', desc: { es: 'Quita una etiqueta.', en: 'Removes a tag.' } },
+      { name: 'create_tag', role: 'agent', desc: { es: 'Crea una etiqueta, sin necesidad de un contacto.', en: 'Creates a tag, no contact needed.' } },
+      { name: 'update_tag', role: 'admin', desc: { es: 'Cambia el nombre, color o pista para la IA de una etiqueta.', en: "Changes a tag's name, color or AI hint." } },
+      { name: 'create_team', role: 'admin', desc: { es: 'Crea un equipo (Ventas, Soporte...) con o sin miembros.', en: 'Creates a team (Sales, Support...) with or without members.' } },
       { name: 'merge_contacts', role: 'agent', desc: { es: 'Une dos contactos del mismo cliente (todo pasa al que se queda; el otro se elimina).', en: 'Merges two contacts of the same customer (everything moves to the one that stays; the other is deleted).' } },
       { name: 'create_quick_reply', role: 'agent', desc: { es: 'Crea una respuesta rápida (compartida solo si eres administrador).', en: 'Creates a quick reply (shared only if you are an admin).' } },
     ],
@@ -90,6 +93,8 @@ export const MCP_TOOL_GROUPS: McpToolGroup[] = [
     title: { es: 'CRM', en: 'CRM' },
     tools: [
       { name: 'create_task', role: 'agent', desc: { es: 'Crea una tarea.', en: 'Creates a task.' } },
+      { name: 'create_product', role: 'admin', module: 'products', desc: { es: 'Crea un producto del catálogo (nombre, precio, stock). Las fotos se suben desde el panel.', en: 'Creates a catalog product (name, price, stock). Photos are uploaded from the panel.' } },
+      { name: 'create_pipeline', role: 'admin', desc: { es: 'Crea un embudo de ventas con sus etapas.', en: 'Creates a sales pipeline with its stages.' } },
       { name: 'create_deal', role: 'agent', desc: { es: 'Crea una oportunidad en un embudo.', en: 'Creates a deal in a pipeline.' } },
       { name: 'update_deal', role: 'agent', desc: { es: 'Mueve de etapa, cambia el valor o marca ganada o perdida.', en: 'Moves stage, changes value or marks won or lost.' } },
     ],
