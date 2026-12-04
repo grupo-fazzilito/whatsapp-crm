@@ -331,6 +331,21 @@
       "newer": "Next (newer)",
       "close": "Close search"
     },
+    "bulk": {
+      "select": "Select",
+      "toolbar": "Actions on the selected conversations",
+      "selected": "{n} selected",
+      "selectAll": "Select all {n}",
+      "assign": "Assign",
+      "unassign": "Unassign",
+      "transfer": "Transfer to team",
+      "tag": "Tag",
+      "status": "Status",
+      "close": "Resolve",
+      "cancel": "Cancel",
+      "done": "Done: {n} conversations updated",
+      "partial": "{ok} of {n} were updated. Some couldn't be changed."
+    },
     "snooze": {
       "button": "Snooze",
       "snoozed": "Snoozed",

@@ -604,6 +604,7 @@ export default function InboxPage() {
             currentUserId={user?.id ?? null}
             tags={extras.tags}
             tagsById={extras.tagsById}
+            teams={extras.teams}
           />
         </div>
 

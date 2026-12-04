@@ -262,12 +262,11 @@
       "replies": "AI replies",
       "handoverRate": "Handover rate to people",
       "handoverSub": "{count} conversations handed over",
-      "calls": "{count} model calls",
       "byAgentTitle": "By AI agent",
       "noAgent": "No agent (follow-ups, tests)",
       "deletedAgent": "Deleted agent",
-      "tokens": "AI tokens used",
-      "tokensNote": "Tokens: the amount of text the AI read and wrote. You don't pay per token: each reply uses credits."
+      "credits": "Credits used by the AI",
+      "creditsTotal": "{count} credits used in total by the account"
     },
     "sales": {
       "orders": "Orders",
@@ -305,8 +304,7 @@
       "calls": "Calls",
       "status": "Status",
       "count": "Count",
-      "total": "Total",
-      "tokens": "Tokens"
+      "total": "Total"
     },
     "settings": {
       "button": "Settings",
@@ -377,9 +375,9 @@
           "how": "A good sign is the AI solving most simple questions alone and handed-over chats reaching a person fast. Check each agent's median first reply to spot delays."
         },
         "ai": {
-          "short": "What the AI did, how often it handed over and how many tokens it used.",
-          "intro": "This section sums up your AI agents' work: replies sent, conversations involved, share handed to a person and tokens used.",
-          "how": "A high handover rate may mean the AI lacks information: complete the FAQs, catalog or agent instructions. Tokens measure how much text the AI processed; you pay with credits."
+          "short": "What the AI did, how often it handed over and how many credits it used.",
+          "intro": "This section sums up your AI agents' work: replies sent, conversations involved, share handed to a person and credits used from your account.",
+          "how": "A high handover rate may mean the AI lacks information: complete the FAQs, catalog or agent instructions. Credits are your account's, for the period."
         },
         "sales": {
           "short": "Orders, revenue, bookings and how many chats end in a purchase.",
