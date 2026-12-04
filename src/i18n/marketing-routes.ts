@@ -2,6 +2,7 @@ import { LOCALES, isLocale, type AppLocale } from './config'
 import { INTEGRATION_PATHS } from '@/lib/marketing/integration-pages'
 import { DOCS_PATHS } from '@/lib/marketing/docs/meta'
 import { ALTERNATIVE_PATHS } from '@/lib/marketing/alternatives/meta'
+import { AGENTS_PAGE_PATHS } from '@/lib/marketing/agents/meta'
 
 // Public (marketing) pages live under /es/... and /en/... so each language
 // has its own indexable URL. Paths here are without the locale prefix.
@@ -11,6 +12,7 @@ const PAGES = [
   '/pricing',
   '/integrations',
   '/ai-automation',
+  ...AGENTS_PAGE_PATHS,
   '/shared-team-inbox',
   '/crm',
   '/analytics',

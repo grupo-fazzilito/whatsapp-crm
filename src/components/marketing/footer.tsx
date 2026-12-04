@@ -17,6 +17,7 @@ export function Footer() {
     { name: t("mktShell.nav.features"), href: lp("/features") },
     { name: t("mktShell.nav.pricing"), href: lp("/pricing") },
     { name: t("mktShell.nav.aiAutomation"), href: lp("/ai-automation") },
+    { name: t("mktShell.nav.aiAgents"), href: lp("/agentes-ia") },
     { name: t("mktShell.footer.useCases"), href: lp("/") },
     ...(CHANGELOG.length ? [{ name: t("mktShell.footer.changelog"), href: lp("/changelog") }] : []),
     { name: t("mktShell.footer.apiDocs"), href: lp("/api-docs") },

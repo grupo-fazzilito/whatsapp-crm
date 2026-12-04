@@ -53,6 +53,8 @@ export async function GET() {
 - [Bandeja compartida para equipos](${SITE}/es/shared-team-inbox)
 - [Precios](${SITE}/es/pricing)
 - [Agentes de IA](${SITE}/es/ai-automation)
+- [Todos los agentes de IA](${SITE}/es/agentes-ia): qué hace cada agente de IA de Whasalia, dónde trabaja y a quién ayuda
+- [Marian, la asistente del panel](${SITE}/es/agentes-ia/marian): le preguntas cómo va tu negocio y hace cambios cuando los confirmas
 - [Integraciones](${SITE}/es/integrations)
 - [Seguridad](${SITE}/es/security)
 - [Documentación de la API](${SITE}/es/api-docs)
