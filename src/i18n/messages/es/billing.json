@@ -342,6 +342,10 @@
       "boleta": "Boleta {number}",
       "factura": "Factura {number}",
       "processing": "En proceso"
+    },
+    "subscribe": {
+      "button": "Suscribirme · {price} al mes",
+      "pitch": "Pasa al plan pagado: {price} al mes con {n} créditos incluidos y cuentas ilimitadas en cada servicio."
     }
   }
 }

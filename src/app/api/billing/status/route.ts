@@ -5,6 +5,10 @@ import { actionCost } from '@/lib/billing/pricing'
 import { workspaceBillingSettings } from '@/lib/billing/special-plan-store'
 import { nextExpiryView } from '@/lib/billing/next-expiry'
 import { getTokenSubscription, hasActiveSubscription } from '@/lib/billing/subscriptions'
+import { getBillingSettings } from '@/lib/billing/settings'
+import { assignedSpecialPlan } from '@/lib/billing/special-plan-store'
+import { specialPricing } from '@/lib/billing/special-plans'
+import { planCents } from '@/lib/billing/subscription-pricing'
 
 /** GET /api/billing/status (any member) → balance, next expiry, low/depleted flags (banner + dashboard card). */
 export async function GET() {
@@ -27,9 +31,18 @@ export async function GET() {
     playground_cost: paid ? 0 : actionCost('playground', settings),
     playground_free: paid,
     paid,
+    // Monthly price the business would pay to subscribe (the "Suscribirme" button).
+    plan_price_cents: paid ? null : await subscribePriceCents(ws),
     next_expiry: nextExpiryView(next.data, sub),
     enforce: settings.enforce,
     low: balance <= settings.low_credit_threshold,
     depleted: balance < actionCost('reply', settings),
   })
+}
+
+/** Its assigned special plan's price (card payment), or the standard one. */
+async function subscribePriceCents(ws: string): Promise<number | null> {
+  const [assigned, settings] = await Promise.all([assignedSpecialPlan(ws).catch(() => null), getBillingSettings().catch(() => null)])
+  const pricing = assigned?.payment === 'card' ? specialPricing(assigned) : settings?.subscription
+  return pricing ? planCents(pricing) : null
 }

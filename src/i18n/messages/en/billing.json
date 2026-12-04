@@ -342,6 +342,10 @@
       "boleta": "Boleta {number}",
       "factura": "Factura {number}",
       "processing": "Processing"
+    },
+    "subscribe": {
+      "button": "Subscribe · {price} a month",
+      "pitch": "Move to the paid plan: {price} a month with {n} credits included and unlimited accounts on every service."
     }
   }
 }
