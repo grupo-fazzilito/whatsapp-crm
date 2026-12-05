@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { sanitizePhoneForMeta, isValidE164 } from '@/lib/whatsapp/phone-utils'
-import { defaultChannel, loadChannel } from '@/lib/channels/store'
+import { broadcastChannel } from '@/lib/broadcasts/channel'
 import { sendMessage } from '@/lib/messaging/send'
 import {
   findOrCreateContactByPhone,
@@ -43,7 +43,8 @@ interface BroadcastResult {
  * shape is what actually fixes that.
  *
  * `channel_id` (optional) picks the WhatsApp channel to send from;
- * defaults to the workspace's default WhatsApp channel. Each recipient
+ * defaults to the number whose WhatsApp Business account owns the
+ * template, then to the workspace's default WhatsApp channel. Each recipient
  * gets a contact + conversation on that channel and the template goes
  * out through sendMessage(), so it also shows up in the inbox.
  */
@@ -107,9 +108,11 @@ export async function POST(request: Request) {
       )
     }
 
-    const channel = channel_id
-      ? await loadChannel(workspace.id, channel_id)
-      : await defaultChannel(workspace.id, 'whatsapp')
+    const channel = await broadcastChannel(workspace.id, {
+      channelId: channel_id,
+      templateName: template_name,
+      language: template_language,
+    })
 
     if (!channel || channel.type !== 'whatsapp') {
       return NextResponse.json(
