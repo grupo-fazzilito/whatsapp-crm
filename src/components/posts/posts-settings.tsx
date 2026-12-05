@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { AlertTriangle, CheckCircle2, Clock, Loader2, Plus, Send, Trash2 } from 'lucide-react';
 import { useT } from '@/i18n/client';
 import { useWorkspace } from '@/hooks/use-workspace';
+import { useSocialCaptionCost } from '@/hooks/use-paid-plan';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -24,6 +25,7 @@ const selectCls = 'h-8 rounded-lg border border-input bg-background px-2 text-sm
 
 export function PostsSettings({ connected }: { connected: Set<string> }) {
   const t = useT();
+  const captionCost = useSocialCaptionCost();
   const { can } = useWorkspace();
   const readOnly = !can('admin');
   const [data, setData] = useState<Loaded | null>(null);
@@ -145,7 +147,7 @@ export function PostsSettings({ connected }: { connected: Set<string> }) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id="ps-cal" className="text-sm font-semibold">{t('posts.settings.calendarTitle')}</h2>
-            <p className="text-xs text-muted-foreground">{t('posts.settings.calendarHint')}</p>
+            <p className="text-xs text-muted-foreground">{t('posts.settings.calendarHint', { cost: captionCost === null ? t('posts.settings.calendarCostAny') : t(captionCost === 1 ? 'posts.settings.calendarCostOne' : 'posts.settings.calendarCost', { n: captionCost }) })}</p>
           </div>
           <Switch aria-label={t('posts.settings.calendarEnabled')} checked={form.calendar.enabled} disabled={readOnly} onCheckedChange={(v) => setCal({ enabled: !!v })} />
         </div>
