@@ -681,7 +681,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "Una difusión (broadcast) envía el mismo mensaje a una lista de clientes, por ejemplo para una oferta o un aviso.",
       "En Whasalia se crean en Difusiones con «Nueva difusión», en cuatro pasos: Plantilla, Audiencia (todos los contactos, por etiquetas, por campo personalizado, por origen o subiendo un CSV), Personalizar las variables y Enviar. Antes de enviar ves el alcance estimado. Luego sigues el estado de cada destinatario: enviado, entregado, leído, respondió o falló.",
-      "Las respuestas llegan a la bandeja como conversaciones normales. Meta cobra cada plantilla enviada según sus tarifas.",
+      "Las respuestas llegan a la bandeja como conversaciones normales. Las difusiones no usan créditos de Whasalia; el plan gratis tiene un límite mensual de envíos y el plan mensual no tiene límite. Meta cobra cada plantilla enviada según sus tarifas.",
     ],
   },
   "seguimiento-automatico": {
@@ -698,16 +698,16 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "Una regla que hace algo sola cuando pasa un evento: enviar un mensaje, etiquetar, asignar, crear un negocio.",
     body: [
       "Una automatización une un disparador con una o más acciones.",
-      "En Whasalia están en Automatizaciones. Los disparadores incluyen Mensaje nuevo recibido, Primer mensaje del contacto, Coincide con palabra clave, Contacto nuevo creado, Conversación asignada, Etiqueta agregada, Programada, El cliente no respondió y el origen del cliente. Los pasos pueden enviar un mensaje o una plantilla, agregar o quitar una etiqueta, asignar, actualizar un campo, crear un negocio, esperar, evaluar una condición, enviar un webhook, cerrar la conversación o hacer un seguimiento con IA. Hay plantillas para empezar rápido.",
+      "En Whasalia están en Automatizaciones y funcionan en WhatsApp, Instagram, Messenger, Telegram y el chat web. Los disparadores son Mensaje nuevo recibido, Primer mensaje del contacto, Coincide con palabra clave, Contacto nuevo creado, Conversación asignada, Etiqueta agregada, Programada (en los días y la hora que elijas, para los contactos con una etiqueta), El cliente no respondió y Llega desde un anuncio o enlace. Los pasos pueden enviar un mensaje o una plantilla, agregar o quitar una etiqueta, asignar, actualizar un campo, crear un negocio, esperar, evaluar una condición, enviar un webhook, cerrar la conversación o hacer un seguimiento con IA. Hay plantillas para empezar rápido.",
       "Cada mensaje que envía una automatización usa 1 crédito.",
     ],
   },
   flujo: {
     term: "Flujo",
-    short: "Una conversación guiada de WhatsApp con botones y ramas, para menús, preguntas frecuentes o filtrar antes de pasar a una persona.",
+    short: "Una conversación guiada con botones y ramas, en todos tus canales, para menús, preguntas frecuentes o filtrar antes de pasar a una persona.",
     body: [
       "Un flujo (o chatbot de botones) lleva al cliente por opciones predefinidas.",
-      "En Whasalia se crean en Automatizaciones → Flujos con «Crear un flujo nuevo», desde una plantilla o desde cero, en un editor visual de pasos. Se activa con una palabra clave, con el primer mensaje del cliente o solo de forma manual. Puedes ver las últimas ejecuciones con el registro de cada paso.",
+      "En Whasalia se crean en Automatizaciones → Flujos, desde una plantilla o desde cero, en un editor visual de pasos; la sección está en Beta. Funcionan en WhatsApp, Instagram, Messenger, Telegram y el chat web, con botones, listas o un menú de texto numerado. Se activa con una palabra clave, con el primer mensaje del cliente o solo de forma manual. Puedes ver las últimas ejecuciones con el registro de cada paso.",
       "Cada flujo recorrido por un cliente usa 1 crédito, sin importar cuántos pasos tenga.",
     ],
   },
@@ -716,7 +716,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "Responder solo los comentarios de tus publicaciones de Instagram y Facebook y escribirle por privado a quien comentó.",
     body: [
       "Muchas ventas empiezan con un «¿precio?» en un comentario. Responderlos a tiempo y llevarlos al privado es clave.",
-      "En Whasalia se configuran en Automatizaciones → Comentarios con reglas: para cualquier comentario o uno con una palabra clave, en una publicación o en todas. Whasalia responde el comentario y, en Instagram y Facebook, le escribe por privado a la persona; la conversación sigue en la bandeja. También puedes ver los comentarios de tus publicaciones y responderlos a mano, sin costo.",
+      "En Whasalia se configuran en Automatizaciones → Comentarios con reglas: para cualquier comentario o uno con una palabra clave, en una publicación o en todas. Whasalia responde el comentario con uno de los textos que escribiste, elegido al azar, y le escribe por privado a la persona; la conversación sigue en la bandeja. Cada persona recibe respuesta una sola vez por publicación. También puedes ver los comentarios de tus publicaciones y responderlos a mano, sin costo.",
       "Cada comentario respondido automáticamente usa 1 crédito, siempre, también en el plan mensual.",
     ],
   },
@@ -1056,6 +1056,78 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
       "La asignación de leads lleva cada cliente al asesor que conoce esa zona o ese tipo de operación.",
       "En Whasalia se configura en Ajustes → Configuración del negocio → Asignación de leads, en inmobiliarias. Cada regla tiene condiciones y un destino: «Un agente» o «Un equipo (por turnos)». Se evalúan de arriba hacia abajo y gana la primera que coincide. Solo se asignan conversaciones que aún no tienen responsable.",
       "Solo los administradores cambian las reglas.",
+    ],
+  },
+  "categoria-de-plantilla": {
+    term: "Categoría de plantilla",
+    short: "El tipo de plantilla de WhatsApp que pide Meta: Marketing, Utilidad o Autenticación.",
+    body: [
+      "Meta clasifica cada plantilla según para qué sirve. La categoría define cómo la revisa y cómo la cobra.",
+      "En Whasalia la eliges en el editor de la plantilla, en Ajustes → Plantillas: «Marketing» para promociones y novedades, «Utilidad» para confirmaciones, recordatorios y pedidos, y «Autenticación» para códigos de verificación. En las de autenticación Meta escribe el texto y tú solo eliges en cuántos minutos vence el código.",
+      "Meta puede cambiar la categoría si considera que el contenido corresponde a otra. Meta cobra por conversación según su tarifa.",
+    ],
+  },
+  "limite-de-difusiones": {
+    term: "Límite de difusiones del plan gratis",
+    short: "La cantidad máxima de envíos de difusión por mes del plan gratis; con el plan mensual no hay límite.",
+    body: [
+      "Cada contacto que recibe una difusión cuenta como un envío. Los envíos que fallan no cuentan.",
+      "En Whasalia el plan gratis tiene un límite de envíos de difusión por ciclo mensual, que empieza cada mes en la fecha en que creaste tu cuenta. En Difusiones ves cuántos envíos llevas y cuándo vuelve a cero el conteo. Si una difusión va a más contactos de los que te quedan, eliges menos contactos o te suscribes al plan.",
+      "Con el plan mensual los envíos de difusión no tienen límite. Las difusiones no usan créditos de Whasalia.",
+    ],
+  },
+  disparador: {
+    term: "Disparador",
+    short: "El evento que pone en marcha una automatización o un flujo: un mensaje, una palabra clave, una etiqueta, una hora.",
+    body: [
+      "Toda automatización empieza con un disparador; después vienen los pasos.",
+      "En Whasalia una automatización puede empezar con «Mensaje nuevo recibido», «Primer mensaje del contacto», «Coincide con palabra clave», «Contacto nuevo creado», «Conversación asignada», «Etiqueta agregada», «Programada», «El cliente no respondió» o «Llega desde un anuncio o enlace». Un flujo se activa con una palabra clave, con el primer mensaje del cliente o solo de forma manual.",
+      "Varios disparadores se afinan: en «Etiqueta agregada» eliges la etiqueta, en «Conversación asignada» a quién se asignó y en «Programada» los días, la hora y los contactos.",
+    ],
+  },
+  ejecucion: {
+    term: "Ejecución",
+    short: "Cada vez que una automatización o un flujo corre para un cliente, con el registro de lo que hizo.",
+    body: [
+      "Una ejecución es una pasada completa: el disparador ocurrió y Whasalia hizo los pasos.",
+      "En Whasalia la lista de Automatizaciones muestra cuántas ejecuciones lleva cada una y cuándo fue la última; con «Ver registros» abres cada ejecución con su estado (correcta, parcial o fallida) y sus pasos. En un flujo, «Ejecuciones» muestra las 50 más recientes con su estado: Activa, Completada, Transferida, Tiempo agotado, Pausada por un agente o Fallida, y las variables capturadas.",
+      "Revisar las ejecuciones es la forma más rápida de saber por qué algo no se envió.",
+    ],
+  },
+  "menu-numerado": {
+    term: "Menú numerado",
+    short: "Una forma de mostrar las opciones de un flujo como texto con números, para que el cliente responda con el número.",
+    body: [
+      "Los botones y las listas son cómodos, pero tienen límites de cantidad y de largo. El menú numerado envía las opciones como texto: «1. …», «2. …».",
+      "En Whasalia lo eliges en los pasos «Enviar botones» y «Enviar lista» de un flujo, en «Cómo se muestra» → «Texto numerado». Acepta hasta 10 opciones. El cliente responde con el número (1, 2, «dos», «opción 2») o con el nombre de la opción, y en «Así lo verá el cliente» ves el mensaje antes de guardarlo.",
+      "Con botones o con lista el cliente también puede escribir el número o el nombre de la opción en lugar de tocarla.",
+    ],
+  },
+  "estado-de-whatsapp": {
+    term: "Estado de WhatsApp (publicar)",
+    short: "Publicar en tu estado de WhatsApp con ayuda de Whasalia: te envía la foto o el video con el texto, listos para compartir.",
+    body: [
+      "Meta no permite publicar estados de WhatsApp por API, así que ningún sistema puede subirlos directamente.",
+      "En Whasalia eliges «Estado de WhatsApp» como destino en Publicaciones. A la hora de la publicación, Whasalia envía la foto o el video con el texto a los números que configuraste, desde tu WhatsApp, con un enlace a una página con «Compartir en WhatsApp», «Descargar» y «Copiar texto».",
+      "Si pasaron más de 24 horas desde que ese número le escribió a tu negocio, el aviso sale con la plantilla «Estado listo para publicar», que debe estar aprobada por Meta.",
+    ],
+  },
+  "publicacion-programada": {
+    term: "Publicación programada",
+    short: "Una publicación que Whasalia envía sola en la fecha y hora que eliges.",
+    body: [
+      "Programar te deja preparar el contenido con tiempo y olvidarte del resto.",
+      "En Whasalia, en Publicaciones → «Nueva publicación», eliges «Programar» y la fecha y hora. La ves en la pestaña «Programadas» hasta que sale y luego pasa al «Historial». Whasalia revisa cada 5 minutos, así que puede salir hasta 5 minutos después de la hora elegida.",
+      "Mientras no haya salido puedes editarla o cancelarla.",
+    ],
+  },
+  "calendario-de-publicaciones": {
+    term: "Calendario de publicaciones",
+    short: "Días y horas en que Whasalia publica sola uno de tus productos, con un texto escrito por la IA.",
+    body: [
+      "Publicar seguido mantiene vivo tu negocio, pero quita tiempo. El calendario lo hace por ti con tu catálogo.",
+      "En Whasalia se activa en Publicaciones → «Automático y ajustes» → «Calendario semanal»: eliges días y horas, dónde publicar y el formato. Un día antes, Whasalia elige el producto que hace más tiempo no publicas y la IA escribe el texto siguiendo tus «Indicaciones para los textos de la IA».",
+      "El texto de la IA usa créditos; si no te quedan, se usa un texto simple. Si elegiste aprobar lo automático, cada publicación queda «Por aprobar» antes de salir.",
     ],
   },
 }
@@ -2152,28 +2224,59 @@ export const HELP_ES: Record<string, HelpText> = {
         steps: [
           "Ve a Difusiones y pulsa «Nueva difusión».",
           "Plantilla: elige una aprobada.",
-          "Audiencia: Todos los contactos, Por etiquetas (puedes excluir etiquetas), Campo personalizado, Por origen o Subir CSV. Verás los destinatarios estimados.",
-          "Personalizar: asigna cada variable a un dato del contacto, un campo personalizado o un valor fijo.",
-          "Enviar: ponle nombre, revisa el resumen y pulsa «Enviar difusión», o «Guardar borrador».",
+          "Audiencia: Todos los contactos, Por etiquetas (puedes excluir contactos con otras etiquetas), Campo personalizado (es, no es o contiene un valor), Por origen o Subir CSV. Verás los destinatarios estimados.",
+          "Personalizar: asigna cada variable a un dato del contacto, un campo personalizado o un valor fijo. Si la plantilla tiene un archivo en el encabezado o un botón con enlace variable, aquí eliges el archivo y el final del enlace.",
+          "Enviar: ponle nombre, revisa el resumen y pulsa «Enviar difusión», o «Guardar borrador». Antes de salir te pide confirmar con «Confirmar y enviar».",
+        ],
+        paragraphs: [
+          "Crear y enviar difusiones es de los administradores.",
+        ],
+      },
+      {
+        heading: "Enviar a una lista (CSV)",
+        bullets: [
+          "Sube un archivo CSV con una columna de teléfono (teléfono, celular o whatsapp) y, si quieres, nombre y otras columnas, que luego puedes usar como variables. Con «Descargar ejemplo» tienes un modelo.",
+          "También puedes pegar los números, uno por línea o con columnas separadas por coma.",
+          "Los números sin código de país se toman como de Perú (+51). Los repetidos se quitan y las filas con error se muestran aparte.",
+          "Los números que no están en tus contactos se agregan como contactos, así sus respuestas llegan a la bandeja.",
+          "Envía solo a personas que aceptaron recibir tus mensajes por WhatsApp.",
+        ],
+      },
+      {
+        heading: "Por origen",
+        paragraphs: [
+          "La audiencia «Por origen» elige a quienes llegaron desde un anuncio, una publicación, un enlace de campaña o de forma orgánica. En «Contar» decides si vale solo la «Primera llegada» o «Cualquier llegada».",
         ],
       },
       {
         heading: "Seguimiento",
         paragraphs: [
-          "En el detalle de la difusión ves el estado de cada destinatario: Enviado, Entregado, Leído, Respondió o Falló. Las respuestas llegan a la bandeja como conversaciones normales.",
+          "En el detalle de la difusión ves los totales de Destinatarios, Enviados, Entregados, Leídos, Respondieron y Fallidos, y el «Embudo». Abajo está el estado de cada destinatario: Enviado, Entregado, Leído, Respondió o Falló, con un filtro por estado. Las respuestas llegan a la bandeja como conversaciones normales.",
+        ],
+      },
+      {
+        heading: "Límite del plan gratis y créditos",
+        bullets: [
+          "En el plan gratis hay un límite de envíos de difusión por ciclo mensual. Cada contacto que recibe una difusión cuenta como un envío y los fallidos no cuentan.",
+          "El ciclo empieza cada mes en la fecha en que creaste tu cuenta. En Difusiones ves cuántos envíos llevas y cuándo vuelve a cero.",
+          "Con el plan mensual los envíos no tienen límite.",
+          "Las difusiones no usan créditos de Whasalia. Lo que cobra Meta por las plantillas va aparte.",
         ],
       },
     ],
   },
   "automatizaciones-flujos-y-seguimientos": {
     title: "Automatizaciones, flujos y seguimientos",
-    summary: "Haz que Whasalia responda, etiquete, asigne y haga seguimientos sin intervención, y arma menús con botones para WhatsApp.",
+    summary: "Haz que Whasalia responda, etiquete, asigne y haga seguimientos sin intervención, y arma menús con botones para todos tus canales.",
     sections: [
       {
         heading: "Automatizaciones",
-        paragraphs: ["Ve a Automatizaciones. Puedes empezar desde una plantilla (bienvenida, fuera de horario, calificar prospectos, seguimientos) o desde cero."],
+        paragraphs: [
+          "Ve a Automatizaciones. Puedes empezar desde una plantilla (bienvenida, fuera de horario, calificar prospectos, seguimientos) o desde cero. Funcionan en WhatsApp, Instagram, Messenger, Telegram y el chat web.",
+        ],
         bullets: [
-          "Disparadores: Mensaje nuevo recibido, Primer mensaje del contacto, Coincide con palabra clave, Contacto nuevo creado, Conversación asignada, Etiqueta agregada, Programada, El cliente no respondió y origen del cliente.",
+          "Disparadores: Mensaje nuevo recibido, Primer mensaje del contacto, Coincide con palabra clave, Contacto nuevo creado, Conversación asignada, Etiqueta agregada, Programada, El cliente no respondió y Llega desde un anuncio o enlace.",
+          "«Programada» corre en los días y la hora que elijas, una vez por semana o una sola vez, para cada contacto con la etiqueta que elijas.",
           "Pasos: Enviar mensaje, Enviar plantilla, Agregar o Quitar etiqueta, Asignar conversación, Actualizar campo del contacto, Crear negocio, Esperar, Condición (si / si no), Enviar webhook, Cerrar conversación y Seguimiento con IA.",
         ],
       },
@@ -2185,22 +2288,27 @@ export const HELP_ES: Record<string, HelpText> = {
           "Elige los canales y si aplica a chats que atiende la IA, una persona o todos.",
           "Agrega el paso: un mensaje, una plantilla (obligatoria en WhatsApp pasadas las 24 horas) o «Seguimiento con IA».",
         ],
-        paragraphs: ["Si el cliente escribe antes, el seguimiento se cancela."],
+        paragraphs: [
+          "Si el cliente escribe antes, el seguimiento se cancela.",
+        ],
       },
       {
         heading: "Flujos",
         steps: [
-          "Ve a Automatizaciones → Flujos y pulsa «Crear un flujo nuevo».",
+          "Ve a Automatizaciones → Flujos y pulsa «Nuevo flujo».",
           "Empieza con una plantilla (menú de bienvenida, preguntas frecuentes, captura de datos) o desde cero.",
           "Elige cómo se activa: una palabra clave, el primer mensaje del cliente o solo manual.",
           "Arma los pasos con botones y ramas, y guarda.",
         ],
-        paragraphs: ["En Ejecuciones ves las 50 más recientes con el registro de cada paso."],
+        paragraphs: [
+          "Los flujos están en Beta y funcionan en todos tus canales; donde no conviene usar botones, puedes mostrar las opciones como texto numerado.",
+          "En Ejecuciones ves las 50 más recientes con el registro de cada paso.",
+        ],
       },
       {
         heading: "Respuestas a comentarios",
         paragraphs: [
-          "En Automatizaciones → Comentarios crea reglas para responder los comentarios de Instagram y Facebook (todos o los que tienen una palabra clave). Whasalia responde el comentario y le escribe por privado a quien comentó; la conversación sigue en la bandeja.",
+          "En Automatizaciones → Comentarios crea reglas para responder los comentarios de Instagram y Facebook (todos o los que tienen una palabra clave). Whasalia responde el comentario y le escribe por privado a quien comentó; la conversación sigue en la bandeja. Puedes escribir varias respuestas públicas y se elige una al azar, y cada persona recibe respuesta una sola vez por publicación.",
         ],
       },
       {
@@ -3545,6 +3653,369 @@ export const HELP_ES: Record<string, HelpText> = {
           "Entra a Captación en el menú. La IA registra ahí a los propietarios que quieren vender o alquilar con ustedes; también puedes crear una con «Nueva captación».",
           "Avanza cada captación por sus estados: Nueva, Contactado, Evaluada, Firmada, Descartada o Publicada. Usa la vista de tablero o de lista y el filtro «Asignadas a mí».",
           "Cuando esté lista, un administrador pulsa «Publicar como propiedad»: se crea la propiedad en el catálogo con sus datos y fotos, y la puedes editar antes de compartirla.",
+        ],
+      },
+    ],
+  },
+  "plantillas-de-whatsapp": {
+    title: "Crear y gestionar plantillas de WhatsApp",
+    summary: "Escribe tus plantillas, mira cómo las verá tu cliente y envíalas a Meta para que las apruebe. Luego úsalas en chats, difusiones, automatizaciones y recordatorios.",
+    sections: [
+      {
+        heading: "Dónde están y quién puede",
+        paragraphs: [
+          "Ve a Ajustes → Plantillas. Todo el equipo ve la lista; las crean y editan los administradores y los agentes con el permiso «Plantillas de WhatsApp». Con «Filtrar por estado» ves solo las que están en Borrador, En revisión, Aprobada o Rechazada.",
+        ],
+      },
+      {
+        heading: "Crear una plantilla",
+        steps: [
+          "Pulsa «Nueva plantilla». Puedes «Empezar con una sugerida» y adaptarla, o «Empezar desde cero».",
+          "En «Título» escribe un nombre para reconocerla. El «Nombre en Meta» se arma solo; en «Avanzado» lo puedes cambiar (solo minúsculas, números y guion bajo) antes de enviarla, porque después ya no se puede.",
+          "Elige el «Número de WhatsApp»: la plantilla se registra en la cuenta de WhatsApp Business de ese número.",
+          "Elige la «Categoría» y el «Idioma», que debe ser el idioma en que está escrito el mensaje.",
+          "Escribe el «Mensaje» y agrega variables con «Insertar variable». Para cada una pon un ejemplo y elige con qué se llena: nombre, teléfono, email o empresa del contacto, el nombre del negocio, o «Lo eliges al enviar».",
+          "Si quieres, agrega encabezado, pie y botones. Revisa la vista previa con «Ver con ejemplos» o «Ver variables».",
+          "Pulsa «Enviar a WhatsApp para aprobación», o «Guardar borrador» para terminarla después.",
+        ],
+      },
+      {
+        heading: "Límites del editor",
+        bullets: [
+          "Encabezado: Ninguno, Texto (hasta 60 caracteres y una sola variable), Imagen (JPG o PNG, hasta 5 MB), Video (MP4, hasta 16 MB) o Documento (PDF, hasta 100 MB). El archivo que subes es el ejemplo que revisa Meta; en cada envío puedes usar otro.",
+          "Mensaje: hasta 1024 caracteres, con *negrita*, _cursiva_ y ~tachado~. No puede empezar ni terminar con una variable.",
+          "Pie: hasta 60 caracteres, sin variables.",
+          "Botones: hasta 10, de tipo «Respuesta rápida», «Abrir enlace» o «Llamar», con máximo 2 de enlace y 1 de llamada. Cada texto tiene hasta 25 caracteres y un enlace puede terminar con un dato variable.",
+          "Autenticación: Meta escribe el texto con el código y un botón para copiarlo; tú eliges en cuántos minutos vence, entre 1 y 90.",
+        ],
+      },
+      {
+        heading: "La revisión de Meta",
+        paragraphs: [
+          "Meta suele responder en minutos y puede tardar hasta 24 horas. Si la rechaza, ves el motivo del rechazo; corrígela y vuelve a enviarla. Meta también puede cambiar la categoría si considera que el contenido corresponde a otra.",
+          "Solo se editan los borradores y las plantillas rechazadas. Para cambiar una que ya está en revisión o aprobada, crea una nueva.",
+        ],
+      },
+      {
+        heading: "Sincronizar y eliminar",
+        bullets: [
+          "«Sincronizar con Meta» trae las plantillas de tu cuenta de WhatsApp Business, por ejemplo las que creaste en WhatsApp Manager, y actualiza su estado.",
+          "«Eliminar» borra la plantilla aquí y también en tu cuenta de WhatsApp en Meta. No se puede deshacer.",
+        ],
+      },
+      {
+        heading: "Dónde se usan",
+        paragraphs: [
+          "Solo las plantillas aprobadas se pueden enviar: desde un chat cuando la ventana de 24 horas está cerrada, en una difusión, en el paso «Enviar plantilla» de una automatización y en los recordatorios de citas.",
+          "En el editor de cada plantilla con botones de respuesta rápida está «Qué hace la IA cuando presionan cada botón», para decirle a tu agente de IA qué responder. Meta cobra por conversación según su tarifa.",
+        ],
+      },
+    ],
+  },
+  "automatizaciones-paso-a-paso": {
+    title: "Crear una automatización: disparadores, pasos y registros",
+    summary: "Arma reglas que trabajan solas: elige qué las pone en marcha, qué pasos siguen y revisa cada ejecución.",
+    sections: [
+      {
+        heading: "Empezar",
+        steps: [
+          "Ve a Automatizaciones. Elige una de las «Plantillas para empezar rápido» o pulsa «Crear automatización».",
+          "Ponle nombre, elige el disparador y agrega los pasos con «Agregar paso».",
+          "Pulsa «Guardar». En la lista la prendes o la pausas con «Activar» y «Desactivar».",
+        ],
+        paragraphs: [
+          "Las crean y cambian los administradores. Funcionan en WhatsApp, Instagram, Messenger, Telegram y el chat web.",
+          "Las plantillas son «Mensaje de bienvenida», «Fuera de horario», «Calificar prospectos», «Seguimiento sin respuesta (2 h)», «Último aviso antes de 24 h», «Recuperar cliente (3 días, plantilla)» y «Agenda de citas médicas». Se abren en el editor para que las adaptes.",
+        ],
+      },
+      {
+        heading: "Disparadores",
+        bullets: [
+          "«Mensaje nuevo recibido»: cualquier mensaje entrante.",
+          "«Primer mensaje del contacto»: la primera vez que el contacto te escribe, también si lo agregaste a mano.",
+          "«Coincide con palabra clave»: el mensaje tiene una de tus palabras clave. En «Tipo de coincidencia» eliges «Contiene» o «Exacta».",
+          "«Contacto nuevo creado»: cuando un mensaje entrante crea un contacto.",
+          "«Conversación asignada»: cuando una conversación se asigna a alguien del equipo, a mano, por transferencia o en el reparto automático. En «Asignada a» eliges a una persona o «Cualquier persona del equipo».",
+          "«Etiqueta agregada»: cuando se agrega la etiqueta que elijas a un contacto o a una de sus conversaciones.",
+          "«Programada»: en los días y la hora que elijas (más abajo).",
+          "«El cliente no respondió»: para los seguimientos.",
+          "«Llega desde un anuncio o enlace»: cuando un cliente escribe desde un anuncio, una publicación o un enlace de campaña.",
+        ],
+        paragraphs: [
+          "Si un flujo o un agente de IA atiende el mensaje, las automatizaciones de «Mensaje nuevo recibido» y «Coincide con palabra clave» no corren para ese mensaje.",
+        ],
+      },
+      {
+        heading: "Automatizaciones programadas",
+        steps: [
+          "Elige el disparador «Programada».",
+          "En «Se repite» elige «Cada semana» (todos los días o solo los días marcados) o «Una sola vez», con su fecha.",
+          "Pon la «Hora». Se usa la zona horaria de tu negocio.",
+          "En «¿Para quiénes?» elige una etiqueta: corre para cada contacto que la tenga, hasta 200 por vez. Si eliges «Para nadie en particular», corre una sola vez sin contacto, lo que sirve para webhooks o para crear negocios.",
+        ],
+        paragraphs: [
+          "Un mensaje libre solo llega a los contactos que te escribieron en las últimas 24 horas; para el resto usa «Enviar plantilla».",
+        ],
+      },
+      {
+        heading: "Pasos",
+        bullets: [
+          "«Enviar mensaje» y «Enviar plantilla». Las plantillas solo funcionan en WhatsApp.",
+          "«Agregar etiqueta» y «Quitar etiqueta».",
+          "«Asignar conversación»: «Por turnos (round-robin)» o a un «Agente específico».",
+          "«Actualizar campo del contacto»: Nombre, Correo o Empresa.",
+          "«Crear negocio» en el embudo y la etapa que elijas.",
+          "«Esperar» minutos, horas o días.",
+          "«Condición (si / si no)»: revisa si «Tiene la etiqueta», un «Campo del contacto», el «Contenido del mensaje» o la «Hora del día», y sigue por Sí o por No.",
+          "«Enviar webhook» a una URL, con un cuerpo opcional.",
+          "«Cerrar conversación».",
+          "«Seguimiento con IA»: la IA escribe un mensaje corto a partir de la conversación, si la ventana sigue abierta.",
+        ],
+      },
+      {
+        heading: "Avisos de la ventana de 24 horas",
+        paragraphs: [
+          "Al guardar, la «Revisión de la ventana de mensajería» te avisa si un mensaje libre va a salir cuando la ventana ya esté cerrada, o si usas una plantilla en un canal que no la admite. Lo marcado como «Impide activar» debe corregirse; con los avisos puedes guardar igual y verás «Guardado con avisos».",
+        ],
+      },
+      {
+        heading: "Duplicar y revisar",
+        bullets: [
+          "En el menú de cada automatización tienes «Editar», «Duplicar», «Ver registros» y «Eliminar». Eliminar borra también su historial de ejecuciones.",
+          "La lista muestra cuántas ejecuciones lleva cada una y cuándo fue la última.",
+          "En «Ver registros» ves cada ejecución con su contacto, su estado (correcta, parcial o fallida) y el detalle de cada paso.",
+        ],
+      },
+      {
+        heading: "Créditos",
+        paragraphs: [
+          "Cada mensaje que envía una automatización usa créditos, y el «Seguimiento con IA» usa créditos de IA. Si no te quedan créditos, esos mensajes no se envían.",
+        ],
+      },
+    ],
+  },
+  "flujos-paso-a-paso": {
+    title: "Armar un flujo: tipos de paso",
+    summary: "Construye conversaciones con botones, listas y preguntas, decide a dónde lleva cada respuesta y revisa cómo las recorren tus clientes.",
+    sections: [
+      {
+        heading: "Antes de empezar",
+        paragraphs: [
+          "Los flujos están en Automatizaciones → Flujos y llevan la etiqueta «Beta». Funcionan en todos tus canales: WhatsApp, Instagram, Messenger, Telegram y el chat web. Los crean y cambian los administradores.",
+        ],
+      },
+      {
+        heading: "Crear un flujo",
+        steps: [
+          "Pulsa «Nuevo flujo». Empieza con una plantilla («Menú de bienvenida», «Bot de preguntas frecuentes» o «Captura de prospectos») o desde cero.",
+          "En «Activación» elige cuándo empieza: «Un mensaje contiene una palabra clave», «El primer mensaje que envía el cliente» o «Solo manual».",
+          "Agrega los pasos con «Agregar paso» y elige el «Paso inicial».",
+          "Pulsa «Guardar» y luego «Activar». Si algo falta, la lista de problemas te lleva al paso; cuando todo está bien dice «Sin problemas. Listo para activar.».",
+        ],
+      },
+      {
+        heading: "Tipos de paso",
+        bullets: [
+          "«Enviar mensaje»: un texto.",
+          "«Enviar botones»: hasta 3 botones de hasta 20 caracteres; cada uno lleva a un paso distinto.",
+          "«Enviar lista»: un menú de hasta 10 filas en total, repartidas en secciones. El botón que abre la lista tiene hasta 20 caracteres y cada fila hasta 24.",
+          "«Pedir un dato»: hace una pregunta y guarda la respuesta en una variable. Luego la usas en los mensajes y notas siguientes, por ejemplo {{vars.nombre}}.",
+          "«Si / si no»: revisa una «Variable capturada», si «El contacto tiene la etiqueta» o un «Campo del contacto», con «tiene valor», «está vacío», «es igual a» o «contiene».",
+          "«Etiquetar contacto»: agrega o quita una etiqueta.",
+          "«Pasar a un agente»: pasa la conversación a una persona del equipo, con una nota interna.",
+          "«Pasar a un agente de IA»: un agente de IA sigue la conversación.",
+          "«Agendar cita»: el cliente elige día y hora tocando opciones, sin la IA. Sigue por «Si agendó», «Si se envió el enlace de Calendly» o «Si no agendó».",
+          "«Fin»: termina el flujo.",
+        ],
+      },
+      {
+        heading: "Botones, lista o texto numerado",
+        paragraphs: [
+          "En «Enviar botones» y «Enviar lista», «Cómo se muestra» te deja elegir entre los botones o la lista desplegable y el «Texto numerado», que acepta hasta 10 opciones. En todos los casos el cliente puede tocar la opción o escribir su número o su nombre.",
+        ],
+      },
+      {
+        heading: "Editar con comodidad",
+        bullets: [
+          "Deshacer (Ctrl+Z), Rehacer (Ctrl+Y) y Guardar (Ctrl+S).",
+          "En cada paso: «Usar como inicial», «Subir», «Bajar», «Duplicar» y «Quitar».",
+          "«Mostrar opciones avanzadas» enseña datos internos, como la «Clave del paso»; normalmente no hace falta tocarlos.",
+          "Con «Pausar» detienes un flujo activo sin borrarlo. Desde la lista también puedes duplicar un flujo.",
+        ],
+      },
+      {
+        heading: "Ejecuciones",
+        paragraphs: [
+          "En «Ejecuciones» ves las 50 más recientes. Cada una tiene su estado (Activa, Completada, Transferida, Tiempo agotado, Pausada por un agente o Fallida), los reintentos, la duración y las variables capturadas. Si alguien del equipo responde en el chat, el flujo se pausa.",
+          "Para probarlo, escríbele a uno de tus canales como lo haría un cliente, por ejemplo desde tu WhatsApp personal.",
+        ],
+      },
+      {
+        heading: "Créditos",
+        paragraphs: [
+          "Cada vez que un cliente recorre un flujo se cobran créditos una sola vez, sin importar cuántos pasos tenga.",
+        ],
+      },
+    ],
+  },
+  "respuestas-a-comentarios": {
+    title: "Responder comentarios de Instagram y Facebook",
+    summary: "Crea reglas para que Whasalia responda los comentarios de tus publicaciones y le escriba por privado a quien comentó, y responde a mano cuando quieras.",
+    sections: [
+      {
+        heading: "Antes de empezar",
+        paragraphs: [
+          "Conecta tu cuenta de Instagram o tu página de Facebook en Canales. Si la conectaste antes de que existiera esta función, vuelve a conectarla para dar el permiso de comentarios. Las reglas las crean los administradores en Automatizaciones → Comentarios.",
+        ],
+      },
+      {
+        heading: "Crear una regla",
+        steps: [
+          "Pulsa «Nueva regla» y ponle un «Nombre».",
+          "Elige la «Cuenta» o «Todas las cuentas». En «Publicaciones» elige «Todas las publicaciones» o «Solo una publicación»; para esto último primero eliges una cuenta.",
+          "En «Responder a» elige «Todos los comentarios» o «Solo comentarios con palabras clave». Las palabras van separadas por coma y basta con que el comentario tenga una; no importan mayúsculas ni tildes.",
+          "Escribe la «Respuesta pública», que va debajo del comentario. Con «Agregar otra» sumas varias y se elige una al azar, para no repetir siempre lo mismo.",
+          "Escribe el «Mensaje privado», que abre la conversación en la bandeja. En los dos textos puedes usar {nombre} para el nombre de la persona.",
+          "Pulsa «Guardar». La regla necesita al menos una respuesta pública o un mensaje privado.",
+        ],
+      },
+      {
+        heading: "Cómo decide Whasalia",
+        bullets: [
+          "Si un comentario coincide con una regla de palabras clave y con otra de «Todos los comentarios», se usa la de palabras clave.",
+          "Cada persona recibe respuesta una sola vez por publicación.",
+          "El mensaje privado se envía una sola vez por comentario y dentro de los 7 días, por regla de Meta.",
+          "Si la persona responde el privado, la conversación sigue en la bandeja con tu agente de IA o tu equipo.",
+          "Las respuestas son los textos que tú escribiste; la IA no los redacta.",
+        ],
+      },
+      {
+        heading: "Revisar lo que se respondió",
+        paragraphs: [
+          "En «Últimos comentarios respondidos» ves cada comentario con su regla y su resultado: Respondido, En parte, Falló, Ya respondido antes o Sin créditos. Con «Ver chat» abres la conversación.",
+        ],
+      },
+      {
+        heading: "Responder a mano",
+        paragraphs: [
+          "En «Comentarios de tus publicaciones» eliges una cuenta y una publicación para ver sus comentarios, responder como tu cuenta con «Publicar respuesta» u «Ocultar» un comentario. Un comentario oculto solo lo ven tú y quien lo escribió, y con «Mostrar» vuelve a verse. Responder a mano no usa créditos.",
+        ],
+      },
+      {
+        heading: "Créditos",
+        paragraphs: [
+          "Cada comentario que responde una regla usa créditos, también con el plan mensual. Con el plan, si se acaban, sigue con créditos adicionales hasta tu límite de consumo extra; sin plan, las respuestas se pausan hasta que tengas créditos.",
+        ],
+      },
+    ],
+  },
+  "origen-de-clientes": {
+    title: "Saber de dónde llegan tus clientes: anuncios, publicaciones y enlaces",
+    summary: "Mira por dónde llegó cada cliente, crea enlaces de campaña y usa el origen para enviar difusiones y poner en marcha automatizaciones.",
+    sections: [
+      {
+        heading: "Qué se registra",
+        paragraphs: [
+          "Whasalia guarda el origen cuando un cliente llega desde un anuncio de clic a WhatsApp, Messenger o Instagram, desde una publicación o desde un enlace de campaña. Si llega sin nada de eso, es orgánico. Meta solo informa anuncios y publicaciones para los chats que empiezan desde ahí.",
+        ],
+      },
+      {
+        heading: "En el contacto",
+        paragraphs: [
+          "En el panel del contacto, «Origen del cliente» muestra su «Primera llegada» y, en «Todas sus llegadas», cada vez que volvió desde un anuncio, una publicación o un enlace. Con «Ver anuncio o publicación» abres el original.",
+        ],
+      },
+      {
+        heading: "Crear enlaces de campaña",
+        steps: [
+          "Ve a Reportes → Enlaces de campaña y pulsa «Nuevo enlace».",
+          "Ponle un «Nombre» por campaña, por ejemplo «Influencer Ana» o «Volante navidad», y elige el «Canal»: WhatsApp, Instagram o Messenger.",
+          "En WhatsApp, escribe el «Mensaje que el cliente envía». Al final se agrega un código corto para saber que llegó por ese enlace.",
+          "Comparte el enlace con «Copiar enlace» o descarga su «Código QR» en PNG o SVG para tus volantes, empaques o tu local.",
+        ],
+        paragraphs: [
+          "La tabla muestra clics, chats, clientes, pedidos, negocios e ingresos de cada enlace. Si eliminas un enlace, los clientes que ya trajo mantienen su origen.",
+        ],
+      },
+      {
+        heading: "El reporte de origen",
+        paragraphs: [
+          "En Reportes → Origen de clientes ves los clientes nuevos del período según su primera llegada (desde anuncios, desde enlaces u orgánicos), la conversión y los ingresos, por tipo de origen, por canal, por anuncio y por enlace. Usa el período y el canal elegidos; no aplica los filtros de agente ni de grupo. Estas pestañas son para los administradores.",
+        ],
+      },
+      {
+        heading: "Difusiones por origen",
+        paragraphs: [
+          "En una difusión, la audiencia «Por origen» elige a quienes llegaron desde un anuncio, una publicación, un enlace de campaña o de forma orgánica. Puedes contar solo la «Primera llegada» o «Cualquier llegada».",
+        ],
+      },
+      {
+        heading: "Automatizaciones por origen",
+        paragraphs: [
+          "El disparador «Llega desde un anuncio o enlace» corre cada vez que un cliente escribe desde un anuncio, una publicación o un enlace de campaña. Puedes limitarlo a cualquier anuncio, cualquier publicación, cualquier enlace de campaña o un enlace en particular, y escribir el ID de un anuncio para que corra solo con ese.",
+        ],
+      },
+    ],
+  },
+  "publicar-en-tu-estado-de-whatsapp": {
+    title: "Publicar en tu estado de WhatsApp desde Publicaciones",
+    summary: "Prepara y programa fotos y videos para tu estado de WhatsApp, y deja que Whasalia cree publicaciones de tus productos.",
+    sections: [
+      {
+        heading: "Cómo funciona",
+        paragraphs: [
+          "Meta no permite publicar estados de WhatsApp por API. Por eso, a la hora de cada publicación, Whasalia envía la foto o el video con el texto a los números que elijas, desde tu WhatsApp, con un enlace a una página para compartirlo directo en tu estado.",
+        ],
+      },
+      {
+        heading: "Configurarlo una vez",
+        steps: [
+          "Ve a Publicaciones → «Automático y ajustes» → «Estado de WhatsApp».",
+          "En «Números que reciben el contenido» agrega uno o más números, con código de país.",
+          "En «Se envía desde» elige el número de WhatsApp del negocio, o deja «El primer WhatsApp conectado».",
+          "En la plantilla «Estado listo para publicar», pulsa «Enviar a Meta». Se usa cuando pasaron más de 24 horas desde que tu número le escribió al negocio.",
+          "Pulsa «Guardar ajustes».",
+        ],
+        paragraphs: [
+          "Usa un número distinto al de tu WhatsApp Business, por ejemplo tu celular personal, y escríbele «Hola» a tu negocio desde ese número de vez en cuando: así el contenido llega al instante, sin plantilla.",
+        ],
+      },
+      {
+        heading: "Crear una publicación",
+        steps: [
+          "Pulsa «Nueva publicación».",
+          "Sube tus «Fotos y videos» (JPG, PNG o WebP; videos MP4 de hasta 100 MB) o pulsa «Usar un producto» para tomar la foto de tu catálogo.",
+          "En «Dónde publicar» marca «Estado de WhatsApp».",
+          "Escribe el «Texto» (hasta 2200 caracteres) o pulsa «Escribir con IA» para que lo redacte a partir del producto o de tu idea.",
+          "En «Cuándo» elige «Ahora» o «Programar» con la fecha y hora. También puedes pulsar «Guardar borrador».",
+        ],
+        paragraphs: [
+          "Whasalia revisa cada 5 minutos, así que una publicación programada puede salir hasta 5 minutos después de la hora elegida.",
+        ],
+      },
+      {
+        heading: "Compartirlo en tu estado",
+        steps: [
+          "Abre el mensaje que te llegó y toca el enlace.",
+          "Toca «Compartir en WhatsApp» y elige «Mi estado».",
+          "Si tu teléfono no lo permite, usa «Descargar» y «Copiar texto», y súbelo desde la pestaña Novedades de WhatsApp.",
+        ],
+      },
+      {
+        heading: "Publicaciones automáticas",
+        bullets: [
+          "«Al crear un producto»: publica el producto nuevo con su foto 30 minutos después de crearlo.",
+          "«Cuando un producto agotado vuelve a tener stock»: como máximo una vez al día por producto.",
+          "«Calendario semanal»: eliges días y horas; un día antes, Whasalia elige el producto que hace más tiempo no publicas y la IA escribe el texto.",
+          "En «Antes de publicar lo automático» eliges «Quiero aprobarlas» (quedan «Por aprobar» y te avisamos) o «Publicar directo».",
+          "En «Indicaciones para los textos de la IA» le dices cómo escribir, por ejemplo que tutee o que mencione el delivery gratis en Lima.",
+        ],
+      },
+      {
+        heading: "Estados, permisos y créditos",
+        paragraphs: [
+          "Las pestañas «Programadas», «Por aprobar» e «Historial» ordenan tus publicaciones. Cada una puede estar en Borrador, Por aprobar, Programada, Publicando, Publicada, Falló o Cancelada; mientras no salga, la puedes editar o cancelar. Crear y programar publicaciones es de los administradores.",
+          "Los textos que escribe la IA usan créditos de IA. En el calendario, si no te quedan créditos, se usa un texto simple.",
         ],
       },
     ],

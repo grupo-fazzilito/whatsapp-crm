@@ -681,7 +681,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "A broadcast sends the same message to a list of customers, for example for an offer or a notice.",
       "In Whasalia you create them in Broadcasts with “New broadcast”, in four steps: Template, Audience (all contacts, by tags, by custom field, by origin or by uploading a CSV), Personalize the variables and Send. Before sending you see the estimated reach. Afterwards you follow each recipient's status: sent, delivered, read, replied or failed.",
-      "Replies reach the inbox as normal conversations. Meta charges for each template sent at its rates.",
+      "Replies reach the inbox as normal conversations. Broadcasts don't use Whasalia credits; the free plan has a monthly send limit and the monthly plan has none. Meta charges for each template sent at its rates.",
     ],
   },
   "seguimiento-automatico": {
@@ -698,16 +698,16 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "A rule that does something by itself when an event happens: send a message, tag, assign, create a deal.",
     body: [
       "An automation joins a trigger with one or more actions.",
-      "In Whasalia they're in Automations. Triggers include New Message Received, First Message from Contact, Keyword Match, New Contact Created, Conversation Assigned, Tag Added, Time-Based, Customer didn't reply and customer origin. Steps can send a message or a template, add or remove a tag, assign, update a field, create a deal, wait, check a condition, send a webhook, close the conversation or do an AI follow-up. There are templates to start quickly.",
+      "In Whasalia they're in Automations and work on WhatsApp, Instagram, Messenger, Telegram and the web chat. The triggers are New Message Received, First Message from Contact, Keyword Match, New Contact Created, Conversation Assigned, Tag Added, Time-Based (on the days and at the time you choose, for the contacts with a tag), Customer didn't reply and Arrives from an ad or link. Steps can send a message or a template, add or remove a tag, assign, update a field, create a deal, wait, check a condition, send a webhook, close the conversation or do an AI follow-up. There are templates to start quickly.",
       "Each message an automation sends uses 1 credit.",
     ],
   },
   flujo: {
     term: "Flow",
-    short: "A guided WhatsApp conversation with buttons and branches, for menus, FAQs or screening before handing over to a person.",
+    short: "A guided conversation with buttons and branches, on all your channels, for menus, FAQs or screening before handing over to a person.",
     body: [
       "A flow (or button chatbot) takes the customer through predefined options.",
-      "In Whasalia you create them in Automations → Flows with “Create a new flow”, from a template or from scratch, in a visual step editor. It starts with a keyword, with the customer's first message, or only manually. You can see the latest runs with a log of each step.",
+      "In Whasalia you create them in Automations → Flows, from a template or from scratch, in a visual step editor; the section is in Beta. They work on WhatsApp, Instagram, Messenger, Telegram and the web chat, with buttons, lists or a numbered text menu. It starts with a keyword, with the customer's first message, or only manually. You can see the latest runs with a log of each step.",
       "Each flow run by a customer uses 1 credit, however many steps it has.",
     ],
   },
@@ -716,7 +716,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "Answering comments on your Instagram and Facebook posts by themselves and sending a private message to whoever commented.",
     body: [
       "Many sales start with a “price?” in a comment. Answering on time and moving it to a private chat is key.",
-      "In Whasalia you set them up in Automations → Comments with rules: for any comment or one with a keyword, on one post or all of them. Whasalia replies to the comment and, on Instagram and Facebook, sends the person a private message; the conversation continues in the inbox. You can also see your posts' comments and answer them by hand at no cost.",
+      "In Whasalia you set them up in Automations → Comments with rules: for any comment or one with a keyword, on one post or all of them. Whasalia replies to the comment with one of the texts you wrote, picked at random, and sends the person a private message; the conversation continues in the inbox. Each person gets a reply once per post. You can also see your posts' comments and answer them by hand at no cost.",
       "Each automatically answered comment uses 1 credit, always, also on the monthly plan.",
     ],
   },
@@ -1056,6 +1056,78 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
       "Lead routing takes each customer to the agent who knows that area or that kind of deal.",
       "In Whasalia it's set in Settings → Business setup → Lead routing, for real estate businesses. Each rule has conditions and a target: “An agent” or “A team (in turns)”. Rules are checked top to bottom and the first match wins. Only conversations without an owner are assigned.",
       "Only admins change the rules.",
+    ],
+  },
+  "categoria-de-plantilla": {
+    term: "Template category",
+    short: "The type of WhatsApp template Meta asks for: Marketing, Utility or Authentication.",
+    body: [
+      "Meta classifies each template by what it's for. The category sets how Meta reviews it and how it charges for it.",
+      "In Whasalia you choose it in the template editor, in Settings → Templates: “Marketing” for promotions and news, “Utility” for confirmations, reminders and orders, and “Authentication” for verification codes. In authentication templates Meta writes the text and you only choose how many minutes the code lasts.",
+      "Meta may change the category if it thinks the content belongs to another one. Meta charges per conversation at its own rates.",
+    ],
+  },
+  "limite-de-difusiones": {
+    term: "Free plan broadcast limit",
+    short: "The most broadcast sends per month on the free plan; the monthly plan has no limit.",
+    body: [
+      "Each contact that gets a broadcast counts as one send. Failed sends don't count.",
+      "In Whasalia the free plan has a limit of broadcast sends per monthly cycle, which starts each month on the date you created your account. In Broadcasts you see how many sends you've used and when the count resets. If a broadcast goes to more contacts than you have left, choose fewer contacts or subscribe to the plan.",
+      "With the monthly plan broadcast sends have no limit. Broadcasts don't use Whasalia credits.",
+    ],
+  },
+  disparador: {
+    term: "Trigger",
+    short: "The event that starts an automation or a flow: a message, a keyword, a tag, a time.",
+    body: [
+      "Every automation starts with a trigger; the steps come after.",
+      "In Whasalia an automation can start with “New Message Received”, “First Message from Contact”, “Keyword Match”, “New Contact Created”, “Conversation Assigned”, “Tag Added”, “Time-Based”, “Customer didn't reply” or “Arrives from an ad or link”. A flow starts with a keyword, with the customer's first message, or only manually.",
+      "Several triggers can be narrowed down: in “Tag Added” you choose the tag, in “Conversation Assigned” who it was assigned to, and in “Time-Based” the days, the time and the contacts.",
+    ],
+  },
+  ejecucion: {
+    term: "Run",
+    short: "Each time an automation or a flow runs for a customer, with a log of what it did.",
+    body: [
+      "A run is one full pass: the trigger happened and Whasalia did the steps.",
+      "In Whasalia the Automations list shows how many runs each one has and when the last one was; with “View Logs” you open each run with its status (success, partial or failed) and its steps. In a flow, “Runs” shows the 50 most recent with their status: Active, Completed, Handed off, Timed out, Paused by agent or Failed, plus the captured variables.",
+      "Checking the runs is the fastest way to find out why something wasn't sent.",
+    ],
+  },
+  "menu-numerado": {
+    term: "Numbered menu",
+    short: "A way to show a flow's options as numbered text, so the customer replies with the number.",
+    body: [
+      "Buttons and lists are handy, but they have limits on how many options and how long. A numbered menu sends the options as text: “1. …”, “2. …”.",
+      "In Whasalia you choose it in a flow's “Send buttons” and “Send list” steps, under “How it's shown” → “Numbered text”. It takes up to 10 options. The customer replies with the number (1, 2, “two”, “option 2”) or the option's name, and “What the customer sees” shows you the message before you save it.",
+      "With buttons or a list the customer can also type the number or the option's name instead of tapping it.",
+    ],
+  },
+  "estado-de-whatsapp": {
+    term: "WhatsApp status (posting)",
+    short: "Posting to your WhatsApp status with Whasalia's help: it sends you the photo or video with the caption, ready to share.",
+    body: [
+      "Meta doesn't allow posting WhatsApp statuses through the API, so no system can upload them directly.",
+      "In Whasalia you choose “WhatsApp status” as a destination in Posts. At the post's time, Whasalia sends the photo or video with the caption to the numbers you set up, from your WhatsApp, with a link to a page with “Share on WhatsApp”, “Download” and “Copy caption”.",
+      "If more than 24 hours have passed since that number wrote to your business, the notice goes out with the “Status ready to post” template, which must be approved by Meta.",
+    ],
+  },
+  "publicacion-programada": {
+    term: "Scheduled post",
+    short: "A post Whasalia sends by itself on the date and at the time you choose.",
+    body: [
+      "Scheduling lets you prepare content ahead of time and forget about the rest.",
+      "In Whasalia, in Posts → “New post”, you choose “Schedule” and the date and time. You see it in the “Scheduled” tab until it goes out, then it moves to “History”. Whasalia checks every 5 minutes, so it may go out up to 5 minutes after the chosen time.",
+      "Until it goes out you can edit or cancel it.",
+    ],
+  },
+  "calendario-de-publicaciones": {
+    term: "Posting calendar",
+    short: "Days and times when Whasalia posts one of your products by itself, with a caption written by the AI.",
+    body: [
+      "Posting often keeps your business visible, but it takes time. The calendar does it for you with your catalog.",
+      "In Whasalia you turn it on in Posts → “Automatic & settings” → “Weekly calendar”: you choose days and times, where to publish and the format. A day before, Whasalia picks the product you haven't posted for the longest and the AI writes the caption following your “Instructions for the AI captions”.",
+      "The AI caption uses credits; if you have none left, a simple caption is used. If you chose to approve automatic posts, each one waits in “To approve” before going out.",
     ],
   },
 }
@@ -2152,28 +2224,59 @@ export const HELP_EN: Record<string, HelpText> = {
         steps: [
           "Go to Broadcasts and press “New broadcast”.",
           "Template: choose an approved one.",
-          "Audience: All contacts, Filter by tags (you can exclude tags), Custom field, By origin or Upload CSV. You'll see the estimated recipients.",
-          "Personalize: map each variable to a contact detail, a custom field or a fixed value.",
-          "Send: name it, review the summary and press “Send broadcast”, or “Save as draft”.",
+          "Audience: All contacts, Filter by tags (you can exclude contacts with other tags), Custom field (is, is not or contains a value), By origin or Upload CSV. You'll see the estimated recipients.",
+          "Personalize: map each variable to a contact field, a custom field or a static value. If the template has a file in the header or a button with a variable link, here you choose the file and the end of the link.",
+          "Send: name it, review the summary and press “Send broadcast”, or “Save as draft”. Before it goes out you confirm with “Confirm & send”.",
+        ],
+        paragraphs: [
+          "Creating and sending broadcasts is for admins.",
+        ],
+      },
+      {
+        heading: "Send to a list (CSV)",
+        bullets: [
+          "Upload a CSV file with a phone column (phone, mobile or whatsapp) and, if you like, name and other columns, which you can then use as variables. “Download example” gives you a model.",
+          "You can also paste the numbers, one per line or with comma-separated columns.",
+          "Numbers without a country code are taken as Peruvian (+51). Duplicates are removed and rows with errors are shown separately.",
+          "Numbers that aren't in your contacts are added as contacts, so their replies reach the inbox.",
+          "Only send to people who agreed to get your messages on WhatsApp.",
+        ],
+      },
+      {
+        heading: "By origin",
+        paragraphs: [
+          "The “By origin” audience picks those who arrived from an ad, a post, a campaign link or organically. In “Count” you decide whether only the “First arrival” counts or “Any arrival”.",
         ],
       },
       {
         heading: "Tracking",
         paragraphs: [
-          "In the broadcast detail you see each recipient's status: Sent, Delivered, Read, Replied or Failed. Replies arrive in the inbox as normal conversations.",
+          "In the broadcast detail you see the totals of recipients, sent, delivered, read, replied and failed, and the “Funnel”. Below is each recipient's status: Sent, Delivered, Read, Replied or Failed, with a status filter. Replies arrive in the inbox as normal conversations.",
+        ],
+      },
+      {
+        heading: "Free plan limit and credits",
+        bullets: [
+          "On the free plan there's a limit of broadcast sends per monthly cycle. Each contact that gets a broadcast counts as one send and failed ones don't count.",
+          "The cycle starts each month on the date you created your account. In Broadcasts you see how many sends you've used and when the count resets.",
+          "With the monthly plan sends have no limit.",
+          "Broadcasts don't use Whasalia credits. What Meta charges for templates is separate.",
         ],
       },
     ],
   },
   "automatizaciones-flujos-y-seguimientos": {
     title: "Automations, flows and follow-ups",
-    summary: "Have Whasalia reply, tag, assign and follow up without anyone stepping in, and build button menus for WhatsApp.",
+    summary: "Have Whasalia reply, tag, assign and follow up without anyone stepping in, and build button menus for all your channels.",
     sections: [
       {
         heading: "Automations",
-        paragraphs: ["Go to Automations. You can start from a template (welcome, out of office, lead qualifier, follow-ups) or from scratch."],
+        paragraphs: [
+          "Go to Automations. You can start from a template (welcome, out of office, lead qualifier, follow-ups) or from scratch. They work on WhatsApp, Instagram, Messenger, Telegram and the web chat.",
+        ],
         bullets: [
-          "Triggers: New Message Received, First Message from Contact, Keyword Match, New Contact Created, Conversation Assigned, Tag Added, Time-Based, Customer didn't reply and customer origin.",
+          "Triggers: New Message Received, First Message from Contact, Keyword Match, New Contact Created, Conversation Assigned, Tag Added, Time-Based, Customer didn't reply and Arrives from an ad or link.",
+          "“Time-Based” runs on the days and at the time you choose, every week or only once, for each contact with the tag you choose.",
           "Steps: Send Message, Send Template, Add or Remove Tag, Assign Conversation, Update Contact Field, Create Deal, Wait, Condition (If/Else), Send Webhook, Close Conversation and AI follow-up.",
         ],
       },
@@ -2185,22 +2288,27 @@ export const HELP_EN: Record<string, HelpText> = {
           "Choose the channels and whether it applies to chats handled by the AI, a person or all.",
           "Add the step: a message, a template (required on WhatsApp after 24 hours) or “AI follow-up”.",
         ],
-        paragraphs: ["If the customer writes first, the follow-up is cancelled."],
+        paragraphs: [
+          "If the customer writes first, the follow-up is cancelled.",
+        ],
       },
       {
         heading: "Flows",
         steps: [
-          "Go to Automations → Flows and press “Create a new flow”.",
+          "Go to Automations → Flows and press “New flow”.",
           "Start from a template (welcome menu, FAQs, lead capture) or from scratch.",
           "Choose how it starts: a keyword, the customer's first message or manual only.",
           "Build the steps with buttons and branches, and save.",
         ],
-        paragraphs: ["In Runs you see the 50 most recent ones with a log of each step."],
+        paragraphs: [
+          "Flows are in Beta and work on all your channels; where buttons aren't a good fit, you can show the options as numbered text.",
+          "In Runs you see the 50 most recent ones with a log of each step.",
+        ],
       },
       {
         heading: "Comment replies",
         paragraphs: [
-          "In Automations → Comments create rules to answer Instagram and Facebook comments (all of them or those with a keyword). Whasalia replies to the comment and sends a private message to whoever commented; the conversation continues in the inbox.",
+          "In Automations → Comments create rules to answer Instagram and Facebook comments (all of them or those with a keyword). Whasalia replies to the comment and sends a private message to whoever commented; the conversation continues in the inbox. You can write several public replies and one is picked at random, and each person gets a reply once per post.",
         ],
       },
       {
@@ -3545,6 +3653,369 @@ export const HELP_EN: Record<string, HelpText> = {
           "Open Listings intake in the menu. The AI records there the owners who want to sell or rent through you; you can also create one with “New intake”.",
           "Move each intake through its statuses: New, Contacted, Evaluated, Signed, Rejected or Published. Use the board or list view and the “Assigned to me” filter.",
           "When it's ready, an admin presses “Publish as listing”: the property is created in the catalog with its details and photos, and you can edit it before sharing it.",
+        ],
+      },
+    ],
+  },
+  "plantillas-de-whatsapp": {
+    title: "Create and manage WhatsApp templates",
+    summary: "Write your templates, see how your customer will see them and send them to Meta for approval. Then use them in chats, broadcasts, automations and reminders.",
+    sections: [
+      {
+        heading: "Where they are and who can edit them",
+        paragraphs: [
+          "Go to Settings → Templates. The whole team sees the list; admins and agents with the “WhatsApp templates” permission create and edit them. With “Filter by status” you see only those in Draft, In review, Approved or Rejected.",
+        ],
+      },
+      {
+        heading: "Create a template",
+        steps: [
+          "Press “New template”. You can “Start with a suggestion” and adapt it, or “Start from scratch”.",
+          "In “Title” write a name to recognize it. The “Name on Meta” is filled in for you; under “Advanced” you can change it (lowercase letters, numbers and underscores only) before sending it, because afterwards it can't be changed.",
+          "Choose the “WhatsApp number”: the template is registered in that number's WhatsApp Business account.",
+          "Choose the “Category” and the “Language”, which must be the language the message is written in.",
+          "Write the “Message” and add variables with “Insert variable”. For each one give an example and choose what fills it: the contact's name, phone, email or company, the business name, or “You choose when sending”.",
+          "If you like, add a header, a footer and buttons. Check the preview with “Show samples” or “Show variables”.",
+          "Press “Submit to WhatsApp for approval”, or “Save draft” to finish it later.",
+        ],
+      },
+      {
+        heading: "Editor limits",
+        bullets: [
+          "Header: None, Text (up to 60 characters and a single variable), Image (JPG or PNG, up to 5 MB), Video (MP4, up to 16 MB) or Document (PDF, up to 100 MB). The file you upload is the sample Meta reviews; each send can use a different one.",
+          "Message: up to 1024 characters, with *bold*, _italic_ and ~strikethrough~. It can't start or end with a variable.",
+          "Footer: up to 60 characters, no variables.",
+          "Buttons: up to 10, of type “Quick reply”, “Open link” or “Call”, with at most 2 link buttons and 1 call button. Each text has up to 25 characters and a link can end with a variable value.",
+          "Authentication: Meta writes the text with the code and a button to copy it; you choose how many minutes it lasts, between 1 and 90.",
+        ],
+      },
+      {
+        heading: "Meta's review",
+        paragraphs: [
+          "Meta usually answers within minutes and can take up to 24 hours. If it rejects the template, you see the rejection reason; fix it and send it again. Meta may also change the category if it thinks the content belongs to another one.",
+          "Only drafts and rejected templates can be edited. To change one that's in review or approved, create a new one.",
+        ],
+      },
+      {
+        heading: "Sync and delete",
+        bullets: [
+          "“Sync with Meta” brings in the templates from your WhatsApp Business account, for example those you created in WhatsApp Manager, and updates their status.",
+          "“Delete” removes the template here and also in your WhatsApp account on Meta. It can't be undone.",
+        ],
+      },
+      {
+        heading: "Where they're used",
+        paragraphs: [
+          "Only approved templates can be sent: from a chat when the 24-hour window is closed, in a broadcast, in an automation's “Send Template” step and in appointment reminders.",
+          "In the editor of each template with quick reply buttons there's “What the AI does when each button is pressed”, to tell your AI agent how to answer. Meta charges per conversation at its own rates.",
+        ],
+      },
+    ],
+  },
+  "automatizaciones-paso-a-paso": {
+    title: "Create an automation: triggers, steps and logs",
+    summary: "Build rules that work on their own: choose what starts them, which steps follow, and review each run.",
+    sections: [
+      {
+        heading: "Get started",
+        steps: [
+          "Go to Automations. Choose one of the “Quick-start templates” or press “Create Automation”.",
+          "Name it, choose the trigger and add the steps with “Add step”.",
+          "Press “Save”. In the list you turn it on or pause it with “Activate” and “Deactivate”.",
+        ],
+        paragraphs: [
+          "Admins create and change them. They work on WhatsApp, Instagram, Messenger, Telegram and the web chat.",
+          "The templates are “Welcome Message”, “Out of Office”, “Lead Qualifier”, “No-reply follow-up (2 h)”, “Last call before 24 h”, “Win back customer (3 days, template)” and “Doctor Appointment Booking”. They open in the editor so you can adapt them.",
+        ],
+      },
+      {
+        heading: "Triggers",
+        bullets: [
+          "“New Message Received”: any incoming message.",
+          "“First Message from Contact”: the first time the contact writes to you, also if you added them by hand.",
+          "“Keyword Match”: the message has one of your keywords. In “Match type” you choose “Contains” or “Exact”.",
+          "“New Contact Created”: when an incoming message creates a contact.",
+          "“Conversation Assigned”: when a conversation is assigned to someone on your team, by hand, by transfer or by automatic assignment. In “Assigned to” you pick a person or “Anyone on the team”.",
+          "“Tag Added”: when the tag you choose is added to a contact or to one of their conversations.",
+          "“Time-Based”: on the days and at the time you choose (see below).",
+          "“Customer didn't reply”: for follow-ups.",
+          "“Arrives from an ad or link”: when a customer writes from an ad, a post or a campaign link.",
+        ],
+        paragraphs: [
+          "If a flow or an AI agent handles the message, “New Message Received” and “Keyword Match” automations don't run for that message.",
+        ],
+      },
+      {
+        heading: "Time-based automations",
+        steps: [
+          "Choose the “Time-Based” trigger.",
+          "In “Repeats” choose “Every week” (every day or only the selected days) or “Only once”, with its date.",
+          "Set the “Time”. Your business time zone is used.",
+          "In “For whom?” choose a tag: it runs for each contact that has it, up to 200 each time. If you choose “No one in particular”, it runs once without a contact, which is useful for webhooks or creating deals.",
+        ],
+        paragraphs: [
+          "A free-form message only reaches contacts who wrote to you in the last 24 hours; for the rest use “Send Template”.",
+        ],
+      },
+      {
+        heading: "Steps",
+        bullets: [
+          "“Send Message” and “Send Template”. Templates only work on WhatsApp.",
+          "“Add Tag” and “Remove Tag”.",
+          "“Assign Conversation”: “Round-robin” or to a “Specific agent”.",
+          "“Update Contact Field”: Name, Email or Company.",
+          "“Create Deal” in the pipeline and stage you choose.",
+          "“Wait” minutes, hours or days.",
+          "“Condition (If/Else)”: checks “Tag presence”, a “Contact field”, the “Message content” or the “Time of day”, and goes on through Yes or No.",
+          "“Send Webhook” to a URL, with an optional body.",
+          "“Close Conversation”.",
+          "“AI follow-up”: the AI writes a short message based on the conversation, if the window is still open.",
+        ],
+      },
+      {
+        heading: "24-hour window warnings",
+        paragraphs: [
+          "When you save, the “Messaging window check” warns you if a free-form message would go out when the window is already closed, or if you use a template on a channel that doesn't support it. Items marked “Blocks activation” must be fixed; with warnings you can still save and you'll see “Saved with warnings”.",
+        ],
+      },
+      {
+        heading: "Duplicate and review",
+        bullets: [
+          "Each automation's menu has “Edit”, “Duplicate”, “View Logs” and “Delete”. Deleting also removes its run history.",
+          "The list shows how many runs each one has and when the last one was.",
+          "In “View Logs” you see each run with its contact, its status (success, partial or failed) and the detail of each step.",
+        ],
+      },
+      {
+        heading: "Credits",
+        paragraphs: [
+          "Each message an automation sends uses credits, and the “AI follow-up” uses AI credits. If you have no credits left, those messages aren't sent.",
+        ],
+      },
+    ],
+  },
+  "flujos-paso-a-paso": {
+    title: "Build a flow: step types",
+    summary: "Build conversations with buttons, lists and questions, decide where each answer leads and see how your customers go through them.",
+    sections: [
+      {
+        heading: "Before you start",
+        paragraphs: [
+          "Flows are in Automations → Flows and carry the “Beta” label. They work on all your channels: WhatsApp, Instagram, Messenger, Telegram and the web chat. Admins create and change them.",
+        ],
+      },
+      {
+        heading: "Create a flow",
+        steps: [
+          "Press “New flow”. Start from a template (“Welcome menu”, “FAQ bot” or “Lead capture”) or from scratch.",
+          "In “Trigger” choose when it starts: “A message contains a keyword”, “Customer's first ever inbound message” or “Manual only”.",
+          "Add the steps with “Add node” and choose the “Entry node”.",
+          "Press “Save” and then “Activate”. If something is missing, the list of issues takes you to the step; when all is well it says “No issues. Ready to activate.”.",
+        ],
+      },
+      {
+        heading: "Step types",
+        bullets: [
+          "“Send message”: a text.",
+          "“Send buttons”: up to 3 buttons of up to 20 characters; each one leads to a different step.",
+          "“Send list”: a menu of up to 10 rows in total, split into sections. The button that opens the list has up to 20 characters and each row up to 24.",
+          "“Collect input”: asks a question and saves the answer in a variable. You then use it in the following messages and notes, for example {{vars.name}}.",
+          "“If / else”: checks a “Captured variable”, whether the “Contact has tag” or a “Contact field”, with “is present”, “is absent”, “equals” or “contains”.",
+          "“Tag contact”: adds or removes a tag.",
+          "“Handoff to agent”: hands the conversation to a person on your team, with an internal note.",
+          "“Hand off to AI agent”: an AI agent takes over the conversation.",
+          "“Book appointment”: the customer picks a day and time by tapping options, without the AI. It goes on through “If booked”, “If the Calendly link was sent” or “If not booked”.",
+          "“End”: ends the flow.",
+        ],
+      },
+      {
+        heading: "Buttons, list or numbered text",
+        paragraphs: [
+          "In “Send buttons” and “Send list”, “How it's shown” lets you choose between the buttons or the drop-down list and “Numbered text”, which takes up to 10 options. In every case the customer can tap the option or type its number or its name.",
+        ],
+      },
+      {
+        heading: "Editing shortcuts",
+        bullets: [
+          "Undo (Ctrl+Z), Redo (Ctrl+Y) and Save (Ctrl+S).",
+          "On each step: “Set as entry”, “Move up”, “Move down”, “Duplicate” and “Remove”.",
+          "“Show advanced” reveals internal details such as the step key; you usually don't need to touch them.",
+          "“Pause” stops an active flow without deleting it. From the list you can also duplicate a flow.",
+        ],
+      },
+      {
+        heading: "Runs",
+        paragraphs: [
+          "In “Runs” you see the 50 most recent. Each has its status (Active, Completed, Handed off, Timed out, Paused by agent or Failed), the reprompts, the duration and the captured variables. If someone on the team replies in the chat, the flow pauses.",
+          "To try it, write to one of your channels as a customer would, for example from your personal WhatsApp.",
+        ],
+      },
+      {
+        heading: "Credits",
+        paragraphs: [
+          "Each time a customer goes through a flow, credits are charged once, however many steps it has.",
+        ],
+      },
+    ],
+  },
+  "respuestas-a-comentarios": {
+    title: "Answer Instagram and Facebook comments",
+    summary: "Create rules so Whasalia answers the comments on your posts and sends a private message to whoever commented, and reply by hand whenever you want.",
+    sections: [
+      {
+        heading: "Before you start",
+        paragraphs: [
+          "Connect your Instagram account or your Facebook page in Channels. If you connected it before this feature existed, connect it again to grant the comments permission. Admins create the rules in Automations → Comments.",
+        ],
+      },
+      {
+        heading: "Create a rule",
+        steps: [
+          "Press “New rule” and give it a “Name”.",
+          "Choose the “Account” or “All accounts”. In “Posts” choose “All posts” or “Only one post”; for the latter you first choose an account.",
+          "In “Reply to” choose “All comments” or “Only comments with keywords”. Keywords are comma-separated and the comment only needs one of them; case and accents don't matter.",
+          "Write the “Public reply”, which goes under the comment. With “Add another” you add several and one is picked at random, so you don't always repeat the same thing.",
+          "Write the “Private message”, which opens the conversation in the inbox. In both texts you can use {nombre} for the person's name.",
+          "Press “Save”. The rule needs at least a public reply or a private message.",
+        ],
+      },
+      {
+        heading: "How Whasalia decides",
+        bullets: [
+          "If a comment matches a keyword rule and an “All comments” rule, the keyword rule is used.",
+          "Each person gets a reply once per post.",
+          "The private message is sent only once per comment and within 7 days, by Meta's rule.",
+          "If the person answers the private message, the conversation continues in the inbox with your AI agent or your team.",
+          "The replies are the texts you wrote; the AI doesn't write them.",
+        ],
+      },
+      {
+        heading: "Review what was answered",
+        paragraphs: [
+          "In “Latest replied comments” you see each comment with its rule and result: Replied, Partly, Failed, Already replied or No credits. “Open chat” opens the conversation.",
+        ],
+      },
+      {
+        heading: "Reply by hand",
+        paragraphs: [
+          "In “Comments on your posts” you choose an account and a post to see its comments, reply as your account with “Post reply” or “Hide” a comment. A hidden comment is only seen by you and the person who wrote it, and “Unhide” shows it again. Replying by hand doesn't use credits.",
+        ],
+      },
+      {
+        heading: "Credits",
+        paragraphs: [
+          "Each comment a rule answers uses credits, also on the monthly plan. With the plan, when they run out it continues with extra credits up to your extra usage limit; without a plan, replies pause until you have credits.",
+        ],
+      },
+    ],
+  },
+  "origen-de-clientes": {
+    title: "Know where your customers come from: ads, posts and links",
+    summary: "See where each customer arrived from, create campaign links and use the origin to send broadcasts and start automations.",
+    sections: [
+      {
+        heading: "What is recorded",
+        paragraphs: [
+          "Whasalia saves the origin when a customer arrives from a click-to-WhatsApp, Messenger or Instagram ad, from a post or from a campaign link. If they arrive with none of those, they're organic. Meta only reports ads and posts for chats that start from them.",
+        ],
+      },
+      {
+        heading: "On the contact",
+        paragraphs: [
+          "In the contact panel, “Customer origin” shows their “First arrival” and, under “Every arrival”, each time they came back from an ad, a post or a link. “View ad or post” opens the original.",
+        ],
+      },
+      {
+        heading: "Create campaign links",
+        steps: [
+          "Go to Reports → Campaign links and press “New link”.",
+          "Give it a “Name” per campaign, for example “Influencer Ana” or “Christmas flyer”, and choose the “Channel”: WhatsApp, Instagram or Messenger.",
+          "On WhatsApp, write the “Message the customer sends”. A short code is added at the end to know they came through that link.",
+          "Share the link with “Copy link” or download its “QR code” as PNG or SVG for your flyers, packaging or shop.",
+        ],
+        paragraphs: [
+          "The table shows clicks, chats, customers, orders, deals and revenue for each link. If you delete a link, the customers it already brought keep their origin.",
+        ],
+      },
+      {
+        heading: "The origin report",
+        paragraphs: [
+          "In Reports → Customer origin you see the period's new customers by their first arrival (from ads, from links or organic), the conversion and the revenue, by origin type, by channel, by ad and by link. It uses the chosen period and channel; it doesn't apply the agent or group filters. These tabs are for admins.",
+        ],
+      },
+      {
+        heading: "Broadcasts by origin",
+        paragraphs: [
+          "In a broadcast, the “By origin” audience picks those who arrived from an ad, a post, a campaign link or organically. You can count only the “First arrival” or “Any arrival”.",
+        ],
+      },
+      {
+        heading: "Automations by origin",
+        paragraphs: [
+          "The “Arrives from an ad or link” trigger runs each time a customer writes from an ad, a post or a campaign link. You can limit it to any ad, any post, any campaign link or one particular link, and enter an ad ID so it only runs for that ad.",
+        ],
+      },
+    ],
+  },
+  "publicar-en-tu-estado-de-whatsapp": {
+    title: "Post to your WhatsApp status from Posts",
+    summary: "Prepare and schedule photos and videos for your WhatsApp status, and let Whasalia create posts from your products.",
+    sections: [
+      {
+        heading: "How it works",
+        paragraphs: [
+          "Meta doesn't allow posting WhatsApp statuses through the API. So, at each post's time, Whasalia sends the photo or video with the caption to the numbers you choose, from your WhatsApp, with a link to a page to share it straight to your status.",
+        ],
+      },
+      {
+        heading: "Set it up once",
+        steps: [
+          "Go to Posts → “Automatic & settings” → “WhatsApp status”.",
+          "In “Numbers that get the content” add one or more numbers, with country code.",
+          "In “Sent from” choose the business WhatsApp number, or leave “The first connected WhatsApp”.",
+          "On the “Status ready to post” template, press “Send to Meta”. It's used when more than 24 hours have passed since your number wrote to the business.",
+          "Press “Save settings”.",
+        ],
+        paragraphs: [
+          "Use a number other than your WhatsApp Business one, for example your personal phone, and send your business a “Hi” from that number now and then: that way the content arrives instantly, without a template.",
+        ],
+      },
+      {
+        heading: "Create a post",
+        steps: [
+          "Press “New post”.",
+          "Upload your “Photos and videos” (JPG, PNG or WebP; MP4 videos up to 100 MB) or press “Use a product” to take the photo from your catalog.",
+          "In “Where to publish” tick “WhatsApp status”.",
+          "Write the “Caption” (up to 2200 characters) or press “Write with AI” to have it written from the product or your idea.",
+          "In “When” choose “Now” or “Schedule” with the date and time. You can also press “Save draft”.",
+        ],
+        paragraphs: [
+          "Whasalia checks every 5 minutes, so a scheduled post may go out up to 5 minutes after the chosen time.",
+        ],
+      },
+      {
+        heading: "Share it to your status",
+        steps: [
+          "Open the message you received and tap the link.",
+          "Tap “Share on WhatsApp” and choose “My status”.",
+          "If your phone doesn't allow it, use “Download” and “Copy caption”, and upload it from WhatsApp's Updates tab.",
+        ],
+      },
+      {
+        heading: "Automatic posts",
+        bullets: [
+          "“When I create a product”: posts the new product with its photo 30 minutes after you create it.",
+          "“When a sold-out product is back in stock”: at most once a day per product.",
+          "“Weekly calendar”: you choose days and times; a day before, Whasalia picks the product you haven't posted for the longest and the AI writes the caption.",
+          "In “Before automatic posts go out” you choose “I want to approve them” (they wait in “To approve” and we notify you) or “Publish directly”.",
+          "In “Instructions for the AI captions” you tell it how to write, for example to be informal or to mention free delivery in Lima.",
+        ],
+      },
+      {
+        heading: "Statuses, permissions and credits",
+        paragraphs: [
+          "The “Scheduled”, “To approve” and “History” tabs organize your posts. Each one can be Draft, To approve, Scheduled, Publishing, Published, Failed or Cancelled; until it goes out, you can edit or cancel it. Creating and scheduling posts is for admins.",
+          "Captions written by the AI use AI credits. In the calendar, if you have no credits left, a simple caption is used.",
         ],
       },
     ],
