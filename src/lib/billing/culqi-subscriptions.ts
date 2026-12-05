@@ -474,7 +474,8 @@ export async function renewCulqiSubscriptions(now = new Date()): Promise<Record<
   const out: Record<string, number> = { renewed: 0, ended: 0, failed: 0, skipped: 0, needs_3ds: 0 }
   if (!cfg) return out
   const due = await prisma.token_subscriptions.findMany({
-    where: { provider: PROVIDER, status: { in: [...ACTIVE] }, current_period_end: { lte: now } },
+    // A business waiting to be deleted with its owner's account is never charged (renewed if the deletion is cancelled).
+    where: { provider: PROVIDER, status: { in: [...ACTIVE] }, current_period_end: { lte: now }, workspaces: { deletion_pending_until: null } },
     select: { workspace_id: true },
     take: 50,
   })

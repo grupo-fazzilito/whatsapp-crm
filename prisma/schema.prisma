@@ -2112,6 +2112,11 @@ model users {
   last_sign_in_at                                             DateTime?                       @db.Timestamptz(6)
   created_at                                                  DateTime                        @default(now()) @db.Timestamptz(6)
   updated_at                                                  DateTime                        @default(now()) @db.Timestamptz(6)
+  /// «Eliminar cuenta»: deleted for real at this time (automations cron); null = not asked.
+  delete_after                                                DateTime?                       @db.Timestamptz(6)
+  deletion_requested_at                                       DateTime?                       @db.Timestamptz(6)
+  /// What the request switched off (channels, plan renewal), put back on cancel.
+  deletion_restore                                            Json?
   ai_agents                                                   ai_agents[]
   api_keys                                                    api_keys[]
   auth_accounts                                               auth_accounts[]
@@ -2182,6 +2187,8 @@ model users {
   business_integrations                                       business_integrations[]
   mcp_activity_undone                                         mcp_activity[]                  @relation("mcp_activity_undone_by")
   assistant_chats                                             assistant_chats[]
+
+  @@index([delete_after], map: "users_delete_after", where: raw("(delete_after IS NOT NULL)"))
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -2366,6 +2373,8 @@ model workspaces {
   messenger_subscribers         messenger_subscribers[]
   abuse_notice_at               DateTime?                       @db.Timestamptz(6)
   abuse_notice_seen_at          DateTime?                       @db.Timestamptz(6)
+  /// Its only owner asked to delete their account: closed until then (deleted with it).
+  deletion_pending_until        DateTime?                       @db.Timestamptz(6)
   name                          String
   slug                          String                          @unique
   industry                      String                          @default("generic")

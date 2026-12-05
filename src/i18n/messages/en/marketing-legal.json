@@ -219,14 +219,14 @@
     "badge": "Data Deletion",
     "title": "User Data Deletion Instructions",
     "subtitle": "Whasalia Platform Guidelines",
-    "intro": "If you want to delete your personal data from the Whasalia platform, you can request data deletion using the steps below.",
-    "howTitle": "How to request data deletion",
-    "step1": "Log in to your account on the Whasalia platform.",
-    "step2": "Go to your Account Settings.",
-    "step3": "Click on Delete Account or request account deletion.",
-    "step4": "You can also contact our support team to request deletion of your data.",
+    "intro": "You can delete your Whasalia account and your personal data yourself, from the platform, following these steps.",
+    "howTitle": "How to delete your account",
+    "step1": "Sign in to your Whasalia account and go to Settings → Profile.",
+    "step2": "At the bottom of the page, under \"Danger zone\", tap \"Delete account\". You'll see which businesses are deleted with you (where you're the only owner) and which ones you just leave.",
+    "step3": "Confirm with your password (if you sign in with Google or Facebook, just type DELETE). You're signed out on all your devices and we email you the date.",
+    "step4": "You have 2 days to change your mind: sign in and tap \"Cancel deletion\". If you can't get into your account, write to us and we'll help you.",
     "contactTitle": "Contact Support",
     "emailLabel": "Support Email",
-    "footer": "Once we receive your request, your data will be permanently deleted from our system within 7 working days."
+    "footer": "After those 2 days, your account, your profile and the businesses where you're the only owner, with all their data, are permanently deleted from our system."
   }
 }

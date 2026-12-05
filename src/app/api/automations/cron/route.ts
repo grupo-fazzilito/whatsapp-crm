@@ -15,6 +15,7 @@ import { processWebhookDeliveries } from '@/lib/webhooks/deliver'
 import { processPlatformWebhookDeliveries } from '@/lib/webhooks/platform'
 import { runBillingCron } from '@/lib/billing/cron'
 import { retentionCutoff } from '@/lib/assistant/history'
+import { purgeDueAccounts } from '@/lib/account/deletion'
 import { syncAllCatalogs } from '@/lib/meta-catalog/sync'
 import { runSocialCron } from '@/lib/social/server'
 import { runMessengerBroadcasts } from '@/lib/messenger-marketing/server'
@@ -159,6 +160,14 @@ export async function GET(request: Request) {
     .deleteMany({ where: { updated_at: { lt: retentionCutoff() } } })
     .then((r) => r.count, () => -1)
 
+  // «Eliminar cuenta»: accounts (and their own businesses) whose 2 days are over.
+  let accountDeletions: Awaited<ReturnType<typeof purgeDueAccounts>> | { error: string }
+  try {
+    accountDeletions = await purgeDueAccounts()
+  } catch (err) {
+    accountDeletions = { error: err instanceof Error ? err.message : String(err) }
+  }
+
   let billing: Awaited<ReturnType<typeof runBillingCron>> | { error: string }
   try {
     billing = await runBillingCron()
@@ -214,5 +223,5 @@ export async function GET(request: Request) {
     autoClosed = { error: err instanceof Error ? err.message : String(err) }
   }
 
-  return NextResponse.json({ processed, followups, scheduled, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, commerce, snoozes, autoClosed, assistantChats })
+  return NextResponse.json({ processed, followups, scheduled, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, commerce, snoozes, autoClosed, assistantChats, accountDeletions })
 }

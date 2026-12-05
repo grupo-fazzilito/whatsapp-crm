@@ -1607,6 +1607,8 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "last_sign_in_at": "timestamp",
     "created_at": "timestamp",
     "updated_at": "timestamp",
+    "delete_after": "timestamp",
+    "deletion_requested_at": "timestamp",
     "ai_agents": {
       "rel": "ai_agents"
     },
@@ -1940,6 +1942,7 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     },
     "abuse_notice_at": "timestamp",
     "abuse_notice_seen_at": "timestamp",
+    "deletion_pending_until": "timestamp",
     "created_at": "timestamp",
     "updated_at": "timestamp",
     "special_plans": {

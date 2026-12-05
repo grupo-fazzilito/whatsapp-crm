@@ -413,6 +413,8 @@ export const resultCompat = Prisma.defineExtension({
       last_sign_in_at: { needs: { last_sign_in_at: true }, compute: (r) => r.last_sign_in_at === null ? null : r.last_sign_in_at.toISOString() },
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
+      delete_after: { needs: { delete_after: true }, compute: (r) => r.delete_after === null ? null : r.delete_after.toISOString() },
+      deletion_requested_at: { needs: { deletion_requested_at: true }, compute: (r) => r.deletion_requested_at === null ? null : r.deletion_requested_at.toISOString() },
     },
     webhook_deliveries: {
       next_attempt_at: { needs: { next_attempt_at: true }, compute: (r) => r.next_attempt_at === null ? null : r.next_attempt_at.toISOString() },
@@ -458,6 +460,7 @@ export const resultCompat = Prisma.defineExtension({
     workspaces: {
       abuse_notice_at: { needs: { abuse_notice_at: true }, compute: (r) => r.abuse_notice_at === null ? null : r.abuse_notice_at.toISOString() },
       abuse_notice_seen_at: { needs: { abuse_notice_seen_at: true }, compute: (r) => r.abuse_notice_seen_at === null ? null : r.abuse_notice_seen_at.toISOString() },
+      deletion_pending_until: { needs: { deletion_pending_until: true }, compute: (r) => r.deletion_pending_until === null ? null : r.deletion_pending_until.toISOString() },
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at === null ? null : r.created_at.toISOString() },
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at === null ? null : r.updated_at.toISOString() },
       extra_accounts_since: { needs: { extra_accounts_since: true }, compute: (r) => r.extra_accounts_since === null ? null : r.extra_accounts_since.toISOString() },

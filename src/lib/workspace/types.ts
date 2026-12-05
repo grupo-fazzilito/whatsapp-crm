@@ -40,6 +40,8 @@ export interface Workspace {
   settings: WorkspaceSettings
   created_at: string
   updated_at: string
+  /** Its only owner asked to delete their account: closed until this time, then deleted. */
+  deletion_pending_until?: string | null
 }
 
 export interface WorkspaceMember {

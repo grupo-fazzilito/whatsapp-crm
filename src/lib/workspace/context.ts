@@ -72,26 +72,58 @@ export async function listMemberships(userId: string): Promise<Membership[]> {
  * the user has no workspace at all.
  */
 export async function getWorkspaceContext(): Promise<WorkspaceContext | null> {
+  return (await resolveWorkspaceContext()).ctx
+}
+
+/**
+ * Why a signed-in person can't use the app right now: they asked to delete
+ * their account (they only see /account-deletion to cancel it), or every
+ * business they belong to is closed because its only owner did.
+ */
+export type AccessBlock =
+  | { kind: 'account_deletion'; until: string }
+  | { kind: 'workspace_deletion'; until: string; workspaceName: string }
+
+/** The block for the signed-in person, or null when they can use the app (or are signed out). */
+export async function getAccessBlock(): Promise<AccessBlock | null> {
+  return (await resolveWorkspaceContext()).block
+}
+
+const isClosed = (w: Workspace) => !!w.deletion_pending_until
+
+async function resolveWorkspaceContext(): Promise<{ ctx: WorkspaceContext | null; block: AccessBlock | null }> {
   // Inside an MCP tool call: the business the connection was approved for
-  // (membership and role checked by /api/mcp on every request).
+  // (membership, role and pending deletions checked by /api/mcp on every request).
   const actor = currentMcpActor()
   if (actor) {
     return {
-      user: actor.user,
-      workspace: actor.workspace,
-      role: actor.role,
-      sections: actor.sections,
-      inbox: actor.inbox,
-      contactData: actor.contactData,
-      db: memberDb(actor.workspace.id, actor.inbox, actor.contactData),
+      ctx: {
+        user: actor.user,
+        workspace: actor.workspace,
+        role: actor.role,
+        sections: actor.sections,
+        inbox: actor.inbox,
+        contactData: actor.contactData,
+        db: memberDb(actor.workspace.id, actor.inbox, actor.contactData),
+      },
+      block: null,
     }
   }
 
   const user = await getSessionUser()
-  if (!user) return null
+  if (!user) return { ctx: null, block: null }
 
-  const memberships = await listMemberships(user.id)
-  if (memberships.length === 0) return null
+  const [all, account] = await Promise.all([
+    listMemberships(user.id),
+    prisma.users.findUnique({ where: { id: user.id }, select: { delete_after: true } }).catch(() => null),
+  ])
+  if (account?.delete_after) return { ctx: null, block: { kind: 'account_deletion', until: new Date(account.delete_after).toISOString() } }
+  // Businesses closed because their only owner is deleting their account stay out of reach.
+  const memberships = all.filter((m) => !isClosed(m.workspace))
+  if (memberships.length === 0) {
+    const closed = all[0]?.workspace
+    return { ctx: null, block: closed ? { kind: 'workspace_deletion', until: new Date(closed.deletion_pending_until as string).toISOString(), workspaceName: closed.name } : null }
+  }
 
   const cookieStore = await cookies()
   const wanted = cookieStore.get(WORKSPACE_COOKIE)?.value
@@ -100,13 +132,16 @@ export async function getWorkspaceContext(): Promise<WorkspaceContext | null> {
 
   const inbox = await resolveInboxAccess(active.workspace.id, user.id, active.role, active.inboxScope)
   return {
-    user,
-    workspace: active.workspace,
-    role: active.role,
-    sections: active.sections,
-    inbox,
-    contactData: active.contactData,
-    db: memberDb(active.workspace.id, inbox, active.contactData),
+    ctx: {
+      user,
+      workspace: active.workspace,
+      role: active.role,
+      sections: active.sections,
+      inbox,
+      contactData: active.contactData,
+      db: memberDb(active.workspace.id, inbox, active.contactData),
+    },
+    block: null,
   }
 }
 
@@ -128,7 +163,11 @@ async function requestPath(): Promise<string | null> {
  * when the route belongs to a panel section closed for this agent.
  */
 export async function requireWorkspace(minRole: WorkspaceRole = 'agent'): Promise<Guarded> {
-  const ctx = await getWorkspaceContext()
+  const { ctx, block } = await resolveWorkspaceContext()
+  if (block) {
+    const error = block.kind === 'account_deletion' ? 'Tu cuenta se está eliminando. Inicia sesión para cancelar la eliminación.' : 'Este negocio se está eliminando.'
+    return { ok: false, response: NextResponse.json({ error, code: block.kind }, { status: 403 }) }
+  }
   if (!ctx) {
     return { ok: false, response: NextResponse.json({ error: 'Unauthorized' }, { status: 401 }) }
   }
