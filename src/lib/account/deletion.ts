@@ -3,6 +3,8 @@ import { prisma } from '@/lib/db/prisma'
 import { deleteUser } from '@/lib/auth/users'
 import { setCulqiCancel } from '@/lib/billing/culqi-subscriptions'
 import { sendEmail } from '@/lib/email/send'
+import { removeFolder } from '@/lib/storage'
+import { BUCKETS, type Bucket } from '@/lib/storage/paths'
 import { Prisma } from '@/generated/prisma/client'
 
 // «Eliminar cuenta» (Ajustes → Perfil). The request marks the account
@@ -133,28 +135,60 @@ export async function cancelAccountDeletion(userId: string, now = new Date()): P
   return true
 }
 
+/** Buckets keyed by workspace id (everything but avatars, which are keyed by user id). */
+const WORKSPACE_BUCKETS: readonly Bucket[] = BUCKETS.filter((b) => b !== 'avatars')
+
+/**
+ * Deletes the stored files of a business (chat attachments, payment proofs,
+ * report and catalog PDFs, product photos, template media, Publicaciones…)
+ * or of a person (profile photo). Never throws: a failure is logged and the
+ * DB purge goes on. Deleting files that are already gone is fine.
+ */
+export async function deleteStoredFiles(owner: { workspaceId: string } | { userId: string }): Promise<boolean> {
+  const [folder, buckets] = 'workspaceId' in owner ? [owner.workspaceId, WORKSPACE_BUCKETS] : [owner.userId, ['avatars'] as const]
+  let ok = true
+  for (const bucket of buckets) {
+    try {
+      await removeFolder(bucket, folder)
+    } catch (err) {
+      ok = false
+      console.error(`[account-deletion] files of ${bucket}/${folder} not deleted:`, err instanceof Error ? err.message : err)
+    }
+  }
+  return ok
+}
+
+/** Deletes an account (everything that cascades from users) and its stored files. */
+export async function deleteUserAndFiles(userId: string): Promise<void> {
+  await deleteStoredFiles({ userId })
+  await deleteUser(userId)
+}
+
 /**
  * Deletes a business with all its data (every table cascades from
- * workspaces) and the account of each owner left with no business (platform
- * admins keep theirs). Used by the admin panel and by the account purge.
+ * workspaces) and its stored files, and the account of each owner left with
+ * no business (platform admins keep theirs). Used by the admin panel and by
+ * the account purge. Files go first: if the DB part fails, the next try
+ * deletes them again (it is idempotent) instead of leaving them behind.
  */
 export async function deleteWorkspaceAndLoneOwners(workspaceId: string): Promise<void> {
   const owners = await prisma.workspace_members.findMany({ where: { workspace_id: workspaceId, role: 'owner' }, select: { user_id: true } })
+  await deleteStoredFiles({ workspaceId })
   await prisma.workspaces.delete({ where: { id: workspaceId } })
   for (const { user_id } of owners) {
     const [otherWorkspaces, profile] = await Promise.all([
       prisma.workspace_members.count({ where: { user_id } }),
       prisma.profiles.findUnique({ where: { user_id }, select: { is_platform_admin: true } }),
     ])
-    if (otherWorkspaces === 0 && !profile?.is_platform_admin) await deleteUser(user_id)
+    if (otherWorkspaces === 0 && !profile?.is_platform_admin) await deleteUserAndFiles(user_id)
   }
 }
 
 /**
  * Deletes an account for real: the businesses where it is the only owner
- * (with all their data), its place in the others, and the account itself
- * (profile, sign-in methods, sessions, Marian chats, notifications, push
- * devices… everything that cascades from users).
+ * (with all their data and files), its place in the others, and the account
+ * itself (profile, profile photo, sign-in methods, sessions, Marian chats,
+ * notifications, push devices… everything that cascades from users).
  */
 export async function purgeAccount(userId: string): Promise<{ deletedWorkspaces: number; leftWorkspaces: number }> {
   const preview = await deletionPreview(userId)
@@ -162,6 +196,7 @@ export async function purgeAccount(userId: string): Promise<{ deletedWorkspaces:
     await prisma.workspace_members.deleteMany({ where: { user_id: userId, workspace_id: { in: preview.left.map((w) => w.id) } } })
   }
   for (const ws of preview.deleted) await deleteWorkspaceAndLoneOwners(ws.id)
+  await deleteStoredFiles({ userId })
   await prisma.users.deleteMany({ where: { id: userId } })
   return { deletedWorkspaces: preview.deleted.length, leftWorkspaces: preview.left.length }
 }
