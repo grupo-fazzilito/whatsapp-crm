@@ -389,7 +389,7 @@
         },
         "meta": {
           "short": "Mensajes de WhatsApp que Meta cobra y su costo estimado.",
-          "intro": "Desde el 1 de octubre de 2026 Meta cobra cada respuesta enviada por WhatsApp. Cada número tiene 1.000 respuestas gratis al mes y las plantillas se cobran siempre. Esta sección estima cuánto te cobrará Meta en el mes, por número y por tipo de mensaje.",
+          "intro": "Meta cobra las respuestas enviadas por WhatsApp. Cada número tiene una cantidad de respuestas gratis al mes y las plantillas se cobran siempre. Esta sección estima cuánto te cobrará Meta en el mes, por número y por tipo de mensaje.",
           "how": "Si un número se acerca al límite gratis, revisa que tu cuenta de WhatsApp Business tenga un medio de pago: sin él, Meta deja de entregar las respuestas pasado el límite. La factura real está en tu WhatsApp Manager."
         }
       },

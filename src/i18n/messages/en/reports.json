@@ -389,7 +389,7 @@
         },
         "meta": {
           "short": "WhatsApp messages Meta bills and their estimated cost.",
-          "intro": "Since October 1, 2026 Meta bills every reply sent on WhatsApp. Each number gets 1,000 free replies a month and templates are always billed. This section estimates what Meta will bill this month, per number and message type.",
+          "intro": "Meta bills replies sent on WhatsApp. Each number gets a number of free replies a month and templates are always billed. This section estimates what Meta will bill this month, per number and message type.",
           "how": "If a number nears the free limit, make sure your WhatsApp Business account has a payment method: without one, Meta stops delivering replies past the limit. The real invoice is in your WhatsApp Manager."
         }
       },
