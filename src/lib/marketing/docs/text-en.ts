@@ -598,7 +598,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "The list of your products or services with prices, photos, variants and stock, used by the AI and the online store.",
     body: [
       "The catalog is the source of what you sell.",
-      "In Whasalia you manage it in the products section (its name depends on your business type): prices, photos, stock, variants, categories and attributes. AI agents use it to answer and send photos, the online store shows it and orders take their prices from it. On the monthly plan you can also sync it with the WhatsApp catalog.",
+      "In Whasalia you manage it in the products section (its name depends on your business type): prices, photos, stock, variants, categories and attributes. You can add it one by one or import it from a CSV or Excel file. AI agents use it to answer and send photos, the online store shows it, orders take their prices from it and you can download it as a PDF catalog. On the monthly plan you can also sync it with the WhatsApp catalog.",
       "An up-to-date catalog lets the AI answer well without repeating prices in its instructions.",
     ],
   },
@@ -607,7 +607,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "Your catalog as a web store: the customer fills a cart, enters their details and the order reaches Whasalia.",
     body: [
       "An online store lets you sell without the customer having to write about each product.",
-      "In Whasalia you set it up in Online store: look, shipping profiles, in-store pickup, extra fees and stock rules, then use “Publish store”. Orders arrive in Orders.",
+      "In Whasalia you set it up in Online store: look, shipping profiles, in-store pickup, extra fees and stock rules, then use “Publish store”. Orders arrive in Orders, and the customer follows theirs on its own page, where they see the status and how to pay.",
       "It's enabled with the products and orders modules.",
     ],
   },
@@ -634,7 +634,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "An automatic message before each appointment with “Confirm” and “Change date” buttons.",
     body: [
       "Reminders reduce no-shows.",
-      "In Whasalia they're set up in Automations → Reminders. They're sent by themselves before each confirmed or pending appointment; one button confirms attendance and the other lets the customer pick another time. If the customer hasn't written in the last 24 hours, it goes out as an approved WhatsApp template.",
+      "In Whasalia they're set up in Automations → Reminders: “24 hours before”, “4 hours before” and “2 hours before”, and you can turn off the ones you don't want. They're sent by themselves before each confirmed or pending appointment; when booked at short notice, only the closest one goes out. “I confirm” confirms attendance and “Change date” lets the customer pick another time. If the customer hasn't written in the last 24 hours, it goes out as an approved WhatsApp template.",
       "Each reminder sent uses 1 credit.",
     ],
   },
@@ -643,7 +643,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "The integration that creates your appointments as Google Calendar events and doesn't offer your busy times to customers.",
     body: [
       "Google Calendar is Google's calendar that many teams already use.",
-      "In Whasalia you can connect one calendar for the whole business in Settings → Integrations, or one per person in Settings → Profile → “My Google Calendar”. Appointments are created as events and busy times aren't offered to customers.",
+      "In Whasalia you turn it on in Settings → Integrations and choose the mode: “One general calendar” for the whole business, or “One per professional”, where each person connects their own in Settings → Profile → “My Google Calendar”. Appointments are created as events and busy times aren't offered to customers.",
       "This avoids clashes between Whasalia and your personal calendar.",
     ],
   },
@@ -929,6 +929,133 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
       "If a person and the AI answer at the same time, the customer gets crossed messages. The pause prevents it.",
       "In Whasalia the AI pauses for 12 hours in a conversation when someone on the team replies from the inbox, presses “Take over”, when the agent hands the chat to a person or, with coexistence, when you reply from the WhatsApp Business app on your phone. During the pause, the contact panel shows “AI paused until…” with the time.",
       "After the 12 hours the AI starts answering again by itself. To bring it back sooner, press “Hand back to AI”.",
+    ],
+  },
+  // Sales, bookings and industries
+  variante: {
+    term: "Variant",
+    short: "A version of a product, such as a size or a color, with its own SKU, price and stock.",
+    body: [
+      "Variants save you from creating a separate product for each size, color or portion.",
+      "In Whasalia you turn on “Has variants” when editing a product and add each one with its name and options (for example, size M). Each variant can have its own SKU, price and stock; if you leave the price empty, it uses the product's. In “New order” you pick the variant when adding the product.",
+      "With variants, the AI and your customers see everything together and stock is tracked per version.",
+    ],
+  },
+  "atributo-de-producto": {
+    term: "Product attribute",
+    short: "A detail that describes your products, such as brand or allergens, which the AI uses to search and filter.",
+    body: [
+      "Attributes organize what you sell with details specific to your industry: brand, material, bedrooms, allergens.",
+      "In Whasalia you find them in Settings → Business setup → Industry & modules, under “Product attributes”. Your business type brings some “industry” ones and you can add your own: text, number, a list with one or several options, or Yes / No. If you tick “Filterable”, customers and the AI can filter by that detail.",
+      "That way the AI answers questions like “do you have anything vegetarian?” without you writing it in its instructions.",
+    ],
+  },
+  "perfil-de-envio": {
+    term: "Shipping profile",
+    short: "A shipping cost rule for the online store: free, flat price, by weight or paid at destination.",
+    body: [
+      "A shipping profile sets how much the customer pays to receive an online store order.",
+      "In Whasalia you create them in Online store → Shipping with “New profile”. There are four types: “Free”, “Flat price per order”, “By weight” (with ranges in kg) and “Shipping paid at destination”, where the customer pays the courier or agency on delivery. Each profile can have a delivery time and a “Free shipping from” amount. The customer picks one at checkout.",
+      "To publish the store you need at least one active profile or store pickup.",
+    ],
+  },
+  "metodo-de-pago": {
+    term: "Payment method",
+    short: "A way your customer pays you, such as a wallet QR code, a bank transfer or cash, which you verify by hand.",
+    body: [
+      "Payment methods tell the customer how to pay you after placing an order.",
+      "In Whasalia you add them in Settings → Business setup → Orders & payments. The types are “QR code (wallet)”, “Bank transfer”, “Cash”, “Card on delivery” and “Other”, with their instructions and, if you want, the QR image. With “Ask for proof”, the customer is asked for a screenshot of the payment.",
+      "Whasalia doesn't collect these payments for you: they go straight to your account and your team verifies them.",
+    ],
+  },
+  "comprobante-de-pago": {
+    term: "Payment proof",
+    short: "The payment screenshot the customer sends so your team can verify it and mark the order as paid.",
+    body: [
+      "Payment proof keeps you from treating an order as paid without checking it.",
+      "In Whasalia, if the payment method asks for proof, the order stays in “Awaiting proof”. When the customer sends the image in the chat, it's saved on the order, the payment moves to “To verify” and the conversation is marked unread. In the order details you see the “Payment proof” and press “Mark as paid”.",
+      "The “To verify” filter in Orders shows the payments still to be checked.",
+    ],
+  },
+  "lista-de-espera": {
+    term: "Waitlist",
+    short: "Customers who asked to be told on WhatsApp when a sold-out product is back in stock.",
+    body: [
+      "A waitlist turns a “we're out” into a future sale.",
+      "In Whasalia the customer taps “Notify me when available” on a sold-out product in your online store and joins the Waitlist. When you restock, you press “Notify” or “Notify everyone” and they get a WhatsApp message. If more than 24 hours have passed since their last message, the notice goes out with the “Notify stock arrival” template.",
+      "It shows in the menu with the products and orders modules.",
+    ],
+  },
+  "catalogo-en-pdf": {
+    term: "PDF catalog",
+    short: "Your downloadable catalog, built with a design in Whasalia or uploaded by you, which the AI can send in the chat.",
+    body: [
+      "Many customers ask for “the catalog” to look at it calmly or forward it.",
+      "In Whasalia you prepare it in Online store → Catalog: you choose the design, the products, which details show, texts and payment methods, or upload your own PDF. Your team and your customers download it from the store. With “Send the PDF when a customer asks for the catalog”, the AI agent sends it in the chat; if your store is published, it shares the store link.",
+      "On the free plan the PDF carries “Generated by Whasalia.com” at the bottom; on the paid plan it comes without that mark.",
+    ],
+  },
+  "catalogo-de-whatsapp": {
+    term: "WhatsApp catalog",
+    short: "Your products inside your WhatsApp, with the shop icon, the cart and product cards, loaded from Whasalia.",
+    body: [
+      "The WhatsApp catalog lets customers see your products and build a cart without leaving the chat.",
+      "In Whasalia you connect it in Online store → WhatsApp with the product feed link, which you set up once in Meta Commerce Manager. Meta reads your products every hour. Whasalia is the source of truth: whatever you edit directly in Meta is replaced. The carts customers send arrive in Orders.",
+      "The product feed is an export of your catalog and is included in the paid plan.",
+    ],
+  },
+  profesional: {
+    term: "Professional",
+    short: "A person who serves appointments in your business, with their days, hours and the services they perform.",
+    body: [
+      "Listing each professional lets you offer only the times they can really serve.",
+      "In Whasalia they're enabled with the “Professionals and schedule” module and the section is named after your business (for example, Doctors, Barbers or Therapists). Each one has a profile, availability, time off and the services they perform. You can link them to a team member with “CRM user” so they connect their own Google Calendar.",
+      "The AI only offers free times of professionals marked “Available for bookings”.",
+    ],
+  },
+  servicio: {
+    term: "Service",
+    short: "What you offer with a price and duration, which the AI explains and books, and you can show in your online store.",
+    body: [
+      "A service is an appointment with content: a haircut, a consultation, a class.",
+      "In Whasalia they're enabled with the “Services” module and the section is named after your business (Services, Treatments or Courses). Each one has a name, category, price (or a “From” price) and duration. If it's “Active”, the AI offers it, and the appointment lasts as long as the service.",
+      "You can also show it in your online store so the customer books or pays for it there.",
+    ],
+  },
+  "capacidad-por-horario": {
+    term: "Capacity per time slot",
+    short: "How many bookings are accepted at the same time when they aren't assigned to a staff member, for example tables.",
+    body: [
+      "In a restaurant you don't book with a person but a place. Capacity says how many bookings fit in the same time slot.",
+      "In Whasalia it's set in Settings → Business setup → Industry & modules, under “Maximum bookings per time slot”. It shows with the bookings module for business types where bookings aren't assigned to a professional.",
+      "When a time slot reaches the maximum, it's no longer offered to customers.",
+    ],
+  },
+  captacion: {
+    term: "Property intake",
+    short: "An owner who wants to sell or rent their property through your real estate agency, recorded in Whasalia.",
+    body: [
+      "For a real estate agency, bringing in properties matters as much as selling them.",
+      "In Whasalia, with the Real estate business type, the Listings intake section shows up. The AI records owners from the chat, or your team creates one with “New intake”. Each one moves through the statuses New, Contacted, Evaluated, Signed, Rejected and Published, and shows as a board or a list.",
+      "With “Publish as listing”, an admin creates the property in the catalog with its details and photos.",
+    ],
+  },
+  "perfil-del-lead": {
+    term: "Lead profile",
+    short: "What a real estate customer is looking for (operation, area, budget, property type), with a score from 0 to 100.",
+    body: [
+      "The lead profile sums up what the customer wants so you can show them properties that fit.",
+      "In Whasalia you see it in the contact panel inside the chat, for real estate businesses. The AI fills it in while chatting and your team can edit it: operation, areas, property type, budget, bedrooms, financing, timeframe and whether they want alerts about new listings. The score goes up with profile completeness, budget, financing, timeframe and engagement.",
+      "Under “Matches” you see the active properties that fit and send them with “Send to chat”.",
+    ],
+  },
+  "asignacion-de-leads": {
+    term: "Lead routing",
+    short: "Rules that assign each qualified real estate lead to an agent or a group by operation, area and budget.",
+    body: [
+      "Lead routing takes each customer to the agent who knows that area or that kind of deal.",
+      "In Whasalia it's set in Settings → Business setup → Lead routing, for real estate businesses. Each rule has conditions and a target: “An agent” or “A team (in turns)”. Rules are checked top to bottom and the first match wins. Only conversations without an owner are assigned.",
+      "Only admins change the rules.",
     ],
   },
 }
@@ -1969,45 +2096,33 @@ export const HELP_EN: Record<string, HelpText> = {
   },
   "catalogo-pedidos-y-reservas": {
     title: "Catalog, orders and bookings",
-    summary: "Load your products or services, receive orders through the chat or the online store and book appointments in your free hours.",
+    summary: "A map of what you can use to sell and book in Whasalia, and which article explains each part.",
     sections: [
       {
         heading: "Turn on the modules",
         paragraphs: [
-          "In Settings → Business setup → Industry & modules turn on what you use: Products, Orders, Services, Appointments & bookings, Professionals and schedule. Section names adapt to your business.",
+          "In Settings → Business setup → Industry & modules turn on what you use: Products, Orders, Services, Appointments & bookings, Professionals and schedule. Choosing your business type turns on the recommended ones, and section names adapt to your industry (see “Business types: what changes with your industry”).",
         ],
       },
       {
-        heading: "Catalog",
+        heading: "Sell products",
         bullets: [
-          "Load prices, photos, stock, variants, categories and attributes.",
-          "AI agents with the Catalog skill look up products and share prices and photos.",
-          "On the monthly plan you can publish your products to the WhatsApp catalog from Online store → WhatsApp.",
+          "Products: photos, prices, variants, categories, attributes and Excel import. See “Add and organize your products”.",
+          "AI agents with the Catalog skill look up products and share prices and photos; with the Orders skill they take orders in the chat.",
+          "Orders: statuses, payment checks and customer updates. See “Manage orders: statuses, payments and customer updates”.",
+          "Fulfillment options and payment methods for chat orders. See “Fulfillment and payment methods”.",
+          "Online store: shipping, charges, stock and services in the store. See “Publish your online store”.",
+          "PDF catalog, WhatsApp catalog (paid plan) and waitlist, each with its own article.",
         ],
       },
       {
-        heading: "Orders and online store",
+        heading: "Book appointments",
         bullets: [
-          "With the Orders skill, the AI agent takes orders in the chat. You can also record one with “New order”.",
-          "In Orders you confirm, move the status forward and verify payment.",
-          "Payment methods are set in Settings → Business setup → Orders & payments; they're shown to the customer after ordering and verified by hand.",
-          "In Online store you set shipping, in-store pickup and stock, then press “Publish store”. Store orders arrive in Orders.",
-        ],
-      },
-      {
-        heading: "Bookings and appointments",
-        bullets: [
-          "Availability is worked out from your opening hours and what's already booked.",
-          "With the Appointments & bookings skill, the AI agent checks, books and reschedules.",
-          "With “Send the schedule to the customer”, the customer picks a day and time by tapping options in the chat, with no AI and no credits used.",
-          "Google Calendar: connect a general one in Settings → Integrations or yours in Settings → Profile → “My Google Calendar”. Busy times aren't offered.",
-          "Calendly: connect it in Settings → Integrations → “New integration”.",
-        ],
-      },
-      {
-        heading: "Reminders",
-        paragraphs: [
-          "In Automations → Reminders you set up the message sent before each appointment, with a button to confirm and another to change the date. If the customer hasn't written in the last 24 hours, it's sent as an approved WhatsApp template. Each reminder uses 1 credit.",
+          "Bookings: list and calendar, booking by hand, statuses and customer messages. See “Book and manage appointments”.",
+          "Professionals and services: hours, time off, prices and durations. See “Professionals, hours and services”.",
+          "With the Appointments & bookings skill, the AI agent checks, books and reschedules. With “Send schedule”, the customer picks a day and time by tapping options in the chat, with no AI and no credits used.",
+          "Google Calendar (one general calendar or one per professional) and Calendly. See “Connect Google Calendar and Calendly”.",
+          "Reminders 24, 4 and 2 hours before, with “I confirm” and “Change date”. See “Automatic appointment reminders”.",
         ],
       },
     ],
@@ -2874,6 +2989,562 @@ export const HELP_EN: Record<string, HelpText> = {
           "If you see many “Handed over”, review its “Words that hand over to a person” and its instructions.",
           "If you see “Transfer to agent” going to the wrong agent, improve each agent's “What this agent handles”.",
           "Then test the changes in the Test tab.",
+        ],
+      },
+    ],
+  },
+  // Sales, bookings and industries
+  "productos-del-catalogo": {
+    title: "Add and organize your products",
+    summary: "Add your products with photos, prices, variants and stock, sort them into categories and import them from Excel, so the AI and your store can use them.",
+    sections: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "With the Products module on, open Products in the menu. The section is named after your business, for example Menu or Properties. Only admins can create and edit; the rest of the team sees it read-only.",
+        ],
+      },
+      {
+        heading: "Create a product",
+        steps: [
+          "Press the button to add a new one.",
+          "Under “Basics”, write the name, description and category.",
+          "Under “Price and stock”, set the price or tick “Price on request (no public price)”. A higher “Compare-at price” shows struck through. Turn on “Track stock” to keep count of stock.",
+          "Under “Photos”, upload up to 10 JPG, PNG, WebP or GIF images up to 8 MB. The first photo is the cover and the one the AI sends.",
+          "Fill in the “Attributes” for your industry and, under “Visibility”, leave “Active” on so the AI and your customers see it. “Featured” makes the AI offer it first.",
+          "Press “Save”.",
+        ],
+      },
+      {
+        heading: "Variants",
+        paragraphs: [
+          "If you sell sizes, colors or portions, turn on “Has variants” and add each one with its name and options. Each variant can have its own SKU, price and stock; if you leave its price empty, it uses the product's.",
+        ],
+      },
+      {
+        heading: "Categories and attributes",
+        bullets: [
+          "With “Categories” you create, rename, reorder or delete categories. If you delete one, its products are left without a category, not deleted.",
+          "“Product attributes” (brand, material, allergens…) are set in Settings → Business setup → Industry & modules. If you mark one as “Filterable”, customers and the AI can filter by it.",
+        ],
+      },
+      {
+        heading: "Import from Excel or CSV",
+        steps: [
+          "Press “Import”. If you like, first use “Download template”, which has the columns for your business type and an example row.",
+          "Upload a CSV, XLSX or XLS file with up to 2,000 rows and 10 MB. The first row must have the column names.",
+          "Say which field each column maps to. “Name” is required.",
+          "Review the rows: rows with an existing SKU update that product, the rest are created, and new categories are created automatically. Rows with errors aren't imported.",
+          "Press “Import” and check the result.",
+        ],
+      },
+      {
+        heading: "Working with many products",
+        bullets: [
+          "Search by name, SKU or attribute, and filter by category, status, featured or in stock.",
+          "Switch between list view and grid view.",
+          "Select several to activate, deactivate, change their category or delete them. Deleting a product also deletes its variants and photos.",
+        ],
+      },
+    ],
+  },
+  "catalogo-en-pdf": {
+    title: "Your PDF catalog",
+    summary: "Build a PDF catalog with your design or upload your own, so your team can download it and the AI sends it when a customer asks.",
+    sections: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Go to Online store → Catalog. There you see “PDF catalog”, with the “PDF design” button to build it and “Download PDF” to get it with the saved design. It updates by itself when you change products, prices or the design.",
+        ],
+      },
+      {
+        heading: "Build the design",
+        bullets: [
+          "“Design”: the style (Classic, Showcase or Boutique), “Products per page”, the main color, the logo and the background.",
+          "“Products”: all active ones, by category or picked one by one; “In stock only” and “Group by category”. With “Customize products” you pick the main photo, extra photos, a text and your own fields for each one.",
+          "“What shows”: turn photo, price, previous price, SKU, stock, description, category, variants, attributes and tags on or off.",
+          "“Texts”: cover, header, footer, page numbers and a text at the start and at the end.",
+          "“Payments”: your active payment methods from Orders & payments, or your own text, with or without QR codes.",
+        ],
+        paragraphs: [
+          "The preview updates by itself. Press “Save design” when you're done.",
+        ],
+      },
+      {
+        heading: "Use your own PDF",
+        paragraphs: [
+          "If you already have a catalog, made in Canva for example, choose “My own PDF” under “File and agent” and upload it (up to 20 MB). It becomes your catalog; the design is saved but not used while your PDF is chosen.",
+        ],
+      },
+      {
+        heading: "Have the AI send it",
+        paragraphs: [
+          "Under “File and agent” turn on “Send the PDF when a customer asks for the catalog”. If your online store isn't published, the AI agent sends the PDF in the chat. If it's published, it shares the store link, where the PDF can also be downloaded.",
+        ],
+      },
+      {
+        heading: "Free plan and paid plan",
+        paragraphs: [
+          "On the free plan, the PDF carries “Generated by Whasalia.com” at the bottom. On the paid plan it comes without that mark.",
+        ],
+      },
+    ],
+  },
+  "gestionar-pedidos": {
+    title: "Manage orders: statuses, payments and customer updates",
+    summary: "Review orders that come from the chat, the store or your team, move their status forward, verify payments and keep the customer posted.",
+    sections: [
+      {
+        heading: "Where they come from",
+        paragraphs: [
+          "With the Orders module on, open Orders in the menu. The counter shows new orders. Each order shows its source: AI assistant, Chat buttons, Entered by the team, Web chat, Online store, WhatsApp catalog or Connected store (WooCommerce, VTEX, PrestaShop).",
+        ],
+      },
+      {
+        heading: "View and filter",
+        bullets: [
+          "Tabs split the statuses: All, New, Confirmed, Preparing, Ready, On the way, Delivered and Cancelled.",
+          "Switch between the “List” and “Board” views.",
+          "Filter by payment (for example, “To verify”), search by number, customer or phone, or pick a date range.",
+          "Turn on the sound to hear an alert when a new order arrives.",
+        ],
+      },
+      {
+        heading: "Move the status forward",
+        steps: [
+          "Open the order to see the customer, fulfillment, products, total, payment and “History”.",
+          "Press “Confirm” and then move it forward: Preparing, Ready, On the way and Delivered. For services, use “Mark as done”.",
+          "Leave “Notify the customer” ticked if you want them to get a message about the change. It only works if the order has a conversation.",
+          "To call it off, use “Cancel order”. The reason is optional and is sent to the customer.",
+        ],
+      },
+      {
+        heading: "Verify the payment",
+        bullets: [
+          "Payment can be Payment pending, Awaiting proof, To verify, Paid or Refunded.",
+          "If the payment method asks for proof and the customer sends the screenshot in the chat, it's saved on the order and the payment moves to “To verify”.",
+          "Check the “Payment proof” in the details and press “Mark as paid”. Payments are verified by hand: Whasalia doesn't collect them for you.",
+        ],
+      },
+      {
+        heading: "Enter an order",
+        paragraphs: [
+          "For an order taken by phone or in person, press “New order”, search for the customer by name or phone, add the products (and their variant) with the quantity and, for delivery, the address. Prices come from the catalog; products with price on request or in another currency can't be added.",
+        ],
+      },
+    ],
+  },
+  "entregas-y-metodos-de-pago": {
+    title: "Fulfillment and payment methods",
+    summary: "Choose how you fulfill chat orders, the delivery fee, the minimum order and the payment methods your customer sees.",
+    sections: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Go to Settings → Business setup → Orders & payments. The tab shows when the Orders module is on. These settings apply to orders placed in the chat; online store shipping is set separately, in Online store → Shipping.",
+        ],
+      },
+      {
+        heading: "Fulfillment",
+        bullets: [
+          "“Enabled fulfillment options”: Pickup, Delivery and Dine-in. Enable at least one.",
+          "“Delivery fee”: what's added to delivery orders.",
+          "“Minimum order”: the minimum amount to order. 0 means no minimum.",
+          "“Message the customer when the status changes”: a message is sent in the conversation when the order is confirmed, prepared, dispatched or delivered. You can turn it off per order.",
+        ],
+      },
+      {
+        heading: "Payment methods",
+        steps: [
+          "Press “Add payment method”.",
+          "Write the name the customer will see, for example Yape, Plin or your bank's name.",
+          "Choose the type: QR code (wallet), Bank transfer, Cash, Card on delivery or Other.",
+          "Write the instructions (account holder, number, CCI) and, for a QR, upload its image. Everything you write is shown to the customer.",
+          "Turn on “Ask for proof” if you want the customer to send a screenshot of the payment.",
+        ],
+        paragraphs: [
+          "Methods are shown to the customer after they place an order, and you can turn them on or off or reorder them. Payments go straight to your account and your team verifies them by hand in Orders.",
+        ],
+      },
+    ],
+  },
+  "tienda-online": {
+    title: "Publish your online store",
+    summary: "Turn your catalog into a web store where the customer fills a cart, picks shipping and payment, and follows their order.",
+    sections: [
+      {
+        heading: "What you need",
+        paragraphs: [
+          "Online store shows in the menu when the Products and Orders modules are on. Only admins can change it. To publish it you need:",
+        ],
+        bullets: [
+          "Orders turned on.",
+          "An active shipping profile or store pickup.",
+          "An active payment method, in Settings → Business setup → Orders & payments.",
+          "At least one active product with a price or a service shown in the store.",
+        ],
+      },
+      {
+        heading: "General",
+        bullets: [
+          "“Look”: the store tagline, cover image, main color and store WhatsApp (if you leave it empty, the business phone is used).",
+          "“Your store address”: the name that goes in the link. If you change it, your previous links keep working and lead to the new one.",
+          "“Store pickup”, with the pickup address, and a “Checkout note”.",
+          "“Stock and waitlist”: hide stock, show the amount or only “Almost gone!” when few units are left, and the “Notify me when available” button on sold-out products. Each product can have its own rule.",
+          "“Services”: whether you offer “Pay at the business” when booking services.",
+        ],
+        paragraphs: [
+          "Press “Publish store”. Until you publish it, only your team can see it as a preview.",
+        ],
+      },
+      {
+        heading: "Shipping and charges",
+        bullets: [
+          "Under Shipping create “Shipping profiles”: Free, Flat price per order, By weight (ranges in kg, using each product's weight) or Shipping paid at destination. Each can have a delivery time and “Free shipping from”.",
+          "“Extra charges”: fixed amounts, such as packaging, added to shipped orders. They can be required or optional, and aren't charged when the customer picks up in store.",
+        ],
+      },
+      {
+        heading: "Services in the store",
+        paragraphs: [
+          "In each service, in its “Online store” block, you choose “Show in the store” and what happens when it's bought: “The customer books their appointment” (they pick a day and time from your free slots) or “Arranged later” (the date is agreed in the chat). You can also change there whether it allows “Pay at the business”.",
+        ],
+      },
+      {
+        heading: "The customer's order",
+        paragraphs: [
+          "Store orders arrive in Orders. When they finish buying, the customer lands on their order page, with its own link, where they see the status, the payment and how to pay, with the instructions and QR of the method they chose. If the method asks for proof, they get a button to send it to you on WhatsApp.",
+        ],
+      },
+    ],
+  },
+  "catalogo-de-whatsapp": {
+    title: "Show your products in the WhatsApp catalog",
+    summary: "Connect your catalog to WhatsApp so customers see your products and send you their cart without leaving the chat.",
+    sections: [
+      {
+        heading: "What it is",
+        paragraphs: [
+          "With the catalog connected, your WhatsApp shows the shop icon in the chat, the cart and product cards. Whasalia is the source of truth: whatever you edit directly in Meta Commerce Manager is replaced on the next sync.",
+          "The product feed is an export of your catalog and is included in the paid plan. You need a WhatsApp number connected in Channels.",
+        ],
+      },
+      {
+        heading: "Connect it (once)",
+        steps: [
+          "Go to Online store → WhatsApp and, under “Connect with the product feed”, create and copy the “Feed link”.",
+          "Go to Meta Commerce Manager with your WhatsApp's business account and create an “E-commerce” catalog, or pick one you already have.",
+          "In the catalog go to Catalog → Data sources → Add items → Data feed → “Scheduled feed”. Paste the link, choose “Hourly” and your store's currency.",
+          "In WhatsApp Manager → Catalog, connect that catalog to your number and turn on “Show catalog” and “Cart”.",
+        ],
+      },
+      {
+        heading: "How it stays up to date",
+        bullets: [
+          "Meta reads your products every hour: price, photo or stock changes take up to 1 hour to show in WhatsApp.",
+          "If a customer orders something that sold out, Whasalia checks the real stock and tells them before creating the order.",
+          "“Products not sent to WhatsApp” shows which ones are left out: turned off, without a photo, without a price or in another currency.",
+          "If you change the link with “Change link”, the old one stops working and you have to paste the new one in Meta.",
+        ],
+      },
+      {
+        heading: "Carts",
+        paragraphs: [
+          "When a customer sends their cart on WhatsApp, the order shows in Orders and the customer gets a link to pick shipping and payment. Products link to your online store, so it's best to have it published.",
+        ],
+      },
+    ],
+  },
+  "lista-de-espera": {
+    title: "Waitlist: notify customers when stock is back",
+    summary: "Keep the customers who want a sold-out product and tell them on WhatsApp when you restock it.",
+    sections: [
+      {
+        heading: "How it fills up",
+        paragraphs: [
+          "In Online store → General, under “Stock and waitlist”, turn on the “Notify me when available” button on sold-out products (each product can also show it or not). The customer leaves their WhatsApp and joins the Waitlist, which shows in the menu with the Products and Orders modules.",
+        ],
+      },
+      {
+        heading: "Notify customers",
+        steps: [
+          "Restock the product. In Products you'll see the notice “In stock: you can notify…”.",
+          "Open Waitlist, “Waiting” tab.",
+          "Press “Notify” on one person or “Notify everyone” on the product. The notice goes out on WhatsApp.",
+          "Notified people move to the “Notified” tab. “Remove from list” takes someone off without notifying them.",
+        ],
+      },
+      {
+        heading: "The “Notify stock arrival” template",
+        paragraphs: [
+          "WhatsApp only lets you write freely up to 24 hours after the customer's last message. After that, the notice goes out with the “Notify stock arrival” template. Whasalia gets it ready: press “Send to Meta” to have it approved. While it's under review, you can only notify people who wrote to you in the last 24 hours.",
+        ],
+      },
+      {
+        heading: "If a notice doesn't go out",
+        bullets: [
+          "The product has no stock yet.",
+          "No WhatsApp number is connected.",
+          "More than 24 hours have passed and the template is missing, not approved yet or rejected by Meta.",
+          "WhatsApp didn't accept the message.",
+        ],
+      },
+    ],
+  },
+  "reservas-y-agenda": {
+    title: "Book and manage appointments",
+    summary: "See your schedule as a list or a calendar, book appointments by hand, change their status and send messages to the customer.",
+    sections: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "With the Appointments & bookings module on, the section shows in the menu under your business's name: Appointments, Bookings, Classes, Reservations or Viewings. At the top you see today's appointments, those still to confirm, the next 7 days and the cancellation rate (includes no-shows).",
+        ],
+      },
+      {
+        heading: "See your schedule",
+        bullets: [
+          "Switch between “List” and “Calendar”. In the calendar, double-click a day to book.",
+          "Filter by period (Upcoming, Today, Past or All), by status and by professional, or search by name, phone or service.",
+          "Each appointment shows its source: Booked by AI, Manual, Flow or Chat schedule.",
+        ],
+      },
+      {
+        heading: "Book an appointment",
+        steps: [
+          "Press “Book”.",
+          "Search for the customer by name or phone, or create one with “New contact”.",
+          "Choose the service and the professional, or “Anyone available”.",
+          "Choose the date and one of the “Available times”, worked out from your opening hours and what's already booked. Adjust the duration and, if it applies, the party size.",
+          "Add “Internal notes” if you want and leave “Notify the customer” on to send them the confirmation on their channel.",
+          "Press “Save”. If the time clashes with another appointment or falls outside your hours, you can use “Save anyway” if you agreed it with the customer.",
+        ],
+      },
+      {
+        heading: "Statuses and messages",
+        bullets: [
+          "Statuses are Pending, Confirmed, Completed, Cancelled and No-show.",
+          "Under “Customer messages” you send the “Confirmation”, a “Reminder” right away, “Feedback” (asks for a 1 to 5 rating) or a “Follow-up” after the visit.",
+          "The customer history shows their past appointments and their feedback.",
+        ],
+      },
+      {
+        heading: "Other ways to book",
+        bullets: [
+          "An AI agent with the Appointments & bookings skill checks, books and reschedules in the chat.",
+          "With “Send schedule” in the chat, the customer picks a day and time by tapping options, with no AI and no credits used.",
+          "Flows can include a schedule step.",
+          "If your services are in the online store, the customer can book when buying them.",
+        ],
+      },
+    ],
+  },
+  "profesionales-y-servicios": {
+    title: "Professionals, hours and services",
+    summary: "List the people who serve appointments with their hours and time off, and the services you offer with their price and duration.",
+    sections: [
+      {
+        heading: "Professionals",
+        paragraphs: [
+          "With the Professionals and schedule module, the section shows in the menu under your business's name (for example, Staff, Doctors or Barbers). They're the people who serve appointments, not the members in Settings → Members. Only admins edit them. Each professional has three tabs:",
+        ],
+        bullets: [
+          "“Profile”: name, role or specialty, contact details, qualifications, experience, fee, languages, photo and bio (the AI may use it to introduce them). With “CRM user” you link them to a team member if they also answer chats, and with “Available for bookings” you decide whether they're offered appointments.",
+          "“Availability”: their working days and shift. Optionally, “Fixed slots”: if a day has them, only those start times are offered. Use “Generate for this day” or “Generate for all working days”, and click a slot to pause it.",
+          "“Time off”: vacations, days off or different hours on a date.",
+        ],
+      },
+      {
+        heading: "Which services each one performs",
+        paragraphs: [
+          "In the professional, tick the services they perform. If none is ticked, the AI may offer any. The AI only offers free times of active professionals, within their shift and the business hours.",
+        ],
+      },
+      {
+        heading: "Services",
+        paragraphs: [
+          "With the Services module, the section is named after your business (Services, Treatments or Courses). If you also sell products, it sits next to Products. Each service has:",
+        ],
+        bullets: [
+          "Name, description and category.",
+          "Price in the business currency; tick “From” price if it can vary.",
+          "“Duration (min)”, between 5 and 1440. Appointments for that service last that long.",
+          "“Active (offered by the AI)”.",
+          "The “Online store” block, to show it in your store and choose how it's booked and whether it allows “Pay at the business”.",
+        ],
+      },
+      {
+        heading: "Length of appointments without a service",
+        paragraphs: [
+          "For appointments without a service, the length and how often they start (every 15, 30 or 60 minutes) are set in Settings → Business setup → Hours, under “Booking length and start times”.",
+        ],
+      },
+    ],
+  },
+  "google-calendar-y-calendly": {
+    title: "Connect Google Calendar and Calendly",
+    summary: "Sync your appointments with Google Calendar, with one general calendar or one per professional, or book with your Calendly account.",
+    sections: [
+      {
+        heading: "Before you start",
+        paragraphs: [
+          "Both integrations need the Appointments & bookings module. They're turned on in Settings → Integrations with “New integration”, where an admin picks Google Calendar or Calendly.",
+        ],
+      },
+      {
+        heading: "Google Calendar: choose the mode",
+        bullets: [
+          "“One general calendar”: all appointments go to one business Google Calendar, and busy times there aren't offered to customers.",
+          "“One per professional”: each professional connects their own Google Calendar and manages their schedule individually.",
+        ],
+        paragraphs: [
+          "Each appointment is created as an event with the same length. When you change the mode, upcoming appointments move to the chosen calendar.",
+        ],
+      },
+      {
+        heading: "Connect a professional's calendar",
+        steps: [
+          "Link the professional to their user in their profile, with “CRM user”.",
+          "The person goes to Settings → Profile → “My Google Calendar” and presses “Connect Google Calendar”. An admin can also connect it from Settings → Integrations.",
+          "Accept Google's permissions. If Google withdraws access, you'll see “Access revoked” and have to reconnect.",
+        ],
+      },
+      {
+        heading: "Calendly",
+        steps: [
+          "In Settings → Integrations, turn on Calendly and press “Connect Calendly”.",
+          "Under “Event types”, choose which Whasalia service each Calendly event type books and, if you want, the staff member. Event types without a service aren't used. A service can only be linked to one event type.",
+          "Press “Save”.",
+        ],
+        paragraphs: [
+          "Your AI agent offers Calendly's free times and books in the chat, or sends the link if your Calendly plan doesn't allow booking from Whasalia. Appointments and cancellations made in Calendly are recorded in Whasalia.",
+        ],
+      },
+      {
+        heading: "Calendly limits",
+        bullets: [
+          "To book in Calendly, the contact needs an email address on their record.",
+          "Calendly appointments can't be moved from Whasalia: cancel it and create a new one.",
+          "Services linked to Calendly are booked in Calendly, also from “Send schedule”.",
+        ],
+      },
+    ],
+  },
+  "recordatorios-de-citas": {
+    title: "Automatic appointment reminders",
+    summary: "Send reminders before each appointment with buttons to confirm or change the date, and cut down on no-shows.",
+    sections: [
+      {
+        heading: "Where they are",
+        paragraphs: [
+          "Go to Automations → Reminders. It shows when the Appointments & bookings module is on. Only admins can change them.",
+        ],
+      },
+      {
+        heading: "When they're sent",
+        bullets: [
+          "There are three reminders: “24 hours before”, “4 hours before” and “2 hours before”. You can turn off the ones you don't want.",
+          "They're sent by themselves before each confirmed or pending appointment.",
+          "When booked at short notice, only the closest reminder goes out.",
+        ],
+      },
+      {
+        heading: "The buttons",
+        bullets: [
+          "“I confirm” marks the appointment as confirmed.",
+          "“Change date” shows the customer the free times to pick another; once picked, the previous time is cancelled on its own. If that isn't possible, someone from the team helps them.",
+        ],
+      },
+      {
+        heading: "Your own text",
+        paragraphs: [
+          "In “Your own text (optional)” you can write your message with {nombre}, {cita}, {servicio}, {profesional}, {fecha}, {hora} and {negocio} (customer name, appointment, service, professional, date, time and business). If you leave it empty, the default text is used.",
+        ],
+      },
+      {
+        heading: "Template and credits",
+        paragraphs: [
+          "If the customer hasn't written in the last 24 hours, the reminder goes out with a Meta-approved WhatsApp template, with the same two buttons. Whasalia creates it and sends it for review by itself; you see its status on the same page.",
+          "Each reminder sent costs 1 credit. If one doesn't go out, the appointment shows the reason.",
+        ],
+      },
+    ],
+  },
+  "tipos-de-negocio": {
+    title: "Business types: what changes with your industry",
+    summary: "When you choose your business type, Whasalia adapts names, modules and your catalog details to your industry.",
+    sections: [
+      {
+        heading: "Where you choose it",
+        paragraphs: [
+          "You choose it when you create your business and change it in Settings → Business setup → Industry & modules, under “Business type”. It sets the names your team sees, the recommended modules and how the AI behaves.",
+        ],
+      },
+      {
+        heading: "The available types",
+        bullets: [
+          "Clinic / Medical practice: Doctors and Patients, with appointments and services.",
+          "Barbershop: Barbers and Appointments, with services and products.",
+          "Spa / Beauty salon: Therapists, Treatments and Bookings, with products.",
+          "Academy / Private lessons: Teachers, Courses, Classes and Students.",
+          "Restaurant / Café: Reservations, Dishes and Menu, with orders.",
+          "Store / E-commerce: products and orders.",
+          "Real estate: Agents, Viewings and Properties, with property intake, lead profile and lead routing.",
+          "Other business: services, appointments and products.",
+        ],
+      },
+      {
+        heading: "What adapts",
+        bullets: [
+          "The names in the menu and on screens. You can change them under “Custom names”.",
+          "The modules turned on when you choose it, marked “Recommended”. You can turn on any other.",
+          "The industry “Product attributes”, such as allergens for a restaurant or bedrooms for real estate.",
+          "The product import template, which has the columns for your business type.",
+          "Whether bookings are assigned to a professional or controlled by “Maximum bookings per time slot”, like a restaurant's tables.",
+        ],
+      },
+    ],
+  },
+  "inmobiliarias-captacion-leads-y-propiedades": {
+    title: "Whasalia for real estate agencies",
+    summary: "Publish your listings, qualify customers with their lead profile, route them to your agents and record owners who want to sell or rent.",
+    sections: [
+      {
+        heading: "Properties",
+        bullets: [
+          "With the Real estate business type, your catalog is called Properties and has details such as operation, type, bedrooms, bathrooms, area, district and amenities.",
+          "Each property has a status: Available, Reserved, Sold or Rented. Sold or rented listings are hidden automatically: the AI stops offering them and their public page is no longer shown.",
+          "For the location, paste a Google Maps link or the coordinates with “Paste a Google Maps link”.",
+          "Each active property has a “Public page” to share on WhatsApp or social media, with photos, price, features, location and buttons to message you or book a viewing. Under “Public listing pages” you can tick “Hide from search engines (Google)”.",
+        ],
+      },
+      {
+        heading: "Lead profile",
+        paragraphs: [
+          "In the chat, the contact panel shows the “Lead profile”: operation, areas, property type, budget, bedrooms, financing, timeframe and whether they want alerts about new listings. The AI fills it in while chatting and your team can edit it. It has a score out of 100.",
+          "Under “Matches” you see the active properties that fit; with “Send to chat” you send one to the customer. If you turn on “Notify them of new listings”, they get a message when a matching one comes in.",
+        ],
+      },
+      {
+        heading: "Lead routing",
+        paragraphs: [
+          "In Settings → Business setup → Lead routing, create rules with “New rule”: conditions on operation, area and budget, and a target, “An agent” or “A team (in turns)”. When the AI qualifies a lead, the first active matching rule applies, top to bottom. Only conversations without an owner are assigned and only admins change the rules.",
+        ],
+      },
+      {
+        heading: "Viewings",
+        paragraphs: [
+          "Appointments are called Viewings. After a viewing, the customer is asked what they thought of the property, with the buttons “I'm interested”, “See other options” and “Not for me”, and your team gets a notice.",
+          "In Pipelines, “Create real estate pipeline” builds a pipeline with the stages New lead, Qualified, Viewing scheduled, Viewed, Negotiation / Offer, Reservation and Closed won, with real estate lost reasons.",
+        ],
+      },
+      {
+        heading: "Property intake",
+        steps: [
+          "Open Listings intake in the menu. The AI records there the owners who want to sell or rent through you; you can also create one with “New intake”.",
+          "Move each intake through its statuses: New, Contacted, Evaluated, Signed, Rejected or Published. Use the board or list view and the “Assigned to me” filter.",
+          "When it's ready, an admin presses “Publish as listing”: the property is created in the catalog with its details and photos, and you can edit it before sharing it.",
         ],
       },
     ],

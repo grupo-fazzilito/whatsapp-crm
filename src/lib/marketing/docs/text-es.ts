@@ -598,7 +598,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "La lista de tus productos o servicios con precios, fotos, variantes y stock, que usan la IA y la tienda online.",
     body: [
       "El catálogo es la fuente de lo que vendes.",
-      "En Whasalia lo administras en la sección de productos (su nombre depende de tu tipo de negocio): precios, fotos, existencias, variantes, categorías y atributos. Los agentes de IA lo usan para responder y enviar fotos, la tienda online lo muestra y los pedidos toman sus precios. Con el plan mensual también puedes sincronizarlo con el catálogo de WhatsApp.",
+      "En Whasalia lo administras en la sección de productos (su nombre depende de tu tipo de negocio): precios, fotos, existencias, variantes, categorías y atributos. Puedes cargarlo uno por uno o importarlo desde un archivo CSV o Excel. Los agentes de IA lo usan para responder y enviar fotos, la tienda online lo muestra, los pedidos toman sus precios y puedes descargarlo como catálogo en PDF. Con el plan mensual también puedes sincronizarlo con el catálogo de WhatsApp.",
       "Un catálogo al día hace que la IA responda bien sin tener que repetir precios en sus instrucciones.",
     ],
   },
@@ -607,7 +607,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "Tu catálogo como tienda web: el cliente arma su carrito, completa sus datos y el pedido llega a Whasalia.",
     body: [
       "Una tienda online permite vender sin que el cliente tenga que escribir para cada producto.",
-      "En Whasalia la configuras en Tienda online: aspecto, perfiles de envío, recojo en tienda, cargos adicionales y reglas de stock, y luego usas «Publicar tienda». Los pedidos llegan a Pedidos.",
+      "En Whasalia la configuras en Tienda online: aspecto, perfiles de envío, recojo en tienda, cargos adicionales y reglas de stock, y luego usas «Publicar tienda». Los pedidos llegan a Pedidos, y el cliente sigue el suyo en una página propia donde ve el estado y cómo pagar.",
       "Se activa con los módulos de productos y pedidos.",
     ],
   },
@@ -634,7 +634,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "Un mensaje automático antes de cada cita con los botones «Confirmo» y «Cambiar fecha».",
     body: [
       "Los recordatorios reducen las inasistencias.",
-      "En Whasalia se configuran en Automatizaciones → Recordatorios. Se envían solos antes de cada cita confirmada o pendiente; «Confirmo» marca la asistencia y «Cambiar fecha» le deja al cliente elegir otro horario. Si el cliente no escribió en las últimas 24 horas, sale con una plantilla aprobada de WhatsApp.",
+      "En Whasalia se configuran en Automatizaciones → Recordatorios: «24 horas antes», «4 horas antes» y «2 horas antes», y puedes desactivar los que no quieras. Se envían solos antes de cada cita confirmada o pendiente; si se agenda con poca anticipación, solo sale el más cercano. «Confirmo» marca la asistencia y «Cambiar fecha» le deja al cliente elegir otro horario. Si el cliente no escribió en las últimas 24 horas, sale con una plantilla aprobada de WhatsApp.",
       "Cada recordatorio enviado usa 1 crédito.",
     ],
   },
@@ -643,7 +643,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "La integración que crea tus citas como eventos de Google Calendar y no ofrece a los clientes tus horarios ocupados.",
     body: [
       "Google Calendar es el calendario de Google que muchos equipos ya usan.",
-      "En Whasalia puedes conectar un calendario general del negocio en Ajustes → Integraciones, o uno por persona en Ajustes → Perfil → «Mi Google Calendar». Las citas se crean como eventos y los horarios ocupados no se ofrecen a los clientes.",
+      "En Whasalia lo activas en Ajustes → Integraciones y eliges el modo: «Un calendario general» para todo el negocio, o «Uno por profesional», en el que cada persona conecta el suyo en Ajustes → Perfil → «Mi Google Calendar». Las citas se crean como eventos y los horarios ocupados no se ofrecen a los clientes.",
       "Así evitas citas cruzadas entre Whasalia y tu calendario personal.",
     ],
   },
@@ -929,6 +929,133 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
       "Si una persona y la IA responden a la vez, el cliente recibe mensajes cruzados. La pausa lo evita.",
       "En Whasalia la IA se pausa 12 horas en una conversación cuando alguien del equipo responde desde la bandeja, cuando pulsa «Tomar conversación», cuando el agente pasa el chat a una persona o, con coexistencia, cuando respondes desde la app de WhatsApp Business del celular. Durante la pausa, el panel del contacto muestra «IA en pausa hasta las…» con la hora.",
       "Al terminar las 12 horas la IA vuelve a responder sola. Para que vuelva antes, pulsa «Devolver a la IA».",
+    ],
+  },
+  // Ventas, reservas y rubros
+  variante: {
+    term: "Variante",
+    short: "Una versión de un producto, como una talla o un color, con su propio SKU, precio y existencias.",
+    body: [
+      "Las variantes evitan crear un producto distinto por cada talla, color o porción.",
+      "En Whasalia activas «Tiene variantes» al editar un producto y agregas cada una con su nombre y sus opciones (por ejemplo, talla M). Cada variante puede tener su propio SKU, precio y existencias; si dejas el precio vacío, usa el del producto. En «Nuevo pedido» eliges la variante al agregar el producto.",
+      "Con variantes, la IA y tus clientes ven todo junto y el stock se controla por cada versión.",
+    ],
+  },
+  "atributo-de-producto": {
+    term: "Atributo de producto",
+    short: "Un dato que describe tus productos, como la marca o los alérgenos, y que la IA usa para buscar y filtrar.",
+    body: [
+      "Los atributos ordenan lo que vendes con datos propios de tu rubro: marca, material, dormitorios, alérgenos.",
+      "En Whasalia los ves en Ajustes → Configuración del negocio → Industria y módulos, en «Atributos de productos». Tu tipo de negocio trae algunos «del sector» y puedes agregar los tuyos: texto, número, lista de una o varias opciones, o Sí / No. Si marcas «Filtrable», los clientes y la IA pueden filtrar por ese dato.",
+      "Así la IA responde preguntas como «¿tienes algo vegetariano?» sin que lo escribas en sus instrucciones.",
+    ],
+  },
+  "perfil-de-envio": {
+    term: "Perfil de envío",
+    short: "Una regla de costo de envío de la tienda online: gratis, precio fijo, por peso o pago en destino.",
+    body: [
+      "El perfil de envío define cuánto paga el cliente para recibir su pedido de la tienda online.",
+      "En Whasalia los creas en Tienda online → Envíos con «Nuevo perfil». Hay cuatro tipos: «Gratis», «Precio fijo por envío», «Por peso» (con rangos en kg) y «Pago de envío en destino», en el que el cliente le paga al courier o a la agencia al recibir. Cada perfil puede tener un tiempo de entrega y un monto de «Envío gratis desde». El cliente elige uno en el checkout.",
+      "Para publicar la tienda necesitas al menos un perfil activo o el recojo en tienda.",
+    ],
+  },
+  "metodo-de-pago": {
+    term: "Método de pago",
+    short: "Una forma en que tu cliente te paga, como un QR de billetera, una transferencia o efectivo, que verificas a mano.",
+    body: [
+      "Los métodos de pago le dicen al cliente cómo pagarte después de hacer su pedido.",
+      "En Whasalia los agregas en Ajustes → Configuración del negocio → Pedidos y pagos. Los tipos son «Código QR (billetera)», «Transferencia bancaria», «Efectivo», «Tarjeta contra entrega» y «Otro», con sus instrucciones y, si quieres, la imagen del QR. Con «Pedir comprobante», al cliente se le pide una captura del pago.",
+      "Whasalia no cobra estos pagos por ti: llegan directo a tu cuenta y tu equipo los verifica.",
+    ],
+  },
+  "comprobante-de-pago": {
+    term: "Comprobante de pago",
+    short: "La captura del pago que envía el cliente para que tu equipo lo verifique y marque el pedido como pagado.",
+    body: [
+      "El comprobante evita dar por pagado un pedido sin haberlo revisado.",
+      "En Whasalia, si el método de pago pide comprobante, el pedido queda en «Esperando comprobante». Cuando el cliente envía la imagen por el chat, se guarda en el pedido, el pago pasa a «Por verificar» y la conversación se marca como no leída. En el detalle del pedido ves el «Comprobante de pago» y pulsas «Marcar como pagado».",
+      "El filtro «Por verificar» de Pedidos te muestra los pagos que faltan revisar.",
+    ],
+  },
+  "lista-de-espera": {
+    term: "Lista de espera",
+    short: "Los clientes que pidieron que les avises por WhatsApp cuando un producto agotado vuelva a tener stock.",
+    body: [
+      "La lista de espera convierte un «no hay» en una venta futura.",
+      "En Whasalia el cliente toca «Notifícame disponibilidad» en un producto agotado de tu tienda online y queda en Lista de espera. Cuando repones el stock, pulsas «Avisar» o «Avisar a todos» y le llega un WhatsApp. Si pasaron más de 24 horas desde su último mensaje, el aviso sale con la plantilla «Notificar llegada de stock».",
+      "Aparece en el menú con los módulos de productos y pedidos.",
+    ],
+  },
+  "catalogo-en-pdf": {
+    term: "Catálogo en PDF",
+    short: "Tu catálogo descargable, armado con un diseño en Whasalia o subido por ti, que la IA puede enviar por el chat.",
+    body: [
+      "Muchos clientes piden «el catálogo» para verlo con calma o reenviarlo.",
+      "En Whasalia lo preparas en Tienda online → Catálogo: eliges diseño, productos, qué datos se ven, textos y formas de pago, o subes tu propio PDF. Lo descargan tu equipo y tus clientes desde la tienda. Con «Enviar el PDF cuando un cliente pide el catálogo», el agente de IA lo manda por el chat; si tu tienda está publicada, comparte el enlace de la tienda.",
+      "En el plan gratis el PDF lleva al pie «Generado por Whasalia.com»; con el plan pago sale sin esa marca.",
+    ],
+  },
+  "catalogo-de-whatsapp": {
+    term: "Catálogo de WhatsApp",
+    short: "Tus productos dentro de tu WhatsApp, con el ícono de tienda, el carrito y las fichas, cargados desde Whasalia.",
+    body: [
+      "El catálogo de WhatsApp permite que el cliente vea tus productos y arme un carrito sin salir del chat.",
+      "En Whasalia lo conectas en Tienda online → WhatsApp con el enlace del feed de productos, que configuras una vez en Meta Commerce Manager. Meta lee tus productos cada hora. Whasalia es la fuente principal: lo que edites directo en Meta se reemplaza. Los carritos que te envían llegan a Pedidos.",
+      "El feed de productos es una exportación de tu catálogo y está incluido en el plan pago.",
+    ],
+  },
+  profesional: {
+    term: "Profesional",
+    short: "Una persona que atiende citas en tu negocio, con sus días, su horario y los servicios que realiza.",
+    body: [
+      "Registrar a cada profesional permite ofrecer solo los horarios en que de verdad puede atender.",
+      "En Whasalia se activan con el módulo «Profesionales y agenda» y su sección se llama según tu negocio (por ejemplo, Doctores, Barberos o Terapeutas). Cada uno tiene su perfil, su disponibilidad, sus ausencias y los servicios que realiza. Puedes vincularlo a un miembro del equipo con «Usuario del CRM» para que conecte su propio Google Calendar.",
+      "La IA solo ofrece horarios libres de los profesionales marcados como «Disponible para reservas».",
+    ],
+  },
+  servicio: {
+    term: "Servicio",
+    short: "Lo que ofreces con precio y duración, que la IA informa y agenda, y que puedes mostrar en tu tienda online.",
+    body: [
+      "Un servicio es una cita con contenido: un corte, una consulta, una clase.",
+      "En Whasalia se activan con el módulo «Servicios» y su sección se llama según tu negocio (Servicios, Tratamientos o Cursos). Cada uno tiene nombre, categoría, precio (o «Precio «desde»») y duración. Si está «Activo», la IA lo ofrece, y la cita dura lo que dura el servicio.",
+      "También puedes mostrarlo en tu tienda online para que el cliente lo reserve o lo pague desde ahí.",
+    ],
+  },
+  "capacidad-por-horario": {
+    term: "Capacidad por horario",
+    short: "Cuántas reservas se aceptan al mismo tiempo cuando no se asignan a una persona del equipo, por ejemplo las mesas.",
+    body: [
+      "En un restaurante no se reserva con una persona, sino un lugar. La capacidad dice cuántas reservas caben en el mismo horario.",
+      "En Whasalia se configura en Ajustes → Configuración del negocio → Industria y módulos, en «Máximo de reservas por horario». Aparece con el módulo de reservas en los tipos de negocio en que las reservas no se asignan a un profesional.",
+      "Cuando un horario llega al máximo, deja de ofrecerse a los clientes.",
+    ],
+  },
+  captacion: {
+    term: "Captación",
+    short: "Un propietario que quiere vender o alquilar su inmueble con tu inmobiliaria, registrado en Whasalia.",
+    body: [
+      "En una inmobiliaria, captar propiedades es tan importante como venderlas.",
+      "En Whasalia, con el tipo de negocio Inmobiliaria, aparece la sección Captación. La IA registra a los propietarios desde el chat, o tu equipo crea una con «Nueva captación». Cada una pasa por los estados Nueva, Contactado, Evaluada, Firmada, Descartada y Publicada, y se ve como tablero o lista.",
+      "Con «Publicar como propiedad», un administrador crea la propiedad en el catálogo con sus datos y fotos.",
+    ],
+  },
+  "perfil-del-lead": {
+    term: "Perfil del lead",
+    short: "Lo que busca un cliente inmobiliario (operación, zona, presupuesto, tipo de propiedad) con un puntaje de 0 a 100.",
+    body: [
+      "El perfil del lead resume qué busca el cliente para mostrarle propiedades que le sirvan.",
+      "En Whasalia lo ves en el panel del contacto dentro del chat, en inmobiliarias. La IA lo completa mientras conversa y tu equipo lo puede editar: operación, zonas, tipo de propiedad, presupuesto, dormitorios, financiamiento, plazo y si quiere alertas de nuevas propiedades. El puntaje sube con datos completos, presupuesto, financiamiento, plazo e interacción.",
+      "En «Coincidencias» ves las propiedades activas que encajan y las envías con «Enviar al chat».",
+    ],
+  },
+  "asignacion-de-leads": {
+    term: "Asignación de leads",
+    short: "Reglas que asignan cada lead inmobiliario calificado a un agente o a un grupo según operación, zona y presupuesto.",
+    body: [
+      "La asignación de leads lleva cada cliente al asesor que conoce esa zona o ese tipo de operación.",
+      "En Whasalia se configura en Ajustes → Configuración del negocio → Asignación de leads, en inmobiliarias. Cada regla tiene condiciones y un destino: «Un agente» o «Un equipo (por turnos)». Se evalúan de arriba hacia abajo y gana la primera que coincide. Solo se asignan conversaciones que aún no tienen responsable.",
+      "Solo los administradores cambian las reglas.",
     ],
   },
 }
@@ -1969,45 +2096,33 @@ export const HELP_ES: Record<string, HelpText> = {
   },
   "catalogo-pedidos-y-reservas": {
     title: "Catálogo, pedidos y reservas",
-    summary: "Carga tus productos o servicios, recibe pedidos por el chat o la tienda online y agenda citas en tus horarios libres.",
+    summary: "Un mapa de lo que puedes usar para vender y agendar en Whasalia, y en qué artículo se explica cada parte.",
     sections: [
       {
         heading: "Activa los módulos",
         paragraphs: [
-          "En Ajustes → Configuración del negocio → Industria y módulos activa lo que usas: Productos, Pedidos, Servicios, Citas y reservas, Profesionales y agenda. Los nombres de las secciones se adaptan a tu negocio.",
+          "En Ajustes → Configuración del negocio → Industria y módulos activa lo que usas: Productos, Pedidos, Servicios, Citas y reservas, Profesionales y agenda. Al elegir tu tipo de negocio se activan los recomendados, y los nombres de las secciones se adaptan a tu rubro (lo explica «Tipos de negocio: qué cambia según tu rubro»).",
         ],
       },
       {
-        heading: "Catálogo",
+        heading: "Vender productos",
         bullets: [
-          "Carga precios, fotos, existencias, variantes, categorías y atributos.",
-          "Los agentes de IA con la habilidad Catálogo buscan productos y comparten precios y fotos.",
-          "Con el plan mensual puedes publicar tus productos en el catálogo de WhatsApp desde Tienda online → WhatsApp.",
+          "Productos: fotos, precios, variantes, categorías, atributos e importación desde Excel. Ver «Cargar y organizar tus productos».",
+          "Los agentes de IA con la habilidad Catálogo buscan productos y comparten precios y fotos; con la habilidad Pedidos toman pedidos por el chat.",
+          "Pedidos: estados, verificación de pagos y avisos al cliente. Ver «Gestionar pedidos: estados, pagos y avisos al cliente».",
+          "Opciones de entrega y métodos de pago de los pedidos por chat. Ver «Entregas y métodos de pago».",
+          "Tienda online: envíos, cargos, stock y servicios en la tienda. Ver «Publicar tu tienda online».",
+          "Catálogo en PDF, catálogo de WhatsApp (plan pago) y lista de espera, cada uno con su artículo.",
         ],
       },
       {
-        heading: "Pedidos y tienda online",
+        heading: "Agendar citas",
         bullets: [
-          "Con la habilidad Pedidos, el agente de IA toma pedidos por el chat. También puedes registrar uno con «Nuevo pedido».",
-          "En Pedidos confirmas, avanzas el estado y verificas el pago.",
-          "Los métodos de pago se configuran en Ajustes → Configuración del negocio → Pedidos y pagos; se muestran al cliente después del pedido y se verifican a mano.",
-          "En Tienda online configuras envíos, recojo en tienda y stock, y pulsas «Publicar tienda». Los pedidos de la tienda llegan a Pedidos.",
-        ],
-      },
-      {
-        heading: "Reservas y citas",
-        bullets: [
-          "La disponibilidad se calcula con tu horario de atención y lo ya agendado.",
-          "Con la habilidad Citas y reservas, el agente de IA consulta, agenda y reprograma.",
-          "Con «Enviar agenda al cliente», el cliente elige día y hora tocando opciones en el chat, sin IA y sin gastar créditos.",
-          "Google Calendar: conecta uno general en Ajustes → Integraciones o el tuyo en Ajustes → Perfil → «Mi Google Calendar». Los horarios ocupados no se ofrecen.",
-          "Calendly: conéctalo en Ajustes → Integraciones → «Nueva integración».",
-        ],
-      },
-      {
-        heading: "Recordatorios",
-        paragraphs: [
-          "En Automatizaciones → Recordatorios configuras el mensaje que sale antes de cada cita, con los botones «Confirmo» y «Cambiar fecha». Si el cliente no escribió en las últimas 24 horas, se envía con una plantilla aprobada de WhatsApp. Cada recordatorio usa 1 crédito.",
+          "Reservas: lista y calendario, agendar a mano, estados y mensajes al cliente. Ver «Agendar y gestionar reservas».",
+          "Profesionales y servicios: horarios, ausencias, precios y duraciones. Ver «Profesionales, horarios y servicios».",
+          "Con la habilidad Citas y reservas, el agente de IA consulta, agenda y reprograma. Con «Enviar agenda», el cliente elige día y hora tocando opciones en el chat, sin IA y sin gastar créditos.",
+          "Google Calendar (un calendario general o uno por profesional) y Calendly. Ver «Conectar Google Calendar y Calendly».",
+          "Recordatorios 24, 4 y 2 horas antes, con «Confirmo» y «Cambiar fecha». Ver «Recordatorios automáticos de citas».",
         ],
       },
     ],
@@ -2874,6 +2989,562 @@ export const HELP_ES: Record<string, HelpText> = {
           "Si ves muchos «Pasó a humano», revisa sus «Palabras para pasar con una persona» y sus instrucciones.",
           "Si ves «Transferencia a otro agente» hacia el agente equivocado, mejora el «Qué atiende este agente» de cada uno.",
           "Después prueba los cambios en la pestaña Probar.",
+        ],
+      },
+    ],
+  },
+  // Ventas, reservas y rubros
+  "productos-del-catalogo": {
+    title: "Cargar y organizar tus productos",
+    summary: "Agrega tus productos con fotos, precios, variantes y existencias, ordénalos por categorías e impórtalos desde Excel, para que la IA y tu tienda los usen.",
+    sections: [
+      {
+        heading: "Dónde está",
+        paragraphs: [
+          "Con el módulo Productos activo, entra a Productos en el menú. La sección se llama según tu negocio, por ejemplo Menú o Propiedades. Solo los administradores pueden crear y editar; el resto del equipo lo ve en modo de solo lectura.",
+        ],
+      },
+      {
+        heading: "Crear un producto",
+        steps: [
+          "Pulsa el botón para agregar uno nuevo.",
+          "En «Información básica», escribe el nombre, la descripción y la categoría.",
+          "En «Precio e inventario», pon el precio o marca «Precio a consultar (sin precio público)». Si pones un «Precio anterior» mayor, se muestra tachado. Activa «Controlar existencias» para llevar el stock.",
+          "En «Fotos», sube hasta 10 imágenes JPG, PNG, WebP o GIF de hasta 8 MB. La primera foto es la portada y la que envía la IA.",
+          "Completa las «Características» de tu rubro y, en «Visibilidad», deja «Activo» para que lo vean la IA y tus clientes. «Destacado» hace que la IA lo ofrezca primero.",
+          "Pulsa «Guardar».",
+        ],
+      },
+      {
+        heading: "Variantes",
+        paragraphs: [
+          "Si vendes tallas, colores o porciones, activa «Tiene variantes» y agrega cada una con su nombre y sus opciones. Cada variante puede tener su propio SKU, precio y existencias; si dejas su precio vacío, usa el del producto.",
+        ],
+      },
+      {
+        heading: "Categorías y atributos",
+        bullets: [
+          "Con «Categorías» creas, renombras, ordenas o eliminas categorías. Si eliminas una, sus productos quedan sin categoría, no se borran.",
+          "Los «Atributos de productos» (marca, material, alérgenos…) se configuran en Ajustes → Configuración del negocio → Industria y módulos. Si marcas uno como «Filtrable», los clientes y la IA pueden filtrar por él.",
+        ],
+      },
+      {
+        heading: "Importar desde Excel o CSV",
+        steps: [
+          "Pulsa «Importar». Si quieres, primero usa «Descargar plantilla», que trae las columnas de tu tipo de negocio y una fila de ejemplo.",
+          "Sube un archivo CSV, XLSX o XLS de hasta 2.000 filas y 10 MB. La primera fila debe tener los nombres de las columnas.",
+          "Indica a qué campo corresponde cada columna. «Nombre» es obligatorio.",
+          "Revisa las filas: las que tienen un SKU que ya existe actualizan ese producto, las demás se crean y las categorías nuevas se crean solas. Las filas con errores no se importan.",
+          "Pulsa «Importar» y revisa el resultado.",
+        ],
+      },
+      {
+        heading: "Trabajar con muchos productos",
+        bullets: [
+          "Busca por nombre, SKU o característica, y filtra por categoría, estado, destacados o con existencias.",
+          "Cambia entre la vista de lista y la de cuadrícula.",
+          "Selecciona varios para activarlos, desactivarlos, cambiarles la categoría o eliminarlos. Al eliminar un producto se borran también sus variantes y fotos.",
+        ],
+      },
+    ],
+  },
+  "catalogo-en-pdf": {
+    title: "Tu catálogo en PDF",
+    summary: "Arma un catálogo en PDF con tu diseño o sube el tuyo, para que tu equipo lo descargue y la IA lo envíe cuando un cliente lo pida.",
+    sections: [
+      {
+        heading: "Dónde está",
+        paragraphs: [
+          "Ve a Tienda online → Catálogo. Ahí ves «Catálogo en PDF», con el botón «Diseño del PDF» para armarlo y «Descargar PDF» para bajarlo con el diseño guardado. Se actualiza solo cuando cambias productos, precios o el diseño.",
+        ],
+      },
+      {
+        heading: "Armar el diseño",
+        bullets: [
+          "«Diseño»: el estilo (Clásico, Vitrina o Boutique), los «Productos por hoja», el color principal, el logo y el fondo.",
+          "«Productos»: todos los activos, por categorías o elegidos uno por uno; «Solo con stock» y «Agrupar por categoría». Con «Personalizar productos» eliges la foto principal, fotos extra, un texto y campos propios para cada uno.",
+          "«Qué se ve»: activa o desactiva foto, precio, precio anterior, SKU, stock, descripción, categoría, variantes, atributos y etiquetas.",
+          "«Textos»: portada, encabezado, pie de página, números de página y un texto al inicio y al final.",
+          "«Pagos»: tus formas de pago activas de Pedidos y pagos, o un texto propio, con o sin códigos QR.",
+        ],
+        paragraphs: [
+          "La vista previa se actualiza sola. Pulsa «Guardar diseño» cuando termines.",
+        ],
+      },
+      {
+        heading: "Usar tu propio PDF",
+        paragraphs: [
+          "Si ya tienes un catálogo hecho, por ejemplo en Canva, en «Archivo y agente» elige «Mi propio PDF» y súbelo (hasta 20 MB). Ese pasa a ser tu catálogo; el diseño se guarda, pero no se usa mientras tengas elegido tu PDF.",
+        ],
+      },
+      {
+        heading: "Que la IA lo envíe",
+        paragraphs: [
+          "En «Archivo y agente» activa «Enviar el PDF cuando un cliente pide el catálogo». Si tu tienda online no está publicada, el agente de IA envía el PDF por el chat. Si está publicada, comparte el enlace de la tienda, desde donde también se puede descargar el PDF.",
+        ],
+      },
+      {
+        heading: "Plan gratis y plan pago",
+        paragraphs: [
+          "En el plan gratis, el PDF lleva al pie «Generado por Whasalia.com». Con el plan pago sale sin esa marca.",
+        ],
+      },
+    ],
+  },
+  "gestionar-pedidos": {
+    title: "Gestionar pedidos: estados, pagos y avisos al cliente",
+    summary: "Revisa los pedidos que llegan por el chat, la tienda o tu equipo, avanza su estado, verifica los pagos y avisa al cliente.",
+    sections: [
+      {
+        heading: "De dónde llegan",
+        paragraphs: [
+          "Con el módulo Pedidos activo, entra a Pedidos en el menú. El contador muestra los pedidos nuevos. Cada pedido indica su origen: Asistente IA, Botones del chat, Registrado por el equipo, Chat web, Tienda online, Catálogo de WhatsApp o Tienda conectada (WooCommerce, VTEX, PrestaShop).",
+        ],
+      },
+      {
+        heading: "Ver y filtrar",
+        bullets: [
+          "Las pestañas separan los estados: Todos, Nuevos, Confirmados, En preparación, Listos, En camino, Entregados y Cancelados.",
+          "Cambia entre la vista «Lista» y «Tablero».",
+          "Filtra por pago (por ejemplo, «Por verificar»), busca por número, cliente o teléfono, o elige un rango de fechas.",
+          "Activa el sonido para escuchar un aviso cuando llega un pedido nuevo.",
+        ],
+      },
+      {
+        heading: "Avanzar el estado",
+        steps: [
+          "Abre el pedido para ver el cliente, la entrega, los productos, el total, el pago y el «Historial».",
+          "Pulsa «Confirmar» y luego avanza: En preparación, Listo, En camino y Entregado. En los servicios, usa «Marcar como realizado».",
+          "Deja marcado «Notificar al cliente» si quieres que reciba un mensaje con el cambio. Solo se puede si el pedido tiene una conversación.",
+          "Para anularlo, usa «Cancelar pedido». El motivo es opcional y se le envía al cliente.",
+        ],
+      },
+      {
+        heading: "Verificar el pago",
+        bullets: [
+          "El pago puede estar en Pago pendiente, Esperando comprobante, Por verificar, Pagado o Reembolsado.",
+          "Si el método de pago pide comprobante y el cliente envía la captura por el chat, se guarda en el pedido y el pago pasa a «Por verificar».",
+          "Revisa el «Comprobante de pago» en el detalle y pulsa «Marcar como pagado». Los pagos se verifican a mano: Whasalia no cobra por ti.",
+        ],
+      },
+      {
+        heading: "Registrar un pedido",
+        paragraphs: [
+          "Para un pedido tomado por teléfono o en persona, pulsa «Nuevo pedido», busca al cliente por nombre o teléfono, agrega los productos (y su variante) con su cantidad y, si es delivery, la dirección. Los precios se toman del catálogo; los productos con precio a consultar o en otra moneda no se pueden agregar.",
+        ],
+      },
+    ],
+  },
+  "entregas-y-metodos-de-pago": {
+    title: "Entregas y métodos de pago",
+    summary: "Elige cómo entregas los pedidos hechos por el chat, el costo de delivery, el pedido mínimo y las formas de pago que ve tu cliente.",
+    sections: [
+      {
+        heading: "Dónde está",
+        paragraphs: [
+          "Ve a Ajustes → Configuración del negocio → Pedidos y pagos. La pestaña aparece cuando tienes activo el módulo Pedidos. Esta configuración aplica a los pedidos hechos por el chat; los envíos de la tienda online se configuran aparte, en Tienda online → Envíos.",
+        ],
+      },
+      {
+        heading: "Entregas",
+        bullets: [
+          "«Opciones de entrega habilitadas»: Recojo en tienda, Delivery y Consumo en el local. Habilita al menos una.",
+          "«Costo de delivery»: lo que se suma a los pedidos con delivery.",
+          "«Pedido mínimo»: el monto mínimo para pedir. 0 significa sin mínimo.",
+          "«Avisar al cliente cuando cambie el estado»: se le envía un mensaje en la conversación al confirmar, preparar, despachar o entregar. Puedes desactivarlo en cada pedido.",
+        ],
+      },
+      {
+        heading: "Métodos de pago",
+        steps: [
+          "Pulsa «Agregar método de pago».",
+          "Escribe el nombre que verá el cliente, por ejemplo Yape, Plin o el nombre de tu banco.",
+          "Elige el tipo: Código QR (billetera), Transferencia bancaria, Efectivo, Tarjeta contra entrega u Otro.",
+          "Escribe las instrucciones (titular, número, CCI) y, para un QR, sube su imagen. Todo lo que escribas lo verá el cliente.",
+          "Activa «Pedir comprobante» si quieres que el cliente envíe una captura del pago.",
+        ],
+        paragraphs: [
+          "Los métodos se le muestran al cliente después de hacer su pedido y puedes activarlos, desactivarlos u ordenarlos. Los pagos llegan directo a tu cuenta y tu equipo los verifica a mano en Pedidos.",
+        ],
+      },
+    ],
+  },
+  "tienda-online": {
+    title: "Publicar tu tienda online",
+    summary: "Convierte tu catálogo en una tienda web donde el cliente arma su carrito, elige envío y pago, y sigue su pedido.",
+    sections: [
+      {
+        heading: "Qué necesitas",
+        paragraphs: [
+          "Tienda online aparece en el menú cuando tienes activos los módulos Productos y Pedidos. Solo los administradores pueden cambiarla. Para publicarla necesitas:",
+        ],
+        bullets: [
+          "Los pedidos activos.",
+          "Un perfil de envío activo o el recojo en tienda.",
+          "Un método de pago activo, en Ajustes → Configuración del negocio → Pedidos y pagos.",
+          "Al menos un producto activo con precio o un servicio visible en la tienda.",
+        ],
+      },
+      {
+        heading: "General",
+        bullets: [
+          "«Aspecto»: la frase de la tienda, la imagen de portada, el color principal y el WhatsApp de la tienda (si lo dejas vacío, se usa el teléfono del negocio).",
+          "«Dirección de tu tienda»: el nombre que va en el enlace. Si la cambias, los enlaces anteriores siguen funcionando y llevan a la nueva.",
+          "«Recojo en tienda», con la dirección de recojo, y una «Nota en el checkout».",
+          "«Stock y lista de espera»: ocultar el stock, mostrar la cantidad o solo «¡Casi agotado!» cuando quedan pocas unidades, y el botón «Notifícame disponibilidad» en los productos agotados. Cada producto puede tener su propia regla.",
+          "«Servicios»: si ofreces «Pagar en el local» al reservar servicios.",
+        ],
+        paragraphs: [
+          "Pulsa «Publicar tienda». Mientras no la publiques, solo tu equipo la ve en vista previa.",
+        ],
+      },
+      {
+        heading: "Envíos y cargos",
+        bullets: [
+          "En Envíos crea «Perfiles de envío»: Gratis, Precio fijo por envío, Por peso (por rangos en kg, con el peso de cada producto) o Pago de envío en destino. Cada uno puede tener tiempo de entrega y «Envío gratis desde».",
+          "«Cargos adicionales»: montos fijos, como el empaquetado, que se suman a los pedidos con envío. Pueden ser obligatorios u opcionales, y no se cobran cuando el cliente recoge en tienda.",
+        ],
+      },
+      {
+        heading: "Servicios en la tienda",
+        paragraphs: [
+          "En cada servicio, en su bloque «Tienda online», eliges «Mostrar en la tienda» y qué pasa al comprarlo: «El cliente reserva su cita» (elige día y hora entre tus horarios libres) o «Se coordina después» (la fecha se acuerda por chat). También puedes cambiar ahí si permite «Pagar en el local».",
+        ],
+      },
+      {
+        heading: "El pedido del cliente",
+        paragraphs: [
+          "Los pedidos de la tienda llegan a Pedidos. Al terminar la compra, el cliente llega a la página de su pedido, con su propio enlace, donde ve el estado, el pago y cómo pagar, con las instrucciones y el QR del método que eligió. Si el método pide comprobante, tiene un botón para enviártelo por WhatsApp.",
+        ],
+      },
+    ],
+  },
+  "catalogo-de-whatsapp": {
+    title: "Mostrar tus productos en el catálogo de WhatsApp",
+    summary: "Conecta tu catálogo con WhatsApp para que tus clientes vean tus productos y te envíen su carrito sin salir del chat.",
+    sections: [
+      {
+        heading: "Qué es",
+        paragraphs: [
+          "Con el catálogo conectado, tu WhatsApp muestra el ícono de tienda en el chat, el carrito y las fichas de producto. Whasalia es la fuente principal: lo que edites directamente en Meta Commerce Manager se reemplaza en la siguiente sincronización.",
+          "El feed de productos es una exportación de tu catálogo y está incluido en el plan pago. Necesitas un número de WhatsApp conectado en Canales.",
+        ],
+      },
+      {
+        heading: "Conectarlo (una sola vez)",
+        steps: [
+          "Ve a Tienda online → WhatsApp y, en «Conectar con el feed de productos», crea y copia el «Enlace del feed».",
+          "Entra a Meta Commerce Manager con la cuenta de negocio de tu WhatsApp y crea un catálogo de tipo «Comercio electrónico», o elige uno que ya tengas.",
+          "En el catálogo ve a Catálogo → Orígenes de datos → Agregar artículos → Feed de datos → «Feed programado». Pega el enlace, elige «Cada hora» y la moneda de tu tienda.",
+          "En WhatsApp Manager → Catálogo, conecta ese catálogo a tu número y activa «Mostrar catálogo» y «Carrito».",
+        ],
+      },
+      {
+        heading: "Cómo se mantiene al día",
+        bullets: [
+          "Meta lee tus productos cada hora: los cambios de precio, fotos o stock tardan hasta 1 hora en verse en WhatsApp.",
+          "Si un cliente pide algo que ya se agotó, Whasalia revisa el stock real y le avisa antes de crear el pedido.",
+          "En «Productos que no se envían a WhatsApp» ves cuáles quedan fuera: desactivados, sin foto, sin precio o en otra moneda.",
+          "Si cambias el enlace con «Cambiar enlace», el anterior deja de funcionar y tienes que pegar el nuevo en Meta.",
+        ],
+      },
+      {
+        heading: "Los carritos",
+        paragraphs: [
+          "Cuando un cliente te envía su carrito por WhatsApp, el pedido aparece en Pedidos y el cliente recibe un enlace para elegir el envío y cómo pagar. Los productos enlazan a tu tienda online, así que conviene tenerla publicada.",
+        ],
+      },
+    ],
+  },
+  "lista-de-espera": {
+    title: "Lista de espera: avisar cuando vuelve el stock",
+    summary: "Guarda a los clientes que quieren un producto agotado y avísales por WhatsApp cuando lo repongas.",
+    sections: [
+      {
+        heading: "Cómo se llena",
+        paragraphs: [
+          "En Tienda online → General, en «Stock y lista de espera», activa el botón «Notifícame disponibilidad» en productos agotados (cada producto también puede mostrarlo o no). El cliente deja su WhatsApp y queda en Lista de espera, que aparece en el menú con los módulos Productos y Pedidos.",
+        ],
+      },
+      {
+        heading: "Avisar a los clientes",
+        steps: [
+          "Repón el stock del producto. En Productos verás el aviso «Ya hay stock: puedes avisar a…».",
+          "Entra a Lista de espera, pestaña «Esperando».",
+          "Pulsa «Avisar» en una persona o «Avisar a todos» en el producto. El aviso llega por WhatsApp.",
+          "Los avisados pasan a la pestaña «Avisados». Con «Quitar de la lista» sacas a alguien sin avisarle.",
+        ],
+      },
+      {
+        heading: "La plantilla «Notificar llegada de stock»",
+        paragraphs: [
+          "WhatsApp solo deja escribir libremente hasta 24 horas después del último mensaje del cliente. Pasado ese tiempo, el aviso sale con la plantilla «Notificar llegada de stock». Whasalia la deja lista: pulsa «Enviar a Meta» para que la aprueben. Mientras está en revisión, solo puedes avisar a quien te escribió en las últimas 24 horas.",
+        ],
+      },
+      {
+        heading: "Si un aviso no sale",
+        bullets: [
+          "El producto aún no tiene stock.",
+          "No hay un número de WhatsApp conectado.",
+          "Pasaron más de 24 horas y la plantilla falta, no está aprobada o Meta la rechazó.",
+          "WhatsApp no aceptó el mensaje.",
+        ],
+      },
+    ],
+  },
+  "reservas-y-agenda": {
+    title: "Agendar y gestionar reservas",
+    summary: "Mira tu agenda en lista o calendario, agenda citas a mano, cambia su estado y envía mensajes al cliente.",
+    sections: [
+      {
+        heading: "Dónde está",
+        paragraphs: [
+          "Con el módulo Citas y reservas activo, la sección aparece en el menú con el nombre de tu negocio: Citas, Turnos, Reservas, Clases o Visitas. Arriba ves las citas de hoy, las que faltan confirmar, las de los próximos 7 días y la tasa de cancelaciones (incluye inasistencias).",
+        ],
+      },
+      {
+        heading: "Ver tu agenda",
+        bullets: [
+          "Cambia entre «Lista» y «Calendario». En el calendario, haz doble clic en un día para agendar.",
+          "Filtra por periodo (Próximas, Hoy, Anteriores o Todas), por estado y por profesional, o busca por nombre, teléfono o servicio.",
+          "Cada cita muestra su origen: Agendado por IA, Manual, Flujo o Agenda del chat.",
+        ],
+      },
+      {
+        heading: "Agendar una cita",
+        steps: [
+          "Pulsa «Agendar».",
+          "Busca al cliente por nombre o teléfono, o crea uno con «Nuevo contacto».",
+          "Elige el servicio y el profesional, o «Cualquiera disponible».",
+          "Elige la fecha y uno de los «Horarios disponibles», que se calculan con tu horario de atención y lo ya agendado. Ajusta la duración y, si aplica, el número de personas.",
+          "Agrega «Notas internas» si quieres y deja «Avisar al cliente» para enviarle la confirmación por su canal.",
+          "Pulsa «Guardar». Si el horario choca con otra cita o está fuera de tu horario, puedes usar «Guardar de todos modos» si lo acordaste con el cliente.",
+        ],
+      },
+      {
+        heading: "Estados y mensajes",
+        bullets: [
+          "Los estados son Pendiente, Confirmado, Completado, Cancelado y No asistió.",
+          "En «Mensajes al cliente» envías la «Confirmación», un «Recordatorio» en ese momento, la «Opinión» (pide una calificación del 1 al 5) o un «Seguimiento» después de la visita.",
+          "El historial del cliente muestra sus citas anteriores y sus opiniones.",
+        ],
+      },
+      {
+        heading: "Otras formas de agendar",
+        bullets: [
+          "El agente de IA con la habilidad Citas y reservas consulta, agenda y reprograma en el chat.",
+          "Con «Enviar agenda» en el chat, el cliente elige día y hora tocando opciones, sin la IA y sin gastar créditos.",
+          "Los flujos pueden incluir un paso de agenda.",
+          "Si tus servicios están en la tienda online, el cliente puede reservar al comprarlos.",
+        ],
+      },
+    ],
+  },
+  "profesionales-y-servicios": {
+    title: "Profesionales, horarios y servicios",
+    summary: "Registra a las personas que atienden citas con sus horarios y ausencias, y los servicios que ofreces con su precio y duración.",
+    sections: [
+      {
+        heading: "Profesionales",
+        paragraphs: [
+          "Con el módulo Profesionales y agenda, la sección aparece en el menú con el nombre de tu negocio (por ejemplo, Equipo, Doctores o Barberos). Son las personas que atienden citas, no los miembros de Ajustes → Miembros. Solo los administradores los editan. Cada profesional tiene tres pestañas:",
+        ],
+        bullets: [
+          "«Perfil»: nombre, puesto o especialidad, contacto, formación, experiencia, tarifa, idiomas, foto y biografía (la IA puede usarla para presentarle). Con «Usuario del CRM» lo vinculas a un miembro del equipo si también atiende chats, y con «Disponible para reservas» decides si se le ofrecen citas.",
+          "«Disponibilidad»: sus días de trabajo y su turno. Opcionalmente, «Horarios fijos»: si un día los tiene, solo se ofrecen esas horas de inicio. Usa «Generar para este día» o «Generar para todos sus días», y haz clic en un horario para pausarlo.",
+          "«Ausencias»: vacaciones, días libres o un horario distinto en una fecha.",
+        ],
+      },
+      {
+        heading: "Qué servicios realiza cada uno",
+        paragraphs: [
+          "En el profesional, marca los servicios que realiza. Si no marcas ninguno, la IA podrá ofrecerle cualquiera. La IA solo ofrece horarios libres de profesionales activos, dentro de su turno y del horario del negocio.",
+        ],
+      },
+      {
+        heading: "Servicios",
+        paragraphs: [
+          "Con el módulo Servicios, la sección se llama según tu negocio (Servicios, Tratamientos o Cursos). Si también vendes productos, está junto a Productos. Cada servicio tiene:",
+        ],
+        bullets: [
+          "Nombre, descripción y categoría.",
+          "Precio en la moneda del negocio; marca «Precio «desde»» si puede variar.",
+          "«Duración (min)», entre 5 y 1440. Las citas de ese servicio duran eso.",
+          "«Activo (la IA lo ofrece)».",
+          "El bloque «Tienda online», para mostrarlo en tu tienda y elegir cómo se reserva y si permite «Pagar en el local».",
+        ],
+      },
+      {
+        heading: "Duración de las citas sin servicio",
+        paragraphs: [
+          "Para citas que no tienen un servicio, la duración y cada cuánto empiezan (15, 30 o 60 minutos) se configuran en Ajustes → Configuración del negocio → Horarios, en «Duración y horarios de las citas».",
+        ],
+      },
+    ],
+  },
+  "google-calendar-y-calendly": {
+    title: "Conectar Google Calendar y Calendly",
+    summary: "Sincroniza tus citas con Google Calendar, con un calendario general o uno por profesional, o agenda con tu cuenta de Calendly.",
+    sections: [
+      {
+        heading: "Antes de empezar",
+        paragraphs: [
+          "Las dos integraciones necesitan el módulo Citas y reservas. Se activan en Ajustes → Integraciones con «Nueva integración», donde un administrador elige Google Calendar o Calendly.",
+        ],
+      },
+      {
+        heading: "Google Calendar: elige el modo",
+        bullets: [
+          "«Un calendario general»: todas las citas van a un solo Google Calendar del negocio, y lo ocupado ahí no se ofrece a los clientes.",
+          "«Uno por profesional»: cada profesional conecta su propio Google Calendar y atiende su agenda de forma individual.",
+        ],
+        paragraphs: [
+          "Cada cita se crea como evento con su misma duración. Al cambiar de modo, las próximas citas se pasan al calendario elegido.",
+        ],
+      },
+      {
+        heading: "Conectar el calendario de un profesional",
+        steps: [
+          "Vincula al profesional con su usuario en su perfil, con «Usuario del CRM».",
+          "La persona entra a Ajustes → Perfil → «Mi Google Calendar» y pulsa «Conectar Google Calendar». Un administrador también puede conectarlo desde Ajustes → Integraciones.",
+          "Acepta los permisos de Google. Si Google retira el acceso, verás «Acceso revocado» y tendrás que reconectar.",
+        ],
+      },
+      {
+        heading: "Calendly",
+        steps: [
+          "En Ajustes → Integraciones, activa Calendly y pulsa «Conectar Calendly».",
+          "En «Tipos de cita», elige qué servicio de Whasalia reserva cada tipo de cita de Calendly y, si quieres, el personal. Los que no tengan servicio no se usan. Un servicio solo puede estar ligado a un tipo de cita.",
+          "Pulsa «Guardar».",
+        ],
+        paragraphs: [
+          "Tu agente de IA ofrece los horarios libres de Calendly y reserva en el chat, o envía el enlace si tu plan de Calendly no permite reservar desde Whasalia. Las citas y cancelaciones hechas en Calendly se registran en Whasalia.",
+        ],
+      },
+      {
+        heading: "Límites de Calendly",
+        bullets: [
+          "Para reservar en Calendly, el contacto necesita un correo electrónico en su ficha.",
+          "Las citas de Calendly no se pueden mover desde Whasalia: cancélala y crea una nueva.",
+          "Los servicios vinculados a Calendly se reservan en Calendly, también desde «Enviar agenda».",
+        ],
+      },
+    ],
+  },
+  "recordatorios-de-citas": {
+    title: "Recordatorios automáticos de citas",
+    summary: "Envía recordatorios antes de cada cita con botones para confirmar o cambiar la fecha, y reduce las inasistencias.",
+    sections: [
+      {
+        heading: "Dónde están",
+        paragraphs: [
+          "Ve a Automatizaciones → Recordatorios. Aparece cuando tienes activo el módulo Citas y reservas. Solo los administradores pueden cambiarlos.",
+        ],
+      },
+      {
+        heading: "Cuándo se envían",
+        bullets: [
+          "Hay tres recordatorios: «24 horas antes», «4 horas antes» y «2 horas antes». Puedes desactivar los que no quieras.",
+          "Se envían solos antes de cada cita confirmada o pendiente.",
+          "Si se agenda con poca anticipación, solo sale el recordatorio más cercano.",
+        ],
+      },
+      {
+        heading: "Los botones",
+        bullets: [
+          "«Confirmo» marca la cita como confirmada.",
+          "«Cambiar fecha» le muestra al cliente los horarios libres para elegir otro; al elegirlo, el horario anterior se cancela solo. Si no se puede, alguien del equipo lo ayuda.",
+        ],
+      },
+      {
+        heading: "Tu propio texto",
+        paragraphs: [
+          "En «Texto propio (opcional)» puedes escribir tu mensaje con {nombre}, {cita}, {servicio}, {profesional}, {fecha}, {hora} y {negocio}. Si lo dejas vacío, se usa el texto predeterminado.",
+        ],
+      },
+      {
+        heading: "Plantilla y créditos",
+        paragraphs: [
+          "Si el cliente no escribió en las últimas 24 horas, el recordatorio sale con una plantilla de WhatsApp aprobada por Meta, con los mismos dos botones. Whasalia la crea y la envía a revisión sola; ves su estado en la misma página.",
+          "Cada recordatorio enviado cuesta 1 crédito. Si uno no sale, la cita muestra el motivo.",
+        ],
+      },
+    ],
+  },
+  "tipos-de-negocio": {
+    title: "Tipos de negocio: qué cambia según tu rubro",
+    summary: "Al elegir tu tipo de negocio, Whasalia adapta los nombres, los módulos y los datos de tu catálogo a tu rubro.",
+    sections: [
+      {
+        heading: "Dónde se elige",
+        paragraphs: [
+          "Lo eliges al crear tu negocio y lo cambias en Ajustes → Configuración del negocio → Industria y módulos, en «Tipo de negocio». Define los nombres que ve tu equipo, los módulos recomendados y cómo se comporta la IA.",
+        ],
+      },
+      {
+        heading: "Los tipos disponibles",
+        bullets: [
+          "Clínica / Consultorio: Doctores y Pacientes, con citas y servicios.",
+          "Barbería: Barberos y Turnos, con servicios y productos.",
+          "Spa / Salón de belleza: Terapeutas, Tratamientos y Reservas, con productos.",
+          "Academia / Clases particulares: Profesores, Cursos, Clases y Alumnos.",
+          "Restaurante / Cafetería: Reservaciones, Platillos y Menú, con pedidos.",
+          "Tienda / E-commerce: productos y pedidos.",
+          "Inmobiliaria: Asesores, Visitas y Propiedades, con captación de propiedades, perfil del lead y asignación de leads.",
+          "Otro negocio: servicios, citas y productos.",
+        ],
+      },
+      {
+        heading: "Qué se adapta",
+        bullets: [
+          "Los nombres del menú y de las pantallas. Puedes cambiarlos en «Nombres personalizados».",
+          "Los módulos que se activan al elegirlo, marcados como «Recomendado». Puedes activar cualquier otro.",
+          "Los «Atributos de productos» del sector, como alérgenos en un restaurante o dormitorios en una inmobiliaria.",
+          "La plantilla para importar productos, que trae las columnas de tu tipo de negocio.",
+          "Si las reservas se asignan a un profesional o se controlan por «Máximo de reservas por horario», como las mesas de un restaurante.",
+        ],
+      },
+    ],
+  },
+  "inmobiliarias-captacion-leads-y-propiedades": {
+    title: "Whasalia para inmobiliarias",
+    summary: "Publica tus propiedades, califica a los clientes con su perfil del lead, asígnalos a tus asesores y registra a los propietarios que quieren vender o alquilar.",
+    sections: [
+      {
+        heading: "Propiedades",
+        bullets: [
+          "Con el tipo de negocio Inmobiliaria, tu catálogo se llama Propiedades y trae datos como operación, tipo, dormitorios, baños, área, distrito y amenidades.",
+          "Cada propiedad tiene un estado: Disponible, Separada, Vendida o Alquilada. Las vendidas o alquiladas se ocultan solas: la IA deja de ofrecerlas y su página pública deja de mostrarse.",
+          "Para la ubicación, pega un enlace de Google Maps o las coordenadas con «Pegar enlace de Google Maps».",
+          "Cada propiedad activa tiene una «Página pública» para compartir por WhatsApp o redes, con fotos, precio, características, ubicación y botones para escribir o agendar visita. En «Páginas públicas de propiedades» puedes marcar «Ocultar de buscadores (Google)».",
+        ],
+      },
+      {
+        heading: "Perfil del lead",
+        paragraphs: [
+          "En el chat, el panel del contacto muestra el «Perfil del lead»: operación, zonas, tipo de propiedad, presupuesto, dormitorios, financiamiento, plazo y si quiere alertas de nuevas propiedades. La IA lo completa mientras conversa y tu equipo puede editarlo. Tiene un puntaje sobre 100.",
+          "En «Coincidencias» ves las propiedades activas que encajan; con «Enviar al chat» se la mandas al cliente. Si activas «Avisarle de nuevas propiedades», le llega un mensaje cuando ingresa una que coincide.",
+        ],
+      },
+      {
+        heading: "Asignación de leads",
+        paragraphs: [
+          "En Ajustes → Configuración del negocio → Asignación de leads, crea reglas con «Nueva regla»: condiciones de operación, zona y presupuesto, y un destino, «Un agente» o «Un equipo (por turnos)». Cuando la IA califica un lead, se aplica la primera regla activa que coincida, de arriba hacia abajo. Solo se asignan conversaciones sin responsable y solo los administradores cambian las reglas.",
+        ],
+      },
+      {
+        heading: "Visitas",
+        paragraphs: [
+          "Las citas se llaman Visitas. Después de una visita, el cliente recibe la pregunta de qué le pareció la propiedad, con los botones «Me interesa», «Ver otras opciones» y «No me convenció», y tu equipo recibe el aviso.",
+          "En Embudos, «Crear embudo inmobiliario» arma un embudo con las etapas Nuevo lead, Calificado, Visita agendada, Visitó, Negociación / Oferta, Separación y Cierre ganado, con motivos de pérdida inmobiliarios.",
+        ],
+      },
+      {
+        heading: "Captación de propiedades",
+        steps: [
+          "Entra a Captación en el menú. La IA registra ahí a los propietarios que quieren vender o alquilar con ustedes; también puedes crear una con «Nueva captación».",
+          "Avanza cada captación por sus estados: Nueva, Contactado, Evaluada, Firmada, Descartada o Publicada. Usa la vista de tablero o de lista y el filtro «Asignadas a mí».",
+          "Cuando esté lista, un administrador pulsa «Publicar como propiedad»: se crea la propiedad en el catálogo con sus datos y fotos, y la puedes editar antes de compartirla.",
         ],
       },
     ],
