@@ -1,7 +1,7 @@
 {
   "catalogImport": {
     "title": "Importar {items}",
-    "description": "Sube un archivo CSV o Excel, o pega una lista y deja que la IA la ordene. Revisarás todo antes de guardar.",
+    "description": "Sube un archivo CSV o Excel. Revisarás todo antes de guardar.",
     "steps": {
       "source": "Origen",
       "mapping": "Columnas",
