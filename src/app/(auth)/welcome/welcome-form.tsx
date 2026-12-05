@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { AuthLogo } from "@/components/auth/auth-logo";
 import { InteractiveGrid } from "@/components/marketing/interactive-grid";
 import { PRESETS } from "@/lib/industries";
-import { COUNTRIES, countryDefaults, DEFAULT_TIMEZONE } from "@/lib/workspace/countries";
+import { COUNTRIES, countryDefaults, DEFAULT_COUNTRY, DEFAULT_TIMEZONE } from "@/lib/workspace/countries";
 import { useI18n } from "@/i18n/client";
 import { trackSignUp } from "@/components/analytics/events";
 
@@ -24,7 +24,7 @@ export function WelcomeForm({ next = null }: { next?: string | null }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [industry, setIndustry] = useState("");
-  const [country, setCountry] = useState("MX");
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 

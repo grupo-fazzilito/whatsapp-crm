@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { useI18n } from "@/i18n/client";
 import { PRESETS } from "@/lib/industries";
-import { COUNTRIES, countryDefaults, DEFAULT_TIMEZONE } from "@/lib/workspace/countries";
+import { COUNTRIES, countryDefaults, DEFAULT_COUNTRY, DEFAULT_TIMEZONE } from "@/lib/workspace/countries";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -97,7 +97,7 @@ function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; onOpenCh
   const { t, locale } = useI18n();
   const [name, setName] = useState("");
   const [industry, setIndustry] = useState("generic");
-  const [country, setCountry] = useState("MX");
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
   const [saving, setSaving] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
