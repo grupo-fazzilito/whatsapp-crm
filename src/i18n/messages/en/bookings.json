@@ -40,7 +40,7 @@
     },
     "stats": {
       "today": "Today",
-      "pending": "{n} pending",
+      "pending": "{n} to confirm",
       "week": "Next 7 days",
       "cancelRate": "Cancellations",
       "cancelHint": "Includes no-shows"
