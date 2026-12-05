@@ -99,9 +99,9 @@ export const GLOSSARY_META: GlossaryMeta[] = [
   { slug: 'sla', category: 'reports', related: ['tiempo-de-primera-respuesta', 'reportes'], help: 'reportes-y-metricas' },
   { slug: 'respaldo', category: 'reports', related: ['plan-mensual', 'reportes'], help: 'respaldo-de-datos' },
   // Developers
-  { slug: 'api-rest', category: 'developers', related: ['webhook', 'conector-mcp'], help: 'api-webhooks-y-conector-mcp' },
+  { slug: 'api-rest', category: 'developers', related: ['webhook', 'conector-mcp', 'permisos-de-clave-api'], help: 'api-webhooks-y-conector-mcp' },
   { slug: 'webhook', category: 'developers', related: ['api-rest', 'automatizacion'], help: 'api-webhooks-y-conector-mcp' },
-  { slug: 'conector-mcp', category: 'developers', related: ['api-rest', 'marian', 'roles'], help: 'api-webhooks-y-conector-mcp' },
+  { slug: 'conector-mcp', category: 'developers', related: ['api-rest', 'marian', 'roles', 'registro-del-conector'], help: 'conector-mcp' },
   // Inbox and CRM, continued
   { slug: 'importar-contactos', category: 'crm', related: ['contacto', 'fusion-de-contactos', 'respaldo'], help: 'contactos-importar-editar-y-unir' },
   { slug: 'motivo-de-perdida', category: 'crm', related: ['negocio', 'embudo-de-ventas', 'motivo-de-cierre'], help: 'embudos-negocios-y-tareas' },
@@ -154,6 +154,15 @@ export const GLOSSARY_META: GlossaryMeta[] = [
   { slug: 'vencimiento-de-creditos', category: 'billing', related: ['credito', 'plan-mensual', 'creditos-adicionales'], help: 'creditos-y-consumo' },
   { slug: 'widget-del-panel', category: 'reports', related: ['reportes', 'credito', 'tiempo-de-primera-respuesta'], help: 'el-panel-de-inicio' },
   { slug: 'miembro-desactivado', category: 'team', related: ['roles', 'propietario', 'asignacion'], help: 'invitar-equipo-y-permisos' },
+  // Integrations and API
+  { slug: 'woocommerce', category: 'developers', related: ['sincronizacion', 'odoo', 'prestashop', 'pedido'], help: 'conectar-tu-tienda-o-erp' },
+  { slug: 'vtex', category: 'developers', related: ['sincronizacion', 'woocommerce', 'catalogo'], help: 'conectar-tu-tienda-o-erp' },
+  { slug: 'prestashop', category: 'developers', related: ['sincronizacion', 'woocommerce', 'catalogo'], help: 'conectar-tu-tienda-o-erp' },
+  { slug: 'odoo', category: 'developers', related: ['sincronizacion', 'woocommerce', 'pedido', 'catalogo'], help: 'conectar-tu-tienda-o-erp' },
+  { slug: 'zoho-crm', category: 'developers', related: ['sincronizacion', 'contacto', 'negocio', 'resumen-de-conversacion'], help: 'zoho-crm' },
+  { slug: 'permisos-de-clave-api', category: 'developers', related: ['api-rest', 'conector-mcp', 'webhook'], help: 'api-webhooks-y-conector-mcp' },
+  { slug: 'registro-del-conector', category: 'developers', related: ['conector-mcp', 'roles', 'agente-de-ia'], help: 'conector-mcp' },
+  { slug: 'sincronizacion', category: 'developers', related: ['woocommerce', 'odoo', 'zoho-crm', 'catalogo', 'pedido'], help: 'conectar-tu-tienda-o-erp' },
 ]
 
 export const HELP_META: HelpMeta[] = [
@@ -184,7 +193,7 @@ export const HELP_META: HelpMeta[] = [
   { slug: 'respaldo-de-datos', category: 'reports', terms: ['respaldo', 'plan-mensual', 'plan-gratis'], related: ['planes-creditos-y-facturacion', 'reportes-y-metricas'] },
   { slug: 'varios-negocios', category: 'start', terms: ['negocio-workspace', 'propietario', 'roles', 'plan-mensual', 'credito'], related: ['crear-cuenta-y-primeros-pasos', 'invitar-equipo-y-permisos', 'planes-creditos-y-facturacion'] },
   { slug: 'soporte-y-visita-guiada', category: 'start', terms: [], related: ['crear-cuenta-y-primeros-pasos', 'tu-perfil-contrasena-y-sesiones'] },
-  { slug: 'api-webhooks-y-conector-mcp', category: 'developers', terms: ['api-rest', 'webhook', 'conector-mcp', 'roles', 'credito', 'marian'], related: ['usar-marian', 'automatizaciones-flujos-y-seguimientos', 'invitar-equipo-y-permisos'] },
+  { slug: 'api-webhooks-y-conector-mcp', category: 'developers', terms: ['api-rest', 'webhook', 'conector-mcp', 'roles', 'credito', 'marian', 'permisos-de-clave-api', 'ventana-de-24-horas', 'plantilla-de-whatsapp'], related: ['usar-marian', 'automatizaciones-flujos-y-seguimientos', 'invitar-equipo-y-permisos', 'conector-mcp', 'integraciones-de-whasalia'] },
   // Inbox and CRM, continued
   { slug: 'contactos-importar-editar-y-unir', category: 'crm', terms: ['contacto', 'importar-contactos', 'fusion-de-contactos', 'etiqueta', 'campo-personalizado', 'negocio', 'respaldo'], related: ['el-panel-del-contacto-en-el-chat', 'embudos-negocios-y-tareas', 'atender-en-la-bandeja'] },
   { slug: 'el-panel-del-contacto-en-el-chat', category: 'inbox', terms: ['contacto', 'etiqueta', 'campo-personalizado', 'origen-del-cliente', 'negocio', 'tarea', 'reserva', 'pedido', 'nota-interna'], related: ['atender-en-la-bandeja', 'contactos-importar-editar-y-unir', 'embudos-negocios-y-tareas', 'catalogo-pedidos-y-reservas'] },
@@ -222,6 +231,11 @@ export const HELP_META: HelpMeta[] = [
   { slug: 'el-panel-de-inicio', category: 'reports', terms: ['widget-del-panel', 'credito', 'tiempo-de-primera-respuesta', 'paso-a-humano', 'secciones-visibles', 'modulos-del-negocio'], related: ['reportes-y-metricas', 'crear-cuenta-y-primeros-pasos', 'que-puede-hacer-cada-rol'] },
   { slug: 'creditos-y-consumo', category: 'billing', terms: ['credito', 'vencimiento-de-creditos', 'creditos-adicionales', 'limite-de-consumo-extra', 'plan-gratis', 'plan-mensual', 'marian'], related: ['planes-creditos-y-facturacion', 'facturacion-y-comprobantes', 'asistente-de-ia-en-la-bandeja'] },
   { slug: 'facturacion-y-comprobantes', category: 'billing', terms: ['comprobante-electronico', 'culqi', 'plan-mensual', 'plan-gratis', 'creditos-adicionales', 'limite-de-consumo-extra', 'vencimiento-de-creditos'], related: ['planes-creditos-y-facturacion', 'creditos-y-consumo', 'notificaciones'] },
+  // Integrations and API
+  { slug: 'integraciones-de-whasalia', category: 'developers', terms: ['woocommerce', 'vtex', 'prestashop', 'odoo', 'zoho-crm', 'google-calendar', 'calendly', 'api-rest', 'webhook', 'conector-mcp'], related: ['conectar-tu-tienda-o-erp', 'zoho-crm', 'google-calendar-y-calendly', 'api-webhooks-y-conector-mcp', 'conector-mcp'] },
+  { slug: 'conectar-tu-tienda-o-erp', category: 'developers', terms: ['woocommerce', 'vtex', 'prestashop', 'odoo', 'sincronizacion', 'catalogo', 'pedido', 'variante', 'contacto'], related: ['integraciones-de-whasalia', 'productos-del-catalogo', 'gestionar-pedidos', 'zoho-crm'] },
+  { slug: 'zoho-crm', category: 'developers', terms: ['zoho-crm', 'sincronizacion', 'contacto', 'negocio', 'etapa', 'embudo-de-ventas', 'campo-personalizado', 'origen-del-cliente', 'resumen-de-conversacion', 'credito'], related: ['integraciones-de-whasalia', 'embudos-negocios-y-tareas', 'contactos-importar-editar-y-unir', 'origen-de-clientes'] },
+  { slug: 'conector-mcp', category: 'developers', terms: ['conector-mcp', 'registro-del-conector', 'permisos-de-clave-api', 'roles', 'secciones-visibles', 'credito', 'agente-de-ia', 'automatizacion', 'flujo'], related: ['api-webhooks-y-conector-mcp', 'invitar-equipo-y-permisos', 'que-puede-hacer-cada-rol', 'usar-marian', 'integraciones-de-whasalia'] },
 ]
 
 /** Public paths of every docs page, for the router and the sitemap. */

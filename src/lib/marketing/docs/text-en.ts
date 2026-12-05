@@ -764,8 +764,8 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "The interface for your systems (n8n, Make, Zapier, your ERP or your code) to read and write data in Whasalia.",
     body: [
       "A REST API lets two programs talk over the internet with standard requests.",
-      "In Whasalia you create keys in Settings → Integrations → “New integration” → API keys. Each key belongs to your business and is shown only once. The documentation is on the API documentation page.",
-      "Each message sent through the API uses 1 credit.",
+      "In Whasalia, an admin creates keys in Settings → Integrations → “New integration” → API keys, with just the permissions needed and, optionally, an expiration. Each key belongs to your business and is shown only once. With it you read and change contacts, conversations, bookings, catalog, orders and CRM, up to 120 requests per minute. The documentation is on the API documentation page.",
+      "Each message sent through the API uses 1 credit; reading and creating data is free.",
     ],
   },
   webhook: {
@@ -773,7 +773,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "An automatic notice Whasalia sends to your URL when something happens, such as a new message.",
     body: [
       "A webhook is a call one system makes to another the moment an event happens, without the other having to ask.",
-      "In Whasalia you set them up in Settings → Integrations → Webhooks: choose the URL and the events. Each notice is a POST with JSON signed with HMAC-SHA256, and if it fails it's retried after 1 min, 5 min, 30 min, 2 h, 6 h and 24 h. You see the recent deliveries of each URL. Automations also have a “Send Webhook” step.",
+      "In Whasalia you set them up in Settings → Integrations → Webhooks: choose the URL and the events. Each notice is a POST with JSON signed with HMAC-SHA256, and if it fails it's retried after 1 min, 5 min, 30 min, 2 h, 6 h and 24 h. You see the recent deliveries of each URL and, after 20 failures in a row, the endpoint is disabled on its own and admins are notified. Automations also have a “Send Webhook” step.",
       "It's for taking Whasalia data to your ERP, your spreadsheet or any other system instantly.",
     ],
   },
@@ -782,7 +782,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "Connects Claude, ChatGPT or another AI assistant to Whasalia, with the same permissions you have in the dashboard.",
     body: [
       "MCP (Model Context Protocol) is a standard for AI assistants to use external tools.",
-      "In Whasalia it's in Settings → MCP connector. You copy the connector address and add it in your app (Claude, ChatGPT, Claude Code, Cursor, n8n and others); it asks you to sign in to Whasalia and choose the business. Each person connects their own with their role's permissions. Agents only see it if an admin gives them the MCP connector section.",
+      "In Whasalia it's in Settings → MCP connector. You copy the connector address and add it in your app (Claude, ChatGPT, Claude Code, Cursor, n8n and others); it asks you to sign in to Whasalia and choose the business. Each person connects their own with their role's permissions. Owners and admins always can; an agent, only if an admin gives them the “MCP connector” permission in Settings → Members → Permissions. Everything it does is logged, and you can undo the changes.",
       "This way you can check or update your CRM from your usual AI assistant. Each message sent to a customer from the connector uses 1 credit.",
     ],
   },
@@ -1202,6 +1202,79 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
       "Deactivating is useful when someone stops working with you, for a while or for good, and you want to cut their access without losing what they did.",
       "In Whasalia you do it in Settings → Members with “Deactivate”. The person can no longer open the business (not even through the MCP connector), their open conversations become unassigned and their history is kept. In the list they show as “Disabled”, and “Reactivate” lets them back in, with no new invitation.",
       "An admin can deactivate agents; only an owner can deactivate admins and owners. Nobody can deactivate themselves.",
+    ],
+  },
+  // Integrations and API
+  woocommerce: {
+    term: "WooCommerce",
+    short: "The WordPress online store; Whasalia syncs its products and orders, and can send it the orders made in chat.",
+    body: [
+      "WooCommerce turns a WordPress site into an online store, with its catalog, cart and orders.",
+      "In Whasalia you connect it in Settings → Integrations with your store's address and a WooCommerce REST API key (Consumer key and Consumer secret); no plugin needed. Your products, with price, stock, photos and variants, reach your catalog and update every 6 hours; your website's orders reach Orders every 15 minutes.",
+      "It's the only store Whasalia also sends orders to: with the order's “Send to WooCommerce” button, or on their own, as soon as they're created or when they're confirmed or paid. In your store they take stock and trigger whatever you set up there, such as your emails or your invoicing.",
+    ],
+  },
+  vtex: {
+    term: "VTEX",
+    short: "E-commerce platform for large stores; Whasalia imports its catalog with price and stock, and its orders.",
+    body: [
+      "VTEX is an e-commerce platform used by stores with large catalogs.",
+      "In Whasalia you connect it in Settings → Integrations with your VTEX account name and the AppKey and AppToken of an application key that can read the catalog and orders (OMS). The catalog updates every 6 hours and orders every 15 minutes.",
+      "Data goes from VTEX to Whasalia: orders made in chat aren't created in VTEX.",
+    ],
+  },
+  prestashop: {
+    term: "PrestaShop",
+    short: "Online store software; Whasalia imports its products, stock and orders.",
+    body: [
+      "PrestaShop is online store software you install on your own server or hosting.",
+      "In Whasalia you connect it in Settings → Integrations with your store's address and a PrestaShop webservice key that can view products, stock, orders, customers and addresses. It needs PrestaShop 1.7 or newer.",
+      "Products update every 6 hours and orders every 15 minutes. Orders made in chat aren't sent to PrestaShop.",
+    ],
+  },
+  odoo: {
+    term: "Odoo",
+    short: "ERP Whasalia brings your products from and sends chat orders to as quotations.",
+    body: [
+      "Odoo is a business management system (ERP) with sales, inventory, invoicing and other areas of the business.",
+      "In Whasalia you connect it in Settings → Integrations with your Odoo address, the database, your user (email) and an Odoo API key. Your products reach the catalog with price and stock, and update every 6 hours.",
+      "On every Whasalia order, the “Send to Odoo” button creates a quotation in Odoo. On Odoo Online, the external API is only on Odoo's Custom plan; a self-hosted Odoo has no such restriction.",
+    ],
+  },
+  "zoho-crm": {
+    term: "Zoho CRM",
+    short: "External CRM Whasalia syncs your contacts, deals and closed chats with, one way or both ways.",
+    body: [
+      "Zoho CRM is a cloud CRM many companies use to manage their sales.",
+      "In Whasalia you connect it in Settings → Integrations with “Connect with Zoho”. Every new contact is created in Zoho as a Lead, without duplicates; your pipeline deals become Deals with the stage you choose, and closing a chat can add a note in Zoho. If you want, changes made in Zoho also come back to Whasalia.",
+      "The integration is free on every plan. Only the note with the AI summary uses the summary credit.",
+    ],
+  },
+  "permisos-de-clave-api": {
+    term: "API key permissions",
+    short: "What an API key can read or change in your business: everything, or only contacts, conversations, messages, catalog, orders, bookings, CRM or the MCP connector.",
+    body: [
+      "Giving each key only the permissions it needs limits what someone who gets hold of it could do.",
+      "In Whasalia you choose them when you create the key, under “Permissions”: “Read everything”, “Read and write everything”, “Contacts and tags”, “Conversations and messages (read)”, “Send messages”, “Catalog”, “Orders”, “Bookings / appointments”, “CRM: deals, tasks, team” and “MCP connector”. A resource permission lets the key read and change that resource.",
+      "Sending messages needs “Send messages” or “Read and write everything”. “MCP connector” isn't included in “Read and write everything”: you tick it separately.",
+    ],
+  },
+  "registro-del-conector": {
+    term: "MCP connector log",
+    short: "The list of changes the apps connected through MCP made in your business, with a button to undo each one.",
+    body: [
+      "When an AI makes changes for you, it helps to see what changed and be able to revert it.",
+      "In Whasalia it's in Settings → MCP connector, under “Changes made by the connector”. Each line says which app did what, such as creating a tag or pausing an automation. “Undo” deletes what was created or puts back the previous data, and the change is marked “Undone”.",
+      "Changes to AI agents, FAQs, automations, flows, quick replies, comment rules, template button rules, tags and pipelines can be undone; sent messages can't. An admin sees and undoes everyone's changes; an agent, only their own.",
+    ],
+  },
+  sincronizacion: {
+    term: "Sync",
+    short: "The automatic copy of data between Whasalia and another system, such as your online store, your ERP or your CRM.",
+    body: [
+      "Syncing saves you from copying the same data into two systems by hand.",
+      "In Whasalia, with WooCommerce, VTEX and PrestaShop products update every 6 hours and orders every 15 minutes; with Odoo, only products. “Sync products” and “Import orders” do it right away. Products no longer in the store are turned off, and imported orders never message the customer.",
+      "“Pause syncing” stops it without losing the connection. If the access details stop working, the integration shows “Check the connection” and doesn't sync on its own again until you fix them. With Zoho CRM, instead, you choose the direction: from Whasalia to Zoho, from Zoho to Whasalia or both ways.",
     ],
   },
 }
@@ -2532,40 +2605,90 @@ export const HELP_EN: Record<string, HelpText> = {
       {
         heading: "API keys",
         steps: [
-          "Go to Settings → Integrations and press “New integration”.",
-          "Turn on API keys.",
-          "Create a key with a name and copy it: it's shown only once.",
-          "Use it in n8n, Make, Zapier, your ERP or your code. The reference is on the API documentation page.",
+          "Go to Settings → Integrations, press “New integration” and turn on API keys.",
+          "Press “New key” and type a name.",
+          "Under “Permissions”, tick only what the integration needs.",
+          "Under “Expiration”, choose “Never expires” or 30, 90 or 365 days.",
+          "Copy the key: it's shown only once (“Copy your key now”).",
         ],
-        paragraphs: ["Each key belongs to your business. You can revoke it at any time. Each message sent through the API uses 1 credit."],
+        paragraphs: [
+          "Only admins create and revoke keys. Each key belongs to your business and goes in the Authorization header (Bearer) of every request; “How to use it” has an example to test it. The list shows each key's status (“Active”, “Revoked” or “Expired”) and its last use. “Revoke” cuts access at once and can't be undone.",
+        ],
+      },
+      {
+        heading: "Key permissions",
+        bullets: [
+          "“Read everything”: can read everything.",
+          "“Read and write everything”: can read and change everything, and send messages.",
+          "“Contacts and tags”, “Catalog”, “Orders”, “Bookings / appointments” and “CRM: deals, tasks, team”: read and change only that resource.",
+          "“Conversations and messages (read)”: read conversations and their messages.",
+          "“Send messages”: reply in conversations.",
+          "“MCP connector”: use the key with the MCP connector. It isn't included in “Read and write everything”.",
+        ],
+      },
+      {
+        heading: "What you can do with the API",
+        bullets: [
+          "Contacts and tags: list, create, edit and merge contacts, and add or remove tags.",
+          "Conversations: list them, read their messages (without internal notes) and send text, files or WhatsApp templates.",
+          "Bookings, catalog and orders: list, create and edit.",
+          "CRM: pipelines with their stages, team members, deals and tasks.",
+          "Each key can make up to 120 requests per minute.",
+          "The full reference, with examples and errors, is on the API documentation page (whasalia.com/api-docs).",
+        ],
+      },
+      {
+        heading: "Messages and credits",
+        bullets: [
+          "Each message sent through the API uses 1 credit. Reading and creating data is free, and a failed send isn't charged.",
+          "If the business has no credits, the message isn't sent and the API returns an error.",
+          "On WhatsApp, outside the 24-hour window only approved templates can be sent.",
+        ],
       },
       {
         heading: "Webhooks",
         steps: [
-          "In Settings → Integrations, turn on Webhooks.",
-          "Add an endpoint: your URL and the events you want to receive.",
-          "Keep the signing secret to verify each notice.",
+          "In Settings → Integrations, turn on Webhooks and press “Add endpoint”.",
+          "Type the URL: it must be https, and private or internal addresses are rejected. Add a description if you want.",
+          "Under “Events”, choose the ones you want or “All events (including future ones)”.",
+          "Keep the “Signing secret”: it isn't shown again.",
         ],
+        paragraphs: [
+          "Each notice is a POST with JSON signed with HMAC-SHA256 in the X-Whasalia-Signature header. To verify it, compute the HMAC-SHA256 of the received body, unchanged, with the secret, and reject signatures older than 5 minutes. You can have up to 20 endpoints.",
+        ],
+      },
+      {
+        heading: "Events you can receive",
         bullets: [
-          "Each notice is a POST with JSON signed with HMAC-SHA256.",
+          "Messages: “Message received” and “Message sent”.",
+          "Conversations: “Conversation created”, “Conversation assigned” and “Conversation resolved”.",
+          "Contacts: “Contact created” and “Contact updated”.",
+          "Orders: “Order created”, “Order status changed” and “Order paid”.",
+          "Bookings: “Booking created” and “Booking status changed”.",
+          "CRM and real estate: “Lead qualified (real estate)” and “Deal moved to another stage”.",
+        ],
+      },
+      {
+        heading: "Tests, deliveries and failures",
+        bullets: [
+          "“Send test” sends a “Test (ping)” event and shows your server's response.",
+          "Under “Deliveries” you see the last 50 deliveries of each URL, with their status, response and attempts. “Resend” sends one again; the endpoint must be enabled.",
           "If your URL fails, it's retried after 1 min, 5 min, 30 min, 2 h, 6 h and 24 h.",
-          "Under “Recent deliveries” you see the last 50 deliveries of each URL.",
+          "After 20 failures in a row, the endpoint is disabled on its own and admins get the “Webhook disabled after failures” notification. Once you fix it, press “Enable”.",
+          "“Rotate secret” creates a new secret and the old one stops working at once: update your receiver.",
           "Automations can also send a webhook as a step.",
         ],
       },
       {
-        heading: "MCP connector (Claude, ChatGPT and others)",
-        steps: [
-          "Go to Settings → MCP connector.",
-          "Copy the connector address.",
-          "Add it in your app: Claude (web or desktop), ChatGPT, Claude Code, Cursor, n8n or another compatible one.",
-          "Sign in to Whasalia when asked and choose the business.",
+        heading: "n8n, Make or Zapier",
+        paragraphs: [
+          "They connect with an API key to read and write data, and with webhooks to learn right away what happens in Whasalia.",
         ],
-        bullets: [
-          "The assistant works with your same permissions: what your role and active modules let you do in the dashboard.",
-          "Each team member connects their own. Agents see this option only if an admin gives them the MCP connector section.",
-          "You can disconnect an app at any time.",
-          "Each message sent to a customer from the connector uses 1 credit.",
+      },
+      {
+        heading: "MCP connector (Claude, ChatGPT and others)",
+        paragraphs: [
+          "To use Whasalia from your AI assistant, go to Settings → MCP connector, copy the connector address and add it in your app. The assistant works with your same permissions and each message it sends to a customer uses 1 credit. Owners and admins can always use it; an agent, if an admin gives them the “MCP connector” permission. The full guide is in the MCP connector article.",
         ],
       },
     ],
@@ -4284,6 +4407,253 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Special plans",
         paragraphs: [
           "If you agreed on a special plan with Whasalia, we send you your own link to subscribe. Only the business's owner or an admin can use it. If you already have a plan, you move to the special plan from your next renewal.",
+        ],
+      },
+    ],
+  },
+  "integraciones-de-whasalia": {
+    title: "Integrations: what you can connect and how to turn it on",
+    summary: "The online stores, ERP, CRM, calendars and developer tools that connect with Whasalia from Settings → Integrations.",
+    sections: [
+      {
+        heading: "Where they are",
+        paragraphs: [
+          "Integrations are in Settings → Integrations. Only admins see and set them up. The page shows your business's active integrations, each with its settings.",
+        ],
+      },
+      {
+        heading: "What you can connect",
+        bullets: [
+          "Online stores: WooCommerce, VTEX and PrestaShop.",
+          "ERP: Odoo.",
+          "CRM: Zoho CRM.",
+          "Calendar: Google Calendar and Calendly.",
+          "Developers: API keys and Webhooks.",
+        ],
+      },
+      {
+        heading: "Turn on an integration",
+        steps: [
+          "In Settings → Integrations, press “New integration”.",
+          "Press “Turn on” on the ones you'll use. The ones already in use say “Connected”.",
+          "Press “Done”: each active integration adds its settings to the page.",
+        ],
+        paragraphs: [
+          "Turning an integration off only hides it from the page: the connection isn't removed.",
+        ],
+      },
+      {
+        heading: "MCP connector",
+        paragraphs: [
+          "The connector for Claude, ChatGPT, Cursor and other AI assistants isn't in Integrations but in its own tab, Settings → MCP connector, because each team member connects their own.",
+        ],
+      },
+      {
+        heading: "n8n, Make, Zapier and other systems",
+        paragraphs: [
+          "They don't have their own integration: they connect with an API key and webhooks, which you'll find in the Developers group.",
+        ],
+      },
+    ],
+  },
+  "conectar-tu-tienda-o-erp": {
+    title: "Connect WooCommerce, VTEX, PrestaShop or Odoo",
+    summary: "Bring your online store's or Odoo's products and orders into Whasalia, so your AI sells with your real price and stock, and send the orders made in chat there.",
+    sections: [
+      {
+        heading: "What each one does",
+        bullets: [
+          "WooCommerce: brings products, prices, stock and orders, and sends the orders made in Whasalia to your store.",
+          "VTEX: brings the catalog with price and stock, and orders.",
+          "PrestaShop: brings products, stock and orders.",
+          "Odoo: brings your products with price and stock, and sends Whasalia orders as quotations.",
+        ],
+        paragraphs: [
+          "Products reach your catalog and imported orders reach Orders, linked to the contact with the same phone (or the same email, when the order has no phone). If that contact doesn't exist, it's created.",
+        ],
+      },
+      {
+        heading: "Connect",
+        steps: [
+          "In Settings → Integrations, press “New integration” and turn on your store or Odoo.",
+          "On its card, press “Connect” and fill in the details. If you don't know where to get them, press “Where do I get these?”.",
+          "Press “Save and test”: Whasalia tests the connection before saving it. If something fails, it tells you what to check.",
+        ],
+        paragraphs: [
+          "Keys are stored encrypted and never shown again. To change something, press “Change details”; if you leave a key empty, the existing one is kept.",
+        ],
+      },
+      {
+        heading: "The details each one asks for",
+        bullets: [
+          "WooCommerce: “Store address”, “Consumer key” and “Consumer secret”. You create them in WordPress, under WooCommerce → Settings → Advanced → REST API → Add key, with Read permission, or Read/Write if you'll send orders to the store.",
+          "VTEX: “VTEX account name” (the one in https://NAME.myvtex.com), “AppKey” and “AppToken”, plus the environment and store address if you want. The key is generated in the VTEX admin, under Account settings → Application keys, with a role that can read the catalog and orders (OMS).",
+          "PrestaShop: “Store address” and “API key”. In PrestaShop, go to Advanced parameters → Webservice, enable the webservice and add a key with view permission on products, stock_availables, orders, customers and addresses. It needs PrestaShop 1.7 or newer.",
+          "Odoo: “Store address” (your Odoo's), “Database”, “User (email)” and “API key”. The key is created in your Odoo profile → Account security → New API key. On Odoo Online, the external API is only on Odoo's Custom plan.",
+        ],
+      },
+      {
+        heading: "Automatic and manual sync",
+        bullets: [
+          "It syncs on its own: orders every 15 minutes and products every 6 hours. Odoo only syncs products.",
+          "“Sync products” and “Import orders” do it right away; it runs in the background.",
+          "The card shows the date of the last sync and its result: new products, updated ones and the ones no longer in the store, which are turned off.",
+          "Imported orders never message the customer: they're a record for your team and your AI. In the order's details, “View in the store” opens it in your store.",
+          "If the access details stop working, the card says “Check the connection” and doesn't sync on its own until you fix them.",
+        ],
+      },
+      {
+        heading: "Send Whasalia orders to WooCommerce",
+        paragraphs: [
+          "In the WooCommerce settings, choose under “Send orders made in Whasalia to the store”:",
+        ],
+        bullets: [
+          "“No, only with the order’s button”: you send it yourself with “Send to WooCommerce”, in the order's details.",
+          "“Yes, when confirmed or paid”: they're sent on their own when the order is confirmed or paid.",
+          "“Yes, as soon as they are created”: they're sent on their own when created.",
+          "In the automatic modes, Whasalia checks every 5 minutes and only sends orders created since you turned it on.",
+          "The WooCommerce key must have Read/Write permission. In your store, the order takes stock and triggers what you have there, such as your emails or your invoicing.",
+        ],
+      },
+      {
+        heading: "Send orders to Odoo",
+        paragraphs: [
+          "In an order's details, press “Send to Odoo”: a quotation is created in Odoo and the order shows “Quotation created in Odoo”. VTEX and PrestaShop don't receive orders from Whasalia.",
+        ],
+      },
+      {
+        heading: "Pause or disconnect",
+        bullets: [
+          "“Pause syncing” stops the syncs without removing the connection. “Resume syncing” turns them back on.",
+          "“Disconnect” stops syncing. Products and orders already imported stay in Whasalia.",
+        ],
+      },
+    ],
+  },
+  "zoho-crm": {
+    title: "Sync with Zoho CRM",
+    summary: "Send your contacts, deals and closed chats to Zoho CRM, and bring back the changes made in Zoho. Free on every plan.",
+    sections: [
+      {
+        heading: "What syncs",
+        bullets: [
+          "Every new Whasalia contact is created in Zoho as a Lead, without duplicates: it's matched by email and phone.",
+          "Your pipeline deals become Zoho Deals with the stage you choose.",
+          "Closing a chat can add a note in Zoho with the last message or the AI summary.",
+          "If you want, Leads, Contacts and Deals changed in Zoho update Whasalia.",
+        ],
+      },
+      {
+        heading: "Connect",
+        steps: [
+          "In Settings → Integrations, press “New integration” and turn on Zoho CRM.",
+          "Press “Connect with Zoho”, sign in with your Zoho account and grant the permission.",
+          "Check the options below and press “Save”.",
+        ],
+        paragraphs: [
+          "Your Zoho account needs Zoho CRM turned on; the free edition of Zoho CRM works. If Zoho says you don't have access to CRM, turn it on at crm.zoho.com or sign in with the account that has the CRM, and connect again.",
+        ],
+      },
+      {
+        heading: "Sync direction",
+        bullets: [
+          "“From Whasalia to Zoho”: contacts, tags, deals and closed chats go to Zoho.",
+          "“From Zoho to Whasalia”: Leads, Contacts and Deals changed in Zoho update Whasalia.",
+          "“Both ways”: both at once, without echoing the changes just sent.",
+        ],
+      },
+      {
+        heading: "Conversations",
+        paragraphs: [
+          "Choose what's sent to Zoho for each closed chat. Conversations only go from Whasalia to Zoho:",
+        ],
+        bullets: [
+          "Nothing, only the contact data.",
+          "A note with the last message and the link to the chat in Whasalia.",
+          "A note with the AI summary, which uses the summary credit. If the business has no credits, the last message is sent and the note says so.",
+        ],
+      },
+      {
+        heading: "Contact fields and stages",
+        bullets: [
+          "Under “Contact fields” you choose which Whasalia field fills each Zoho Lead field: name, phone, email, company, the customer's source, the source detail or your custom fields. If Zoho's fields changed, press “Reload Zoho fields”.",
+          "Zoho requires the last name (Last_Name): when a contact has no name, its phone is used.",
+          "Under “Deal stages” you choose which Zoho Deal stage matches each stage of your pipeline. “Automatic” uses the stage with the same name.",
+          "If the contact is still a Lead in Zoho, sending its deal converts it into a Contact, because in Zoho deals belong to contacts.",
+        ],
+      },
+      {
+        heading: "Status and full sync",
+        bullets: [
+          "Under “Status” you see the last sync, the queued changes, the ones that failed (with “Retry”) and the latest errors.",
+          "“Sync everything” sends all your existing contacts and deals, and brings Zoho's if you receive changes. It runs in parts and resumes by itself if interrupted.",
+          "Zoho limits each account's daily calls. When the limit is reached, the sync pauses and continues later.",
+        ],
+      },
+      {
+        heading: "Disconnect",
+        paragraphs: [
+          "“Disconnect” stops the sync. Data already sent stays in Zoho and in Whasalia. If Zoho stops accepting the connection, for example because access was revoked, press “Reconnect”.",
+        ],
+      },
+    ],
+  },
+  "conector-mcp": {
+    title: "Use Whasalia from Claude, ChatGPT or Cursor (MCP connector)",
+    summary: "Connect your AI assistant to Whasalia to check the inbox, reply to customers or set up your business from the AI's chat, with your same permissions.",
+    sections: [
+      {
+        heading: "Who can use it",
+        bullets: [
+          "Owners and admins always can.",
+          "An agent only if an admin gives them the “MCP connector (Claude, ChatGPT…)” permission in Settings → Members → Permissions. Without it, they don't see the tab and can't pick the business when connecting.",
+          "If you take the permission away, the apps that agent connected stop working at once.",
+        ],
+      },
+      {
+        heading: "Connect your app",
+        steps: [
+          "Go to Settings → MCP connector and press “Copy address”.",
+          "Add it in your AI assistant (the steps for each one are below).",
+          "Sign in to Whasalia when asked, choose the “Business” and press “Allow access”.",
+        ],
+      },
+      {
+        heading: "Steps in each app",
+        bullets: [
+          "Claude (web or desktop): Settings → Connectors → Add custom connector. Paste the address, save and press Connect.",
+          "ChatGPT: Settings → Apps & connectors → Create, with developer mode on. Paste the address and pick OAuth as authentication.",
+          "Claude Code: run the command shown under “How to connect” in the terminal, then /mcp to sign in.",
+          "Cursor, n8n and others: add an HTTP MCP server with the address. If the app can't sign in, an admin creates an API key with the “MCP connector” permission and it's sent as Authorization: Bearer. The key acts as the person who created it.",
+        ],
+      },
+      {
+        heading: "What it can and can't do",
+        bullets: [
+          "Read what you see: inbox, contacts, catalog, appointments, orders and reports.",
+          "Create and change what your role allows: contacts, tasks and deals; and if you're an admin, AI agents, FAQs, rules, automations and flows.",
+          "Reply to your customers. In the chat these messages show “Sent from” and the app's name, followed by (MCP).",
+          "It can't see or change your billing, members or channels, or send broadcasts.",
+          "For an agent, the connector only offers what's in the sections they have open, and it can't change AI agents, automations or flows.",
+        ],
+      },
+      {
+        heading: "Credits",
+        paragraphs: [
+          "Reading and configuring are free. Each message sent from the connector uses 1 credit, and whatever already uses credits in Whasalia, such as the AI, follow-ups or reminders, keeps using them.",
+        ],
+      },
+      {
+        heading: "See and undo the changes",
+        paragraphs: [
+          "In Settings → MCP connector, “Changes made by the connector” lists what the connected apps did. Press “Undo” to revert a change; if it was already deleted or changed from the panel, you'll see “It no longer exists: it was deleted or changed from the panel.”. Sent messages can't be undone.",
+          "An admin sees and undoes the whole team's changes; an agent, only their own.",
+        ],
+      },
+      {
+        heading: "Connected apps",
+        paragraphs: [
+          "Under “Connected apps” you see each app, who connected it and when it was last used. With “Disconnect”, the app loses access at once; to use it again it must be connected again. An admin sees and can disconnect the whole team's apps; an agent, only their own.",
         ],
       },
     ],
