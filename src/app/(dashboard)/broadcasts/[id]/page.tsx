@@ -40,6 +40,7 @@ import {
   getRecipientStatus,
 } from '@/lib/broadcast-status';
 import { useI18n } from '@/i18n/client';
+import { usePaidPlan, usePaidOnlyToast } from '@/hooks/use-paid-plan';
 
 interface StatCardProps {
   label: string;
@@ -150,6 +151,9 @@ export default function BroadcastDetailPage() {
   const router = useRouter();
   const broadcastId = params.id as string;
   const { t, locale } = useI18n();
+  // Exports are for the paid plan, same as the report and contact CSVs.
+  const paid = usePaidPlan();
+  const paidOnlyToast = usePaidOnlyToast();
 
   const [broadcast, setBroadcast] = useState<Broadcast | null>(null);
   const [recipients, setRecipients] = useState<BroadcastRecipient[]>([]);
@@ -190,6 +194,7 @@ export default function BroadcastDetailPage() {
 
   function handleExport() {
     if (!broadcast) return;
+    if (paid === false) return paidOnlyToast();
     const header = ['contact', 'phone', 'status', 'sentAt', 'deliveredAt', 'readAt', 'repliedAt', 'error'].map((k) => t(`bc.detail.csv.${k}`));
     const rows = recipients.map((r) => [
       r.contact?.name ?? '',
