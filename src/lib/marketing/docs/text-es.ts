@@ -326,7 +326,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "Marian es una asistente integrada en el panel. No habla con tus clientes: habla contigo y con tu equipo.",
       "La abres con el botón «Hablar con Marian» de la barra superior. Puedes preguntarle «¿Cómo va mi día?», pedirle los pedidos de hoy, las conversaciones sin responder o el reporte del día en PDF. También hace tareas como crear etiquetas, embudos, grupos de atención, productos, respuestas rápidas o preguntas frecuentes. Antes de cambiar algo siempre te pide confirmar.",
-      "Trabaja con los mismos permisos de quien le escribe. En el plan gratis cada pregunta usa 1 crédito; con el plan mensual es gratis.",
+      "Trabaja con los mismos permisos de quien le escribe. Tus conversaciones con ella quedan en «Historial», solo para ti, durante 30 días desde el último mensaje. En el plan gratis cada pregunta usa créditos; con un plan pago es ilimitado.",
     ],
   },
   "paso-a-humano": {
@@ -334,8 +334,8 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "Cuando el agente de IA deja de responder y entrega la conversación a una persona del equipo.",
     body: [
       "El paso a humano (handover) asegura que los casos que la IA no debe o no puede resolver lleguen a una persona.",
-      "En Whasalia el agente pasa el chat cuando el cliente escribe alguna de las «Palabras para pasar con una persona», cuando usa la habilidad «Pasar a una persona» o cuando tus instrucciones lo indican. En «Al pasar a una persona, asignar a…» eliges un grupo, una persona o el reparto automático. Si nadie queda asignado, se avisa a todos los disponibles y el chat aparece en «Atención requerida».",
-      "Cuando una persona responde, la IA se pausa en esa conversación para no interrumpir.",
+      "En Whasalia el agente pasa el chat cuando el cliente escribe alguna de las «Palabras para pasar con una persona» (requieren la habilidad «Pasar a una persona»), cuando la IA ve que hace falta una persona o cuando tus instrucciones lo indican. En «Al pasar a una persona, asignar a…» eliges un grupo, una persona o el reparto automático. Si nadie queda asignado, se avisa a todos los disponibles y el chat aparece en «Atención requerida».",
+      "Al pasar el chat, y cuando una persona responde, la IA se pausa 12 horas en esa conversación para no interrumpir.",
     ],
   },
   "entrenamiento-del-agente": {
@@ -343,7 +343,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "El texto donde le cuentas al agente de IA lo que no está en el sistema: políticas, entregas, formas de pago.",
     body: [
       "Entrenar a un agente es darle el contexto propio de tu negocio para que responda bien.",
-      "En Whasalia lo haces en la pestaña Entrenamiento del agente. El agente ya lee solo los datos del negocio, horarios, servicios, profesionales, catálogo y preguntas frecuentes; en el cuadro escribes solo lo que falta, hasta 5.000 caracteres, y pulsas «Guardar entrenamiento». Si algo choca con lo del sistema, manda el sistema.",
+      "En Whasalia lo haces en la pestaña Entrenamiento del agente. El agente ya lee solo los datos del negocio, horarios, servicios, profesionales, catálogo y preguntas frecuentes: la lista «Ya lo lee del sistema» muestra si cada uno está «Completo» o «Sin cargar», y «Este agente no lo ve» con el botón «Activar» cuando le falta la habilidad. En el cuadro escribes solo lo que falta, hasta 5.000 caracteres, y pulsas «Guardar entrenamiento». Si algo choca con lo del sistema, manda el sistema.",
       "Después pruébalo en la pestaña Probar con preguntas reales de tus clientes.",
     ],
   },
@@ -838,6 +838,97 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
       "Las respuestas rápidas pueden ser personales o compartidas. Una personal solo la ve y la usa quien la creó; una compartida la usa todo el equipo.",
       "En Whasalia, al crear o editar una respuesta en Ajustes → Respuestas rápidas, un administrador marca «Compartir con todo el equipo». En la lista cada una dice «Compartida» o «Personal». Solo los administradores pueden compartir respuestas y cambiar o borrar las compartidas.",
       "Sirven para que todos respondan igual lo de siempre: horarios, medios de pago o la dirección del local.",
+    ],
+  },
+  // IA, continuación
+  recepcionista: {
+    term: "Recepcionista (agente enrutador)",
+    short: "Un agente de IA que entiende qué busca el cliente y pasa la conversación al agente que atiende ese tema.",
+    body: [
+      "Cuando tienes varios agentes, por ejemplo uno de ventas y otro de soporte, el recepcionista recibe al cliente y decide a quién le toca.",
+      "En Whasalia lo creas con la plantilla «Recepción (enrutador)» o activando la habilidad «Recepcionista» en un agente. Para decidir, lee el campo «Qué atiende este agente» de los demás. En «Puede transferir a» eliges a cuáles puede pasar la conversación; si no eliges ninguno, puede transferir a todos los agentes activos que no sean recepcionistas.",
+      "El agente que recibe la conversación responde en ese mismo momento, sin que el cliente tenga que volver a escribir.",
+    ],
+  },
+  "transferencia-entre-agentes": {
+    term: "Transferencia entre agentes",
+    short: "Cuando un agente de IA pasa la conversación a otro agente de IA que atiende mejor ese tema.",
+    body: [
+      "Un cliente puede empezar preguntando por un producto y terminar pidiendo soporte. Con las transferencias, cada tema lo responde el agente preparado para eso.",
+      "En Whasalia se configura en la pestaña Configuración del agente, en «Puede transferir a». Si el cliente pregunta por algo que atiende otro agente, le pasa la conversación y ese agente responde de inmediato y sigue atendiendo el chat. En la conversación queda la línea «Transferida» con los nombres de los dos agentes.",
+      "Es distinto del paso a humano: la conversación sigue con la IA. Tu equipo también puede cambiar el agente de un chat en «Agente IA», en el panel del contacto.",
+    ],
+  },
+  "registro-de-ia": {
+    term: "Registro de IA",
+    short: "El historial de cada respuesta de tus agentes de IA, con lo que entendieron y con qué confianza.",
+    body: [
+      "Para mejorar un agente necesitas ver qué respondió y por qué. El registro guarda cada respuesta.",
+      "En Whasalia está en Agentes IA → Registro de IA. Cada fila muestra lo que dijo el cliente, lo que respondió la IA, la intención detectada, la confianza en porcentaje y el canal, con un enlace a «Abrir conversación». Puedes filtrar por agente, intención y fechas.",
+      "Si ves respuestas con poca confianza o intenciones mal detectadas, completa el entrenamiento o agrega una pregunta frecuente.",
+    ],
+  },
+  intencion: {
+    term: "Intención",
+    short: "Lo que el cliente quiere en un mensaje, por ejemplo saber un precio, reservar o hacer un pedido, según lo detecta la IA.",
+    body: [
+      "Detrás de cada mensaje hay una intención: no es lo mismo «¿a cuánto?» que «quiero cancelar mi cita».",
+      "En Whasalia el agente de IA detecta la intención de cada mensaje y la guarda en el Registro de IA: Saludo, Pregunta frecuente, Info del negocio, Info de servicio, Precios, Disponibilidad, Reserva, Cancelación, Catálogo, Pedido, Pasó a humano, Transferencia a otro agente, Emergencia, Fuera de horario, Despedida u Otro.",
+      "Filtrar por intención te dice qué preguntan más tus clientes y en qué temas conviene reforzar al agente.",
+    ],
+  },
+  "habilidades-del-agente": {
+    term: "Habilidades del agente",
+    short: "Lo que un agente de IA puede hacer además de conversar: responder preguntas frecuentes, agendar, mostrar el catálogo, tomar pedidos, pasar a una persona o enrutar.",
+    body: [
+      "Las habilidades deciden qué herramientas usa el agente. Un agente sin la habilidad de citas no agenda, aunque le pregunten.",
+      "En Whasalia se activan en la pestaña Configuración del agente, en «Habilidades»: «Preguntas frecuentes», «Citas y reservas», «Catálogo», «Pedidos», «Pasar a una persona» y «Recepcionista». En la pestaña Entrenamiento, la lista «Ya lo lee del sistema» marca «Este agente no lo ve» cuando falta una habilidad, con el botón «Activar».",
+      "Las «Palabras para pasar con una persona» solo funcionan si el agente tiene la habilidad «Pasar a una persona».",
+    ],
+  },
+  "reglas-de-ia-por-boton": {
+    term: "Reglas de IA por botón",
+    short: "Lo que hace tu agente de IA cuando el cliente presiona un botón de respuesta rápida de una plantilla de WhatsApp.",
+    body: [
+      "Una plantilla puede terminar con botones como «Quiero más info» o «No me interesa». Las reglas le dicen al agente qué hacer con cada uno.",
+      "En Whasalia están en el editor de cada plantilla, en Ajustes → Plantillas, en «Qué hace la IA cuando presionan cada botón». Escribes una regla por botón, por ejemplo «Envíale el catálogo de casacas y pregúntale qué talla busca», y pulsas «Guardar reglas de la IA».",
+      "Son opcionales y Meta no las revisa, así que puedes cambiarlas aunque la plantilla ya esté aprobada. Funcionan en las conversaciones que atiende un agente de IA.",
+    ],
+  },
+  "resumen-de-conversacion": {
+    term: "Resumen de conversación",
+    short: "Un resumen hecho con IA de un chat: puntos clave, intención del cliente, pendientes y siguiente paso sugerido.",
+    body: [
+      "Leer un chat largo para entender un caso toma tiempo, sobre todo cuando lo recibes de un compañero.",
+      "En Whasalia pulsas «Resumir» en la cabecera de la conversación y luego «Generar resumen». Se arma con los mensajes del chat; las notas internas no se usan. El resumen queda guardado en la conversación con la fecha y quién lo generó, y puedes «Copiar resumen» o «Regenerar».",
+      "Cada resumen que se genera usa créditos.",
+    ],
+  },
+  "respuesta-sugerida": {
+    term: "Respuesta sugerida",
+    short: "Un borrador de respuesta que la IA escribe en la caja del chat para que la persona lo revise antes de enviarlo.",
+    body: [
+      "La respuesta sugerida ayuda a tu equipo a contestar más rápido sin perder el control de lo que se envía.",
+      "En Whasalia está en la caja de respuesta de la bandeja. Con la caja vacía el botón dice «Sugerir respuesta»; si ya escribiste algo, dice «Mejorar mi borrador con IA» y reescribe tu texto. Usa la información del negocio y la personalidad del agente de IA del chat. Nunca se envía sola: la revisas, la editas y la envías tú.",
+      "Cada sugerencia usa créditos.",
+    ],
+  },
+  "transcripcion-de-audios": {
+    term: "Transcripción de audios",
+    short: "Convertir en texto las notas de voz de tus clientes, para tu equipo y para que el agente de IA pueda responderlas.",
+    body: [
+      "Muchos clientes prefieren mandar audios. Transcribirlos permite leerlos rápido y que la IA los entienda.",
+      "En Whasalia, la opción «Transcribir audios entrantes automáticamente» viene activada: cada nota de voz que llega se convierte en texto. También puedes pulsar «Transcribir» en un audio y luego «Ver transcripción». Solo los administradores cambian la opción, en «Ajustes del asistente IA», dentro de «Resumir» en cualquier chat.",
+      "Cada audio transcrito usa créditos. Ver de nuevo una transcripción ya hecha no vuelve a usarlos.",
+    ],
+  },
+  "pausa-de-la-ia": {
+    term: "Pausa de la IA",
+    short: "El tiempo en que el agente de IA deja de responder en un chat porque lo atiende una persona.",
+    body: [
+      "Si una persona y la IA responden a la vez, el cliente recibe mensajes cruzados. La pausa lo evita.",
+      "En Whasalia la IA se pausa 12 horas en una conversación cuando alguien del equipo responde desde la bandeja, cuando pulsa «Tomar conversación», cuando el agente pasa el chat a una persona o, con coexistencia, cuando respondes desde la app de WhatsApp Business del celular. Durante la pausa, el panel del contacto muestra «IA en pausa hasta las…» con la hora.",
+      "Al terminar las 12 horas la IA vuelve a responder sola. Para que vuelva antes, pulsa «Devolver a la IA».",
     ],
   },
 }
@@ -1406,6 +1497,13 @@ export const HELP_ES: Record<string, HelpText> = {
         ],
       },
       {
+        heading: "La IA en el chat",
+        bullets: [
+          "Si un agente de IA atiende el chat, pulsa «Tomar conversación» para responder tú: la IA queda en pausa 12 horas. «Devolver a la IA» la reactiva.",
+          "«Resumir», en la cabecera, y «Sugerir respuesta», en la caja de respuesta, te ayudan a entender y contestar más rápido. En audios, imágenes y PDF tienes «Transcribir» y «Leer con IA».",
+        ],
+      },
+      {
         heading: "Notificaciones",
         paragraphs: [
           "La campana muestra menciones, asignaciones, transferencias, pedidos de acceso, avisos de la IA y más. Desde ahí activas el sonido y los avisos del escritorio. Con «Ver todas las notificaciones» abres la página completa, con filtros por periodo, por tipo y «Solo sin leer».",
@@ -1503,34 +1601,51 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Crear el agente",
         steps: [
           "Ve a Agentes IA y pulsa «Nuevo agente».",
-          "Elige un punto de partida: Recepcionista, Vendedor, Soporte, Recepción (enrutador), otra plantilla o En blanco.",
+          "Elige un punto de partida: Recepcionista, Vendedor, Asesor inmobiliario, Soporte, Recepción (enrutador) o En blanco.",
           "En la pestaña Configuración define nombre, personalidad, tono, idioma, instrucciones, habilidades y mensaje de bienvenida.",
+        ],
+        bullets: [
+          "Tono: Amigable, Profesional, Formal, Divertido, Empático o Conciso.",
+          "Idioma: «Automático (el del cliente)», Español o Inglés.",
+          "«Activo»: apagado, el agente no responde a clientes, pero puedes seguir probándolo.",
+          "«Modelo de IA»: deja «Automático (recomendado)». Si el proveedor elegido no está configurado o falla, se usa otro disponible.",
+        ],
+        paragraphs: [
+          "Solo los administradores pueden crear o modificar agentes; el resto del equipo los ve. Si eliminas un agente que usan tus canales, esos canales quedan sin agente y los atienden solo personas.",
         ],
       },
       {
         heading: "Habilidades y opciones",
         bullets: [
           "Habilidades: Preguntas frecuentes, Citas y reservas, Catálogo, Pedidos, Pasar a una persona y Recepcionista (detecta la intención y transfiere al agente indicado).",
-          "Solo en horario de atención: fuera de horario envía un mensaje y deja la conversación para tu equipo.",
-          "Palabras para pasar con una persona: si el cliente escribe alguna, el agente deja de responder y avisa a tu equipo.",
+          "Solo en horario de atención: fuera de horario envía el «Mensaje fuera de horario» y deja la conversación para tu equipo.",
+          "Palabras para pasar con una persona: si el cliente escribe alguna, el agente deja de responder y avisa a tu equipo. Necesitan la habilidad «Pasar a una persona».",
           "Al pasar a una persona, asignar a…: un grupo, una persona o el reparto automático. Si nadie queda asignado, se avisa a todos los disponibles y el chat aparece en «Atención requerida».",
           "Registrar en el CRM: guarda los datos que da el cliente, abre y avanza su negocio en el embudo, pone etiquetas y crea tareas.",
+          "Qué atiende este agente y Puede transferir a: para trabajar con varios agentes y pasar cada conversación al indicado.",
         ],
       },
       {
         heading: "Entrenar",
         paragraphs: [
-          "El agente ya lee solo los datos del negocio, horarios, servicios, profesionales, catálogo y preguntas frecuentes. En la pestaña Entrenamiento escribe solo lo que falta (políticas, entregas, formas de pago), hasta 5.000 caracteres, y pulsa «Guardar entrenamiento». Las respuestas fijas van en Agentes IA → Preguntas frecuentes.",
+          "El agente ya lee solo los datos del negocio, horarios, servicios, profesionales, catálogo y preguntas frecuentes. La lista «Ya lo lee del sistema» muestra el estado de cada uno; si dice «Este agente no lo ve», pulsa «Activar» para darle esa habilidad. En la pestaña Entrenamiento escribe solo lo que falta (políticas, entregas, formas de pago), hasta 5.000 caracteres, y pulsa «Guardar entrenamiento». Las respuestas fijas van en Agentes IA → Preguntas frecuentes.",
         ],
       },
       {
         heading: "Probar y asignar a un canal",
         steps: [
-          "En la pestaña Probar, escribe como si fueras un cliente y elige el canal. Cada mensaje de prueba usa créditos.",
+          "En la pestaña Probar, escribe como si fueras un cliente y elige el canal. Verás la respuesta tal como llegaría por ese canal y avisos como «El agente pasaría la conversación a una persona del equipo» o los «Datos de reserva hasta ahora». La prueba no envía mensajes, no agenda ni guarda nada.",
           "Ve a Canales y, en la tarjeta del canal, elige el agente en «Agente de IA».",
         ],
         paragraphs: [
+          "Con un plan pago, probar el agente es gratis e ilimitado. En el plan gratis, cada mensaje de prueba usa créditos.",
           "Cuando una persona del equipo responde en un chat, la IA se pausa en esa conversación. En Agentes IA → Registro de IA ves cada respuesta del agente.",
+        ],
+      },
+      {
+        heading: "Reglas de IA por botón",
+        paragraphs: [
+          "Si envías plantillas de WhatsApp con botones de respuesta rápida, en el editor de la plantilla (Ajustes → Plantillas), en «Qué hace la IA cuando presionan cada botón», escribes qué debe hacer el agente cuando el cliente presiona cada botón. Meta no revisa estas reglas, así que puedes cambiarlas aunque la plantilla ya esté aprobada.",
         ],
       },
       {
@@ -1558,6 +1673,24 @@ export const HELP_ES: Record<string, HelpText> = {
           "Escribe tu pregunta o elige una sugerencia.",
           "Si te propone un cambio, revisa y pulsa «Confirmar» o «Cancelar».",
         ],
+        paragraphs: [
+          "Las sugerencias cambian según tu rol. Los administradores ven, por ejemplo, «¿Cuánto ingresó hoy?», «Pedidos de hoy» o «Leads nuevos de hoy»; los agentes, «Mis conversaciones pendientes», «Mis tareas de hoy» o «Mis citas de hoy».",
+        ],
+      },
+      {
+        heading: "Nueva conversación e historial",
+        bullets: [
+          "Pulsa «Nueva conversación» para empezar de cero sobre otro tema.",
+          "Pulsa «Historial» para ver tus «Conversaciones anteriores» en ese negocio, abrir una y seguirla, o borrarla con «Borrar».",
+          "Solo tú ves tu historial. Cada conversación se guarda 30 días desde su último mensaje y luego se borra sola.",
+        ],
+      },
+      {
+        heading: "Varios cambios a la vez",
+        paragraphs: [
+          "Puedes pedirle varios cambios en un mensaje, por ejemplo resolver cinco conversaciones. Marian te pregunta una sola vez «Son N cambios. ¿Los confirmo todos?» y, al confirmar, te dice cuántos aplicó. Si alguno falla, te lista cuáles. Hasta 25 cambios por confirmación.",
+          "Si dejas pasar más de 10 minutos sin confirmar, el cambio vence: pídeselo de nuevo y te lo prepara otra vez.",
+        ],
       },
       {
         heading: "Qué puedes pedirle",
@@ -1574,7 +1707,7 @@ export const HELP_ES: Record<string, HelpText> = {
         bullets: [
           "Marian ve solo lo que ve la persona: si un agente no tiene permiso para ver teléfonos y correos, Marian también se los muestra ocultos.",
           "Antes de cambiar algo, siempre pide confirmación.",
-          "En el plan gratis, cada pregunta usa 1 crédito. Con el plan mensual, preguntarle a Marian es gratis.",
+          "En el plan gratis, cada pregunta usa créditos. Con un plan pago, preguntarle a Marian es gratis e ilimitado.",
         ],
       },
     ],
@@ -2496,6 +2629,251 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Visita guiada",
         paragraphs: [
           "La visita guiada te muestra en un minuto dónde está cada cosa del panel. Para repetirla cuando quieras, pulsa el ícono de la brújula («Visita guiada») en la barra superior.",
+        ],
+      },
+    ],
+  },
+  // IA, continuación
+  "asistente-de-ia-en-la-bandeja": {
+    title: "Resumen, respuesta sugerida, transcripción y lectura de imágenes",
+    summary: "Las herramientas de IA dentro de cada chat de la bandeja: resumir la conversación, sugerir o mejorar una respuesta, transcribir audios y leer imágenes y PDF.",
+    sections: [
+      {
+        heading: "Resumir una conversación",
+        steps: [
+          "Abre el chat y pulsa «Resumir» en la cabecera.",
+          "Pulsa «Generar resumen». Verás «Puntos clave», «Intención del cliente», «Pendientes» y «Siguiente paso sugerido».",
+          "Usa «Copiar resumen» para pegarlo donde quieras, o «Regenerar» si el chat siguió avanzando.",
+        ],
+        paragraphs: [
+          "El resumen se arma con los mensajes del chat; las notas internas no se usan. Queda guardado en la conversación con la fecha y quién lo generó, así tus compañeros lo ven sin generarlo otra vez.",
+        ],
+      },
+      {
+        heading: "Sugerir o mejorar una respuesta",
+        bullets: [
+          "Con la caja de respuesta vacía, pulsa «Sugerir respuesta»: la IA escribe un borrador según la conversación, la información del negocio y la personalidad del agente de IA del chat.",
+          "Si ya escribiste algo, el botón dice «Mejorar mi borrador con IA» y reescribe tu texto.",
+          "La sugerencia queda en la caja y nunca se envía sola: revísala, edítala y envíala tú.",
+        ],
+      },
+      {
+        heading: "Audios, imágenes y PDF",
+        bullets: [
+          "En una nota de voz, pulsa «Transcribir» y luego «Ver transcripción» u «Ocultar transcripción».",
+          "En una imagen o un PDF, pulsa «Leer con IA» para ver su contenido en texto. Archivos de hasta 20 MB.",
+          "Con «Volver a generar» repites la transcripción o la lectura.",
+          "El resumen y la respuesta sugerida también tienen en cuenta las transcripciones y lecturas ya hechas.",
+        ],
+      },
+      {
+        heading: "Ajustes automáticos",
+        paragraphs: [
+          "Dentro de «Resumir», en cualquier chat, pulsa «Ajustes del asistente IA». Solo los administradores pueden cambiarlos:",
+        ],
+        bullets: [
+          "«Transcribir audios entrantes automáticamente»: viene activado. Cada nota de voz que llega se convierte en texto, para tu equipo y para que el agente de IA pueda responderla.",
+          "«Leer imágenes para el agente IA»: viene apagado. Si lo activas, cuando un agente de IA atiende el chat recibe una descripción breve de las imágenes del cliente.",
+        ],
+      },
+      {
+        heading: "Créditos",
+        paragraphs: [
+          "Cada resumen, sugerencia, transcripción y lectura usa créditos, también los automáticos. Ver de nuevo un resultado ya generado no vuelve a usarlos. Un administrador ve cuánto cuesta cada una en Ajustes → Créditos, en «Cuánto cuesta cada acción».",
+        ],
+      },
+    ],
+  },
+  "la-ia-y-tu-equipo-en-un-chat": {
+    title: "Cuándo responde la IA y cómo tomar el control",
+    summary: "Qué agente de IA atiende cada chat, cuándo se pausa, cómo tomar la conversación y cómo devolvérsela a la IA.",
+    sections: [
+      {
+        heading: "Quién responde un mensaje nuevo",
+        steps: [
+          "Si el cliente está dentro de un flujo, o su mensaje activa uno, responde el flujo.",
+          "Si la conversación ya tiene un agente propio (por una opción del menú, una transferencia, un flujo o porque alguien lo eligió), responde ese agente.",
+          "Si no, y el canal tiene menú de bienvenida, el cliente primero elige una opción.",
+          "Si no, responde el agente de IA del canal. Si el canal no tiene agente, el chat queda para tu equipo.",
+        ],
+        paragraphs: [
+          "En la cabecera del chat, al pasar el cursor sobre «Tomar conversación», ves «Atiende:» con el nombre del agente. En el panel del contacto, en «Agente IA», puedes elegir otro agente para ese chat o dejar el del canal.",
+        ],
+      },
+      {
+        heading: "Tomar la conversación",
+        steps: [
+          "Pulsa «Tomar conversación» en la cabecera del chat.",
+          "La IA queda en pausa 12 horas en ese chat y respondes tú.",
+          "Cuando termines, pulsa «Devolver a la IA» para que vuelva a responder de inmediato. Si no lo haces, vuelve sola al terminar las 12 horas.",
+        ],
+      },
+      {
+        heading: "Cuándo se pausa sola",
+        bullets: [
+          "Cuando alguien del equipo responde desde la bandeja.",
+          "Con coexistencia, cuando respondes desde la app de WhatsApp Business del celular.",
+          "Cuando el agente pasa la conversación a una persona: porque el cliente escribió una de las «Palabras para pasar con una persona», porque lo pidió o porque tus instrucciones lo indican.",
+        ],
+        paragraphs: [
+          "Mientras la IA está en pausa, ni el menú de bienvenida ni el agente responden en ese chat. En todos los casos la pausa dura 12 horas, y el panel del contacto muestra «IA en pausa hasta las…» con la hora.",
+        ],
+      },
+      {
+        heading: "Cuando la IA pide una persona",
+        paragraphs: [
+          "El chat va a quien elegiste en «Al pasar a una persona, asignar a…» del agente, y esa persona recibe una notificación. Si nadie queda asignado, se avisa a todos los disponibles y el chat aparece en «Atención requerida», debajo de «Bandeja» en el menú lateral.",
+        ],
+      },
+      {
+        heading: "Si se acaban los créditos",
+        paragraphs: [
+          "Los agentes de IA dejan de responder y los mensajes llegan a la bandeja para tu equipo. Atender a mano no usa créditos.",
+        ],
+      },
+    ],
+  },
+  "preguntas-frecuentes-para-la-ia": {
+    title: "Preguntas frecuentes: respuestas exactas para tus agentes",
+    summary: "Escribe una vez la respuesta a lo que más te preguntan y tus agentes de IA la usarán tal cual.",
+    sections: [
+      {
+        heading: "Crear una pregunta frecuente",
+        steps: [
+          "Ve a Agentes IA → Preguntas frecuentes y pulsa «Nueva pregunta».",
+          "Escribe la «Pregunta» y la «Respuesta», tal como quieres que la dé la IA.",
+          "Si quieres, agrega «Palabras clave» para encontrarla rápido con el buscador.",
+          "En «Disponible para» elige qué agentes pueden usarla. Sin selección, la pueden usar todos.",
+        ],
+        paragraphs: [
+          "Solo los administradores crean, cambian y borran preguntas frecuentes; el resto del equipo las ve. También puedes pedirle a Marian que cree una.",
+        ],
+      },
+      {
+        heading: "Cómo las usa el agente",
+        bullets: [
+          "Solo las usa un agente con la habilidad «Preguntas frecuentes». Si no la tiene, en su pestaña Entrenamiento verás «Este agente no lo ve» junto a Preguntas frecuentes, con el botón «Activar».",
+          "Cada agente usa las que no tienen agentes elegidos y las que tienen su nombre.",
+          "Si cambias una respuesta, el agente usa la nueva desde su siguiente respuesta.",
+        ],
+      },
+      {
+        heading: "Preguntas frecuentes o entrenamiento",
+        paragraphs: [
+          "Usa preguntas frecuentes para respuestas fijas a preguntas concretas, como garantías, devoluciones o formas de pago. Usa el entrenamiento del agente para el contexto general que no tiene una pregunta exacta. En la lista de preguntas puedes filtrar por agente para ver cuáles usa cada uno.",
+        ],
+      },
+    ],
+  },
+  "recepcionista-y-transferencias": {
+    title: "Varios agentes: recepcionista y transferencias entre agentes",
+    summary: "Separa ventas, soporte o citas en agentes distintos y deja que la IA pase cada conversación al agente indicado.",
+    sections: [
+      {
+        heading: "Describe qué atiende cada agente",
+        steps: [
+          "Crea un agente para cada tema, por ejemplo uno de ventas y otro de soporte.",
+          "En la pestaña Configuración de cada uno, llena «Qué atiende este agente», por ejemplo «Dudas sobre productos, precios, stock y recomendaciones de compra».",
+        ],
+        paragraphs: [
+          "Ese texto es lo que leen el recepcionista y las transferencias para decidir a quién pasar la conversación. Si un agente no lo tiene, verás «Sin descripción: agrégale una para que lo encuentren las transferencias».",
+        ],
+      },
+      {
+        heading: "Crear un recepcionista",
+        steps: [
+          "En Agentes IA pulsa «Nuevo agente» y elige «Recepción (enrutador)», o activa la habilidad «Recepcionista» en un agente que ya tengas.",
+          "En «Puede transferir a» marca los agentes a los que puede pasar la conversación. Si no marcas ninguno, puede transferir a todos los agentes activos que no sean recepcionistas.",
+          "En Canales, asígnalo como «Agente de IA» del canal.",
+        ],
+      },
+      {
+        heading: "Transferencias entre cualquier agente",
+        paragraphs: [
+          "Cualquier agente, no solo el recepcionista, puede transferir si marcas agentes en su «Puede transferir a». Si el cliente pregunta por algo que atiende otro agente, le pasa la conversación y ese agente responde de inmediato. Desde ahí, el nuevo agente sigue atendiendo el chat, y en la conversación queda la línea «Transferida» con los nombres de los dos.",
+          "Un agente sin agentes marcados y sin la habilidad «Recepcionista» no transfiere.",
+        ],
+      },
+      {
+        heading: "Probarlo",
+        paragraphs: [
+          "En la pestaña Probar del recepcionista escribe como cliente. Si transferiría la conversación, verás «El agente pasaría la conversación a» con el nombre del agente. En Agentes IA → Registro de IA, las transferencias reales aparecen con la intención «Transferencia a otro agente».",
+        ],
+      },
+      {
+        heading: "Otras formas de llegar a un agente",
+        bullets: [
+          "Con el menú de bienvenida del canal, el cliente elige una opción y lo atiende el agente de esa opción.",
+          "En un flujo, el paso «Agente de IA» termina el flujo y ese agente toma la conversación.",
+          "Tu equipo puede cambiar el agente de un chat en «Agente IA», en el panel del contacto.",
+        ],
+      },
+    ],
+  },
+  "menu-de-bienvenida": {
+    title: "Configurar el menú de bienvenida de un canal",
+    summary: "Pregunta al cliente qué busca cuando escribe por primera vez y envíalo al agente de IA o a la persona correcta.",
+    sections: [
+      {
+        heading: "Activar el menú",
+        steps: [
+          "Ve a Canales y, en la tarjeta del canal, pulsa «Configurar» en «Menú de bienvenida».",
+          "Activa «Mostrar menú de bienvenida» y escribe la «Pregunta», por ejemplo «¿Qué estás buscando?».",
+          "Pulsa «Agregar opción» y escribe el «Texto de la opción». Puedes poner hasta 10 y ordenarlas con «Subir» y «Bajar».",
+          "En «La atiende» elige un agente de IA o «Equipo humano». Si eliges el equipo, en «Asignar a» puedes elegir a una persona o dejar «Sin asignar (todo el equipo)».",
+          "Revisa la «Vista previa» y guarda.",
+        ],
+        paragraphs: [
+          "Solo los administradores configuran el menú; el resto del equipo puede verlo con «Ver».",
+        ],
+      },
+      {
+        heading: "Cómo lo ve el cliente",
+        bullets: [
+          "En WhatsApp, hasta 3 opciones se envían como botones (máximo 20 caracteres cada una). De 4 a 10 se envían como lista (máximo 24 caracteres) y el «Texto del botón de la lista» es el que la abre.",
+          "La «Descripción (opcional)» de cada opción solo se muestra cuando el menú va como lista.",
+          "En Instagram, Messenger y el chat web se adapta como respuestas rápidas o menú numerado.",
+          "El cliente puede tocar una opción o escribir su número o su nombre.",
+        ],
+      },
+      {
+        heading: "Qué pasa después",
+        bullets: [
+          "Si elige una opción con agente de IA, ese agente responde de inmediato y sigue atendiendo el chat.",
+          "Si elige «Equipo humano», recibe un mensaje de que lo comunicarás con una persona y el chat pasa a tu equipo. Si nadie queda asignado, aparece en «Atención requerida».",
+          "Si no elige ninguna opción, el menú se le envía otra vez hasta dos veces; después responde el agente del canal, si tiene uno.",
+        ],
+        paragraphs: [
+          "El menú solo se envía en conversaciones nuevas y tiene prioridad sobre el agente del canal.",
+        ],
+      },
+    ],
+  },
+  "registro-de-ia": {
+    title: "Revisar lo que respondió la IA (Registro de IA)",
+    summary: "Mira cada respuesta de tus agentes de IA, qué entendieron y con qué confianza, para mejorar su entrenamiento.",
+    sections: [
+      {
+        heading: "Abrir el registro",
+        paragraphs: [
+          "Ve a Agentes IA → Registro de IA. Cada fila muestra la fecha, el cliente, el agente, el canal, la intención detectada y la confianza en porcentaje, junto con lo que dijo el cliente y lo que respondió la IA. Con «Abrir conversación» vas al chat completo.",
+        ],
+      },
+      {
+        heading: "Filtrar",
+        bullets: [
+          "«Agente»: las respuestas de un solo agente.",
+          "«Intención»: Saludo, Pregunta frecuente, Info del negocio, Info de servicio, Precios, Disponibilidad, Reserva, Cancelación, Catálogo, Pedido, Pasó a humano, Transferencia a otro agente, Emergencia, Fuera de horario, Despedida u Otro.",
+          "«Desde» y «Hasta»: un rango de fechas. «Limpiar filtros» los quita.",
+        ],
+      },
+      {
+        heading: "Usarlo para mejorar al agente",
+        bullets: [
+          "Si una respuesta tiene poca confianza o no es correcta, agrega lo que faltaba en la pestaña Entrenamiento del agente o crea una pregunta frecuente.",
+          "Si ves muchos «Pasó a humano», revisa sus «Palabras para pasar con una persona» y sus instrucciones.",
+          "Si ves «Transferencia a otro agente» hacia el agente equivocado, mejora el «Qué atiende este agente» de cada uno.",
+          "Después prueba los cambios en la pestaña Probar.",
         ],
       },
     ],

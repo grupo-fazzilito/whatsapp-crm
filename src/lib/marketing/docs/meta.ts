@@ -20,7 +20,7 @@ export const GLOSSARY_META: GlossaryMeta[] = [
   { slug: 'messenger', category: 'channels', related: ['instagram-direct', 'instagram-y-messenger', 'respuesta-automatica-a-comentarios', 'ventana-de-24-horas'], help: 'conectar-messenger' },
   { slug: 'bot-de-telegram', category: 'channels', related: ['telegram-business', 'bandeja-compartida', 'agente-de-ia'], help: 'conectar-telegram' },
   { slug: 'telegram-business', category: 'channels', related: ['bot-de-telegram', 'plan-mensual', 'bandeja-compartida'], help: 'conectar-telegram' },
-  { slug: 'menu-de-bienvenida', category: 'channels', related: ['agente-de-ia', 'grupo-de-atencion', 'asignacion'] },
+  { slug: 'menu-de-bienvenida', category: 'channels', related: ['agente-de-ia', 'grupo-de-atencion', 'asignacion', 'recepcionista'], help: 'menu-de-bienvenida' },
   // Inbox
   { slug: 'bandeja-compartida', category: 'inbox', related: ['conversacion', 'asignacion', 'nota-interna', 'deteccion-de-colisiones'], help: 'atender-en-la-bandeja' },
   { slug: 'conversacion', category: 'inbox', related: ['bandeja-compartida', 'motivo-de-cierre', 'posponer'], help: 'atender-en-la-bandeja' },
@@ -50,9 +50,9 @@ export const GLOSSARY_META: GlossaryMeta[] = [
   // AI
   { slug: 'agente-de-ia', category: 'ai', related: ['paso-a-humano', 'entrenamiento-del-agente', 'credito', 'marian'], help: 'configurar-agente-de-ia' },
   { slug: 'marian', category: 'ai', related: ['agente-de-ia', 'conector-mcp', 'credito'], help: 'usar-marian' },
-  { slug: 'paso-a-humano', category: 'ai', related: ['agente-de-ia', 'asignacion-automatica', 'bandeja-compartida'], help: 'configurar-agente-de-ia' },
-  { slug: 'entrenamiento-del-agente', category: 'ai', related: ['agente-de-ia', 'preguntas-frecuentes', 'catalogo'], help: 'configurar-agente-de-ia' },
-  { slug: 'preguntas-frecuentes', category: 'ai', related: ['agente-de-ia', 'entrenamiento-del-agente'], help: 'configurar-agente-de-ia' },
+  { slug: 'paso-a-humano', category: 'ai', related: ['agente-de-ia', 'asignacion-automatica', 'bandeja-compartida', 'pausa-de-la-ia'], help: 'la-ia-y-tu-equipo-en-un-chat' },
+  { slug: 'entrenamiento-del-agente', category: 'ai', related: ['agente-de-ia', 'preguntas-frecuentes', 'catalogo', 'habilidades-del-agente'], help: 'configurar-agente-de-ia' },
+  { slug: 'preguntas-frecuentes', category: 'ai', related: ['agente-de-ia', 'entrenamiento-del-agente', 'habilidades-del-agente'], help: 'preguntas-frecuentes-para-la-ia' },
   // Billing
   { slug: 'credito', category: 'billing', related: ['plan-mensual', 'creditos-adicionales', 'plan-gratis'], help: 'planes-creditos-y-facturacion' },
   { slug: 'creditos-adicionales', category: 'billing', related: ['credito', 'limite-de-consumo-extra', 'plan-mensual'], help: 'planes-creditos-y-facturacion' },
@@ -110,6 +110,17 @@ export const GLOSSARY_META: GlossaryMeta[] = [
   { slug: 'atencion-requerida', category: 'inbox', related: ['paso-a-humano', 'bandeja-compartida', 'asignacion-automatica'], help: 'atender-en-la-bandeja' },
   { slug: 'agenda-automatica', category: 'sales', related: ['reserva', 'ventana-de-24-horas', 'credito'], help: 'atender-en-la-bandeja' },
   { slug: 'llamadas-de-whatsapp', category: 'channels', related: ['numero-solo-api', 'coexistencia', 'bandeja-compartida'], help: 'llamadas-de-whatsapp' },
+  // AI, continued
+  { slug: 'recepcionista', category: 'ai', related: ['transferencia-entre-agentes', 'agente-de-ia', 'habilidades-del-agente', 'menu-de-bienvenida'], help: 'recepcionista-y-transferencias' },
+  { slug: 'transferencia-entre-agentes', category: 'ai', related: ['recepcionista', 'paso-a-humano', 'agente-de-ia'], help: 'recepcionista-y-transferencias' },
+  { slug: 'registro-de-ia', category: 'ai', related: ['intencion', 'agente-de-ia', 'entrenamiento-del-agente'], help: 'registro-de-ia' },
+  { slug: 'intencion', category: 'ai', related: ['registro-de-ia', 'recepcionista', 'agente-de-ia'], help: 'registro-de-ia' },
+  { slug: 'habilidades-del-agente', category: 'ai', related: ['agente-de-ia', 'preguntas-frecuentes', 'paso-a-humano', 'recepcionista'], help: 'configurar-agente-de-ia' },
+  { slug: 'reglas-de-ia-por-boton', category: 'ai', related: ['plantilla-de-whatsapp', 'agente-de-ia', 'difusion'], help: 'configurar-agente-de-ia' },
+  { slug: 'resumen-de-conversacion', category: 'ai', related: ['respuesta-sugerida', 'transcripcion-de-audios', 'nota-interna', 'credito'], help: 'asistente-de-ia-en-la-bandeja' },
+  { slug: 'respuesta-sugerida', category: 'ai', related: ['resumen-de-conversacion', 'respuestas-rapidas', 'agente-de-ia', 'credito'], help: 'asistente-de-ia-en-la-bandeja' },
+  { slug: 'transcripcion-de-audios', category: 'ai', related: ['resumen-de-conversacion', 'agente-de-ia', 'credito'], help: 'asistente-de-ia-en-la-bandeja' },
+  { slug: 'pausa-de-la-ia', category: 'ai', related: ['paso-a-humano', 'agente-de-ia', 'atencion-requerida', 'coexistencia'], help: 'la-ia-y-tu-equipo-en-un-chat' },
 ]
 
 export const HELP_META: HelpMeta[] = [
@@ -122,10 +133,10 @@ export const HELP_META: HelpMeta[] = [
   { slug: 'invitar-equipo-y-permisos', category: 'team', terms: ['roles', 'propietario', 'secciones-visibles', 'permisos-de-configuracion', 'alcance-de-bandeja', 'permiso-datos-de-contacto', 'conector-mcp', 'marian'], related: ['que-puede-hacer-cada-rol', 'grupos-de-atencion-y-asignacion-automatica', 'atender-en-la-bandeja', 'trabajar-en-equipo-sin-chocar'] },
   { slug: 'que-puede-hacer-cada-rol', category: 'team', terms: ['roles', 'propietario', 'secciones-visibles', 'permisos-de-configuracion', 'alcance-de-bandeja', 'permiso-datos-de-contacto', 'respuesta-rapida-compartida', 'marian', 'conector-mcp'], related: ['invitar-equipo-y-permisos', 'grupos-de-atencion-y-asignacion-automatica', 'etiquetas-y-campos-personalizados'] },
   { slug: 'grupos-de-atencion-y-asignacion-automatica', category: 'team', terms: ['grupo-de-atencion', 'asignacion-automatica', 'disponibilidad', 'transferencia', 'paso-a-humano', 'alcance-de-bandeja'], related: ['invitar-equipo-y-permisos', 'atender-en-la-bandeja', 'cierre-automatico-encuesta-y-firma'] },
-  { slug: 'atender-en-la-bandeja', category: 'inbox', terms: ['bandeja-compartida', 'conversacion', 'atencion-requerida', 'prioridad-de-conversacion', 'asignacion', 'transferencia', 'nota-interna', 'mencion', 'motivo-de-cierre', 'posponer', 'acciones-masivas', 'etiqueta', 'respuestas-rapidas', 'agenda-automatica', 'ventana-de-24-horas', 'plantilla-de-whatsapp'], related: ['el-panel-del-contacto-en-el-chat', 'notificaciones', 'trabajar-en-equipo-sin-chocar', 'cierre-automatico-encuesta-y-firma', 'grupos-de-atencion-y-asignacion-automatica'] },
+  { slug: 'atender-en-la-bandeja', category: 'inbox', terms: ['bandeja-compartida', 'conversacion', 'atencion-requerida', 'prioridad-de-conversacion', 'asignacion', 'transferencia', 'nota-interna', 'mencion', 'motivo-de-cierre', 'posponer', 'acciones-masivas', 'etiqueta', 'respuestas-rapidas', 'agenda-automatica', 'ventana-de-24-horas', 'plantilla-de-whatsapp', 'pausa-de-la-ia', 'resumen-de-conversacion', 'respuesta-sugerida', 'transcripcion-de-audios'], related: ['el-panel-del-contacto-en-el-chat', 'notificaciones', 'trabajar-en-equipo-sin-chocar', 'cierre-automatico-encuesta-y-firma', 'grupos-de-atencion-y-asignacion-automatica', 'la-ia-y-tu-equipo-en-un-chat', 'asistente-de-ia-en-la-bandeja'] },
   { slug: 'trabajar-en-equipo-sin-chocar', category: 'inbox', terms: ['deteccion-de-colisiones', 'asignacion', 'nota-interna', 'disponibilidad', 'roles'], related: ['atender-en-la-bandeja', 'invitar-equipo-y-permisos'] },
   { slug: 'cierre-automatico-encuesta-y-firma', category: 'inbox', terms: ['cierre-automatico', 'motivo-de-cierre', 'posponer', 'encuesta-de-satisfaccion', 'firma-del-agente', 'ventana-de-24-horas', 'reportes'], related: ['atender-en-la-bandeja', 'reportes-y-metricas', 'grupos-de-atencion-y-asignacion-automatica'] },
-  { slug: 'configurar-agente-de-ia', category: 'ai', terms: ['agente-de-ia', 'entrenamiento-del-agente', 'preguntas-frecuentes', 'paso-a-humano', 'credito', 'catalogo'], related: ['usar-marian', 'conectar-whatsapp', 'planes-creditos-y-facturacion'] },
+  { slug: 'configurar-agente-de-ia', category: 'ai', terms: ['agente-de-ia', 'entrenamiento-del-agente', 'preguntas-frecuentes', 'paso-a-humano', 'credito', 'catalogo', 'habilidades-del-agente', 'recepcionista', 'transferencia-entre-agentes', 'reglas-de-ia-por-boton', 'pausa-de-la-ia', 'registro-de-ia', 'plan-mensual'], related: ['usar-marian', 'conectar-whatsapp', 'planes-creditos-y-facturacion', 'preguntas-frecuentes-para-la-ia', 'recepcionista-y-transferencias', 'la-ia-y-tu-equipo-en-un-chat', 'registro-de-ia'] },
   { slug: 'usar-marian', category: 'ai', terms: ['marian', 'agente-de-ia', 'credito', 'plan-mensual', 'permiso-datos-de-contacto', 'conector-mcp'], related: ['configurar-agente-de-ia', 'api-webhooks-y-conector-mcp', 'planes-creditos-y-facturacion'] },
   { slug: 'embudos-negocios-y-tareas', category: 'crm', terms: ['crm', 'embudo-de-ventas', 'negocio', 'etapa', 'motivo-de-perdida', 'valor-ponderado', 'tarea', 'contacto', 'agente-de-ia'], related: ['contactos-importar-editar-y-unir', 'el-panel-del-contacto-en-el-chat', 'atender-en-la-bandeja', 'catalogo-pedidos-y-reservas', 'reportes-y-metricas'] },
   { slug: 'catalogo-pedidos-y-reservas', category: 'sales', terms: ['modulos-del-negocio', 'catalogo', 'tienda-online', 'pedido', 'reserva', 'recordatorio-de-cita', 'google-calendar', 'calendly', 'credito'], related: ['configurar-agente-de-ia', 'automatizaciones-flujos-y-seguimientos', 'embudos-negocios-y-tareas'] },
@@ -146,6 +157,13 @@ export const HELP_META: HelpMeta[] = [
   { slug: 'el-panel-del-contacto-en-el-chat', category: 'inbox', terms: ['contacto', 'etiqueta', 'campo-personalizado', 'origen-del-cliente', 'negocio', 'tarea', 'reserva', 'pedido', 'nota-interna'], related: ['atender-en-la-bandeja', 'contactos-importar-editar-y-unir', 'embudos-negocios-y-tareas', 'catalogo-pedidos-y-reservas'] },
   { slug: 'llamadas-de-whatsapp', category: 'channels', terms: ['llamadas-de-whatsapp', 'numero-solo-api', 'coexistencia', 'bandeja-compartida', 'reportes'], related: ['conectar-whatsapp', 'atender-en-la-bandeja', 'reportes-y-metricas'] },
   { slug: 'notificaciones', category: 'inbox', terms: ['mencion', 'asignacion', 'transferencia', 'paso-a-humano', 'atencion-requerida', 'deteccion-de-colisiones', 'tarea', 'pedido'], related: ['atender-en-la-bandeja', 'trabajar-en-equipo-sin-chocar', 'embudos-negocios-y-tareas'] },
+  // AI, continued
+  { slug: 'asistente-de-ia-en-la-bandeja', category: 'ai', terms: ['resumen-de-conversacion', 'respuesta-sugerida', 'transcripcion-de-audios', 'nota-interna', 'agente-de-ia', 'credito'], related: ['atender-en-la-bandeja', 'la-ia-y-tu-equipo-en-un-chat', 'planes-creditos-y-facturacion'] },
+  { slug: 'la-ia-y-tu-equipo-en-un-chat', category: 'ai', terms: ['pausa-de-la-ia', 'paso-a-humano', 'atencion-requerida', 'agente-de-ia', 'menu-de-bienvenida', 'transferencia-entre-agentes', 'flujo', 'coexistencia', 'credito'], related: ['atender-en-la-bandeja', 'configurar-agente-de-ia', 'recepcionista-y-transferencias', 'grupos-de-atencion-y-asignacion-automatica'] },
+  { slug: 'preguntas-frecuentes-para-la-ia', category: 'ai', terms: ['preguntas-frecuentes', 'habilidades-del-agente', 'entrenamiento-del-agente', 'agente-de-ia', 'marian'], related: ['configurar-agente-de-ia', 'registro-de-ia', 'usar-marian'] },
+  { slug: 'recepcionista-y-transferencias', category: 'ai', terms: ['recepcionista', 'transferencia-entre-agentes', 'habilidades-del-agente', 'agente-de-ia', 'menu-de-bienvenida', 'intencion', 'flujo'], related: ['configurar-agente-de-ia', 'menu-de-bienvenida', 'la-ia-y-tu-equipo-en-un-chat', 'registro-de-ia'] },
+  { slug: 'menu-de-bienvenida', category: 'channels', terms: ['menu-de-bienvenida', 'agente-de-ia', 'atencion-requerida', 'asignacion', 'bandeja-compartida'], related: ['recepcionista-y-transferencias', 'la-ia-y-tu-equipo-en-un-chat', 'conectar-whatsapp', 'conectar-instagram'] },
+  { slug: 'registro-de-ia', category: 'ai', terms: ['registro-de-ia', 'intencion', 'agente-de-ia', 'entrenamiento-del-agente', 'preguntas-frecuentes', 'paso-a-humano'], related: ['configurar-agente-de-ia', 'preguntas-frecuentes-para-la-ia', 'recepcionista-y-transferencias'] },
 ]
 
 /** Public paths of every docs page, for the router and the sitemap. */

@@ -326,7 +326,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "Marian is an assistant built into the dashboard. She doesn't talk to your customers: she talks to you and your team.",
       "You open her with the “Talk to Marian” button in the top bar. You can ask “How is my day going?”, today's orders, the conversations still unanswered or the day's report as a PDF. She also does tasks such as creating tags, pipelines, inbox groups, products, quick replies or FAQs. Before changing anything she always asks you to confirm.",
-      "She works with the same permissions as the person writing to her. On the free plan each question uses 1 credit; on the monthly plan it's free.",
+      "She works with the same permissions as the person writing to her. Your conversations with her stay in “History”, visible only to you, for 30 days after the last message. On the free plan each question uses credits; on a paid plan it's unlimited.",
     ],
   },
   "paso-a-humano": {
@@ -334,8 +334,8 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "When the AI agent stops answering and passes the conversation to a person on the team.",
     body: [
       "Human handover makes sure cases the AI shouldn't or can't solve reach a person.",
-      "In Whasalia the agent hands over when the customer writes one of the “Words that hand over to a person”, when it uses the “Hand over to a person” skill, or when your instructions say so. In “When handing over to a person, assign to…” you choose a group, a person or automatic distribution. If nobody ends up assigned, all available people are notified and the chat shows under “Attention needed”.",
-      "When a person replies, the AI pauses in that conversation so it doesn't interrupt.",
+      "In Whasalia the agent hands over when the customer writes one of the “Words that hand over to a person” (they need the “Hand over to a person” skill), when the AI sees a person is needed, or when your instructions say so. In “When handing over to a person, assign to…” you choose a group, a person or automatic distribution. If nobody ends up assigned, all available people are notified and the chat shows under “Attention needed”.",
+      "When it hands over, and when a person replies, the AI pauses for 12 hours in that conversation so it doesn't interrupt.",
     ],
   },
   "entrenamiento-del-agente": {
@@ -343,7 +343,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "The text where you tell the AI agent what isn't in the system: policies, deliveries, payment methods.",
     body: [
       "Training an agent means giving it your business's own context so it answers well.",
-      "In Whasalia you do it in the agent's Training tab. The agent already reads the business details, hours, services, professionals, catalog and FAQs by itself; in the box you write only what's missing, up to 5,000 characters, and press “Save training”. If something conflicts with the system, the system wins.",
+      "In Whasalia you do it in the agent's Training tab. The agent already reads the business details, hours, services, professionals, catalog and FAQs by itself: the “Already read from the system” list shows whether each one is “Complete” or “Not set up”, and “This agent can't see it” with a “Turn on” button when the skill is missing. In the box you write only what's missing, up to 5,000 characters, and press “Save training”. If something conflicts with the system, the system wins.",
       "Then test it in the Test tab with real questions from your customers.",
     ],
   },
@@ -838,6 +838,97 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
       "Quick replies can be personal or shared. A personal one is only seen and used by whoever created it; a shared one is used by the whole team.",
       "In Whasalia, when creating or editing a reply in Settings → Quick replies, an admin ticks “Share with the whole team”. In the list each one says “Shared” or “Personal”. Only admins can share replies and change or delete shared ones.",
       "They make everyone answer the usual questions the same way: opening hours, payment methods or the shop's address.",
+    ],
+  },
+  // AI, continued
+  recepcionista: {
+    term: "Receptionist (router agent)",
+    short: "An AI agent that understands what the customer is looking for and passes the conversation to the agent that handles that topic.",
+    body: [
+      "When you have several agents, for example one for sales and one for support, the receptionist greets the customer and decides who takes it.",
+      "In Whasalia you create it with the “Front desk (router)” template or by turning on the “Receptionist” skill in an agent. To decide, it reads the “What this agent handles” field of the others. Under “Can transfer to” you choose which agents it can pass the conversation to; if you pick none, it can transfer to every active agent that isn't a receptionist.",
+      "The agent that gets the conversation answers right away, without the customer having to write again.",
+    ],
+  },
+  "transferencia-entre-agentes": {
+    term: "Agent transfer",
+    short: "When an AI agent passes the conversation to another AI agent that handles that topic better.",
+    body: [
+      "A customer may start asking about a product and end up needing support. With transfers, each topic is answered by the agent prepared for it.",
+      "In Whasalia you set it in the agent's Settings tab, under “Can transfer to”. If the customer asks about something another agent handles, it passes the conversation and that agent answers right away and keeps handling the chat. The conversation shows a “Transferred” line with both agents' names.",
+      "It's different from a human handover: the conversation stays with the AI. Your team can also change a chat's agent under “AI agent” in the contact panel.",
+    ],
+  },
+  "registro-de-ia": {
+    term: "AI logs",
+    short: "The history of every answer your AI agents gave, with what they understood and how confident they were.",
+    body: [
+      "To improve an agent you need to see what it answered and why. The logs keep every answer.",
+      "In Whasalia they're in AI agents → AI logs. Each row shows what the customer said, what the AI answered, the detected intent, the confidence as a percentage and the channel, with an “Open conversation” link. You can filter by agent, intent and dates.",
+      "If you see low-confidence answers or wrongly detected intents, complete the training or add an FAQ.",
+    ],
+  },
+  intencion: {
+    term: "Intent",
+    short: "What the customer wants in a message, for example a price, a booking or an order, as detected by the AI.",
+    body: [
+      "Every message has an intent behind it: “how much?” is not the same as “I want to cancel my appointment”.",
+      "In Whasalia the AI agent detects the intent of each message and saves it in the AI logs: Greeting, FAQ, Business info, Service info, Pricing, Availability, Booking, Cancellation, Catalog, Order, Handed over, Transfer to agent, Emergency, After hours, Farewell or Other.",
+      "Filtering by intent tells you what your customers ask most and where the agent needs more help.",
+    ],
+  },
+  "habilidades-del-agente": {
+    term: "Agent skills",
+    short: "What an AI agent can do besides chatting: answer FAQs, book, show the catalog, take orders, hand over to a person or route.",
+    body: [
+      "Skills decide which tools the agent uses. An agent without the bookings skill doesn't book, even if asked.",
+      "In Whasalia you turn them on in the agent's Settings tab, under “Skills”: “FAQs”, “Appointments & bookings”, “Catalog”, “Orders”, “Hand over to a person” and “Receptionist”. In the Training tab, the “Already read from the system” list shows “This agent can't see it” when a skill is missing, with a “Turn on” button.",
+      "The “Words that hand over to a person” only work if the agent has the “Hand over to a person” skill.",
+    ],
+  },
+  "reglas-de-ia-por-boton": {
+    term: "AI rules per button",
+    short: "What your AI agent does when the customer presses a quick-reply button of a WhatsApp template.",
+    body: [
+      "A template can end with buttons such as “Tell me more” or “Not interested”. The rules tell the agent what to do with each one.",
+      "In Whasalia they're in each template's editor, in Settings → Templates, under “What the AI does when each button is pressed”. You write one rule per button, for example “Send them the jackets catalog and ask what size they need”, and press “Save AI rules”.",
+      "They're optional and Meta doesn't review them, so you can change them even after the template is approved. They work in conversations handled by an AI agent.",
+    ],
+  },
+  "resumen-de-conversacion": {
+    term: "Conversation summary",
+    short: "An AI-made summary of a chat: key points, customer intent, pending items and a suggested next step.",
+    body: [
+      "Reading a long chat to understand a case takes time, especially when a teammate hands it to you.",
+      "In Whasalia you press “Summarize” in the conversation header and then “Generate summary”. It's built from the chat's messages; internal notes are not used. The summary stays saved in the conversation with the date and who generated it, and you can “Copy summary” or “Regenerate”.",
+      "Each summary generated uses credits.",
+    ],
+  },
+  "respuesta-sugerida": {
+    term: "Suggested reply",
+    short: "A reply draft the AI writes in the chat box so the person can review it before sending.",
+    body: [
+      "A suggested reply helps your team answer faster without losing control of what gets sent.",
+      "In Whasalia it's in the inbox reply box. With the box empty the button says “Suggest reply”; if you already wrote something, it says “Improve my draft with AI” and rewrites your text. It uses the business information and the personality of the chat's AI agent. It's never sent on its own: you review it, edit it and send it.",
+      "Each suggestion uses credits.",
+    ],
+  },
+  "transcripcion-de-audios": {
+    term: "Voice note transcription",
+    short: "Turning your customers' voice notes into text, for your team and so the AI agent can answer them.",
+    body: [
+      "Many customers prefer sending voice notes. Transcribing them lets you read them quickly and lets the AI understand them.",
+      "In Whasalia, “Transcribe incoming voice notes automatically” is on by default: every incoming voice note becomes text. You can also press “Transcribe” on an audio and then “Show transcript”. Only admins change the option, in “AI assistant settings”, inside “Summarize” in any chat.",
+      "Each transcribed audio uses credits. Viewing a transcript that already exists doesn't use them again.",
+    ],
+  },
+  "pausa-de-la-ia": {
+    term: "AI pause",
+    short: "The time the AI agent stops answering in a chat because a person is handling it.",
+    body: [
+      "If a person and the AI answer at the same time, the customer gets crossed messages. The pause prevents it.",
+      "In Whasalia the AI pauses for 12 hours in a conversation when someone on the team replies from the inbox, presses “Take over”, when the agent hands the chat to a person or, with coexistence, when you reply from the WhatsApp Business app on your phone. During the pause, the contact panel shows “AI paused until…” with the time.",
+      "After the 12 hours the AI starts answering again by itself. To bring it back sooner, press “Hand back to AI”.",
     ],
   },
 }
@@ -1406,6 +1497,13 @@ export const HELP_EN: Record<string, HelpText> = {
         ],
       },
       {
+        heading: "The AI in the chat",
+        bullets: [
+          "If an AI agent handles the chat, press “Take over” to answer yourself: the AI pauses for 12 hours. “Hand back to AI” turns it back on.",
+          "“Summarize”, in the header, and “Suggest reply”, in the reply box, help you understand and answer faster. On voice notes, images and PDFs you have “Transcribe” and “Read with AI”.",
+        ],
+      },
+      {
         heading: "Notifications",
         paragraphs: [
           "The bell shows mentions, assignments, transfers, access requests, AI notices and more. From there you turn on sound and desktop alerts. “See all notifications” opens the full page, with filters by period, by type and “Unread only”.",
@@ -1503,34 +1601,51 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Create the agent",
         steps: [
           "Go to AI agents and press “New agent”.",
-          "Choose a starting point: Receptionist, Sales assistant, Support, Front desk (router), another template or Blank.",
+          "Choose a starting point: Receptionist, Sales assistant, Real estate advisor, Support, Front desk (router) or Blank.",
           "In the Settings tab set the name, personality, tone, language, instructions, skills and welcome message.",
+        ],
+        bullets: [
+          "Tone: Friendly, Professional, Formal, Playful, Empathetic or Concise.",
+          "Language: “Automatic (customer's language)”, Spanish or English.",
+          "“Enabled”: when off, the agent doesn't answer customers, but you can keep testing it.",
+          "“AI model”: leave “Automatic (recommended)”. If the chosen provider isn't configured or fails, another available one is used.",
+        ],
+        paragraphs: [
+          "Only admins can create or change agents; the rest of the team can view them. If you delete an agent your channels use, those channels are left without an agent and handled by people only.",
         ],
       },
       {
         heading: "Skills and options",
         bullets: [
           "Skills: FAQs, Appointments & bookings, Catalog, Orders, Hand over to a person and Receptionist (detects intent and transfers to the right agent).",
-          "Business hours only: outside hours it sends a message and leaves the conversation for your team.",
-          "Words that hand over to a person: if the customer writes one, the agent stops answering and notifies your team.",
+          "Business hours only: outside hours it sends the “After-hours message” and leaves the conversation for your team.",
+          "Words that hand over to a person: if the customer writes one, the agent stops answering and notifies your team. They need the “Hand over to a person” skill.",
           "When handing over to a person, assign to…: a group, a person or automatic distribution. If nobody ends up assigned, all available people are notified and the chat shows under “Attention needed”.",
           "Register in the CRM: saves the details the customer gives, opens and moves their deal through the pipeline, adds tags and creates tasks.",
+          "What this agent handles and Can transfer to: to work with several agents and pass each conversation to the right one.",
         ],
       },
       {
         heading: "Train",
         paragraphs: [
-          "The agent already reads the business details, hours, services, professionals, catalog and FAQs by itself. In the Training tab write only what's missing (policies, deliveries, payment methods), up to 5,000 characters, and press “Save training”. Fixed answers go in AI agents → FAQs.",
+          "The agent already reads the business details, hours, services, professionals, catalog and FAQs by itself. The “Already read from the system” list shows the status of each one; if it says “This agent can't see it”, press “Turn on” to give it that skill. In the Training tab write only what's missing (policies, deliveries, payment methods), up to 5,000 characters, and press “Save training”. Fixed answers go in AI agents → FAQs.",
         ],
       },
       {
         heading: "Test and assign to a channel",
         steps: [
-          "In the Test tab, write as if you were a customer and choose the channel. Each test message uses credits.",
+          "In the Test tab, write as if you were a customer and choose the channel. You'll see the answer as it would arrive on that channel, plus notes such as “The agent would hand the conversation to a team member.” or the “Booking details so far”. The test doesn't send messages, book or save anything.",
           "Go to Channels and, on the channel card, choose the agent under “AI agent”.",
         ],
         paragraphs: [
+          "With a paid plan, testing the agent is free and unlimited. On the free plan, each test message uses credits.",
           "When a team member replies in a chat, the AI pauses in that conversation. In AI agents → AI logs you see every answer the agent gave.",
+        ],
+      },
+      {
+        heading: "AI rules per button",
+        paragraphs: [
+          "If you send WhatsApp templates with quick-reply buttons, in the template editor (Settings → Templates), under “What the AI does when each button is pressed”, you write what the agent should do when the customer presses each button. Meta doesn't review these rules, so you can change them even after the template is approved.",
         ],
       },
       {
@@ -1558,6 +1673,24 @@ export const HELP_EN: Record<string, HelpText> = {
           "Type your question or pick a suggestion.",
           "If she proposes a change, review it and press “Confirm” or “Cancel”.",
         ],
+        paragraphs: [
+          "The suggestions change with your role. Admins see, for example, “How much came in today?”, “Today’s orders” or “New leads today”; agents see “My pending conversations”, “My tasks for today” or “My bookings today”.",
+        ],
+      },
+      {
+        heading: "New conversation and history",
+        bullets: [
+          "Press “New conversation” to start fresh on another topic.",
+          "Press “History” to see your “Past conversations” in that business, open one and continue it, or remove it with “Delete”.",
+          "Only you see your history. Each conversation is kept 30 days after its last message and then deleted automatically.",
+        ],
+      },
+      {
+        heading: "Several changes at once",
+        paragraphs: [
+          "You can ask for several changes in one message, for example resolving five conversations. Marian asks once, “That's N changes. Shall I confirm them all?”, and after you confirm she tells you how many she applied. If any fails, she lists which ones. Up to 25 changes per confirmation.",
+          "If more than 10 minutes go by without confirming, the change expires: ask her again and she'll prepare it again.",
+        ],
       },
       {
         heading: "What you can ask",
@@ -1574,7 +1707,7 @@ export const HELP_EN: Record<string, HelpText> = {
         bullets: [
           "Marian only sees what the person sees: if an agent isn't allowed to see phones and emails, Marian shows them masked too.",
           "Before changing anything, she always asks for confirmation.",
-          "On the free plan, each question uses 1 credit. On the monthly plan, asking Marian is free.",
+          "On the free plan, each question uses credits. With a paid plan, asking Marian is free and unlimited.",
         ],
       },
     ],
@@ -2496,6 +2629,251 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Guided tour",
         paragraphs: [
           "The guided tour shows you in a minute where everything is in the dashboard. To replay it whenever you like, press the compass icon (“Guided tour”) in the top bar.",
+        ],
+      },
+    ],
+  },
+  // AI, continued
+  "asistente-de-ia-en-la-bandeja": {
+    title: "Summary, suggested reply, transcription and image reading",
+    summary: "The AI tools inside each inbox chat: summarize the conversation, suggest or improve a reply, transcribe voice notes and read images and PDFs.",
+    sections: [
+      {
+        heading: "Summarize a conversation",
+        steps: [
+          "Open the chat and press “Summarize” in the header.",
+          "Press “Generate summary”. You'll see “Key points”, “Customer intent”, “Pending items” and “Suggested next step”.",
+          "Use “Copy summary” to paste it wherever you want, or “Regenerate” if the chat moved on.",
+        ],
+        paragraphs: [
+          "The summary is built from the chat's messages; internal notes are not used. It stays saved in the conversation with the date and who generated it, so your teammates see it without generating it again.",
+        ],
+      },
+      {
+        heading: "Suggest or improve a reply",
+        bullets: [
+          "With the reply box empty, press “Suggest reply”: the AI writes a draft based on the conversation, the business information and the personality of the chat's AI agent.",
+          "If you already wrote something, the button says “Improve my draft with AI” and rewrites your text.",
+          "The suggestion stays in the box and is never sent on its own: review it, edit it and send it yourself.",
+        ],
+      },
+      {
+        heading: "Voice notes, images and PDFs",
+        bullets: [
+          "On a voice note, press “Transcribe” and then “Show transcript” or “Hide transcript”.",
+          "On an image or a PDF, press “Read with AI” to see its content as text. Files up to 20 MB.",
+          "“Generate again” repeats the transcription or the reading.",
+          "The summary and the suggested reply also take existing transcripts and readings into account.",
+        ],
+      },
+      {
+        heading: "Automatic settings",
+        paragraphs: [
+          "Inside “Summarize”, in any chat, press “AI assistant settings”. Only admins can change them:",
+        ],
+        bullets: [
+          "“Transcribe incoming voice notes automatically”: on by default. Every incoming voice note becomes text, for your team and so the AI agent can answer it.",
+          "“Read images for the AI agent”: off by default. When on, an AI agent handling the chat gets a short description of the customer's images.",
+        ],
+      },
+      {
+        heading: "Credits",
+        paragraphs: [
+          "Each summary, suggestion, transcription and reading uses credits, automatic ones included. Viewing a result that already exists doesn't use them again. An admin sees what each one costs in Settings → Credits, under “What each action costs”.",
+        ],
+      },
+    ],
+  },
+  "la-ia-y-tu-equipo-en-un-chat": {
+    title: "When the AI answers and how to take over",
+    summary: "Which AI agent handles each chat, when it pauses, how to take over the conversation and how to hand it back to the AI.",
+    sections: [
+      {
+        heading: "Who answers a new message",
+        steps: [
+          "If the customer is inside a flow, or their message starts one, the flow answers.",
+          "If the conversation already has its own agent (from a menu option, a transfer, a flow or because someone chose it), that agent answers.",
+          "If not, and the channel has a welcome menu, the customer first picks an option.",
+          "If not, the channel's AI agent answers. If the channel has no agent, the chat stays with your team.",
+        ],
+        paragraphs: [
+          "In the chat header, hovering over “Take over” shows “Handled by:” with the agent's name. In the contact panel, under “AI agent”, you can pick another agent for that chat or keep the channel's.",
+        ],
+      },
+      {
+        heading: "Take over the conversation",
+        steps: [
+          "Press “Take over” in the chat header.",
+          "The AI pauses for 12 hours in that chat and you answer.",
+          "When you're done, press “Hand back to AI” so it answers again right away. If you don't, it comes back by itself after the 12 hours.",
+        ],
+      },
+      {
+        heading: "When it pauses by itself",
+        bullets: [
+          "When someone on the team replies from the inbox.",
+          "With coexistence, when you reply from the WhatsApp Business app on your phone.",
+          "When the agent hands the conversation to a person: because the customer wrote one of the “Words that hand over to a person”, asked for it, or your instructions say so.",
+        ],
+        paragraphs: [
+          "While the AI is paused, neither the welcome menu nor the agent answers in that chat. In every case the pause lasts 12 hours, and the contact panel shows “AI paused until…” with the time.",
+        ],
+      },
+      {
+        heading: "When the AI asks for a person",
+        paragraphs: [
+          "The chat goes to whoever you chose in the agent's “When handing over to a person, assign to…”, and that person gets a notification. If nobody ends up assigned, all available people are notified and the chat shows under “Attention needed”, below “Inbox” in the side menu.",
+        ],
+      },
+      {
+        heading: "If credits run out",
+        paragraphs: [
+          "AI agents stop answering and messages reach the inbox for your team. Answering by hand doesn't use credits.",
+        ],
+      },
+    ],
+  },
+  "preguntas-frecuentes-para-la-ia": {
+    title: "FAQs: exact answers for your agents",
+    summary: "Write the answer to what you get asked most once, and your AI agents will use it as written.",
+    sections: [
+      {
+        heading: "Create an FAQ",
+        steps: [
+          "Go to AI agents → FAQs and press “New FAQ”.",
+          "Write the “Question” and the “Answer”, exactly as you want the AI to give it.",
+          "If you like, add “Keywords” to find it quickly with the search box.",
+          "Under “Available to” choose which agents can use it. With no selection, every agent can.",
+        ],
+        paragraphs: [
+          "Only admins create, change and delete FAQs; the rest of the team can view them. You can also ask Marian to create one.",
+        ],
+      },
+      {
+        heading: "How the agent uses them",
+        bullets: [
+          "Only an agent with the “FAQs” skill uses them. If it doesn't have it, its Training tab shows “This agent can't see it” next to FAQs, with a “Turn on” button.",
+          "Each agent uses the ones with no agents chosen and the ones that include its name.",
+          "If you change an answer, the agent uses the new one from its next reply.",
+        ],
+      },
+      {
+        heading: "FAQs or training",
+        paragraphs: [
+          "Use FAQs for fixed answers to specific questions, such as warranties, returns or payment methods. Use the agent's training for general context that doesn't fit an exact question. In the FAQ list you can filter by agent to see which ones each agent uses.",
+        ],
+      },
+    ],
+  },
+  "recepcionista-y-transferencias": {
+    title: "Several agents: receptionist and agent transfers",
+    summary: "Split sales, support or bookings into different agents and let the AI pass each conversation to the right one.",
+    sections: [
+      {
+        heading: "Describe what each agent handles",
+        steps: [
+          "Create one agent per topic, for example one for sales and one for support.",
+          "In each one's Settings tab, fill in “What this agent handles”, for example “Product questions, prices, stock and buying advice”.",
+        ],
+        paragraphs: [
+          "That text is what the receptionist and transfers read to decide who gets the conversation. If an agent doesn't have it, you'll see “No description: add one so transfers can find it”.",
+        ],
+      },
+      {
+        heading: "Create a receptionist",
+        steps: [
+          "In AI agents press “New agent” and choose “Front desk (router)”, or turn on the “Receptionist” skill in an agent you already have.",
+          "Under “Can transfer to” tick the agents it can pass the conversation to. If you tick none, it can transfer to every active agent that isn't a receptionist.",
+          "In Channels, assign it as the channel's “AI agent”.",
+        ],
+      },
+      {
+        heading: "Transfers between any agents",
+        paragraphs: [
+          "Any agent, not only the receptionist, can transfer if you tick agents in its “Can transfer to”. If the customer asks about something another agent handles, it passes the conversation and that agent answers right away. From then on the new agent keeps handling the chat, and the conversation shows a “Transferred” line with both names.",
+          "An agent with no agents ticked and without the “Receptionist” skill doesn't transfer.",
+        ],
+      },
+      {
+        heading: "Test it",
+        paragraphs: [
+          "In the receptionist's Test tab, write as a customer. If it would transfer the conversation, you'll see “The agent would hand the conversation to” with the agent's name. In AI agents → AI logs, real transfers show with the intent “Transfer to agent”.",
+        ],
+      },
+      {
+        heading: "Other ways to reach an agent",
+        bullets: [
+          "With the channel's welcome menu, the customer picks an option and that option's agent takes over.",
+          "In a flow, the “AI agent” step ends the flow and that agent takes the conversation.",
+          "Your team can change a chat's agent under “AI agent” in the contact panel.",
+        ],
+      },
+    ],
+  },
+  "menu-de-bienvenida": {
+    title: "Set up a channel's welcome menu",
+    summary: "Ask customers what they're looking for when they first write and send them to the right AI agent or person.",
+    sections: [
+      {
+        heading: "Turn on the menu",
+        steps: [
+          "Go to Channels and, on the channel card, press “Configure” under “Welcome menu”.",
+          "Turn on “Show a welcome menu” and write the “Question”, for example “What are you looking for?”.",
+          "Press “Add option” and write the “Option text”. You can add up to 10 and reorder them with “Move up” and “Move down”.",
+          "Under “Handled by” choose an AI agent or “Human team”. If you choose the team, under “Assign to” you can pick a person or leave “Unassigned (whole team)”.",
+          "Check the “Preview” and save.",
+        ],
+        paragraphs: [
+          "Only admins set up the menu; the rest of the team can see it with “View”.",
+        ],
+      },
+      {
+        heading: "How the customer sees it",
+        bullets: [
+          "On WhatsApp, up to 3 options are sent as buttons (20 characters max each). From 4 to 10 they're sent as a list (24 characters max), and the “List button text” is what opens it.",
+          "Each option's “Description (optional)” only shows when the menu goes as a list.",
+          "On Instagram, Messenger and the web chat it adapts to quick replies or a numbered menu.",
+          "The customer can tap an option or type its number or its name.",
+        ],
+      },
+      {
+        heading: "What happens next",
+        bullets: [
+          "If they pick an option with an AI agent, that agent answers right away and keeps handling the chat.",
+          "If they pick “Human team”, they get a message saying they'll be put through to a person and the chat goes to your team. If nobody ends up assigned, it shows under “Attention needed”.",
+          "If they don't pick any option, the menu is sent again up to two more times; after that the channel's agent answers, if it has one.",
+        ],
+        paragraphs: [
+          "The menu is only sent in new conversations and takes priority over the channel's agent.",
+        ],
+      },
+    ],
+  },
+  "registro-de-ia": {
+    title: "Review what the AI answered (AI logs)",
+    summary: "See every answer your AI agents gave, what they understood and how confident they were, to improve their training.",
+    sections: [
+      {
+        heading: "Open the logs",
+        paragraphs: [
+          "Go to AI agents → AI logs. Each row shows the date, the customer, the agent, the channel, the detected intent and the confidence as a percentage, along with what the customer said and what the AI answered. “Open conversation” takes you to the full chat.",
+        ],
+      },
+      {
+        heading: "Filter",
+        bullets: [
+          "“Agent”: the answers of a single agent.",
+          "“Intent”: Greeting, FAQ, Business info, Service info, Pricing, Availability, Booking, Cancellation, Catalog, Order, Handed over, Transfer to agent, Emergency, After hours, Farewell or Other.",
+          "“From” and “To”: a date range. “Reset filters” clears them.",
+        ],
+      },
+      {
+        heading: "Use it to improve the agent",
+        bullets: [
+          "If an answer has low confidence or is wrong, add what was missing in the agent's Training tab or create an FAQ.",
+          "If you see many “Handed over”, review its “Words that hand over to a person” and its instructions.",
+          "If you see “Transfer to agent” going to the wrong agent, improve each agent's “What this agent handles”.",
+          "Then test the changes in the Test tab.",
         ],
       },
     ],
