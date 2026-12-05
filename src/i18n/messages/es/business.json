@@ -241,7 +241,7 @@
     "services": {
       "description": "Los {services} que ofreces, con precio y duración. La IA los usa para informar y agendar.",
       "emptyTitle": "Aún no hay {services}",
-      "emptyDescription": "Agrégalos uno por uno o pega tu lista de precios y deja que la IA la ordene.",
+      "emptyDescription": "Agrega los servicios que ofreces con su precio y duración para que la IA pueda informarlos y agendarlos.",
       "editorDescription": "Precio en la moneda del negocio. Marca «Desde» si el precio puede variar.",
       "deleteDescription": "Las reservas existentes se conservan sin este dato.",
       "nameRequired": "El nombre es obligatorio.",
@@ -288,7 +288,7 @@
       "editorDescription": "Escribe la respuesta como quieres que la dé la IA.",
       "required": "Pregunta y respuesta son obligatorias.",
       "emptyTitle": "Aún no hay preguntas frecuentes",
-      "emptyDescription": "Agrega las dudas más comunes de tus clientes o importa un documento.",
+      "emptyDescription": "Agrega las dudas más comunes de tus clientes para que la IA las responda.",
       "deleteTitle": "¿Eliminar esta pregunta?",
       "allAgents": "Todos los agentes",
       "anyAgent": "Cualquier agente",

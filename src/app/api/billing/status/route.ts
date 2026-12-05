@@ -30,6 +30,7 @@ export async function GET() {
     // Paid plan: testing agents is free.
     playground_cost: paid ? 0 : actionCost('playground', settings),
     playground_free: paid,
+    social_caption_cost: actionCost('social_caption', settings),
     paid,
     // Monthly price the business would pay to subscribe (the "Suscribirme" button).
     plan_price_cents: paid ? null : await subscribePriceCents(ws),

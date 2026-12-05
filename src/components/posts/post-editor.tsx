@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { ArrowLeft, ImagePlus, Loader2, Package, Play, Sparkles, X } from 'lucide-react';
 import { useT } from '@/i18n/client';
+import { useSocialCaptionCost } from '@/hooks/use-paid-plan';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -30,6 +31,7 @@ const absolute = (u: string) => (/^https?:\/\//.test(u) ? u : `${window.location
 
 export function PostEditor({ post, connected, onClose, onSaved }: { post: PostView | null; connected: Set<string>; onClose: () => void; onSaved: (p: PostView) => void }) {
   const t = useT();
+  const captionCost = useSocialCaptionCost();
   const [format, setFormat] = useState<PostFormat>(post?.format ?? 'post');
   const [media, setMedia] = useState<PostMedia[]>(post?.media ?? []);
   const [targets, setTargets] = useState<Target[]>(post?.targets ?? (['facebook', 'instagram'] as Target[]).filter((x) => connected.has(x)));
@@ -312,7 +314,7 @@ export function PostEditor({ post, connected, onClose, onSaved }: { post: PostVi
                   <Button type="button" size="sm" disabled={writing} onClick={() => void writeAi()}>
                     {writing ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Sparkles className="size-4" aria-hidden />} {t('posts.editor.aiWrite')}
                   </Button>
-                  <span className="text-xs text-muted-foreground">{t('posts.editor.aiCost')}</span>
+                  <span className="text-xs text-muted-foreground">{captionCost === null ? t('posts.editor.aiCostAny') : t(captionCost === 1 ? 'posts.editor.aiCostOne' : 'posts.editor.aiCost', { n: captionCost })}</span>
                 </div>
               </div>
             )}

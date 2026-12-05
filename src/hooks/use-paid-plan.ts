@@ -9,16 +9,22 @@ import { useI18n } from '@/i18n/client';
 /** Where every "subscribe" link opens the plan dialog. */
 export const PLAN_LINK = '/settings?tab=invoicing&plan=1';
 
-// One request per workspace for every component on the page that asks.
-const cache = new Map<string, Promise<boolean>>();
+interface BillingStatus {
+  paid?: boolean;
+  /** Credits one AI-written post caption uses (admin billing settings). */
+  social_caption_cost?: number;
+}
 
-function fetchPaid(wsId: string): Promise<boolean> {
+// One request per workspace for every component on the page that asks.
+const cache = new Map<string, Promise<BillingStatus>>();
+
+function fetchStatus(wsId: string): Promise<BillingStatus> {
   let p = cache.get(wsId);
   if (!p) {
     p = fetch('/api/billing/status', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { paid?: boolean } | null) => !!d?.paid)
-      .catch(() => false);
+      .then((d: BillingStatus | null) => d ?? {})
+      .catch(() => ({}));
     cache.set(wsId, p);
     // Fresh again after a minute (the owner may have just subscribed).
     setTimeout(() => cache.delete(wsId), 60_000);
@@ -34,12 +40,28 @@ export function usePaidPlan(): boolean | null {
   useEffect(() => {
     if (!wsId) return;
     let alive = true;
-    void fetchPaid(wsId).then((v) => alive && setPaid({ ws: wsId, paid: v }));
+    void fetchStatus(wsId).then((v) => alive && setPaid({ ws: wsId, paid: !!v.paid }));
     return () => {
       alive = false;
     };
   }, [wsId]);
   return paid && paid.ws === wsId ? paid.paid : null;
+}
+
+/** Credits an AI-written post caption uses, as configured (null while loading). */
+export function useSocialCaptionCost(): number | null {
+  const { workspace } = useWorkspace();
+  const wsId = workspace?.id;
+  const [cost, setCost] = useState<{ ws: string; n: number | null } | null>(null);
+  useEffect(() => {
+    if (!wsId) return;
+    let alive = true;
+    void fetchStatus(wsId).then((v) => alive && setCost({ ws: wsId, n: typeof v.social_caption_cost === 'number' ? v.social_caption_cost : null }));
+    return () => {
+      alive = false;
+    };
+  }, [wsId]);
+  return cost && cost.ws === wsId ? cost.n : null;
 }
 
 /** Toast for a paid-only export tried on the free plan, with the way to subscribe. */

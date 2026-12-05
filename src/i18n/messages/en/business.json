@@ -241,7 +241,7 @@
     "services": {
       "description": "The {services} you offer, with price and duration. The AI uses them to inform and book.",
       "emptyTitle": "No {services} yet",
-      "emptyDescription": "Add them one by one or paste your price list and let the AI organize it.",
+      "emptyDescription": "Add the services you offer with their price and duration so the AI can share them and book them.",
       "editorDescription": "Price in the business currency. Mark “From” if the price may vary.",
       "deleteDescription": "Existing bookings are kept without it.",
       "nameRequired": "Name is required.",
@@ -288,7 +288,7 @@
       "editorDescription": "Write the answer the way you want the AI to give it.",
       "required": "Question and answer are required.",
       "emptyTitle": "No FAQs yet",
-      "emptyDescription": "Add your customers' most common questions or import a document.",
+      "emptyDescription": "Add your customers' most common questions so the AI can answer them.",
       "deleteTitle": "Delete this FAQ?",
       "allAgents": "All agents",
       "anyAgent": "Any agent",

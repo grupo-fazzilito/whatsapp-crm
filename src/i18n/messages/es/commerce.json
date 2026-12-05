@@ -86,6 +86,7 @@
     },
     "fields": {
       "url": "Dirección de la tienda",
+      "odoo_url": "Dirección de tu Odoo",
       "consumer_key": "Consumer key",
       "consumer_secret": "Consumer secret",
       "account": "Nombre de la cuenta VTEX",

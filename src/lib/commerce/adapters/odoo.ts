@@ -39,6 +39,15 @@ export function odooProduct(p: Row): ExternalProduct {
   }
 }
 
+/** Link to a quotation (sale.order) in the business's Odoo; null when the address is unusable. */
+export function odooOrderUrl(config: Row, id: number): string | null {
+  try {
+    return `${normalizeBaseUrl(config.url)}/web#id=${id}&model=sale.order&view_type=form`
+  } catch {
+    return null
+  }
+}
+
 export function odooClient(config: Row, secrets: Record<string, string>): OdooClient {
   const base = normalizeBaseUrl(config.url)
   const db = String(config.database ?? '').trim()

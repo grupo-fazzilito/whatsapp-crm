@@ -2,7 +2,7 @@ import 'server-only'
 import { prisma } from '@/lib/db/prisma'
 import { normalizeRaw } from '@/lib/db/compat'
 import { getBillingSettings } from './settings'
-import { BILLING_LINK, notifyBilling } from './credits'
+import { notifyBilling } from './credits'
 import { closeOverage } from './overage'
 import { cardLabel, chargeCard, createCard, createCustomer, culqiConfig, CulqiError, needs3DS, type CulqiCard, type CulqiConfig, type Culqi3DSResult } from './culqi'
 import { defaultOverageLimit, planCents, validOverageLimit, type SubscriptionPricing } from './subscription-pricing'
@@ -266,18 +266,21 @@ export async function setCulqiCancel(workspaceId: string, cancel: boolean): Prom
   return done.count ? { ok: true } : { ok: false, error: 'not_subscribed' }
 }
 
+/** «Pagar ahora» and subscribing again live in Ajustes → Facturación («Tu plan y facturación»). */
+const PLAN_LINK = '/settings?tab=invoicing'
+
 const NOTICE = {
   es: {
     failed: (date: string) => ({
       title: 'No pudimos cobrar tu plan',
-      body: `Tu tarjeta rechazó el cobro del plan. Lo intentaremos de nuevo cada día; entra a Ajustes → Créditos y usa «Pagar ahora» antes del ${date} para no perder el plan.`,
+      body: `Tu tarjeta rechazó el cobro del plan. Lo intentaremos de nuevo cada día; entra a Ajustes → Facturación y usa «Pagar ahora» antes del ${date} para no perder el plan.`,
     }),
     ended: () => ({ title: 'Tu plan terminó', body: 'No pudimos cobrar el plan y volviste al plan gratis (1 cuenta por servicio). Suscríbete de nuevo cuando quieras.' }),
   },
   en: {
     failed: (date: string) => ({
       title: "We couldn't charge your plan",
-      body: `Your card declined the plan's charge. We'll retry every day; use "Pay now" in Settings → Credits before ${date} to keep the plan.`,
+      body: `Your card declined the plan's charge. We'll retry every day; use "Pay now" in Settings → Billing before ${date} to keep the plan.`,
     }),
     ended: () => ({ title: 'Your plan ended', body: "We couldn't charge the plan and you're back on the free plan (1 account per service). Subscribe again anytime." }),
   },
@@ -293,7 +296,7 @@ async function notify(workspaceId: string, kind: 'failed' | 'ended', graceEnd: D
   const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-PE', { dateStyle: 'long', timeZone: 'America/Lima' }).format(graceEnd)
   const text = NOTICE[lang][kind](date)
   await prisma.notifications.createMany({
-    data: admins.map((a) => ({ workspace_id: workspaceId, user_id: a.user_id, type: 'billing', title: text.title, body: text.body, link: BILLING_LINK })),
+    data: admins.map((a) => ({ workspace_id: workspaceId, user_id: a.user_id, type: 'billing', title: text.title, body: text.body, link: PLAN_LINK })),
   })
 }
 

@@ -18,13 +18,15 @@ export interface ProviderField {
   /** Shown as a URL input. */
   url?: boolean
   optional?: boolean
+  /** Label key under commerce.fields when it differs from `key`. */
+  label?: string
 }
 
 export const PROVIDER_FIELDS: Record<BusinessProvider, ProviderField[]> = {
   woocommerce: [{ key: 'url', url: true }, { key: 'consumer_key', secret: true }, { key: 'consumer_secret', secret: true }],
   vtex: [{ key: 'account' }, { key: 'environment', optional: true }, { key: 'store_url', url: true, optional: true }, { key: 'app_key', secret: true }, { key: 'app_token', secret: true }],
   prestashop: [{ key: 'url', url: true }, { key: 'api_key', secret: true }],
-  odoo: [{ key: 'url', url: true }, { key: 'database' }, { key: 'username' }, { key: 'api_key', secret: true }],
+  odoo: [{ key: 'url', url: true, label: 'odoo_url' }, { key: 'database' }, { key: 'username' }, { key: 'api_key', secret: true }],
 }
 
 /** What each provider does in Whasalia. */

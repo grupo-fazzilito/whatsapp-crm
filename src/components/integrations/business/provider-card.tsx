@@ -64,7 +64,7 @@ export function ProviderCard({ provider, integration, onChanged }: { provider: B
     if (!r.ok) {
       const code = r.data.error ?? 'generic';
       const known = ['required', 'invalid_url', 'auth', 'unreachable', 'not_found', 'bad_response', 'bad_serie', 'provider'].includes(code) ? code : 'generic';
-      const msg = t(`commerce.card.errors.${known}`, { field: r.data.field ? t(`commerce.fields.${r.data.field}`) : '' });
+      const msg = t(`commerce.card.errors.${known}`, { field: r.data.field ? t(`commerce.fields.${fields.find((f) => f.key === r.data.field)?.label ?? r.data.field}`) : '' });
       return setError(r.data.message && known !== 'required' ? `${msg} (${r.data.message})` : msg);
     }
     toast.success(r.data.name ? t('commerce.card.connectedAs', { name: r.data.name }) : t('commerce.card.connected'));
@@ -185,7 +185,7 @@ export function ProviderCard({ provider, integration, onChanged }: { provider: B
               return (
                 <div key={f.key} className="grid gap-1">
                   <Label htmlFor={id}>
-                    {t(`commerce.fields.${f.key}`)}
+                    {t(`commerce.fields.${f.label ?? f.key}`)}
                     {!f.optional && !saved && <span aria-hidden className="text-destructive"> *</span>}
                   </Label>
                   <Input

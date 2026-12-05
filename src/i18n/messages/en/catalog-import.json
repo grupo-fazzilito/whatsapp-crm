@@ -1,7 +1,7 @@
 {
   "catalogImport": {
     "title": "Import {items}",
-    "description": "Upload a CSV or Excel file, or paste a list and let the AI tidy it up. You'll review everything before saving.",
+    "description": "Upload a CSV or Excel file. You'll review everything before saving.",
     "steps": {
       "source": "Source",
       "mapping": "Columns",

@@ -10,6 +10,8 @@ interface Info {
   push_to: string | null;
   odoo: boolean;
   odoo_order_id: string | null;
+  /** The quotation in the business's Odoo, once sent. */
+  odoo_url: string | null;
   source: string;
   external_source: string | null;
   external_id: string | null;
@@ -74,7 +76,14 @@ export function OrderIntegrations({ orderId }: { orderId: string }) {
         )}
         {info.odoo &&
           (info.odoo_order_id ? (
-            <span className="text-xs text-muted-foreground">✓ {t('commerce.order.odooSent')}</span>
+            <>
+              <span className="text-xs text-muted-foreground">✓ {t('commerce.order.odooSent')}</span>
+              {info.odoo_url && (
+                <a href={info.odoo_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
+                  <ExternalLink className="size-3.5" aria-hidden /> {t('commerce.order.odooOpen')}
+                </a>
+              )}
+            </>
           ) : (
             <Button variant="outline" size="sm" onClick={toOdoo} disabled={!!busy}>
               {busy === 'odoo' ? <Loader2 className="size-4 animate-spin" /> : null} {t('commerce.order.odoo')}

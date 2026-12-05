@@ -6,7 +6,7 @@ import { Loader2, Save } from 'lucide-react';
 import { useI18n, useT } from '@/i18n/client';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { api } from '../api';
-import { COUNTRIES } from '@/lib/workspace/countries';
+import { COUNTRIES, DEFAULT_TIMEZONE } from '@/lib/workspace/countries';
 import type { Workspace } from '@/lib/workspace/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -28,14 +28,6 @@ function timeZones(): string[] {
     /* older engines */
   }
   return Array.from(new Set(COUNTRIES.map((c) => c.timezone)));
-}
-
-function browserZone(): string {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-  } catch {
-    return 'UTC';
-  }
 }
 
 type ProfileDraft = {
@@ -72,7 +64,7 @@ function toDraft(w: Workspace): ProfileDraft {
     country: w.country ?? '',
     currency: w.currency || 'USD',
     // A workspace still on the DB default gets the browser's zone proposed.
-    timezone: w.timezone && w.timezone !== 'UTC' ? w.timezone : browserZone(),
+    timezone: w.timezone && w.timezone !== 'UTC' ? w.timezone : DEFAULT_TIMEZONE,
     locale: w.locale === 'en' ? 'en' : 'es',
   };
 }

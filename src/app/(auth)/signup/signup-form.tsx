@@ -15,7 +15,7 @@ import { useTheme } from "@/hooks/use-theme";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { PRESETS } from "@/lib/industries";
-import { COUNTRIES, countryDefaults } from "@/lib/workspace/countries";
+import { COUNTRIES, countryDefaults, DEFAULT_COUNTRY, DEFAULT_TIMEZONE } from "@/lib/workspace/countries";
 import { useI18n } from "@/i18n/client";
 import { SocialButtons } from "@/components/auth/social-buttons";
 import { trackSignUp } from "@/components/analytics/events";
@@ -71,7 +71,7 @@ export function SignupForm({ providers, socialError, next = null }: { providers:
   const [businessType, setBusinessType] = useState("");
   const { locale, t } = useI18n();
   const businessTypes = businessTypeOptions(locale);
-  const [country, setCountry] = useState("MX");
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
   // Set when arriving from a team invitation (/signup?invite=...&email=...):
   // the account joins that workspace instead of creating a new one.
   const [inviteToken, setInviteToken] = useState<string | null>(null);
@@ -272,7 +272,7 @@ export function SignupForm({ providers, socialError, next = null }: { providers:
           businessType,
           country,
           currency: countryDefaults(country).currency,
-          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || countryDefaults(country).timezone,
+          timezone: DEFAULT_TIMEZONE,
           locale,
           invite: inviteToken,
           password,
