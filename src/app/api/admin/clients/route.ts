@@ -1,9 +1,9 @@
 import { isPlatformAdmin } from "@/lib/admin/guard";
 import { NextRequest, NextResponse } from "next/server";
-import { deleteUser, listUsersForAdmin, setBanned } from "@/lib/auth/users";
+import { deleteUser, listUsersForAdmin, passwordMatches, setBanned } from "@/lib/auth/users";
+import { deleteWorkspaceAndLoneOwners } from "@/lib/account/deletion";
 import { prisma } from "@/lib/db/prisma";
 import { getSessionUser } from "@/lib/auth/session";
-import { verifyPassword } from "@/lib/auth/password";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { planState } from "@/lib/billing/subscription-status";
 
@@ -238,16 +238,7 @@ export async function DELETE(req: NextRequest) {
       await deleteUser(id);
       return NextResponse.json({ ok: true });
     }
-    const owners = await prisma.workspace_members.findMany({ where: { workspace_id: id, role: "owner" }, select: { user_id: true } });
-    await prisma.workspaces.delete({ where: { id } });
-
-    for (const { user_id } of owners) {
-      const [otherWorkspaces, profile] = await Promise.all([
-        prisma.workspace_members.count({ where: { user_id } }),
-        prisma.profiles.findUnique({ where: { user_id }, select: { is_platform_admin: true } }),
-      ]);
-      if (otherWorkspaces === 0 && !profile?.is_platform_admin) await deleteUser(user_id);
-    }
+    await deleteWorkspaceAndLoneOwners(id);
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 });
   }
@@ -255,10 +246,3 @@ export async function DELETE(req: NextRequest) {
   return NextResponse.json({ ok: true });
 }
 
-/** True when `password` is that user's own (email) password. */
-async function passwordMatches(userId: string, password: string): Promise<boolean> {
-  const account = await prisma.auth_accounts
-    .findFirst({ where: { user_id: userId, provider_id: "credential" }, select: { password: true } })
-    .catch(() => null);
-  return !!account?.password && (await verifyPassword({ hash: account.password, password }).catch(() => false));
-}

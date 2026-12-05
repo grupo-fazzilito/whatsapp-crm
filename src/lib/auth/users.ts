@@ -1,7 +1,7 @@
 import 'server-only'
 import { randomUUID } from 'node:crypto'
 import { prisma } from '@/lib/db/prisma'
-import { hashPassword } from './password'
+import { hashPassword, verifyPassword } from './password'
 
 // Account management done by the server (signup after OTP, password reset,
 // platform admin), replacing supabase.auth.admin.*.
@@ -55,6 +55,20 @@ export async function setBanned(userId: string, banned: boolean) {
 
 export async function deleteUser(userId: string) {
   await prisma.users.delete({ where: { id: userId } })
+}
+
+/** True when `password` is that user's own (email) password. */
+export async function passwordMatches(userId: string, password: string): Promise<boolean> {
+  const account = await prisma.auth_accounts
+    .findFirst({ where: { user_id: userId, provider_id: 'credential' }, select: { password: true } })
+    .catch(() => null)
+  return !!account?.password && (await verifyPassword({ hash: account.password, password }).catch(() => false))
+}
+
+/** The account signs in with a password (not only Google / Facebook). */
+export async function hasPassword(userId: string): Promise<boolean> {
+  const n = await prisma.auth_accounts.count({ where: { user_id: userId, provider_id: 'credential', password: { not: null } } })
+  return n > 0
 }
 
 /** Account as the admin panel reads it (same field names Supabase's admin API used). */

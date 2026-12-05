@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
-import { getWorkspaceContext } from "@/lib/workspace/context";
+import { getAccessBlock, getWorkspaceContext } from "@/lib/workspace/context";
 import { WelcomeForm } from "./welcome-form";
 import { safeNext } from "@/lib/billing/checkout-path";
 
@@ -11,6 +11,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
   const next = safeNext(typeof params.next === "string" ? params.next : null);
   const user = await getSessionUser();
   if (!user) redirect("/login");
+  if (await getAccessBlock()) redirect("/account-deletion");
   if (await getWorkspaceContext()) redirect(next ?? "/dashboard");
   return <WelcomeForm next={next} />;
 }

@@ -9,6 +9,7 @@ import { TagManager } from '@/components/settings/tag-manager';
 import { ProfileForm } from '@/components/settings/profile-form';
 import { PasswordForm } from '@/components/settings/password-form';
 import { SessionsCard } from '@/components/settings/sessions-card';
+import { DeleteAccountCard } from '@/components/settings/delete-account-card';
 import { MyGoogleCalendarCard } from '@/components/integrations/google/my-calendar-card';
 import { TeamManager } from '@/components/settings/team-manager';
 import { QuickRepliesManager } from '@/components/settings/quick-replies-manager';
@@ -52,6 +53,7 @@ export default function SettingsPage() {
           <MyGoogleCalendarCard />
           <PasswordForm />
           <SessionsCard />
+          <DeleteAccountCard />
         </TabsContent>
 
         <TabsContent value="team">

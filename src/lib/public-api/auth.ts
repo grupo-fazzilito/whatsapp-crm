@@ -41,6 +41,8 @@ export async function authenticateApiKey(request: Request): Promise<AuthResult> 
 
   const workspace = await prisma.workspaces.findFirst({ where: { id: row.workspace_id } }).catch(() => null)
   if (!workspace) return { ok: false, code: 'unauthorized', message: 'Invalid API key.' }
+  // Closed until it is deleted with its only owner's account.
+  if (workspace.deletion_pending_until) return { ok: false, code: 'unauthorized', message: 'This business is being deleted.' }
 
   if (!row.last_used_at || Date.now() - new Date(row.last_used_at).getTime() > LAST_USED_THROTTLE_MS) {
     void prisma.api_keys.updateMany({ where: { id: row.id, workspace_id: row.workspace_id }, data: { last_used_at: new Date().toISOString() } }).then(

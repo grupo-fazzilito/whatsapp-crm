@@ -38,11 +38,13 @@ async function actorFor(userId: string, workspaceId: string): Promise<McpActor |
  */
 export async function memberActor(userId: string, workspaceId: string, opts: { requireMcp: boolean }): Promise<McpActor | null> {
   const [user, member, workspace] = await Promise.all([
-    prisma.users.findUnique({ where: { id: userId }, select: { id: true, email: true, name: true, email_verified: true, banned: true } }).catch(() => null),
+    prisma.users.findUnique({ where: { id: userId }, select: { id: true, email: true, name: true, email_verified: true, banned: true, delete_after: true } }).catch(() => null),
     prisma.workspace_members.findFirst({ where: { user_id: userId, workspace_id: workspaceId, status: 'active' }, select: { role: true, sections: true, inbox_scope: true, can_see_contact_data: true } }).catch(() => null),
     prisma.workspaces.findFirst({ where: { id: workspaceId } }).catch(() => null),
   ])
   if (!user || user.banned || !member || !workspace) return null
+  // An account being deleted, or a business closed until it is deleted with its owner's account.
+  if (user.delete_after || workspace.deletion_pending_until) return null
   const role = member.role as WorkspaceRole
   // Checked on every request: taking the setting away cuts existing connections.
   if (opts.requireMcp && !mayUseMcp(member)) return null

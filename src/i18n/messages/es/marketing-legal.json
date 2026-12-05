@@ -219,14 +219,14 @@
     "badge": "Eliminación de datos",
     "title": "Instrucciones para eliminar los datos de usuario",
     "subtitle": "Directrices de la plataforma Whasalia",
-    "intro": "Si quieres eliminar tus datos personales de la plataforma Whasalia, puedes solicitarlo siguiendo estos pasos.",
-    "howTitle": "Cómo solicitar la eliminación de datos",
-    "step1": "Inicia sesión en tu cuenta de la plataforma Whasalia.",
-    "step2": "Ve a la Configuración de tu cuenta.",
-    "step3": "Haz clic en Eliminar cuenta o solicita la eliminación de la cuenta.",
-    "step4": "También puedes contactar a nuestro equipo de soporte para solicitar la eliminación de tus datos.",
+    "intro": "Puedes eliminar tu cuenta de Whasalia y tus datos personales tú mismo, desde la plataforma, siguiendo estos pasos.",
+    "howTitle": "Cómo eliminar tu cuenta",
+    "step1": "Inicia sesión en tu cuenta de Whasalia y entra a Ajustes → Perfil.",
+    "step2": "Al final de la página, en «Zona de peligro», toca «Eliminar cuenta». Verás qué negocios se eliminan contigo (donde eres el único propietario) y de cuáles solo sales.",
+    "step3": "Confirma con tu contraseña (si entras con Google o Facebook, basta con escribir ELIMINAR). Se cierra tu sesión en todos tus dispositivos y te enviamos un correo con la fecha.",
+    "step4": "Tienes 2 días para arrepentirte: inicia sesión y toca «Cancelar eliminación». Si no puedes entrar a tu cuenta, escríbenos y te ayudamos.",
     "contactTitle": "Contactar con soporte",
     "emailLabel": "Correo de soporte",
-    "footer": "Una vez que recibamos tu solicitud, tus datos se eliminarán de forma permanente de nuestro sistema en un plazo de 7 días hábiles."
+    "footer": "Pasados los 2 días, tu cuenta, tu perfil y los negocios donde eres el único propietario, con todos sus datos, se eliminan de forma permanente de nuestro sistema."
   }
 }
