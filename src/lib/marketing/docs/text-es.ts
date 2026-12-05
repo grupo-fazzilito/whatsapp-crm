@@ -4318,7 +4318,7 @@ export const HELP_ES: Record<string, HelpText> = {
           "Respuestas y seguimientos de la IA, y sus acciones en el CRM: datos guardados, negocios, etiquetas, tareas o notas.",
           "Herramientas de la bandeja: resumen de conversación, respuesta sugerida, transcripción de audio y lectura de imagen o PDF.",
           "Comentarios respondidos automáticamente, recordatorios de citas, mensajes de automatizaciones y cada flujo recorrido por un cliente (1 vez, sin importar cuántos pasos tenga).",
-          "Minutos de llamada atendidos por la IA, textos de publicaciones escritos con IA y mensajes enviados desde el Conector MCP o por la API.",
+          "Textos de publicaciones escritos con IA y mensajes enviados desde el Conector MCP o por la API.",
           "Mensajes de prueba de un agente y preguntas a Marian: con el plan mensual dicen «Gratis con tu plan».",
         ],
       },

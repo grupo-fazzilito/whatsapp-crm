@@ -4318,7 +4318,7 @@ export const HELP_EN: Record<string, HelpText> = {
           "AI replies and follow-ups, and its actions in the CRM: saved data, deals, tags, tasks or notes.",
           "Inbox tools: conversation summary, suggested reply, audio transcription and image or PDF reading.",
           "Automatically answered comments, appointment reminders, automation messages and each flow a customer goes through (once, however many steps it has).",
-          "Minutes of calls answered by the AI, post captions written by AI and messages sent from the MCP connector or through the API.",
+          "Post captions written by AI and messages sent from the MCP connector or through the API.",
           "Agent test messages and questions to Marian: on the monthly plan they say “Free with your plan”.",
         ],
       },
