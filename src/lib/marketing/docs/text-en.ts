@@ -197,7 +197,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "The reason picked when resolving a conversation, such as “Order delivered”; Reports counts each reason.",
     body: [
       "A close reason classifies why each conversation ended: sale closed, question answered, spam, no reply from the customer and so on.",
-      "In Whasalia admins create the list in Settings → Inbox groups → Close reasons. When pressing “Resolve”, the person picks one in “Why is it resolved?” or uses “Resolve without a reason”. Auto-close uses the reason “No reply from the customer”.",
+      "In Whasalia admins (and agents with the “Groups” permission) create the list in Settings → Inbox groups → Close reasons. When pressing “Resolve”, the person picks one in “Why is it resolved?” or uses “Resolve without a reason”. Auto-close uses the reason “No reply from the customer”.",
       "Reports shows how many times each reason was used in the period, which shows where the team's time goes.",
     ],
   },
@@ -206,7 +206,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "Resolving by themselves the conversations where the customer didn't reply after a time you choose.",
     body: [
       "Auto-close keeps the inbox from filling up with chats that no longer expect anything from the business.",
-      "In Whasalia an admin turns it on in Settings → Inbox groups → “Close inactive chats”, choosing 6, 12, 24, 48 or 72 hours, or 7 days. It's off by default. Only chats where the business wrote last and the customer didn't answer are closed; if the customer wrote last, they are never closed. Snoozed conversations aren't either.",
+      "In Whasalia an admin, or an agent with the “Groups” permission, turns it on in Settings → Inbox groups → “Close inactive chats”, choosing 6, 12, 24, 48 or 72 hours, or 7 days. It's off by default. Only chats where the business wrote last and the customer didn't answer are closed; if the customer wrote last, they are never closed. Snoozed conversations aren't either.",
       "They're resolved with the reason “No reply from the customer” and the history says it resolved by itself. If the customer writes again, the chat reopens.",
     ],
   },
@@ -224,7 +224,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "The name of the person answering at the start of each reply, so the customer knows who they're talking to.",
     body: [
       "Signing replies gives a more personal touch and makes it clear which person is helping.",
-      "In Whasalia an admin chooses in Settings → Inbox groups → Agent signature: Do not sign, With the first name (Ana:) or With the full name (Ana Pérez:). It's off by default. The customer sees the name in bold above the message. Each agent can turn the signature off for a message with the “Sign as…” button in the reply box.",
+      "In Whasalia an admin, or an agent with the “Groups” permission, chooses in Settings → Inbox groups → Agent signature: Do not sign, With the first name (Ana:) or With the full name (Ana Pérez:). It's off by default. The customer sees the name in bold above the message. Each agent can turn the signature off for a message with the “Sign as…” button in the reply box.",
       "AI messages and templates are not signed. Each person's profile name is used.",
     ],
   },
@@ -233,7 +233,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "A question the customer gets when their chat is resolved, to rate the service from 1 to 5.",
     body: [
       "CSAT (Customer Satisfaction) measures how satisfied your customers are after each conversation.",
-      "In Whasalia it's free and off by default. An admin turns it on in Settings → Inbox groups → Satisfaction survey → “Send the survey when resolving”, and can change the question. The customer answers by tapping an option from 1 to 5 or typing the number. It's only sent if the customer wrote in the last 24 hours, and not if only the AI answered or the close reason is spam.",
+      "In Whasalia it's free and off by default. An admin, or an agent with the “Groups” permission, turns it on in Settings → Inbox groups → Satisfaction survey → “Send the survey when resolving”, and can change the question. The customer answers by tapping an option from 1 to 5 or typing the number. It's only sent if the customer wrote in the last 24 hours, and not if only the AI answered or the close reason is spam.",
       "Results appear in Reports and in the PDF report. Customers who rated 4 or 5 count as satisfied.",
     ],
   },
@@ -362,7 +362,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "The unit used to pay for automatic work in Whasalia: AI actions, auto-answered comments, flows, automations and reminders.",
     body: [
       "In Whasalia you only pay for what's automatic, and it's measured in credits. Answering by hand never costs anything, however many people are on your team.",
-      "Credits are used by: AI replies and actions (replies, AI follow-ups, summaries, suggested replies, audio transcription, image reading, data saved to the CRM), each automatically answered comment (1 credit, always), each flow run by a customer (1 credit, however many steps), each automation message (1 credit) and each appointment reminder (1 credit). The full list with each action's cost is in Settings → Billing → “See usage”.",
+      "Credits are used by: AI replies and actions (replies, AI follow-ups, summaries, suggested replies, audio transcription, image reading, data saved to the CRM), each automatically answered comment (1 credit, always), each flow run by a customer (1 credit, however many steps), each automation message (1 credit) and each appointment reminder (1 credit). The full list with each action's cost is in Settings → Credits, under “What each action costs”.",
       "The free plan includes welcome credits to try the AI and the monthly plan includes a bundle of credits each month (the current amount is on the Pricing page). If they run out, the AI pauses and messages reach the inbox for your team.",
     ],
   },
@@ -372,7 +372,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "Extra credits keep the AI from stopping mid-month when you're busier than expected.",
       "In Whasalia, on the monthly plan, when the month's credits run out the AI keeps going with extra credits. You're only charged for what you use, proportionally, on your next invoice, up to the extra usage limit you choose.",
-      "Settings → Billing shows how many extra credits you've used this month and the estimated next charge.",
+      "Settings → Billing → “Your plan and billing” shows how many extra credits you've used this month and the estimated next charge.",
     ],
   },
   "limite-de-consumo-extra": {
@@ -389,7 +389,8 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "Whasalia's free-forever plan: the whole CRM, shared inbox and unlimited users, with 1 connected account per service.",
     body: [
       "Whasalia has a free plan with no end date. It includes the whole CRM, the shared inbox, unlimited users, reports, automations and flows, plus welcome credits to try the AI.",
-      "It allows 1 connected account per service: 1 WhatsApp, 1 Instagram, 1 Facebook page, and so on for each channel. PDF reports are free too. CSV exports and backups are for the paid plan only.",
+      "It allows 1 connected account per service: 1 WhatsApp, 1 Instagram, 1 Facebook page, and so on for each channel. PDF reports are free too. Testing your AI agents uses credits, broadcasts have a monthly sending limit and the PDF catalog carries the Whasalia mark. CSV exports, backups and the WhatsApp catalog are for the paid plan only.",
+      "If the same channels are connected in several accounts to get more free credits, Whasalia may remove those accounts' credits. You see it in the “Credits removed” notice.",
       "It's ideal to get started. When you need more accounts or more AI credits, you move to the monthly plan.",
     ],
   },
@@ -398,7 +399,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "Whasalia's paid plan in Peruvian soles: a bundle of credits each month, unlimited accounts per service and extra credits if they run out.",
     body: [
       "The monthly plan is paid in soles by card, through Culqi, and renews every month. The current price is on the Pricing page.",
-      "It includes a bundle of credits each month (the current amount is on the Pricing page), unlimited accounts of each service, Marian with no cost per question, CSV exports and backups. If credits run out, extra credits follow and are billed proportionally on the next invoice, up to your extra usage limit. You subscribe with the “Subscribe” button in the top bar or in Settings → Billing.",
+      "It includes a bundle of credits each month (the current amount is on the Pricing page), unlimited accounts of each service, Marian and agent testing without spending credits, unlimited broadcasts, a PDF catalog with no watermark, the WhatsApp catalog, CSV exports and backups. The plan's credits expire at each renewal: they don't carry over from one month to the next. If credits run out, extra credits follow and are billed proportionally on the next invoice, up to your extra usage limit. You subscribe with the “Subscribe” button in the top bar or in Settings → Billing.",
       "There's no per-user charge. You can cancel at any time and the plan stays active until the end of the paid period.",
     ],
   },
@@ -1130,6 +1131,79 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
       "The AI caption uses credits; if you have none left, a simple caption is used. If you chose to approve automatic posts, each one waits in “To approve” before going out.",
     ],
   },
+  // Reports, notifications and account
+  "sesion-de-atencion": {
+    term: "Service session",
+    short: "Each time a customer writes again to be served; it's the basis Reports uses to measure response times.",
+    body: [
+      "One conversation can have many sessions: the customer writes today about one order and next week about another. Measuring per session keeps an old chat from skewing your times.",
+      "In Whasalia a session starts with the customer's first message when no session is open: after 24 hours of silence since the last reply or after the conversation is resolved. An unanswered session stays open until someone replies.",
+      "Sessions are used to work out the first response, the share answered within your target (SLA), sessions answered by the AI or by people, and unanswered sessions. “How are these metrics calculated?”, in Reports, explains it.",
+    ],
+  },
+  "tasa-de-derivacion": {
+    term: "Handover rate",
+    short: "The share of conversations the AI passed to a person on the team.",
+    body: [
+      "The handover rate shows how much the AI solves on its own and how much needs your team.",
+      "In Whasalia you see it in Reports → AI as “Handover rate to people”, with the number of conversations handed over, and per AI agent in “By AI agent”. On the Dashboard, the “AI today” widget shows the day's handovers to a person.",
+      "A high rate can mean the AI is missing information: fill in the FAQs, the catalog or the AI agent's instructions.",
+    ],
+  },
+  "conversion-a-pedido": {
+    term: "Conversion to order",
+    short: "The share of the period's conversations that ended in an order.",
+    body: [
+      "Conversion to order measures how well your chats turn into sales.",
+      "In Whasalia it's in Reports → Sales. It counts conversations with customer messages in the period that have an order that isn't canceled, against all of the period's conversations.",
+      "If many orders stay pending or get canceled, review your follow-up and payment methods.",
+    ],
+  },
+  "horas-pico": {
+    term: "Busy hours",
+    short: "The days and hours when your customers send you the most messages.",
+    body: [
+      "Knowing your busy hours helps you decide when to add people to the team or let the AI handle it.",
+      "In Whasalia they're in Reports → Volume, on the “Busy hours” heat map: messages received by day of the week and hour, in your business's time zone. “Busiest hour” tells you the moment with the most messages in the period.",
+      "If one channel grows a lot, it may be worth giving it its own AI agent or inbox group.",
+    ],
+  },
+  "comprobante-electronico": {
+    term: "Boleta or factura (electronic receipt)",
+    short: "The SUNAT electronic receipt you get for each monthly plan charge: a factura with a RUC and a boleta with a DNI, CE or passport.",
+    body: [
+      "In Peru every payment comes with its electronic receipt. If you want to book the expense in your company's accounts, you need a factura with its RUC.",
+      "In Whasalia the type comes from the document in your “Billing details”: with a RUC a factura is issued; with a DNI, CE or passport (PA), a boleta. It's issued to the “Name or company name” you entered.",
+      "In Settings → Billing, the charges table shows each receipt in the “Receipt” column (“Boleta …” or “Factura …”) and you download it from there. While it's being issued, it says “Processing”.",
+    ],
+  },
+  "vencimiento-de-creditos": {
+    term: "Credit expiry",
+    short: "The date until which you can use your credits; the monthly plan's credits expire when the plan renews and don't carry over.",
+    body: [
+      "Credits have an expiry date: the ones you don't use in time are lost.",
+      "In Whasalia, the monthly plan's credits and extra credits expire every time the plan renews: that day you get the new month's credits, without adding what was left over. Welcome credits also have their own expiry date.",
+      "In Settings → Credits you see how many credits expire and when (“… credits expire on …” or, with the plan, “… credits renew on …”). In “Activity”, expired credits show as “Expiry”.",
+    ],
+  },
+  "widget-del-panel": {
+    term: "Dashboard widget",
+    short: "Each card on the Whasalia Dashboard: a number, a chart or a list you choose to see when you log in.",
+    body: [
+      "Widgets show you at a glance what's happening in your business today, without opening the reports.",
+      "In Whasalia there are account, customer service, sales, artificial intelligence and team widgets, such as “Unanswered”, “Conversations handled today”, “Orders today” or “My tasks”. With “Customize” you add, remove and reorder them; the changes are just for you.",
+      "Some depend on your role and modules: “AI credits” and “Free WhatsApp replies” are for admins only, “Today's schedule” needs bookings, “Orders today” needs orders and “Hot leads” is for real estate.",
+    ],
+  },
+  "miembro-desactivado": {
+    term: "Deactivated member",
+    short: "A team member who can no longer open your business, but whose history is kept and whom you can reactivate.",
+    body: [
+      "Deactivating is useful when someone stops working with you, for a while or for good, and you want to cut their access without losing what they did.",
+      "In Whasalia you do it in Settings → Members with “Deactivate”. The person can no longer open the business (not even through the MCP connector), their open conversations become unassigned and their history is kept. In the list they show as “Disabled”, and “Reactivate” lets them back in, with no new invitation.",
+      "An admin can deactivate agents; only an owner can deactivate admins and owners. Nobody can deactivate themselves.",
+    ],
+  },
 }
 
 export const HELP_EN: Record<string, HelpText> = {
@@ -1562,9 +1636,11 @@ export const HELP_EN: Record<string, HelpText> = {
         ],
       },
       {
-        heading: "Change someone's role or remove them",
+        heading: "Change someone's role, deactivate or remove them",
         bullets: [
           "In Settings → Members, each person's selector changes their role. An admin only manages agents; an owner can make people owners, admins or agents.",
+          "“Deactivate” cuts a person's access without removing them: they can no longer open this business (not even through the MCP connector), their open conversations become unassigned and their history is kept. In the list they show as “Disabled”; “Reactivate” lets them back in, with no new invitation.",
+          "An admin can deactivate agents; only an owner can deactivate admins and owners. Nobody can deactivate themselves.",
           "When you remove someone from the business, the conversations assigned to them become unassigned, so none is left unattended.",
           "Anyone can leave with “Leave business”, except owners.",
           "A business always needs at least one owner: the last one can't be removed or have their role changed.",
@@ -1619,7 +1695,7 @@ export const HELP_EN: Record<string, HelpText> = {
       },
       {
         heading: "Who can change it",
-        paragraphs: ["Admins, and agents who were given the Groups section."],
+        paragraphs: ["Admins, and agents who were given the “Groups” permission. With it they also change, on the same tab, auto-close, close reasons, the satisfaction survey and the agent signature."],
       },
     ],
   },
@@ -1650,7 +1726,7 @@ export const HELP_EN: Record<string, HelpText> = {
         bullets: [
           "In the conversation header, “Change priority” sets Low, Normal, High or Urgent. Every chat starts at Normal.",
           "With the “Tags” button, below the header, you add or remove tags. Every tag you add to the chat also goes on the customer, and if you remove it from the chat, it's removed from the customer.",
-          "To create a new tag from there, type its name in “Search or create a tag”. Only admins can create them.",
+          "To create a new tag from there, type its name in “Search or create a tag”. Only admins and people with the “Tags” permission can create them.",
         ],
       },
       {
@@ -1749,7 +1825,7 @@ export const HELP_EN: Record<string, HelpText> = {
   },
   "cierre-automatico-encuesta-y-firma": {
     title: "Auto-close, satisfaction survey and signature",
-    summary: "Three inbox settings an admin turns on in Settings → Inbox groups: close inactive chats, send the CSAT survey and sign replies.",
+    summary: "Three inbox settings that admins, and agents with the “Groups” permission, turn on in Settings → Inbox groups: close inactive chats, send the CSAT survey and sign replies.",
     sections: [
       {
         heading: "Close inactive chats",
@@ -2080,7 +2156,7 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Chat tags and customer tags",
         paragraphs: [
           "In the conversation header, the “Tags” button tags the chat. Every tag you add there also goes on the customer, and if you remove it from the chat, it's removed from the customer. That way the tag shows up in Contacts and can be used to choose who gets a broadcast.",
-          "Anyone on the team can add existing tags. To create a new one from the chat, type its name in “Search or create a tag”; only admins can create them.",
+          "Anyone on the team can add existing tags. To create a new one from the chat, type its name in “Search or create a tag”; only admins and people with the “Tags” permission can create them.",
         ],
       },
     ],
@@ -2324,25 +2400,39 @@ export const HELP_EN: Record<string, HelpText> = {
   },
   "reportes-y-metricas": {
     title: "Reports and team metrics",
-    summary: "Measure how your team serves customers and what sales your channels bring: response times, SLA, per-agent performance, AI, close reasons, satisfaction and customer origin.",
+    summary: "Measure how your team serves customers and what sales your channels bring: response times, SLA, per-agent performance, AI, calls, close reasons, satisfaction and customer origin.",
     sections: [
+      {
+        heading: "Period and filters",
+        bullets: [
+          "Period: Today, 7 days, 30 days, This month or Custom. With Custom you pick “From” and “To” (up to 366 days) and press “Apply”. Dates use your business's time zone.",
+          "Filters: “Channel” and, in business-wide reports, “Agent” and “Team”.",
+        ],
+      },
       {
         heading: "Report sections",
         bullets: [
-          "Service: new conversations, first response (median), share answered within the target and customers waiting for an answer.",
-          "Volume: messages by day, channel and hour, with peak hours.",
-          "Team: each person's replies and first response, and the AI's work compared with people's.",
-          "AI: agent replies, conversations handed over to people and credits used.",
-          "Sales: orders, total sold, bookings and conversion.",
+          "Service: new conversations, first response and first human response (median and P90), share answered within your target, resolution time, sessions answered by the AI or by people, unanswered sessions and the “Waiting for a reply now” list. If you get WhatsApp calls, you also see calls received, answered and missed, and the time on calls.",
+          "Volume: messages per day, by channel and “By channel purpose”, the “Busiest hour” and the “Busy hours” map.",
+          "Team: replies from people vs the AI, “Who handled each conversation” (AI only, AI then people, People only or No reply) and “Performance by agent”.",
+          "AI: AI messages, “Handover rate to people”, the “By AI agent” breakdown, credits used and automatic messages. Greetings, menus and product photos don't use credits.",
+          "Sales: orders, sales, “Conversion to order”, bookings, and orders and bookings by status.",
           "Admins only: Customer origin, Campaign links and WhatsApp (Meta), with an estimate of the messages Meta charges for.",
         ],
         paragraphs: ["Agents see “My performance”, with their own numbers. Reports also shows the period's close reasons and customer satisfaction (CSAT)."],
       },
       {
-        heading: "Change the response target (SLA)",
+        heading: "How it's calculated",
+        paragraphs: [
+          "Press “How are these metrics calculated?” to see each definition. Times are measured per service session: a session starts with the customer's first message when no session is open, that is, after 24 hours of silence since the last reply or after the conversation is resolved. Internal notes and system messages don't count as a reply.",
+        ],
+      },
+      {
+        heading: "Report settings",
         steps: [
-          "In Reports, open “Report settings”.",
+          "In Reports, press “Settings”. Only admins see it.",
           "Enter the “First-response target (minutes)”. It starts at 15.",
+          "Optional: enter the “Exchange rate” of your currency per 1 USD, to convert the estimated WhatsApp costs. If you leave it empty, the default value is used.",
           "Save. The share within the target is worked out with the new value.",
         ],
       },
@@ -2358,8 +2448,8 @@ export const HELP_EN: Record<string, HelpText> = {
       {
         heading: "Download and export",
         bullets: [
-          "“Download PDF”: free for everyone. It's prepared in the background and you're notified when it's ready.",
-          "“Export CSV” for tables: included in the monthly plan.",
+          "“Download PDF”: free for everyone. It's prepared in the background and you're notified when it's ready. You can have up to 3 being prepared at once, and each PDF can be downloaded for 7 days.",
+          "“Export CSV” for tables (open them with “Show data table”): included in the monthly plan.",
           "Full backup in Settings → Backup: included in the monthly plan.",
         ],
       },
@@ -2375,7 +2465,8 @@ export const HELP_EN: Record<string, HelpText> = {
           "Free forever: the whole CRM, shared inbox, unlimited users, reports, automations and flows.",
           "1 connected account per service: 1 WhatsApp, 1 Instagram, 1 Facebook page, and so on for each channel.",
           "Welcome credits to try the AI.",
-          "PDF reports included. CSV exports and backups are for the paid plan.",
+          "PDF reports included. Testing your AI agents uses credits, broadcasts have a monthly sending limit and the PDF catalog carries the Whasalia mark.",
+          "CSV exports, backups and the WhatsApp catalog are for the paid plan.",
         ],
       },
       {
@@ -2383,13 +2474,14 @@ export const HELP_EN: Record<string, HelpText> = {
         bullets: [
           "Paid in soles by card, through Culqi. The current price, including IGV, is on the Pricing page.",
           "Includes a bundle of credits each month (the current amount is on the Pricing page) and unlimited accounts of each service.",
-          "Marian with no cost per question, CSV exports and backups.",
-          "No per-user charge. You can cancel at any time: it stays active until the end of the paid month.",
+          "Marian and agent testing without spending credits, unlimited broadcasts, a PDF catalog with no watermark, the WhatsApp catalog, CSV exports and backups.",
+          "The plan's credits expire at each renewal: they don't carry over from one month to the next.",
+          "No per-user charge. You can cancel at any time: it stays active until the end of the paid month and then you go back to 1 account per service.",
         ],
       },
       {
         heading: "What uses credits",
-        paragraphs: ["Only automatic work. Replies from people never cost anything."],
+        paragraphs: ["Only automatic work. Replies from people never cost anything. The full list, with what you used this month, is in Settings → Credits."],
         bullets: [
           "AI actions: replies, AI follow-ups, summaries, suggested replies, audio transcription, image reading and data saved to the CRM.",
           "Each automatically answered comment: 1 credit, always.",
@@ -2494,7 +2586,7 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "The sections an agent can see",
         paragraphs: ["In Settings → Members → Permissions, “What they can see” groups the sections like this:"],
         bullets: [
-          "Main: Home (the Dashboard), Inbox, Contacts, Pipelines and Tasks.",
+          "Main: Dashboard, Inbox, Contacts, Pipelines and Tasks.",
           "Business, depending on your modules: Bookings (also opens the professionals), Catalog (also the services) and Orders and store (also the online store and the waitlist).",
           "Tools: AI agents (with FAQs and the AI log), Automations and flows (with comments and reminders), Posts, Broadcasts, Channels and Reports.",
           "Settings: the settings permissions, explained below.",
@@ -2519,6 +2611,7 @@ export const HELP_EN: Record<string, HelpText> = {
           "Posts.",
           "Pipelines: creating or changing pipelines, stages and loss reasons. Deals can be created and moved by any agent with the section.",
           "Reports: the agent sees “My performance”; business-wide reports and their settings are for admins.",
+          "Inbox: “Simulate customer”, the tool to test how your business replies, only shows to owners and admins.",
         ],
       },
       {
@@ -2536,7 +2629,7 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Settings permissions",
         paragraphs: [
           "In the “Settings” group of “What they can see” you can give an agent, one by one: WhatsApp templates, Tags, Custom fields, Groups, Business setup and MCP connector (Claude, ChatGPT…). With each one they can create and change that very thing, like an admin; without it, they only use it.",
-          "With “Groups” they also manage auto-assignment. With “Business setup” they change the business profile, modules and hours and, if you have them, the payment methods and lead routing.",
+          "With “Tags” they create, rename and delete tags, also from a chat; adding a tag that already exists is open to everyone. With “Groups” they also manage auto-assignment, the agent signature, auto-close, close reasons and the satisfaction survey. With “Business setup” they change the business profile, modules and hours and, if you have them, the payment methods and lead routing.",
           "Credits, Billing, Integrations, Backup and Members are always admin-only.",
         ],
       },
@@ -2545,6 +2638,7 @@ export const HELP_EN: Record<string, HelpText> = {
         bullets: [
           "Inviting agents and changing their permissions: owners and admins.",
           "Inviting admins, changing the role of an admin or owner and removing them: only an owner.",
+          "Deactivating and reactivating: owners and admins for agents; only an owner for admins and owners.",
           "Sharing quick replies with the whole team: admins only.",
         ],
       },
@@ -2626,7 +2720,7 @@ export const HELP_EN: Record<string, HelpText> = {
           "“Business name” and “Specialty”, for example Classic barbershop or Dental care.",
           "“Description (used by the AI)”: what your business does, what sets it apart, its key policies and payment methods. Be clear and specific: your AI agents read this text.",
           "“Contact & location”: phone, email, website, “Google Maps link”, address, city, state or province, postal code and country.",
-          "“Region”: the currency of your prices, the time zone for scheduling and the business's main language.",
+          "“Region”: the currency of your prices, the “Time zone” and the business's main language. The time zone (in Peru, America/Lima) is used for your hours and bookings, in Reports, on the Dashboard and in the “Time of day” condition of automations.",
         ],
       },
       {
@@ -2852,6 +2946,13 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Guided tour",
         paragraphs: [
           "The guided tour shows you in a minute where everything is in the dashboard. To replay it whenever you like, press the compass icon (“Guided tour”) in the top bar.",
+        ],
+      },
+      {
+        heading: "Assisted setup",
+        paragraphs: [
+          "If you'd rather have help, choose “Assisted setup” in “Help and support”, if it shows: WhatsApp opens with a message for the Whasalia team. We set up your account with you on a Google Meet video call: we connect your WhatsApp, Instagram and Messenger, load your hours, services and FAQs, and leave your AI agent and first flows working.",
+          "It's a one-time payment, separate from the plan. Owners and admins are offered it once, after finishing the guided tour; if there's a current price, it shows in that offer.",
         ],
       },
     ],
@@ -3766,7 +3867,7 @@ export const HELP_EN: Record<string, HelpText> = {
           "“Update Contact Field”: Name, Email or Company.",
           "“Create Deal” in the pipeline and stage you choose.",
           "“Wait” minutes, hours or days.",
-          "“Condition (If/Else)”: checks “Tag presence”, a “Contact field”, the “Message content” or the “Time of day”, and goes on through Yes or No.",
+          "“Condition (If/Else)”: checks “Tag presence”, a “Contact field”, the “Message content” or the “Time of day” (on your business's clock, by its time zone), and goes on through Yes or No.",
           "“Send Webhook” to a URL, with an optional body.",
           "“Close Conversation”.",
           "“AI follow-up”: the AI writes a short message based on the conversation, if the window is still open.",
@@ -4016,6 +4117,173 @@ export const HELP_EN: Record<string, HelpText> = {
         paragraphs: [
           "The “Scheduled”, “To approve” and “History” tabs organize your posts. Each one can be Draft, To approve, Scheduled, Publishing, Published, Failed or Cancelled; until it goes out, you can edit or cancel it. Creating and scheduling posts is for admins.",
           "Captions written by the AI use AI credits. In the calendar, if you have no credits left, a simple caption is used.",
+        ],
+      },
+    ],
+  },
+  // Reports, notifications and account
+  "el-panel-de-inicio": {
+    title: "The Dashboard: widgets and customizing",
+    summary: "The first thing you see when you log in: what matters most in your business today, in widgets you can add, remove and reorder, plus the checklist to get your account running.",
+    sections: [
+      {
+        heading: "What the Dashboard shows",
+        paragraphs: [
+          "“Dashboard” is the first option in the side menu. It shows what matters most in your business today in cards called widgets: customers waiting for a reply, conversations handled, sales, the AI's work and your tasks. Agents see it if they have the “Dashboard” section in their permissions.",
+        ],
+      },
+      {
+        heading: "Customize your Dashboard",
+        steps: [
+          "Press “Customize”.",
+          "Press “Add widget” and pick the ones you want. The list is grouped into Account, Customer service, Sales, Artificial intelligence and Team.",
+          "Reorder them with “Move earlier” and “Move later”, or take one out with “Remove widget”. “Reset” goes back to the default Dashboard.",
+          "Press “Done”.",
+        ],
+        paragraphs: ["Changes are saved just for you: each person on the team builds their own Dashboard."],
+      },
+      {
+        heading: "The widgets",
+        bullets: [
+          "Account: “AI credits” (your balance, when they expire and access to your plan), “Connected accounts” and “Free WhatsApp replies” (how many of the month's free replies each number used).",
+          "Customer service: “Conversations handled today”, “Active conversations”, “Unanswered”, “Messages today”, “Conversations by channel today” and “Conversations over time”.",
+          "Sales: “New leads today”, “Open deals”, “Sales pipeline”, “Orders today”, “Today's schedule” and “Hot leads”.",
+          "Artificial intelligence: “AI today”, with your agents' replies, the ones handed over to a person and the credits used that day.",
+          "Team: “First response time” (this week vs last week), “Response time by day”, “My tasks”, “Recent activity” and “Quick actions”.",
+        ],
+      },
+      {
+        heading: "Which widgets each person sees",
+        bullets: [
+          "“AI credits” and “Free WhatsApp replies” are for owners and admins only.",
+          "“Today's schedule” shows if your business uses bookings, and “Orders today” if it uses orders.",
+          "“Hot leads” is for real estate.",
+        ],
+      },
+      {
+        heading: "Get your account running",
+        paragraphs: [
+          "Until you connect your first channel, “Get your account running” shows at the top of the Dashboard, with your progress and the next step: fill in your business details, create, train and test your AI agent, and connect a channel. Once you connect a channel, the checklist goes away.",
+        ],
+      },
+    ],
+  },
+  "creditos-y-consumo": {
+    title: "See your credits and what each action costs",
+    summary: "In Settings → Credits you see your balance, when your credits expire, how many credits each automatic action uses and every movement on your account.",
+    sections: [
+      {
+        heading: "Where to see them",
+        paragraphs: [
+          "Go to Settings → Credits. It's a tab for owners and admins only. At the top you see your plan and the “Your plan and billing” link, which opens your plan's details.",
+        ],
+      },
+      {
+        heading: "Your balance",
+        bullets: [
+          "“Available credits”: what you have left, with an estimate of how many AI replies it covers.",
+          "When they expire: “… credits expire on …” or, on the monthly plan, “… credits renew on …”.",
+          "If you're low on credits, or they ran out and your AI agents are paused, we also let you know at the top of the dashboard, with a “See plan” button.",
+        ],
+      },
+      {
+        heading: "What each action costs",
+        paragraphs: [
+          "In “What each action costs” you see how many credits each automatic thing uses and how many you used on each this month (“… used this month”). Replies your team writes never use credits.",
+        ],
+        bullets: [
+          "AI replies and follow-ups, and its actions in the CRM: saved data, deals, tags, tasks or notes.",
+          "Inbox tools: conversation summary, suggested reply, audio transcription and image or PDF reading.",
+          "Automatically answered comments, appointment reminders, automation messages and each flow a customer goes through (once, however many steps it has).",
+          "Minutes of calls answered by the AI, post captions written by AI and messages sent from the MCP connector or through the API.",
+          "Agent test messages and questions to Marian: on the monthly plan they say “Free with your plan”.",
+        ],
+      },
+      {
+        heading: "Activity",
+        paragraphs: ["In “Activity” you see every credit coming in and going out, with its type:"],
+        bullets: [
+          "Welcome and Gift: free credits.",
+          "Monthly plan: each month's plan credits.",
+          "Extra credits: the ones you used after spending the month's credits.",
+          "Usage: what automatic actions spent.",
+          "Expiry: credits that expired unused.",
+          "Purchase, Reversal and Adjustment: other changes to your balance.",
+        ],
+      },
+      {
+        heading: "If credits run out",
+        paragraphs: [
+          "On the free plan, your AI agents pause and messages keep arriving in the inbox for your team. On the monthly plan, the AI keeps going with extra credits up to your “Monthly extra usage limit”; the plans guide explains it.",
+          "If the same channels (WhatsApp, Instagram or Facebook) are connected in several accounts to get more free credits, Whasalia may remove that account's credits and tells you with “Credits removed”. You can keep using the platform; with the monthly plan you get your credits every month and nothing is removed.",
+        ],
+      },
+    ],
+  },
+  "facturacion-y-comprobantes": {
+    title: "Payments, card, boletas and facturas",
+    summary: "How the monthly plan is charged, where to download your boletas and facturas, how to change your card, what happens if a charge fails and how to cancel or resume.",
+    sections: [
+      {
+        heading: "Where everything is",
+        paragraphs: [
+          "Go to Settings → Billing. It's a tab for owners and admins only. That's where the charges table is. “Your plan and billing” opens your plan's details: “Plan”, “Status”, “Price”, “Available credits” (with “See usage”), “Next billing date”, “Extra credits this month”, “Estimated next charge” and “Card”. The payment buttons and your “Billing details” are in that same window.",
+        ],
+      },
+      {
+        heading: "How you're charged",
+        bullets: [
+          "You pay by card, in soles, through Culqi. Prices include IGV; the current price is on the Pricing page.",
+          "Each month there's a single charge: the month's plan and the extra credits you used the month before.",
+          "That day you also get the new month's credits, and the previous month's expire.",
+          "If your bank asks to verify the payment, its verification window opens. If you close it or the bank doesn't verify it, nothing is charged.",
+        ],
+      },
+      {
+        heading: "Billing details",
+        paragraphs: [
+          "We ask for them the first time you subscribe, and you change them in “Billing details”, inside “Your plan and billing”:",
+        ],
+        bullets: [
+          "“Document”: DNI, RUC, CE or PA (passport), with its “Number”.",
+          "“Name or company name”.",
+          "“Email for receipts”, “Address”, “City” and “Phone”.",
+          "Press “Save details”. Below you see whose name your receipts are issued to.",
+        ],
+      },
+      {
+        heading: "Boletas and facturas",
+        paragraphs: [
+          "Each charge gets a SUNAT electronic receipt: a factura if your document is a RUC, and a boleta if it's a DNI, CE or passport. In the charges table in Settings → Billing it shows in the “Receipt” column (“Boleta …” or “Factura …”): press it to download it. While it's being issued, it says “Processing”.",
+          "The table also shows the date, the “Month paid”, the detail, the “Plan” amount, the “Extra” amount and the total. All amounts include IGV.",
+        ],
+      },
+      {
+        heading: "Change your card",
+        steps: [
+          "In Settings → Billing, open “Your plan and billing”.",
+          "Press “Change card” and enter the new one in Culqi's secure window.",
+        ],
+      },
+      {
+        heading: "If a charge fails",
+        paragraphs: [
+          "If your card declines the renewal, the status changes to “Payment due” and admins get a notification. We try again every day. To keep the plan, open “Your plan and billing” and press “Pay now” before the date in the notice; you can use another card. If the charge can't go through, the plan ends and you go back to the free plan.",
+        ],
+      },
+      {
+        heading: "Cancel or resume",
+        bullets: [
+          "With “Cancel plan”, the plan stays active until the end of the paid month and the status says “Cancels at the end of the month”.",
+          "That day only the extra credits you used are charged and you go back to the free plan, with 1 account per service.",
+          "If you had more than one account of a service, the extra ones get 30 days before they disconnect. If you subscribe again, they reconnect.",
+          "If you change your mind before that date, press “Resume subscription”.",
+        ],
+      },
+      {
+        heading: "Special plans",
+        paragraphs: [
+          "If you agreed on a special plan with Whasalia, we send you your own link to subscribe. Only the business's owner or an admin can use it. If you already have a plan, you move to the special plan from your next renewal.",
         ],
       },
     ],

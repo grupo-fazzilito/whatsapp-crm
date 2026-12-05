@@ -197,7 +197,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "La razón que se elige al resolver una conversación, por ejemplo «Pedido entregado»; Reportes cuenta cada motivo.",
     body: [
       "Un motivo de cierre clasifica por qué terminó cada atención: venta cerrada, consulta resuelta, spam, sin respuesta del cliente, etc.",
-      "En Whasalia los administradores crean la lista en Ajustes → Grupos de atención → Motivos de cierre. Al pulsar «Resolver», la persona elige uno en «¿Por qué se resuelve?» o «Resolver sin motivo». El cierre automático usa el motivo «Sin respuesta del cliente».",
+      "En Whasalia los administradores (y los agentes con el permiso «Grupos») crean la lista en Ajustes → Grupos de atención → Motivos de cierre. Al pulsar «Resolver», la persona elige uno en «¿Por qué se resuelve?» o «Resolver sin motivo». El cierre automático usa el motivo «Sin respuesta del cliente».",
       "En Reportes ves cuántas veces se usó cada motivo en el periodo, lo que muestra en qué se va el tiempo del equipo.",
     ],
   },
@@ -206,7 +206,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "Resolver solas las conversaciones en las que el cliente no respondió después de un tiempo que eliges.",
     body: [
       "El cierre automático evita que la bandeja se llene de chats que ya no esperan nada del negocio.",
-      "En Whasalia un administrador lo activa en Ajustes → Grupos de atención → «Cerrar chats inactivos», eligiendo 6, 12, 24, 48 o 72 horas, o 7 días. Viene apagado. Solo se cierran los chats donde el negocio escribió último y el cliente no contestó; si el cliente escribió último, nunca se cierran. Las conversaciones pospuestas tampoco.",
+      "En Whasalia un administrador, o un agente con el permiso «Grupos», lo activa en Ajustes → Grupos de atención → «Cerrar chats inactivos», eligiendo 6, 12, 24, 48 o 72 horas, o 7 días. Viene apagado. Solo se cierran los chats donde el negocio escribió último y el cliente no contestó; si el cliente escribió último, nunca se cierran. Las conversaciones pospuestas tampoco.",
       "Se resuelven con el motivo «Sin respuesta del cliente» y el historial indica que se resolvió sola. Si el cliente vuelve a escribir, el chat se reabre.",
     ],
   },
@@ -224,7 +224,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "El nombre de quien atiende al inicio de cada respuesta, para que el cliente sepa con quién habla.",
     body: [
       "Firmar las respuestas da un trato más personal y deja claro qué persona está atendiendo.",
-      "En Whasalia un administrador elige en Ajustes → Grupos de atención → Firma del agente: No firmar, Con el nombre (Ana:) o Con nombre y apellido (Ana Pérez:). Viene apagada. El cliente ve el nombre en negrita arriba del mensaje. Cada agente puede apagar la firma en un mensaje con el botón «Firmar como…» de la caja de respuesta.",
+      "En Whasalia un administrador, o un agente con el permiso «Grupos», elige en Ajustes → Grupos de atención → Firma del agente: No firmar, Con el nombre (Ana:) o Con nombre y apellido (Ana Pérez:). Viene apagada. El cliente ve el nombre en negrita arriba del mensaje. Cada agente puede apagar la firma en un mensaje con el botón «Firmar como…» de la caja de respuesta.",
       "No se firman los mensajes de la IA ni las plantillas. Se usa el nombre del perfil de cada persona.",
     ],
   },
@@ -233,7 +233,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "Una pregunta que recibe el cliente al resolver su chat para calificar la atención del 1 al 5.",
     body: [
       "CSAT (Customer Satisfaction) mide qué tan satisfechos quedan tus clientes después de cada atención.",
-      "En Whasalia es gratis y viene apagada. Un administrador la activa en Ajustes → Grupos de atención → Encuesta de satisfacción → «Enviar la encuesta al resolver», y puede cambiar la pregunta. El cliente responde tocando una opción del 1 al 5 o escribiendo el número. Solo se envía si el cliente escribió en las últimas 24 horas, y no se envía si solo respondió la IA o si el motivo de cierre es spam.",
+      "En Whasalia es gratis y viene apagada. Un administrador, o un agente con el permiso «Grupos», la activa en Ajustes → Grupos de atención → Encuesta de satisfacción → «Enviar la encuesta al resolver», y puede cambiar la pregunta. El cliente responde tocando una opción del 1 al 5 o escribiendo el número. Solo se envía si el cliente escribió en las últimas 24 horas, y no se envía si solo respondió la IA o si el motivo de cierre es spam.",
       "Los resultados salen en Reportes y en el reporte PDF. Se consideran satisfechos quienes calificaron 4 o 5.",
     ],
   },
@@ -362,7 +362,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "La unidad con que se paga el trabajo automático en Whasalia: acciones de la IA, comentarios respondidos, flujos, automatizaciones y recordatorios.",
     body: [
       "En Whasalia solo se paga lo automático, y se mide en créditos. Atender a mano nunca cuesta nada, sin importar cuántas personas tenga tu equipo.",
-      "Usan créditos: las respuestas y acciones de la IA (respuestas, seguimientos con IA, resúmenes, respuestas sugeridas, transcripción de audios, lectura de imágenes, datos guardados en el CRM), cada comentario respondido automáticamente (1 crédito, siempre), cada flujo recorrido por un cliente (1 crédito, sin importar los pasos), cada mensaje de una automatización (1 crédito) y cada recordatorio de cita (1 crédito). La lista completa con el costo de cada acción está en Ajustes → Facturación → «Ver consumo».",
+      "Usan créditos: las respuestas y acciones de la IA (respuestas, seguimientos con IA, resúmenes, respuestas sugeridas, transcripción de audios, lectura de imágenes, datos guardados en el CRM), cada comentario respondido automáticamente (1 crédito, siempre), cada flujo recorrido por un cliente (1 crédito, sin importar los pasos), cada mensaje de una automatización (1 crédito) y cada recordatorio de cita (1 crédito). La lista completa con el costo de cada acción está en Ajustes → Créditos, en «Cuánto cuesta cada acción».",
       "El plan gratis trae créditos de regalo para probar la IA y el plan mensual incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios). Si se acaban, la IA se pausa y los mensajes llegan a la bandeja para tu equipo.",
     ],
   },
@@ -372,7 +372,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "Los créditos adicionales evitan que la IA se detenga a mitad de mes cuando tienes más movimiento del previsto.",
       "En Whasalia, con el plan mensual, cuando se acaban los créditos del mes la IA sigue con créditos adicionales. Solo se cobra lo que usas, de forma proporcional, en tu próxima factura, hasta el límite de consumo extra que elijas.",
-      "En Ajustes → Facturación ves cuántos créditos adicionales usaste este mes y el próximo cobro estimado.",
+      "En Ajustes → Facturación → «Tu plan y facturación» ves cuántos créditos adicionales usaste este mes y el próximo cobro estimado.",
     ],
   },
   "limite-de-consumo-extra": {
@@ -389,7 +389,8 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "El plan gratis para siempre de Whasalia: todo el CRM, bandeja compartida y usuarios ilimitados, con 1 cuenta conectada por servicio.",
     body: [
       "Whasalia tiene un plan gratis sin fecha de fin. Incluye todo el CRM, la bandeja compartida, usuarios ilimitados, reportes, automatizaciones y flujos, y créditos de regalo para probar la IA.",
-      "Permite 1 cuenta conectada por servicio: 1 WhatsApp, 1 Instagram, 1 página de Facebook, y así con cada canal. Los reportes en PDF también son gratis. Exportar a CSV y descargar respaldos es solo del plan pago.",
+      "Permite 1 cuenta conectada por servicio: 1 WhatsApp, 1 Instagram, 1 página de Facebook, y así con cada canal. Los reportes en PDF también son gratis. Probar tus agentes de IA usa créditos, las difusiones tienen un límite de envíos al mes y el catálogo en PDF lleva la marca de Whasalia. Exportar a CSV, descargar respaldos y el catálogo de WhatsApp son solo del plan pago.",
+      "Si los mismos canales se conectan en varias cuentas para recibir más créditos gratis, Whasalia puede retirar los créditos de esas cuentas. Lo ves en el aviso «Créditos retirados».",
       "Es ideal para empezar. Cuando necesites más cuentas o más créditos de IA, te pasas al plan mensual.",
     ],
   },
@@ -398,7 +399,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "El plan pago de Whasalia en soles: un paquete de créditos cada mes, cuentas ilimitadas de cada servicio y créditos adicionales si se acaban.",
     body: [
       "El plan mensual se paga en soles con tarjeta, a través de Culqi, y se renueva cada mes. El precio actual está en la página de Precios.",
-      "Incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios), cuentas ilimitadas de cada servicio, Marian sin costo por pregunta, exportaciones a CSV y respaldos. Si se acaban los créditos, siguen créditos adicionales que se cobran proporcionalmente en la factura siguiente, hasta tu límite de consumo extra. Te suscribes con el botón «Suscribirme» de la barra superior o en Ajustes → Facturación.",
+      "Incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios), cuentas ilimitadas de cada servicio, Marian y las pruebas de tus agentes sin gastar créditos, difusiones sin límite, catálogo en PDF sin marca de agua, catálogo de WhatsApp, exportaciones a CSV y respaldos. Los créditos del plan vencen en cada renovación: no se acumulan de un mes a otro. Si se acaban los créditos, siguen créditos adicionales que se cobran proporcionalmente en la factura siguiente, hasta tu límite de consumo extra. Te suscribes con el botón «Suscribirme» de la barra superior o en Ajustes → Facturación.",
       "No se cobra por usuario. Puedes cancelar cuando quieras y el plan sigue activo hasta el fin del periodo pagado.",
     ],
   },
@@ -1130,6 +1131,79 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
       "El texto de la IA usa créditos; si no te quedan, se usa un texto simple. Si elegiste aprobar lo automático, cada publicación queda «Por aprobar» antes de salir.",
     ],
   },
+  // Reportes, notificaciones y cuenta
+  "sesion-de-atencion": {
+    term: "Sesión de atención",
+    short: "Cada vez que un cliente vuelve a escribir para que lo atiendan; es la base con la que Reportes mide los tiempos de respuesta.",
+    body: [
+      "Una misma conversación puede tener muchas sesiones: el cliente escribe hoy por un pedido y la próxima semana por otro. Medir por sesión evita que un chat antiguo distorsione tus tiempos.",
+      "En Whasalia una sesión empieza con el primer mensaje del cliente cuando no hay una sesión abierta: después de 24 horas de silencio desde la última respuesta o después de resolver la conversación. Una sesión sin responder sigue abierta hasta que alguien responde.",
+      "Con las sesiones se calculan la primera respuesta, el porcentaje respondido dentro de tu meta (SLA), las sesiones respondidas por la IA o por personas y las sesiones sin respuesta. Lo explica «¿Cómo se calculan estas métricas?», en Reportes.",
+    ],
+  },
+  "tasa-de-derivacion": {
+    term: "Tasa de derivación",
+    short: "El porcentaje de conversaciones que la IA pasó a una persona del equipo.",
+    body: [
+      "La tasa de derivación muestra cuánto resuelve la IA sola y cuánto necesita a tu equipo.",
+      "En Whasalia la ves en Reportes → IA como «Tasa de derivación a personas», con el número de conversaciones derivadas, y por cada agente de IA en «Por agente de IA». En el Panel, el widget «IA hoy» muestra las derivadas a una persona en el día.",
+      "Una tasa alta puede indicar que a la IA le falta información: completa las preguntas frecuentes, el catálogo o las instrucciones del agente IA.",
+    ],
+  },
+  "conversion-a-pedido": {
+    term: "Conversión a pedido",
+    short: "Qué parte de las conversaciones del periodo terminó en un pedido.",
+    body: [
+      "La conversión a pedido mide qué tan bien tus chats se convierten en ventas.",
+      "En Whasalia aparece en Reportes → Ventas. Cuenta las conversaciones con mensajes del cliente en el periodo que tienen un pedido no cancelado, frente al total de conversaciones del periodo.",
+      "Si muchos pedidos quedan pendientes o cancelados, revisa el seguimiento y los métodos de pago.",
+    ],
+  },
+  "horas-pico": {
+    term: "Horas pico",
+    short: "Los días y las horas en que más mensajes te escriben tus clientes.",
+    body: [
+      "Conocer tus horas pico te ayuda a decidir cuándo reforzar al equipo o dejar que la IA atienda.",
+      "En Whasalia están en Reportes → Volumen, en el mapa de calor «Horas pico»: mensajes recibidos por día de la semana y hora, con la zona horaria de tu negocio. «Hora más ocupada» te dice el momento con más mensajes del periodo.",
+      "Si un canal crece mucho, quizá convenga asignarle un agente de IA o un grupo de atención propio.",
+    ],
+  },
+  "comprobante-electronico": {
+    term: "Boleta o factura electrónica",
+    short: "El comprobante electrónico de SUNAT que recibes por cada cobro del plan mensual: factura con RUC y boleta con DNI, CE o pasaporte.",
+    body: [
+      "En Perú cada pago lleva su comprobante electrónico. Si quieres usar el gasto en la contabilidad de tu empresa, necesitas factura con su RUC.",
+      "En Whasalia el tipo sale del documento de tus «Datos de facturación»: con RUC se emite factura; con DNI, CE o pasaporte (PA), boleta. Sale a nombre del «Nombre o razón social» que escribiste.",
+      "En Ajustes → Facturación, la tabla de cobros muestra cada comprobante en la columna «Comprobante» («Boleta …» o «Factura …») y lo descargas desde ahí. Mientras se emite, dice «En proceso».",
+    ],
+  },
+  "vencimiento-de-creditos": {
+    term: "Vencimiento de créditos",
+    short: "La fecha hasta la que puedes usar tus créditos; los del plan mensual vencen al renovarse el plan y no se acumulan.",
+    body: [
+      "Los créditos tienen fecha de vencimiento: los que no usas a tiempo se pierden.",
+      "En Whasalia, los créditos del plan mensual y los créditos adicionales vencen cada vez que se renueva el plan: ese día recibes los créditos del nuevo mes, sin sumar los que sobraron. Los créditos de regalo también tienen su propia fecha de vencimiento.",
+      "En Ajustes → Créditos ves cuántos créditos vencen y cuándo («… créditos vencen el …» o, con el plan, «… créditos se renuevan el …»). En «Movimientos», los que vencieron aparecen como «Vencimiento».",
+    ],
+  },
+  "widget-del-panel": {
+    term: "Widget del Panel",
+    short: "Cada tarjeta del Panel de Whasalia: un número, un gráfico o una lista que eliges ver al entrar.",
+    body: [
+      "Los widgets te muestran de un vistazo qué pasa hoy en tu negocio, sin abrir los reportes.",
+      "En Whasalia hay widgets de cuenta, atención, ventas, inteligencia artificial y equipo, como «Sin responder», «Conversaciones atendidas hoy», «Pedidos hoy» o «Mis tareas». Con «Personalizar» los agregas, los quitas y los ordenas; los cambios son solo para ti.",
+      "Algunos dependen de tu rol y tus módulos: «Créditos de IA» y «Respuestas gratis de WhatsApp» son solo para administradores, «Agenda de hoy» necesita reservas, «Pedidos hoy» necesita pedidos y «Leads calientes» es para inmobiliarias.",
+    ],
+  },
+  "miembro-desactivado": {
+    term: "Miembro desactivado",
+    short: "Una persona del equipo que ya no puede entrar a tu negocio, pero cuyo historial se conserva y a la que puedes reactivar.",
+    body: [
+      "Desactivar sirve cuando alguien deja de trabajar contigo, por un tiempo o para siempre, y quieres cortar su acceso sin perder lo que hizo.",
+      "En Whasalia se hace en Ajustes → Miembros con «Desactivar». La persona ya no puede abrir el negocio (tampoco con el Conector MCP), sus conversaciones abiertas quedan sin asignar y su historial se conserva. En la lista aparece como «Desactivado» y con «Reactivar» vuelve a entrar, sin una nueva invitación.",
+      "Un administrador puede desactivar agentes; a administradores y propietarios solo los desactiva un propietario. Nadie puede desactivarse a sí mismo.",
+    ],
+  },
 }
 
 export const HELP_ES: Record<string, HelpText> = {
@@ -1562,9 +1636,11 @@ export const HELP_ES: Record<string, HelpText> = {
         ],
       },
       {
-        heading: "Cambiar el rol o quitar a alguien",
+        heading: "Cambiar el rol, desactivar o quitar a alguien",
         bullets: [
           "En Ajustes → Miembros, el selector de cada persona cambia su rol. Un administrador solo maneja agentes; un propietario puede nombrar propietarios, administradores o agentes.",
+          "«Desactivar» corta el acceso de una persona sin quitarla: ya no puede entrar a este negocio (tampoco con el Conector MCP), sus conversaciones abiertas quedan sin asignar y su historial se conserva. En la lista aparece como «Desactivado»; con «Reactivar» vuelve a entrar, sin una nueva invitación.",
+          "Un administrador puede desactivar agentes; a administradores y propietarios solo los desactiva un propietario. Nadie puede desactivarse a sí mismo.",
           "Al quitar a alguien del negocio, las conversaciones que tenía asignadas quedan sin asignar, para que ninguna se quede sin atender.",
           "Cada uno puede irse con «Salir del negocio», menos los propietarios.",
           "Un negocio siempre necesita al menos un propietario: al último no se le puede quitar ni cambiar el rol.",
@@ -1619,7 +1695,7 @@ export const HELP_ES: Record<string, HelpText> = {
       },
       {
         heading: "Quién puede cambiarlo",
-        paragraphs: ["Los administradores, y los agentes a quienes se les dio la sección Grupos."],
+        paragraphs: ["Los administradores, y los agentes a quienes se les dio el permiso «Grupos». Con ese permiso también cambian, en la misma pestaña, el cierre automático, los motivos de cierre, la encuesta de satisfacción y la firma del agente."],
       },
     ],
   },
@@ -1650,7 +1726,7 @@ export const HELP_ES: Record<string, HelpText> = {
         bullets: [
           "En la cabecera de la conversación, con «Cambiar prioridad» eliges Baja, Normal, Alta o Urgente. Todas empiezan en Normal.",
           "Con el botón «Etiquetas», debajo de la cabecera, pones o quitas etiquetas. Cada etiqueta que pones en el chat también queda en el cliente, y si la quitas del chat, se quita del cliente.",
-          "Para crear una etiqueta nueva desde ahí, escribe su nombre en «Buscar o crear etiqueta». Solo los administradores pueden crearlas.",
+          "Para crear una etiqueta nueva desde ahí, escribe su nombre en «Buscar o crear etiqueta». Solo los administradores y quienes tienen el permiso «Etiquetas» pueden crearlas.",
         ],
       },
       {
@@ -1749,7 +1825,7 @@ export const HELP_ES: Record<string, HelpText> = {
   },
   "cierre-automatico-encuesta-y-firma": {
     title: "Cierre automático, encuesta de satisfacción y firma",
-    summary: "Tres ajustes de la bandeja que un administrador activa en Ajustes → Grupos de atención: cerrar chats inactivos, enviar la encuesta CSAT y firmar las respuestas.",
+    summary: "Tres ajustes de la bandeja que activan los administradores, y los agentes con el permiso «Grupos», en Ajustes → Grupos de atención: cerrar chats inactivos, enviar la encuesta CSAT y firmar las respuestas.",
     sections: [
       {
         heading: "Cerrar chats inactivos",
@@ -2080,7 +2156,7 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Etiquetas del chat y del cliente",
         paragraphs: [
           "En la cabecera de la conversación, el botón «Etiquetas» pone etiquetas al chat. Cada etiqueta que agregas ahí también queda en el cliente, y si la quitas del chat, se quita del cliente. Así la etiqueta aparece en Contactos y sirve para elegir a quién enviar una difusión.",
-          "Las etiquetas existentes las puede poner cualquier persona del equipo. Para crear una nueva desde el chat, escribe su nombre en «Buscar o crear etiqueta»; solo los administradores pueden crearlas.",
+          "Las etiquetas existentes las puede poner cualquier persona del equipo. Para crear una nueva desde el chat, escribe su nombre en «Buscar o crear etiqueta»; solo los administradores y quienes tienen el permiso «Etiquetas» pueden crearlas.",
         ],
       },
     ],
@@ -2324,25 +2400,39 @@ export const HELP_ES: Record<string, HelpText> = {
   },
   "reportes-y-metricas": {
     title: "Reportes y métricas del equipo",
-    summary: "Mide cómo atiende tu equipo y qué ventas traen tus canales: tiempos de respuesta, SLA, desempeño por agente, IA, motivos de cierre, satisfacción y origen de clientes.",
+    summary: "Mide cómo atiende tu equipo y qué ventas traen tus canales: tiempos de respuesta, SLA, desempeño por agente, IA, llamadas, motivos de cierre, satisfacción y origen de clientes.",
     sections: [
+      {
+        heading: "Periodo y filtros",
+        bullets: [
+          "Periodo: Hoy, 7 días, 30 días, Este mes o Personalizado. En Personalizado eliges «Desde» y «Hasta» (hasta 366 días) y pulsas «Aplicar». Las fechas usan la zona horaria de tu negocio.",
+          "Filtros: «Canal» y, en los reportes de todo el negocio, «Agente» y «Equipo».",
+        ],
+      },
       {
         heading: "Secciones de Reportes",
         bullets: [
-          "Atención: conversaciones nuevas, primera respuesta (mediana), porcentaje respondido dentro de la meta y clientes esperando respuesta.",
-          "Volumen: mensajes por día, canal y hora, con las horas pico.",
-          "Equipo: respuestas y primera respuesta de cada persona, y el trabajo de la IA frente al de las personas.",
-          "IA: respuestas de los agentes, conversaciones derivadas a personas y créditos usados.",
-          "Ventas: pedidos, total vendido, reservas y conversión.",
+          "Atención: conversaciones nuevas, primera respuesta y primera respuesta humana (mediana y P90), porcentaje respondido dentro de tu meta, tiempo de resolución, sesiones respondidas por la IA o por personas, sesiones sin respuesta y la lista «Esperando respuesta ahora». Si recibes llamadas de WhatsApp, también ves las recibidas, atendidas y perdidas, y el tiempo en llamada.",
+          "Volumen: mensajes por día, por canal y «Por propósito del canal», la «Hora más ocupada» y el mapa de «Horas pico».",
+          "Equipo: respuestas de personas frente a la IA, «Quién atendió cada conversación» (Solo IA, IA y luego personas, Solo personas o Sin respuesta) y «Desempeño por agente».",
+          "IA: mensajes de la IA, «Tasa de derivación a personas», el detalle «Por agente de IA», los créditos usados y los mensajes automáticos. Los saludos, menús y fotos de productos no usan créditos.",
+          "Ventas: pedidos, ventas, «Conversión a pedido», reservas, y pedidos y reservas por estado.",
           "Solo administradores: Origen de clientes, Enlaces de campaña y WhatsApp (Meta), con una estimación de los mensajes que Meta cobra.",
         ],
         paragraphs: ["Los agentes ven «Mi desempeño», con sus propios números. Reportes también muestra los motivos de cierre y la satisfacción del cliente (CSAT) del periodo."],
       },
       {
-        heading: "Cambiar la meta de respuesta (SLA)",
+        heading: "Cómo se calculan",
+        paragraphs: [
+          "Pulsa «¿Cómo se calculan estas métricas?» para ver cada definición. Los tiempos se miden por sesión de atención: una sesión empieza con el primer mensaje del cliente cuando no hay una sesión abierta, es decir, después de 24 horas de silencio desde la última respuesta o después de resolver la conversación. Las notas internas y los mensajes del sistema no cuentan como respuesta.",
+        ],
+      },
+      {
+        heading: "Ajustes de reportes",
         steps: [
-          "En Reportes, abre «Ajustes de reportes».",
+          "En Reportes, pulsa «Ajustes». Solo lo ven los administradores.",
           "Escribe la «Meta de primera respuesta (minutos)». Viene en 15.",
+          "Opcional: escribe el «Tipo de cambio» de tu moneda por 1 USD, para convertir los costos estimados de WhatsApp. Si lo dejas vacío, se usa el valor por defecto.",
           "Guarda. El porcentaje dentro de la meta se calcula con el nuevo valor.",
         ],
       },
@@ -2358,8 +2448,8 @@ export const HELP_ES: Record<string, HelpText> = {
       {
         heading: "Descargar y exportar",
         bullets: [
-          "«Descargar PDF»: gratis para todos. Se prepara en segundo plano y te avisamos en las notificaciones cuando está listo.",
-          "«Exportar CSV» de las tablas: incluido en el plan mensual.",
+          "«Descargar PDF»: gratis para todos. Se prepara en segundo plano y te avisamos en las notificaciones cuando está listo. Puedes tener hasta 3 en preparación a la vez, y cada PDF se puede descargar durante 7 días.",
+          "«Exportar CSV» de las tablas (las abres con «Ver tabla de datos»): incluido en el plan mensual.",
           "Respaldo completo en Ajustes → Respaldo: incluido en el plan mensual.",
         ],
       },
@@ -2375,7 +2465,8 @@ export const HELP_ES: Record<string, HelpText> = {
           "Gratis para siempre: todo el CRM, bandeja compartida, usuarios ilimitados, reportes, automatizaciones y flujos.",
           "1 cuenta conectada por servicio: 1 WhatsApp, 1 Instagram, 1 página de Facebook, y así con cada canal.",
           "Créditos de regalo para probar la IA.",
-          "Reportes en PDF incluidos. Exportar a CSV y descargar respaldos es del plan pago.",
+          "Reportes en PDF incluidos. Probar tus agentes de IA usa créditos, las difusiones tienen un límite de envíos al mes y el catálogo en PDF lleva la marca de Whasalia.",
+          "Exportar a CSV, descargar respaldos y el catálogo de WhatsApp son del plan pago.",
         ],
       },
       {
@@ -2383,13 +2474,14 @@ export const HELP_ES: Record<string, HelpText> = {
         bullets: [
           "Se paga en soles con tarjeta, a través de Culqi. El precio actual, con IGV, está en la página de Precios.",
           "Incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios) y cuentas ilimitadas de cada servicio.",
-          "Marian sin costo por pregunta, exportaciones a CSV y respaldos.",
-          "No se cobra por usuario. Puedes cancelar cuando quieras: sigue activo hasta el fin del mes pagado.",
+          "Marian y las pruebas de tus agentes sin gastar créditos, difusiones sin límite, catálogo en PDF sin marca de agua, catálogo de WhatsApp, exportaciones a CSV y respaldos.",
+          "Los créditos del plan vencen en cada renovación: no se acumulan de un mes a otro.",
+          "No se cobra por usuario. Puedes cancelar cuando quieras: sigue activo hasta el fin del mes pagado y después vuelves a 1 cuenta por servicio.",
         ],
       },
       {
         heading: "Qué gasta créditos",
-        paragraphs: ["Solo el trabajo automático. Las respuestas de las personas nunca cuestan nada."],
+        paragraphs: ["Solo el trabajo automático. Las respuestas de las personas nunca cuestan nada. La lista completa, con lo que usaste este mes, está en Ajustes → Créditos."],
         bullets: [
           "Acciones de la IA: respuestas, seguimientos con IA, resúmenes, respuestas sugeridas, transcripción de audios, lectura de imágenes y datos guardados en el CRM.",
           "Cada comentario respondido automáticamente: 1 crédito, siempre.",
@@ -2494,7 +2586,7 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Las secciones que puede ver un agente",
         paragraphs: ["En Ajustes → Miembros → Permisos, «Qué puede ver» agrupa las secciones así:"],
         bullets: [
-          "Principal: Inicio (el Panel), Bandeja de entrada, Contactos, Embudos y Tareas.",
+          "Principal: Panel, Bandeja de entrada, Contactos, Embudos y Tareas.",
           "Negocio, según tus módulos: Reservas (también abre los profesionales), Catálogo (también los servicios) y Pedidos y tienda (también la tienda online y la lista de espera).",
           "Herramientas: Agentes IA (con las preguntas frecuentes y el registro de IA), Automatizaciones y flujos (con comentarios y recordatorios), Publicaciones, Difusiones, Canales y Reportes.",
           "Configuración: los permisos de configuración, que se explican más abajo.",
@@ -2519,6 +2611,7 @@ export const HELP_ES: Record<string, HelpText> = {
           "Publicaciones.",
           "Embudos: crear o cambiar embudos, etapas y motivos de pérdida. Los negocios sí los crea y los mueve cualquier agente con la sección.",
           "Reportes: el agente ve «Mi desempeño»; los reportes de todo el negocio y sus ajustes son de los administradores.",
+          "Bandeja: «Simular cliente», la herramienta para probar cómo responde tu negocio, solo la ven propietarios y administradores.",
         ],
       },
       {
@@ -2536,7 +2629,7 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Permisos de configuración",
         paragraphs: [
           "En el grupo «Configuración» de «Qué puede ver» puedes darle a un agente, uno por uno: Plantillas de WhatsApp, Etiquetas, Campos personalizados, Grupos, Configuración del negocio y Conector MCP (Claude, ChatGPT…). Con cada uno puede crear y cambiar eso mismo, como un administrador; sin él, solo lo usa.",
-          "Con «Grupos» también maneja la asignación automática. Con «Configuración del negocio» cambia el perfil, los módulos y los horarios del negocio y, si los tienes, los métodos de pago y la asignación de leads.",
+          "Con «Etiquetas» crea, renombra y borra etiquetas, también desde un chat; poner una etiqueta que ya existe lo puede hacer cualquiera. Con «Grupos» también maneja la asignación automática, la firma del agente, el cierre automático, los motivos de cierre y la encuesta de satisfacción. Con «Configuración del negocio» cambia el perfil, los módulos y los horarios del negocio y, si los tienes, los métodos de pago y la asignación de leads.",
           "Créditos, Facturación, Integraciones, Respaldo y Miembros son siempre solo de administradores.",
         ],
       },
@@ -2545,6 +2638,7 @@ export const HELP_ES: Record<string, HelpText> = {
         bullets: [
           "Invitar agentes y cambiar sus permisos: propietarios y administradores.",
           "Invitar administradores, cambiar el rol de un administrador o propietario y quitarlos: solo un propietario.",
+          "Desactivar y reactivar: propietarios y administradores a los agentes; a administradores y propietarios, solo un propietario.",
           "Compartir respuestas rápidas con todo el equipo: solo administradores.",
         ],
       },
@@ -2626,7 +2720,7 @@ export const HELP_ES: Record<string, HelpText> = {
           "«Nombre del negocio» y «Especialidad o giro», por ejemplo Barbería clásica u Odontología.",
           "«Descripción (la usa la IA)»: qué hace tu negocio, qué lo distingue, sus políticas importantes y las formas de pago. Sé claro y concreto: tus agentes de IA leen este texto.",
           "«Contacto y ubicación»: teléfono, correo, sitio web, «Enlace de Google Maps», dirección, ciudad, estado o provincia, código postal y país.",
-          "«Región»: la moneda de tus precios, la zona horaria para agendar y el idioma principal del negocio.",
+          "«Región»: la moneda de tus precios, la «Zona horaria» y el idioma principal del negocio. La zona horaria (en Perú, America/Lima) se usa en tus horarios y reservas, en Reportes, en el Panel y en la condición «Hora del día» de las automatizaciones.",
         ],
       },
       {
@@ -2852,6 +2946,13 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Visita guiada",
         paragraphs: [
           "La visita guiada te muestra en un minuto dónde está cada cosa del panel. Para repetirla cuando quieras, pulsa el ícono de la brújula («Visita guiada») en la barra superior.",
+        ],
+      },
+      {
+        heading: "Configuración asistida",
+        paragraphs: [
+          "Si prefieres que te ayudemos, en «Ayuda y soporte» elige «Configuración asistida», si aparece: se abre WhatsApp con un mensaje para el equipo de Whasalia. Configuramos tu cuenta contigo en una videollamada por Google Meet: conectamos tu WhatsApp, Instagram y Messenger, cargamos tus horarios, servicios y preguntas frecuentes, y dejamos tu agente de IA y tus primeros flujos funcionando.",
+          "Es un pago único, aparte del plan. A los propietarios y administradores se les ofrece una vez, al terminar la visita guiada; si hay un precio vigente, aparece en esa oferta.",
         ],
       },
     ],
@@ -3766,7 +3867,7 @@ export const HELP_ES: Record<string, HelpText> = {
           "«Actualizar campo del contacto»: Nombre, Correo o Empresa.",
           "«Crear negocio» en el embudo y la etapa que elijas.",
           "«Esperar» minutos, horas o días.",
-          "«Condición (si / si no)»: revisa si «Tiene la etiqueta», un «Campo del contacto», el «Contenido del mensaje» o la «Hora del día», y sigue por Sí o por No.",
+          "«Condición (si / si no)»: revisa si «Tiene la etiqueta», un «Campo del contacto», el «Contenido del mensaje» o la «Hora del día» (con la hora de tu negocio, según su zona horaria), y sigue por Sí o por No.",
           "«Enviar webhook» a una URL, con un cuerpo opcional.",
           "«Cerrar conversación».",
           "«Seguimiento con IA»: la IA escribe un mensaje corto a partir de la conversación, si la ventana sigue abierta.",
@@ -4016,6 +4117,173 @@ export const HELP_ES: Record<string, HelpText> = {
         paragraphs: [
           "Las pestañas «Programadas», «Por aprobar» e «Historial» ordenan tus publicaciones. Cada una puede estar en Borrador, Por aprobar, Programada, Publicando, Publicada, Falló o Cancelada; mientras no salga, la puedes editar o cancelar. Crear y programar publicaciones es de los administradores.",
           "Los textos que escribe la IA usan créditos de IA. En el calendario, si no te quedan créditos, se usa un texto simple.",
+        ],
+      },
+    ],
+  },
+  // Reportes, notificaciones y cuenta
+  "el-panel-de-inicio": {
+    title: "El Panel: widgets y personalización",
+    summary: "Lo primero que ves al entrar: lo más importante de tu negocio hoy en widgets que puedes agregar, quitar y ordenar, y la lista para poner en marcha tu cuenta.",
+    sections: [
+      {
+        heading: "Qué muestra el Panel",
+        paragraphs: [
+          "«Panel» es la primera opción del menú lateral. Muestra lo más importante de tu negocio hoy en tarjetas llamadas widgets: clientes esperando respuesta, conversaciones atendidas, ventas, el trabajo de la IA y tus tareas. Los agentes lo ven si tienen la sección «Panel» en sus permisos.",
+        ],
+      },
+      {
+        heading: "Personalizar tu Panel",
+        steps: [
+          "Pulsa «Personalizar».",
+          "Pulsa «Agregar widget» y elige los que quieras. La lista está agrupada en Cuenta, Atención, Ventas, Inteligencia artificial y Equipo.",
+          "Ordénalos con «Mover antes» y «Mover después», o quita uno con «Quitar widget». «Restablecer» vuelve al Panel que viene por defecto.",
+          "Pulsa «Listo».",
+        ],
+        paragraphs: ["Los cambios se guardan solo para ti: cada persona del equipo arma su propio Panel."],
+      },
+      {
+        heading: "Los widgets",
+        bullets: [
+          "Cuenta: «Créditos de IA» (tu saldo, cuándo vencen y el acceso a tu plan), «Cuentas conectadas» y «Respuestas gratis de WhatsApp» (cuántas respuestas gratis del mes usó cada número).",
+          "Atención: «Conversaciones atendidas hoy», «Conversaciones activas», «Sin responder», «Mensajes hoy», «Conversaciones por canal hoy» y «Conversaciones en el tiempo».",
+          "Ventas: «Nuevos leads hoy», «Negocios abiertos», «Embudo de ventas», «Pedidos hoy», «Agenda de hoy» y «Leads calientes».",
+          "Inteligencia artificial: «IA hoy», con las respuestas de tus agentes, las derivadas a una persona y los créditos usados en el día.",
+          "Equipo: «Tiempo de primera respuesta» (esta semana frente a la anterior), «Tiempo de respuesta por día», «Mis tareas», «Actividad reciente» y «Acciones rápidas».",
+        ],
+      },
+      {
+        heading: "Qué widgets ve cada persona",
+        bullets: [
+          "«Créditos de IA» y «Respuestas gratis de WhatsApp» son solo para propietarios y administradores.",
+          "«Agenda de hoy» aparece si tu negocio usa reservas, y «Pedidos hoy» si usa pedidos.",
+          "«Leads calientes» es para inmobiliarias.",
+        ],
+      },
+      {
+        heading: "Pon en marcha tu cuenta",
+        paragraphs: [
+          "Mientras no conectes tu primer canal, arriba del Panel aparece «Pon en marcha tu cuenta», con tu avance y el siguiente paso: completar los datos de tu negocio, crear, entrenar y probar tu agente de IA, y conectar un canal. Cuando conectas un canal, la lista desaparece.",
+        ],
+      },
+    ],
+  },
+  "creditos-y-consumo": {
+    title: "Ver tus créditos y cuánto cuesta cada acción",
+    summary: "En Ajustes → Créditos ves tu saldo, cuándo vencen tus créditos, cuántos créditos usa cada acción automática y todos los movimientos de tu cuenta.",
+    sections: [
+      {
+        heading: "Dónde verlos",
+        paragraphs: [
+          "Ve a Ajustes → Créditos. Es una pestaña solo para propietarios y administradores. Arriba ves tu plan y el enlace «Tu plan y facturación», que abre el detalle de tu plan.",
+        ],
+      },
+      {
+        heading: "Tu saldo",
+        bullets: [
+          "«Créditos disponibles»: los que te quedan, con un estimado de cuántas respuestas de IA alcanzan.",
+          "Cuándo vencen: «… créditos vencen el …» o, con el plan mensual, «… créditos se renuevan el …».",
+          "Si te quedan pocos créditos, o si se acabaron y tus agentes de IA están en pausa, también te avisamos arriba del panel, con el botón «Ver plan».",
+        ],
+      },
+      {
+        heading: "Cuánto cuesta cada acción",
+        paragraphs: [
+          "En «Cuánto cuesta cada acción» ves cuántos créditos usa cada cosa automática y cuántos usaste este mes en cada una («… usados este mes»). Las respuestas que escribe tu equipo nunca usan créditos.",
+        ],
+        bullets: [
+          "Respuestas y seguimientos de la IA, y sus acciones en el CRM: datos guardados, negocios, etiquetas, tareas o notas.",
+          "Herramientas de la bandeja: resumen de conversación, respuesta sugerida, transcripción de audio y lectura de imagen o PDF.",
+          "Comentarios respondidos automáticamente, recordatorios de citas, mensajes de automatizaciones y cada flujo recorrido por un cliente (1 vez, sin importar cuántos pasos tenga).",
+          "Minutos de llamada atendidos por la IA, textos de publicaciones escritos con IA y mensajes enviados desde el Conector MCP o por la API.",
+          "Mensajes de prueba de un agente y preguntas a Marian: con el plan mensual dicen «Gratis con tu plan».",
+        ],
+      },
+      {
+        heading: "Movimientos",
+        paragraphs: ["En «Movimientos» ves cada entrada y salida de créditos con su tipo:"],
+        bullets: [
+          "Bienvenida y Regalo: créditos de regalo.",
+          "Plan mensual: los créditos de cada mes del plan.",
+          "Créditos adicionales: los que usaste después de gastar los del mes.",
+          "Uso: lo que gastaron las acciones automáticas.",
+          "Vencimiento: créditos que vencieron sin usarse.",
+          "Compra, Reversión y Ajuste: otros cambios de tu saldo.",
+        ],
+      },
+      {
+        heading: "Si se acaban los créditos",
+        paragraphs: [
+          "En el plan gratis, tus agentes de IA se pausan y los mensajes siguen llegando a la bandeja para tu equipo. Con el plan mensual, la IA sigue con créditos adicionales hasta tu «Límite de consumo extra al mes»; lo explica la guía de planes.",
+          "Si los mismos canales (WhatsApp, Instagram o Facebook) se conectan en varias cuentas para recibir más créditos gratis, Whasalia puede retirar los créditos de esa cuenta y te lo avisa con «Créditos retirados». Puedes seguir usando la plataforma; con el plan mensual recibes tus créditos cada mes y no se retira nada.",
+        ],
+      },
+    ],
+  },
+  "facturacion-y-comprobantes": {
+    title: "Pagos, tarjeta, boletas y facturas",
+    summary: "Cómo se cobra el plan mensual, dónde descargar tus boletas y facturas, cómo cambiar la tarjeta, qué pasa si falla un cobro y cómo cancelar o reanudar.",
+    sections: [
+      {
+        heading: "Dónde está todo",
+        paragraphs: [
+          "Ve a Ajustes → Facturación. Es una pestaña solo para propietarios y administradores. Ahí está la tabla de cobros. Con «Tu plan y facturación» abres el detalle de tu plan: «Plan», «Estado», «Precio», «Créditos disponibles» (con «Ver consumo»), «Próxima facturación», «Créditos adicionales este mes», «Próximo cobro estimado» y «Tarjeta». En esa misma ventana están los botones de pago y tus «Datos de facturación».",
+        ],
+      },
+      {
+        heading: "Cómo se cobra",
+        bullets: [
+          "Se paga con tarjeta, en soles, a través de Culqi. Los precios incluyen IGV; el precio actual está en la página de Precios.",
+          "Cada mes se hace un solo cargo: el plan del mes y los créditos adicionales que usaste el mes anterior.",
+          "Ese día también recibes los créditos del nuevo mes, y los del mes anterior vencen.",
+          "Si tu banco pide verificar el pago, se abre su ventana de verificación. Si la cierras o el banco no lo verifica, no se cobra nada.",
+        ],
+      },
+      {
+        heading: "Datos de facturación",
+        paragraphs: [
+          "Te los pedimos la primera vez que te suscribes, y los cambias en «Datos de facturación», dentro de «Tu plan y facturación»:",
+        ],
+        bullets: [
+          "«Documento»: DNI, RUC, CE o PA (pasaporte), con su «Número».",
+          "«Nombre o razón social».",
+          "«Correo para comprobantes», «Dirección», «Ciudad» y «Teléfono».",
+          "Pulsa «Guardar datos». Debajo ves a nombre de quién salen tus comprobantes.",
+        ],
+      },
+      {
+        heading: "Boletas y facturas",
+        paragraphs: [
+          "Por cada cobro se emite un comprobante electrónico de SUNAT: factura si tu documento es RUC, y boleta si es DNI, CE o pasaporte. En la tabla de cobros de Ajustes → Facturación aparece en la columna «Comprobante» («Boleta …» o «Factura …»): púlsalo para descargarlo. Mientras se emite, dice «En proceso».",
+          "La tabla también muestra la fecha, el «Mes que paga», el detalle, el monto del «Plan», los «Adicionales» y el total. Todos los montos incluyen IGV.",
+        ],
+      },
+      {
+        heading: "Cambiar la tarjeta",
+        steps: [
+          "En Ajustes → Facturación, abre «Tu plan y facturación».",
+          "Pulsa «Cambiar tarjeta» y escribe la nueva en la ventana segura de Culqi.",
+        ],
+      },
+      {
+        heading: "Si un cobro falla",
+        paragraphs: [
+          "Si tu tarjeta rechaza la renovación, el estado pasa a «Pago pendiente» y los administradores reciben una notificación. Lo intentamos de nuevo cada día. Para no perder el plan, abre «Tu plan y facturación» y pulsa «Pagar ahora» antes de la fecha del aviso; puedes usar otra tarjeta. Si no se logra cobrar, el plan termina y vuelves al plan gratis.",
+        ],
+      },
+      {
+        heading: "Cancelar o reanudar",
+        bullets: [
+          "Con «Cancelar plan», el plan sigue activo hasta el fin del mes pagado y el estado dice «Se cancela al fin del mes».",
+          "Ese día se cobran solo los créditos adicionales que hayas usado y vuelves al plan gratis, con 1 cuenta por servicio.",
+          "Si tenías más de una cuenta de un servicio, las adicionales tienen 30 días antes de desconectarse. Si vuelves a suscribirte, se reconectan.",
+          "Si cambias de idea antes de esa fecha, pulsa «Reanudar suscripción».",
+        ],
+      },
+      {
+        heading: "Planes especiales",
+        paragraphs: [
+          "Si acordaste un plan especial con Whasalia, te enviamos un enlace propio para suscribirte. Solo el propietario o un administrador del negocio puede usarlo. Si ya tienes un plan, pasas al plan especial desde tu próxima renovación.",
         ],
       },
     ],
