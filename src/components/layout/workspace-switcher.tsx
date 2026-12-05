@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { useI18n } from "@/i18n/client";
 import { PRESETS } from "@/lib/industries";
-import { COUNTRIES, countryDefaults } from "@/lib/workspace/countries";
+import { COUNTRIES, countryDefaults, DEFAULT_TIMEZONE } from "@/lib/workspace/countries";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -114,7 +114,7 @@ function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; onOpenCh
           industry,
           country,
           currency: d.currency,
-          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || d.timezone,
+          timezone: DEFAULT_TIMEZONE,
           locale,
         }),
       });

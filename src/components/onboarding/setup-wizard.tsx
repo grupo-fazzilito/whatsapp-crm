@@ -36,6 +36,7 @@ import { agentFromTemplate, templatesFor, type TemplateKey } from '@/lib/agents/
 import { AGENT_TONES } from '@/components/agents/types';
 import { api } from '@/components/business/api';
 import { selectClass } from '@/components/business/shared';
+import { DEFAULT_TIMEZONE } from '@/lib/workspace/countries';
 import { onboardingState, wizardDue, WIZARD_STEPS, type WizardStep } from '@/lib/workspace/onboarding';
 
 // Setup wizard after signup: the business, contact, hours, what it sells,
@@ -81,13 +82,6 @@ interface FaqRow {
 }
 const emptyItem = (): ItemRow => ({ name: '', price: '', duration: '30' });
 
-function browserZone(): string {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-  } catch {
-    return 'UTC';
-  }
-}
 
 const SetupWizardContext = createContext<{ open: () => void } | null>(null);
 
@@ -152,7 +146,7 @@ function SetupWizard({ onClose }: { onClose: () => void }) {
     address: ws.address ?? '',
     city: ws.city ?? '',
     google_map_link: ws.google_map_link ?? '',
-    timezone: ws.timezone && ws.timezone !== 'UTC' ? ws.timezone : browserZone(),
+    timezone: ws.timezone && ws.timezone !== 'UTC' ? ws.timezone : DEFAULT_TIMEZONE,
   });
   // Step 3–6: loaded from what the business already has.
   const [hours, setHours] = useState<DayHours[]>(DEFAULT_HOURS);

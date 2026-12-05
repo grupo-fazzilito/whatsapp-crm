@@ -8,6 +8,9 @@ export interface CountryInfo {
   dialCode: string
 }
 
+/** Whasalia sells in Peru: new businesses start on Lima time (editable in settings). */
+export const DEFAULT_TIMEZONE = 'America/Lima'
+
 // Countries offered at signup. Any ISO currency / IANA zone can still be
 // set later in business settings.
 export const COUNTRIES: CountryInfo[] = [

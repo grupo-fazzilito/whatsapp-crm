@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { AuthLogo } from "@/components/auth/auth-logo";
 import { InteractiveGrid } from "@/components/marketing/interactive-grid";
 import { PRESETS } from "@/lib/industries";
-import { COUNTRIES, countryDefaults } from "@/lib/workspace/countries";
+import { COUNTRIES, countryDefaults, DEFAULT_TIMEZONE } from "@/lib/workspace/countries";
 import { useI18n } from "@/i18n/client";
 import { trackSignUp } from "@/components/analytics/events";
 
@@ -45,7 +45,7 @@ export function WelcomeForm({ next = null }: { next?: string | null }) {
         industry,
         country,
         currency: defaults.currency,
-        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || defaults.timezone,
+        timezone: DEFAULT_TIMEZONE,
         locale,
       }),
     }).catch(() => null);
