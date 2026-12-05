@@ -1,7 +1,7 @@
 import { isPlatformAdmin } from "@/lib/admin/guard";
 import { NextRequest, NextResponse } from "next/server";
-import { deleteUser, listUsersForAdmin, passwordMatches, setBanned } from "@/lib/auth/users";
-import { deleteWorkspaceAndLoneOwners } from "@/lib/account/deletion";
+import { listUsersForAdmin, passwordMatches, setBanned } from "@/lib/auth/users";
+import { deleteUserAndFiles, deleteWorkspaceAndLoneOwners } from "@/lib/account/deletion";
 import { prisma } from "@/lib/db/prisma";
 import { getSessionUser } from "@/lib/auth/session";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -235,7 +235,7 @@ export async function DELETE(req: NextRequest) {
     const workspace = await prisma.workspaces.findUnique({ where: { id }, select: { id: true } });
     if (!workspace) {
       // Older rows were keyed by the owner's user id.
-      await deleteUser(id);
+      await deleteUserAndFiles(id);
       return NextResponse.json({ ok: true });
     }
     await deleteWorkspaceAndLoneOwners(id);

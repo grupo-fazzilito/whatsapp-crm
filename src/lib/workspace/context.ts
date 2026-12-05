@@ -47,11 +47,16 @@ function memberDb(workspaceId: string, inbox: InboxAccess, contactData: boolean)
   return contactData ? db : maskingDb(db)
 }
 
-/** Every active workspace the user belongs to, oldest first. */
-export async function listMemberships(userId: string): Promise<Membership[]> {
+/**
+ * Every active workspace the user belongs to, oldest first. Businesses closed
+ * because their only owner is deleting the account (deletion_pending_until)
+ * are left out — the switcher, the apps and MCP consent never offer them —
+ * unless `includeClosed` (only to show the deletion notice).
+ */
+export async function listMemberships(userId: string, opts: { includeClosed?: boolean } = {}): Promise<Membership[]> {
   // Platform client: memberships of one user across workspaces.
   const data = await prisma.workspace_members.findMany({
-    where: { user_id: userId, status: 'active' },
+    where: { user_id: userId, status: 'active', ...(opts.includeClosed ? {} : { workspaces: { deletion_pending_until: null } }) },
     select: { role: true, sections: true, inbox_scope: true, can_see_contact_data: true, created_at: true, workspaces: true },
     orderBy: { created_at: 'asc' },
   })
@@ -114,7 +119,7 @@ async function resolveWorkspaceContext(): Promise<{ ctx: WorkspaceContext | null
   if (!user) return { ctx: null, block: null }
 
   const [all, account] = await Promise.all([
-    listMemberships(user.id),
+    listMemberships(user.id, { includeClosed: true }),
     prisma.users.findUnique({ where: { id: user.id }, select: { delete_after: true } }).catch(() => null),
   ])
   if (account?.delete_after) return { ctx: null, block: { kind: 'account_deletion', until: new Date(account.delete_after).toISOString() } }

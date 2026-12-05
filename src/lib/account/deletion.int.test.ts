@@ -1,5 +1,8 @@
 // «Eliminar cuenta»: request, cancel and the purge 2 days later.
 //   TEST_DATABASE_URL=postgresql://crm:crm@127.0.0.1:5434/crm npx vitest run src/lib/account/deletion
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
 import { pgTest } from '@/lib/test-utils/pg'
 
@@ -7,6 +10,12 @@ vi.mock('server-only', () => ({}))
 vi.mock('@/lib/auth/session', () => ({ getSessionUser: vi.fn() }))
 vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => undefined }), headers: async () => new Headers() }))
 vi.mock('@/lib/email/send', () => ({ sendEmail: vi.fn(async () => ({ delivered: true })) }))
+
+// Stored files go to a temp dir (local driver), checked after the purge.
+const storageDir = mkdtempSync(path.join(tmpdir(), 'deletion-files-'))
+process.env.STORAGE_DRIVER = 'local'
+process.env.STORAGE_DIR = storageDir
+afterAll(() => rmSync(storageDir, { recursive: true, force: true }))
 
 const pg = await pgTest()
 
@@ -16,9 +25,16 @@ describe.skipIf(!pg)('account deletion', async () => {
   const { getSessionUser } = await import('@/lib/auth/session')
   const { sendEmail } = await import('@/lib/email/send')
   const { setPassword } = await import('@/lib/auth/users')
-  const { getAccessBlock } = await import('@/lib/workspace/context')
+  const { getAccessBlock, listMemberships } = await import('@/lib/workspace/context')
+  const workspacesRoute = await import('@/app/api/workspaces/route')
   const { purgeDueAccounts, requestAccountDeletion, DELETION_GRACE_MS } = await import('./deletion')
   const route = await import('@/app/api/me/delete-account/route')
+  const storage = await import('@/lib/storage')
+  const stored = (bucket: 'attachments' | 'catalog' | 'avatars' | 'social', p: string) =>
+    storage.downloadObject(bucket, p).then(
+      () => true,
+      () => false,
+    )
 
   // A: only owner of `own`, co-owner of `shared` (B's business). C: agent of `own` only.
   const a = await pg.workspace({ name: 'Solo de A' })
@@ -27,6 +43,8 @@ describe.skipIf(!pg)('account deletion', async () => {
   afterAll(() => pg.cleanup(a, b, c))
   await prisma.workspace_members.create({ data: { workspace_id: b.workspaceId, user_id: a.userId, role: 'owner', status: 'active' } })
   await prisma.workspace_members.create({ data: { workspace_id: a.workspaceId, user_id: c.userId, role: 'agent', status: 'active' } })
+  // B is also an agent of A's business (it must vanish from B's switcher while it is closed).
+  await prisma.workspace_members.create({ data: { workspace_id: a.workspaceId, user_id: b.userId, role: 'agent', status: 'active' } })
   // C's own business is gone: C only belongs to A's.
   await prisma.workspace_members.deleteMany({ where: { workspace_id: c.workspaceId, user_id: c.userId } })
   await setPassword(a.userId, 'secreto123')
@@ -85,6 +103,15 @@ describe.skipIf(!pg)('account deletion', async () => {
     as(b.userId)
     expect(await getAccessBlock()).toBeNull()
 
+    // The closed business is gone from every "my businesses" list (switcher, apps), not from the notice.
+    const ids = (ms: { workspace: { id: string } }[]) => ms.map((m) => m.workspace.id)
+    expect(ids(await listMemberships(b.userId))).toEqual([b.workspaceId])
+    expect(ids(await listMemberships(b.userId, { includeClosed: true })).sort()).toEqual([a.workspaceId, b.workspaceId].sort())
+    expect(ids(await listMemberships(c.userId))).toEqual([])
+    const list = await (await workspacesRoute.GET()).json()
+    expect(list.workspace.id).toBe(b.workspaceId)
+    expect(ids(list.memberships)).toEqual([b.workspaceId])
+
     // Asking again keeps the first date.
     as(a.userId, a.email)
     const again = await (await post({ password: 'secreto123', confirm: 'ELIMINAR' })).json()
@@ -101,12 +128,28 @@ describe.skipIf(!pg)('account deletion', async () => {
     expect((await prisma.token_subscriptions.findUniqueOrThrow({ where: { workspace_id: a.workspaceId } })).cancel_at_period_end).toBe(false)
     as(c.userId)
     expect(await getAccessBlock()).toBeNull()
+    expect((await listMemberships(b.userId)).map((m) => m.workspace.id).sort()).toEqual([a.workspaceId, b.workspaceId].sort())
   })
 
   it('the purge waits the 2 days, then deletes the account and its own business and leaves the shared one', async () => {
     // (The route allows 5 tries per 15 minutes; this one goes straight to the request.)
     await requestAccountDeletion(a.userId)
     await prisma.assistant_chats.create({ data: { id: crypto.randomUUID(), workspace_id: b.workspaceId, user_id: a.userId } })
+    const files = [
+      ['attachments', `${a.workspaceId}/inbox/chat.pdf`],
+      ['attachments', `${a.workspaceId}/reports/r1.pdf`],
+      ['catalog', `${a.workspaceId}/products/p.jpg`],
+      ['catalog', `${a.workspaceId}/catalog-pdf/catalogo.pdf`],
+      ['social', `${a.workspaceId}/ig/post.jpg`],
+      ['avatars', `${a.userId}/me.png`],
+    ] as const
+    const kept = [
+      ['attachments', `${b.workspaceId}/inbox/chat.pdf`],
+      ['catalog', `${b.workspaceId}/products/p.jpg`],
+      ['avatars', `${c.userId}/me.png`],
+      ['avatars', `${b.userId}/me.png`],
+    ] as const
+    for (const [bucket, p] of [...files, ...kept]) await storage.uploadObject(bucket, p, Buffer.from('x'), 'application/octet-stream', { upsert: true })
 
     // Before the 2 days: nothing happens.
     expect(await purgeDueAccounts(new Date(Date.now() + DELETION_GRACE_MS - 60_000))).toEqual({ purged: 0, failed: 0 })
@@ -127,6 +170,9 @@ describe.skipIf(!pg)('account deletion', async () => {
     expect(await prisma.workspace_members.findMany({ where: { workspace_id: b.workspaceId }, select: { user_id: true } })).toEqual([{ user_id: b.userId }])
     // C (only a member of A's business) keeps the account.
     expect(await prisma.users.count({ where: { id: c.userId } })).toBe(1)
+    // The files of A's business and A's profile photo are gone; everyone else's stay.
+    for (const [bucket, p] of files) expect(await stored(bucket, p), `${bucket}/${p}`).toBe(false)
+    for (const [bucket, p] of kept) expect(await stored(bucket, p), `${bucket}/${p}`).toBe(true)
     // Idempotent: nothing left to purge for A.
     expect((await purgeDueAccounts(new Date(Date.now() + DELETION_GRACE_MS + 60_000))).failed).toBe(0)
   })

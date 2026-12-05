@@ -2,7 +2,7 @@ import 'server-only'
 import crypto from 'node:crypto'
 import { mkdir, readFile, rm, writeFile, stat } from 'node:fs/promises'
 import path from 'node:path'
-import { DeleteObjectsCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { DeleteObjectsCommand, GetObjectCommand, HeadObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
 import { encodePath, PUBLIC_BUCKETS, type Bucket } from './paths'
 
 // File storage without Supabase. Two drivers:
@@ -32,6 +32,8 @@ interface Driver {
   get(key: string): Promise<StoredObject | null>
   exists(key: string): Promise<boolean>
   remove(keys: string[]): Promise<void>
+  /** Deletes every object whose key starts with `prefix` (ends with '/'). */
+  removePrefix(prefix: string): Promise<void>
 }
 
 function checkKey(key: string) {
@@ -77,6 +79,9 @@ function localDriver(): Driver {
         await rm(f, { force: true })
         await rm(`${f}.meta.json`, { force: true })
       }
+    },
+    async removePrefix(prefix) {
+      await rm(file(prefix.replace(/\/+$/, '')), { recursive: true, force: true })
     },
   }
 }
@@ -130,6 +135,18 @@ function s3Driver(): Driver {
         await client.send(new DeleteObjectsCommand({ Bucket: bucket, Delete: { Objects: chunk.map((Key) => ({ Key })), Quiet: true } }))
       }
     },
+    async removePrefix(prefix) {
+      checkKey(prefix)
+      // Listed again from the start each round: what was just deleted is gone, so no continuation token is needed.
+      for (;;) {
+        const page = await client.send(new ListObjectsV2Command({ Bucket: bucket, Prefix: prefix, MaxKeys: 1000 }))
+        const keys = (page.Contents ?? []).map((o) => o.Key).filter((k): k is string => !!k && k.startsWith(prefix))
+        if (!keys.length) return
+        const out = await client.send(new DeleteObjectsCommand({ Bucket: bucket, Delete: { Objects: keys.map((Key) => ({ Key })), Quiet: true } }))
+        if (out.Errors?.length) throw new StorageError(`could not delete ${out.Errors.length} objects under ${prefix}: ${out.Errors[0]?.Message ?? ''}`)
+        if (!page.IsTruncated) return
+      }
+    },
   }
 }
 
@@ -157,6 +174,19 @@ export async function downloadObject(bucket: Bucket, p: string): Promise<StoredO
 
 export async function removeObjects(bucket: Bucket, paths: string[]) {
   if (paths.length) await driver().remove(paths.map((p) => key(bucket, p)))
+}
+
+/**
+ * Deletes everything stored under `<folder>/` in `bucket` — a business's
+ * files (attachments, catalog, social are keyed by workspace id) or a
+ * person's (avatars are keyed by user id). Deleting a folder that is already
+ * gone is fine. `folder` is one path segment (an id), never a deeper path.
+ */
+export async function removeFolder(bucket: Bucket, folder: string) {
+  if (!folder || folder.includes('/') || folder.includes('..') || folder.includes('\\') || folder.includes('\0')) {
+    throw new StorageError(`invalid folder: ${folder}`, 'invalid')
+  }
+  await driver().removePrefix(key(bucket, `${folder}/`))
 }
 
 function siteUrl(): string {
