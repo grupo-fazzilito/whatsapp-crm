@@ -726,6 +726,7 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "resolved_at": "timestamp",
     "last_customer_message_at": "timestamp",
     "ai_summary_at": "timestamp",
+    "customer_blocked_at": "timestamp",
     "contact_identities": {
       "rel": "contact_identities"
     },

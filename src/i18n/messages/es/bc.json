@@ -251,10 +251,60 @@
     "limit": {
       "usage": "Plan gratis: {used} de {limit} envíos de difusión en este ciclo",
       "upgrade": "Envíos ilimitados con el plan",
-      "help": "Cada contacto que recibe una difusión cuenta como un envío (WhatsApp y Messenger). El conteo vuelve a cero el {date}, cada mes en la fecha en que creaste tu cuenta.",
+      "help": "Cada contacto que recibe una difusión cuenta como un envío (WhatsApp, Messenger y Telegram). El conteo vuelve a cero el {date}, cada mes en la fecha en que creaste tu cuenta.",
       "out": "Llegaste al límite de este ciclo. Suscríbete al plan para seguir enviando, o espera al {date}.",
       "blocked": "Esta difusión va a {requested} contactos y en el plan gratis te quedan {remaining} de {limit} envíos en este ciclo. Elige menos contactos o suscríbete al plan para enviar sin límite.",
       "blockedMessenger": "En el plan gratis te quedan {remaining} de {limit} envíos de difusión en este ciclo. Elige menos contactos o suscríbete al plan para enviar sin límite."
+    },
+    "tg": {
+      "kind": "Telegram · mensaje",
+      "panelTitle": "Telegram",
+      "panelText": "Envía un mensaje a quienes ya le escribieron a tu bot. Telegram no tiene plantillas: escribes el texto que quieras y puedes sumar una imagen.",
+      "new": "Nueva difusión por Telegram",
+      "form": {
+        "title": "Nueva difusión por Telegram",
+        "back": "Volver a Difusiones",
+        "bot": "Bot",
+        "pausedOption": "{name} (en pausa)",
+        "paused": "Este bot está en pausa: reactívalo en Canales para enviar difusiones.",
+        "name": "Nombre interno",
+        "namePlaceholder": "Ofertas de fin de mes",
+        "message": "Mensaje",
+        "text": "Texto",
+        "textHint": "Puedes usar *negrita*, _cursiva_ y ~tachado~. Con imagen, el texto va debajo de la foto.",
+        "chars": "{n} de {max} caracteres",
+        "image": "Imagen (opcional)",
+        "upload": "Subir imagen",
+        "uploading": "Subiendo…",
+        "removeImage": "Quitar imagen",
+        "audience": "A quién",
+        "all": "Todos los que le escribieron al bot",
+        "byTags": "Solo con estas etiquetas",
+        "count": "Lo recibirán {n} personas.",
+        "blocked": "{n} bloquearon el bot y quedan fuera.",
+        "tooSoon": "{n} recibieron otra difusión de este bot en las últimas 24 horas y quedan fuera, para no llenarlos de mensajes.",
+        "businessNote": "Solo llega a quienes iniciaron tu bot. Los chats de tu cuenta personal (Telegram Business) no se incluyen: Telegram solo deja que el bot escriba por tu cuenta en chats con actividad reciente, y un envío masivo desde una cuenta personal puede hacer que Telegram la restrinja.",
+        "pace": "Se envía de a poco, al ritmo que permite Telegram. No gasta créditos.",
+        "when": "Cuándo",
+        "now": "Ahora",
+        "schedule": "Programar",
+        "send": "Enviar",
+        "scheduleBtn": "Programar",
+        "sent": "Difusión creada: {n} destinatarios",
+        "preview": "Vista previa",
+        "errors": {
+          "empty": "Nadie del público elegido puede recibir el mensaje ahora.",
+          "not_found": "Ese bot ya no está conectado.",
+          "paused": "El bot está en pausa: reactívalo en Canales para enviar difusiones.",
+          "generic": "No se pudo crear la difusión. Inténtalo de nuevo."
+        },
+        "issues": {
+          "text_empty": "Escribe el mensaje.",
+          "text_long": "El texto puede tener hasta {max} caracteres.",
+          "caption_long": "Con imagen, el texto puede tener hasta {max} caracteres.",
+          "image_url": "La imagen no es válida: súbela de nuevo."
+        }
+      }
     }
   }
 }

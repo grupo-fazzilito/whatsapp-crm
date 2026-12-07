@@ -178,7 +178,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [x] Pedir el número con el botón "Compartir mi número" de Telegram después de un pedido o una reserva por chat, si el contacto no tiene teléfono — 🤖
 - [x] **Telegram Business**: el bot contesta los chats de la cuenta personal del dueño (Telegram Premium) como un canal aparte «Cuenta personal»; lo que el dueño escribe desde su app se ve en la Bandeja y pausa a la IA; botón «Actualizar conexión» para bots conectados antes — 🤖 (2026-11-04)
 - [ ] Probar Telegram Business con una cuenta Premium real — 🧑
-- [ ] Difusiones por Telegram (a quien ya le escribió al bot), con límites para evitar spam — 🤖
+- [x] Difusiones por Telegram (a quien ya le escribió al bot), con límites para evitar spam — 🤖 2026-12-07, rama `feat/telegram-broadcasts`
 - [ ] Unir el contacto de Telegram con el de WhatsApp cuando el cliente comparte un número que ya existe (hoy solo se guarda el número en el contacto de Telegram) — 🤖
 - [ ] Probar con un bot real en producción (crear uno en @BotFather y conectarlo) — 🧑
 

@@ -481,6 +481,8 @@ export async function ingestMessage(channel: LoadedChannel, ev: MessageEvent): P
       last_message_at: now,
       unread_count: (conversation.unread_count || 0) + 1,
       last_customer_message_at: new Date(ev.timestamp).toISOString(),
+      // Writing again means they no longer block the account (Telegram broadcasts).
+      customer_blocked_at: null,
       updated_at: now,
       },
     })
