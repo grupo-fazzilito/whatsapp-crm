@@ -246,7 +246,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 
 ## 9. Mantenimiento
 
-- [ ] **«Pausar» un canal no detiene WhatsApp, Instagram, Messenger ni Telegram**: el código solo bloquea los canales pausados del chat web; en los demás los mensajes siguen llegando y la IA sigue respondiendo. Revisar y bloquear igual en todos (encontrado al escribir la ayuda de canales, 2026-12-04) — 🤖
+- [x] ~~**«Pausar» un canal no detiene WhatsApp, Instagram, Messenger ni Telegram**~~ Corregido 2026-12-04 (rama `fix/channel-pause`): un canal en pausa no recibe ni responde en ningún servicio.: el código solo bloquea los canales pausados del chat web; en los demás los mensajes siguen llegando y la IA sigue respondiendo. Revisar y bloquear igual en todos (encontrado al escribir la ayuda de canales, 2026-12-04) — 🤖
 - [ ] **Telegram Business en el plan gratis**: la cuenta personal cuenta como un segundo Telegram y, sin plan, el canal no se crea y no se avisa nada. Mostrar el aviso de «1 cuenta por servicio» como en los demás canales — 🤖
 - [ ] Dos errores de conexión salen en inglés al usuario en español («already connected» y «number registration failed»): traducirlos — 🤖
 
