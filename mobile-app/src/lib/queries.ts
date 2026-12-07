@@ -67,10 +67,11 @@ export function useWorkspaces(enabled = true) {
   return useQuery({ queryKey: keys.workspaces, queryFn: () => api<WorkspacesResponse>('/api/workspaces'), enabled });
 }
 
-export function useConversations() {
+export function useConversations(enabled = true) {
   return useQuery({
     queryKey: keys.conversations,
     queryFn: async () => (await api<{ conversations: Conversation[] }>('/api/inbox/conversations')).conversations,
+    enabled,
   });
 }
 

@@ -11,6 +11,7 @@ export function useNavContext(): NavContext {
     modules: session.modules,
     industry,
     can: session.can,
+    sections: session.sections,
     labels: {
       ...(INDUSTRIES.find((x) => x.id === industry)?.labels ?? {}),
       productPlural: (industry && PRODUCT_PLURAL[industry]) || 'Productos',
