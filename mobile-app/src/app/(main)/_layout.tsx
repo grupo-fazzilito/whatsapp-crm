@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/ui/avatar';
 import { Text } from '@/components/ui/text';
-import { itemLabel, menuItems, menuScreenFor, NAV, type NavContext } from '@/lib/nav';
+import { itemLabel, menuItems, menuScreenFor, NAV, sectionOpen, type NavContext } from '@/lib/nav';
 import { useNavContext } from '@/hooks/use-nav-context';
 import { useConversations, usePendingOrders } from '@/lib/queries';
 import { useSession } from '@/providers/session';
@@ -51,8 +51,10 @@ function MenuContent({ state, navigation, ctx }: DrawerContentComponentProps & {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { workspace, role, memberships, user } = useSession();
-  const conversations = useConversations();
-  const pendingOrders = usePendingOrders(ctx.modules.orders).data ?? 0;
+  const inboxItem = NAV[0].items.find((i) => i.screen === 'index');
+  const conversations = useConversations(!inboxItem || sectionOpen(inboxItem, ctx));
+  const ordersItem = NAV.flatMap((g) => g.items).find((i) => i.screen === 'orders');
+  const pendingOrders = usePendingOrders(ctx.modules.orders && (!ordersItem || sectionOpen(ordersItem, ctx))).data ?? 0;
   const unread = conversations.data?.filter((c) => (c.unread_count ?? 0) > 0).length ?? 0;
   const attention = conversations.data?.filter((c) => c.needs_human_since && c.status !== 'closed').length ?? 0;
   const current = menuScreenFor(state.routes[state.index]?.name ?? '');

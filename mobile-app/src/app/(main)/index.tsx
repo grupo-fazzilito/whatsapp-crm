@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
+import { Redirect, router, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
@@ -7,6 +7,7 @@ import { ConversationRow } from '@/components/conversation-row';
 import { InboxFiltersSheet } from '@/components/inbox-filters-sheet';
 import { StateView } from '@/components/ui/state-view';
 import { Text } from '@/components/ui/text';
+import { useNavContext } from '@/hooks/use-nav-context';
 import {
   DEFAULT_FILTERS,
   filterAndSort,
@@ -17,6 +18,7 @@ import {
   type SortMode,
 } from '@/lib/inbox/filters';
 import { VIEW_LABELS } from '@/lib/labels';
+import { homeScreen } from '@/lib/nav';
 import { useConversations, useDirectory, useTags } from '@/lib/queries';
 import type { Conversation } from '@/lib/types';
 import { useSession } from '@/providers/session';
@@ -24,7 +26,14 @@ import { fonts, radius, useTheme } from '@/theme';
 
 const isUnread = (c: Conversation) => (c.unread_count ?? 0) > 0;
 
+/** The app opens here; an agent without the Inbox goes to their first section instead. */
 export default function InboxScreen() {
+  const home = homeScreen(useNavContext());
+  if (home !== 'index') return <Redirect href={`/${home}` as Href} />;
+  return <InboxList />;
+}
+
+function InboxList() {
   const { colors } = useTheme();
   const { user } = useSession();
   const { data, isPending, isError, refetch, isRefetching } = useConversations();

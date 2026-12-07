@@ -41,6 +41,8 @@ export interface WorkspaceFull extends WorkspaceSummary {
 export interface WorkspacesResponse {
   workspace: WorkspaceFull;
   role: WorkspaceRole;
+  /** Sections the member may open (web Permisos); null = all. Older servers don't send it. */
+  sections?: string[] | null;
   memberships: { role: WorkspaceRole; workspace: WorkspaceSummary }[];
 }
 

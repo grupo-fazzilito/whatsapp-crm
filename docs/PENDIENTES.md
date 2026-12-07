@@ -291,7 +291,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] Probar en el teléfono: Embudos (administrar, ganar/perder, ?deal=), pantallas web ya sin fondo negro, el + de las páginas web y las pestañas de sección — 🤖
 - [ ] Probar en el teléfono las secciones web dentro de la app (que entren con la sesión, se vean bien en pantalla chica y no muestren precios ni botones de suscripción) — 🧑
 - [ ] Pasar a pantallas nativas las secciones más usadas en el teléfono (Reservas, Catálogo, Canales) si la versión web dentro de la app se siente lenta o incómoda — 🤖
-- [ ] Ocultar en la app las pestañas que el agente no tiene marcadas (el servidor ya las bloquea): leer `sections` de `GET /api/workspaces` — 🤖
+- [x] La app oculta del menú y de las pestañas las secciones que el agente no tiene marcadas (lee `sections` de `GET /api/workspaces`); sin Bandeja abre en su primera sección; dueños y administradores ven todo — 🤖 2026-12-07, rama `feat/mobile-hide-sections`
 
 ---
 ---
