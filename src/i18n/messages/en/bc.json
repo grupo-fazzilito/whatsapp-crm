@@ -251,10 +251,60 @@
     "limit": {
       "usage": "Free plan: {used} of {limit} broadcast sends this cycle",
       "upgrade": "Unlimited sends with the plan",
-      "help": "Each contact that gets a broadcast counts as one send (WhatsApp and Messenger). The count resets on {date}, every month on the date you created your account.",
+      "help": "Each contact that gets a broadcast counts as one send (WhatsApp, Messenger and Telegram). The count resets on {date}, every month on the date you created your account.",
       "out": "You've reached this cycle's limit. Subscribe to keep sending, or wait until {date}.",
       "blocked": "This broadcast goes to {requested} contacts and the free plan has {remaining} of {limit} sends left this cycle. Pick fewer contacts or subscribe to send without limits.",
       "blockedMessenger": "The free plan has {remaining} of {limit} broadcast sends left this cycle. Pick fewer contacts or subscribe to send without limits."
+    },
+    "tg": {
+      "kind": "Telegram · message",
+      "panelTitle": "Telegram",
+      "panelText": "Send a message to everyone who already wrote to your bot. Telegram has no templates: write any text you like and add an image if you want.",
+      "new": "New Telegram broadcast",
+      "form": {
+        "title": "New Telegram broadcast",
+        "back": "Back to Broadcasts",
+        "bot": "Bot",
+        "pausedOption": "{name} (paused)",
+        "paused": "This bot is paused: reactivate it in Channels to send broadcasts.",
+        "name": "Internal name",
+        "namePlaceholder": "End-of-month deals",
+        "message": "Message",
+        "text": "Text",
+        "textHint": "You can use *bold*, _italic_ and ~strikethrough~. With an image, the text goes under the photo.",
+        "chars": "{n} of {max} characters",
+        "image": "Image (optional)",
+        "upload": "Upload image",
+        "uploading": "Uploading…",
+        "removeImage": "Remove image",
+        "audience": "Who",
+        "all": "Everyone who wrote to the bot",
+        "byTags": "Only with these tags",
+        "count": "{n} people will get it.",
+        "blocked": "{n} blocked the bot and are left out.",
+        "tooSoon": "{n} got another broadcast from this bot in the last 24 hours and are left out, so they don't get flooded.",
+        "businessNote": "It only reaches people who started your bot. Chats on your personal account (Telegram Business) are not included: Telegram only lets the bot write for your account in recently active chats, and a mass send from a personal account can get it restricted by Telegram.",
+        "pace": "It goes out gradually, at the pace Telegram allows. It uses no credits.",
+        "when": "When",
+        "now": "Now",
+        "schedule": "Schedule",
+        "send": "Send",
+        "scheduleBtn": "Schedule",
+        "sent": "Broadcast created: {n} recipients",
+        "preview": "Preview",
+        "errors": {
+          "empty": "Nobody in the chosen audience can get the message right now.",
+          "not_found": "That bot is no longer connected.",
+          "paused": "The bot is paused: reactivate it in Channels to send broadcasts.",
+          "generic": "Couldn't create the broadcast. Try again."
+        },
+        "issues": {
+          "text_empty": "Write the message.",
+          "text_long": "The text can be up to {max} characters.",
+          "caption_long": "With an image, the text can be up to {max} characters.",
+          "image_url": "The image isn't valid: upload it again."
+        }
+      }
     }
   }
 }

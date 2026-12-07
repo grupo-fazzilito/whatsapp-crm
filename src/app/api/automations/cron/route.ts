@@ -19,6 +19,7 @@ import { purgeDueAccounts } from '@/lib/account/deletion'
 import { syncAllCatalogs } from '@/lib/meta-catalog/sync'
 import { runSocialCron } from '@/lib/social/server'
 import { runMessengerBroadcasts } from '@/lib/messenger-marketing/server'
+import { runTelegramBroadcasts } from '@/lib/broadcasts/telegram'
 import { runCommerceCron } from '@/lib/commerce/sync'
 import { wakeDueSnoozes } from '@/lib/inbox/snooze'
 import { closeInactiveConversations } from '@/lib/inbox/auto-close'
@@ -199,6 +200,14 @@ export async function GET(request: Request) {
     messengerBroadcasts = { error: err instanceof Error ? err.message : String(err) }
   }
 
+  // Telegram broadcasts: scheduled ones and the rest of big sends (throttled per bot).
+  let telegramBroadcasts: Awaited<ReturnType<typeof runTelegramBroadcasts>> | { error: string }
+  try {
+    telegramBroadcasts = await runTelegramBroadcasts()
+  } catch (err) {
+    telegramBroadcasts = { error: err instanceof Error ? err.message : String(err) }
+  }
+
   // Online stores and Odoo: orders every 15 min, products every 6 h.
   let commerce: Awaited<ReturnType<typeof runCommerceCron>> | { error: string }
   try {
@@ -223,5 +232,5 @@ export async function GET(request: Request) {
     autoClosed = { error: err instanceof Error ? err.message : String(err) }
   }
 
-  return NextResponse.json({ processed, followups, scheduled, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, commerce, snoozes, autoClosed, assistantChats, accountDeletions })
+  return NextResponse.json({ processed, followups, scheduled, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, telegramBroadcasts, commerce, snoozes, autoClosed, assistantChats, accountDeletions })
 }

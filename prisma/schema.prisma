@@ -954,6 +954,8 @@ model conversations {
   ai_summary_by                            String?               @db.Uuid
   /// The contact identity (account) this chat talks to; set when a merged contact has several on one network.
   contact_identity_id                      String?               @db.Uuid
+  /// Telegram: the customer blocked the bot (403); broadcasts skip the chat until they write again.
+  customer_blocked_at                      DateTime?             @db.Timestamptz(6)
   contact_identities                       contact_identities?   @relation(fields: [contact_identity_id], references: [id], onUpdate: NoAction)
   ai_chat_logs                             ai_chat_logs[]
   ai_usage                                 ai_usage[]

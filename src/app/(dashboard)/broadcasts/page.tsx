@@ -15,6 +15,7 @@ import {
 import { Radio, Plus, Loader2 } from 'lucide-react';
 import { broadcastStatusConfig as BC_STATUS, getBroadcastStatus } from '@/lib/broadcast-status';
 import { MessengerPanel } from '@/components/broadcasts/messenger-panel';
+import { TelegramPanel } from '@/components/broadcasts/telegram-panel';
 import { BroadcastQuota } from '@/components/broadcasts/broadcast-quota';
 import { useI18n } from '@/i18n/client';
 
@@ -195,6 +196,8 @@ export default function BroadcastsPage() {
         <MessengerPanel />
       </Suspense>
 
+      <TelegramPanel />
+
       {broadcasts.length === 0 ? (
         <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-border bg-card">
           <Radio className="mb-3 h-10 w-10 text-muted-foreground" />
@@ -229,8 +232,9 @@ export default function BroadcastsPage() {
             <TableBody>
               {broadcasts.map((broadcast) => {
                 const status = getBroadcastStatus(broadcast.status);
-                // Messenger broadcasts have no WhatsApp detail page (their counts are in the row).
-                const messenger = (broadcast as { kind?: string }).kind === 'messenger_card';
+                // Messenger and Telegram broadcasts have no WhatsApp detail page (their counts are in the row).
+                const kind = (broadcast as { kind?: string }).kind;
+                const messenger = kind === 'messenger_card' || kind === 'telegram_text';
                 return (
                   <TableRow
                     key={broadcast.id}
@@ -241,7 +245,7 @@ export default function BroadcastsPage() {
                       {broadcast.name}
                     </TableCell>
                     <TableCell className="hidden text-foreground md:table-cell">
-                      {messenger ? t('mm.kind') : broadcast.template_name}
+                      {kind === 'telegram_text' ? t('bc.tg.kind') : messenger ? t('mm.kind') : broadcast.template_name}
                     </TableCell>
                     <TableCell className="hidden text-right text-foreground tabular-nums sm:table-cell">
                       {broadcast.total_recipients}

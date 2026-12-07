@@ -5,7 +5,7 @@ import { cycleBounds } from './cycle'
 
 // Free plan: up to FREE_BROADCAST_LIMIT broadcast recipients per monthly
 // cycle that starts on the day the business signed up (signed up on the 12th
-// → 12th to 12th). WhatsApp and Messenger together; failed sends don't count.
+// → 12th to 12th). WhatsApp, Messenger and Telegram together; failed sends don't count.
 // The paid plan has no limit.
 
 export const FREE_BROADCAST_LIMIT = 1000

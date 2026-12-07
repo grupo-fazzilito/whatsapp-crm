@@ -191,6 +191,7 @@ export const resultCompat = Prisma.defineExtension({
       resolved_at: { needs: { resolved_at: true }, compute: (r) => r.resolved_at === null ? null : r.resolved_at.toISOString() },
       last_customer_message_at: { needs: { last_customer_message_at: true }, compute: (r) => r.last_customer_message_at === null ? null : r.last_customer_message_at.toISOString() },
       ai_summary_at: { needs: { ai_summary_at: true }, compute: (r) => r.ai_summary_at === null ? null : r.ai_summary_at.toISOString() },
+      customer_blocked_at: { needs: { customer_blocked_at: true }, compute: (r) => r.customer_blocked_at === null ? null : r.customer_blocked_at.toISOString() },
     },
     credit_ledger: {
       id: { needs: { id: true }, compute: (r) => Number(r.id) },
