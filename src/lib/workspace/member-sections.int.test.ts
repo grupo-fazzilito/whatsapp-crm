@@ -122,6 +122,29 @@ describe.skipIf(!pg)('agent sections on PostgreSQL', async () => {
     expect((await res2.json()).invitation.sections).toBeNull()
   })
 
+  it('invitation carries the inbox scope to the new member', async () => {
+    signIn({ userId: a.userId, email: a.email })
+    state.path = '/api/workspaces/invitations'
+    const email = `scope-${crypto.randomUUID()}@test.local`
+    expect((await invitations.POST(json('POST', { email, role: 'agent', inbox_scope: 'mine' }))).status).toBe(400)
+    const res = await invitations.POST(json('POST', { email, role: 'agent', inbox_scope: 'assigned' }))
+    expect(res.status).toBe(200)
+    const body = await res.json()
+    expect(body.invitation.inbox_scope).toBe('assigned')
+
+    const inv = await findPendingInvitation(body.link.split('/invite/')[1])
+    expect(inv?.inbox_scope).toBe('assigned')
+    const u = await pg!.prisma.users.create({ data: { email, meta: {} } })
+    extra.push(u.id)
+    await acceptInvitation(inv!, u.id)
+    const m = await a.db.workspace_members.findFirst({ where: { user_id: u.id } })
+    expect(m?.inbox_scope).toBe('assigned')
+
+    // Admins always see every conversation.
+    const res2 = await invitations.POST(json('POST', { email: `adm-${crypto.randomUUID()}@test.local`, role: 'admin', inbox_scope: 'teams' }))
+    expect((await res2.json()).invitation.inbox_scope).toBe('all')
+  })
+
   it('admins edit an agent sections; promoting clears them', async () => {
     const agent = await addUser('agent', null)
     signIn({ userId: a.userId, email: a.email })

@@ -12,13 +12,20 @@ export interface TeamMember {
   user_id: string;
   role: WorkspaceRole;
   status: string;
+  /** Sections an agent may open (null = all). */
+  sections?: string[] | null;
+  inbox_scope?: InboxScope;
   profile: { full_name: string | null; email: string | null; avatar_url: string | null } | null;
 }
+
+/** What an agent's inbox shows: every chat, only the ones assigned to them, or their groups' (web: Permisos). */
+export type InboxScope = 'all' | 'assigned' | 'teams';
 
 export interface Invitation {
   id: string;
   email: string;
   role: WorkspaceRole;
+  inbox_scope?: InboxScope;
   expires_at: string;
 }
 
@@ -70,7 +77,7 @@ export function useSaveProfile() {
 export function useMembers() {
   return useQuery({
     queryKey: ['members'],
-    queryFn: () => api<{ members: TeamMember[]; me: string }>('/api/workspaces/members'),
+    queryFn: () => api<{ members: TeamMember[]; me: string | { user_id: string } }>('/api/workspaces/members'),
   });
 }
 
@@ -84,7 +91,7 @@ export function useInvitations(enabled: boolean) {
 
 export function useInvite() {
   return useAction(
-    (body: { email: string; role: 'admin' | 'agent' }) =>
+    (body: { email: string; role: 'admin' | 'agent'; inbox_scope?: InboxScope }) =>
       api<{ delivered: boolean; link?: string }>('/api/workspaces/invitations', { body }),
     () => [['invitations']],
   );
@@ -99,7 +106,7 @@ export function useRevokeInvitation() {
 
 export function useUpdateMember() {
   return useAction(
-    (body: { memberId: string; role?: WorkspaceRole; status?: string }) =>
+    (body: { memberId: string; role?: WorkspaceRole; status?: string; inbox_scope?: InboxScope }) =>
       api('/api/workspaces/members', { method: 'PATCH', body }),
     () => [['members'], keys.directory],
   );
