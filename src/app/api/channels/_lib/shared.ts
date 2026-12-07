@@ -7,6 +7,7 @@ import { isUuid } from '@/lib/workspace/constants'
 import type { ChannelRow } from '@/lib/channels/types'
 import { getMetaConfig, metaAppReady } from '@/lib/platform/meta'
 import { publicOrigin } from '@/lib/site-origin'
+import { createTranslator, type Translator } from '@/i18n/translate'
 
 // Helpers shared by the /api/channels routes (private folder: not a route).
 
@@ -37,7 +38,10 @@ export function bad(message: string, status = 400) {
   return NextResponse.json({ error: message }, { status })
 }
 
-export const CONFLICT_MESSAGE = 'Esta cuenta ya está conectada (quizá en otro negocio).'
+/** Translator in the business's language, for errors the connect routes return. */
+export function workspaceT(workspace: { locale?: string | null }): Translator {
+  return createTranslator(workspace.locale === 'en' ? 'en' : 'es')
+}
 
 /** Unique violation: a Prisma P2002 error or a Postgres/PostgREST error with code 23505. */
 export function isUniqueViolation(error: unknown) {

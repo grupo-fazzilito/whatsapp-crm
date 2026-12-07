@@ -49,7 +49,21 @@
       "pause": "Pausar",
       "resume": "Reactivar",
       "delete": "Eliminar",
-      "pausedNote": "En pausa: Whasalia no recibe ni responde mensajes por este canal (ni la IA, ni flujos, ni automatizaciones) y no se puede enviar desde la bandeja. Usa «Reactivar» para volver."
+      "pausedNote": "En pausa: Whasalia no recibe ni responde mensajes por este canal (ni la IA, ni flujos, ni automatizaciones) y no se puede enviar desde la bandeja. Usa «Reactivar» para volver.",
+      "registerFailed": "No se pudo registrar el número en WhatsApp: {error}",
+      "webhookFailed": "No se pudo activar la recepción de mensajes de Meta: {error}. Vuelve a conectar la cuenta."
+    },
+    "errors": {
+      "conflict": "Esta cuenta ya está conectada (quizá en otro negocio).",
+      "numberTaken": "Este número de WhatsApp ya está conectado en otro negocio.",
+      "noPhone": "Esta cuenta de WhatsApp todavía no tiene un número.",
+      "readNumbers": "No pudimos leer los números de la cuenta de WhatsApp: {error}",
+      "readNumber": "No pudimos leer el número desde Meta: {error}",
+      "codeRejected": "Meta rechazó la autorización ({error}). Vuelve a iniciar la conexión.",
+      "notConfigured": "La conexión con WhatsApp todavía no está configurada en la plataforma.",
+      "metaError": "Meta no aceptó los datos: {error}",
+      "sessionExpired": "Tu sesión de Facebook venció. Vuelve a conectar.",
+      "selectOne": "Elige al menos una página o cuenta de Instagram."
     },
     "connect": {
       "title": "Conectar canal",

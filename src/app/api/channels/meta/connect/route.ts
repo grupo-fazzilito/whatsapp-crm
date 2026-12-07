@@ -3,7 +3,6 @@ import { requireWorkspace } from '@/lib/workspace/context'
 import { prisma } from '@/lib/db/prisma'
 import type { ChannelRow } from '@/lib/channels/types'
 import {
-  CONFLICT_MESSAGE,
   META_COOKIE_PATH,
   assertAgentInWorkspace,
   bad,
@@ -11,8 +10,10 @@ import {
   readCandidates,
   str,
   subscribePage,
+  workspaceT,
 } from '../../_lib/shared'
 import { insertChannel } from '../../_lib/create'
+import { WEBHOOK_FAILED } from '@/lib/channels/status-detail'
 
 /**
  * GET  /api/channels/meta/connect — admin. Pages / Instagram accounts the
@@ -72,10 +73,12 @@ export async function POST(request: NextRequest) {
   const guard = await requireWorkspace('admin')
   if (!guard.ok) return guard.response
   const { workspace, user } = guard.ctx
+  const t = workspaceT(workspace)
+  const conflict = t('channels.errors.conflict')
 
   const data = readCandidates((n) => request.cookies.get(n)?.value)
   if (!data || data.ws !== workspace.id || data.uid !== user.id) {
-    return bad('Your Facebook session expired. Connect again.', 410)
+    return bad(t('channels.errors.sessionExpired'), 410)
   }
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
@@ -83,7 +86,7 @@ export async function POST(request: NextRequest) {
   const igIds = Array.isArray(body?.instagramIds)
     ? (body!.instagramIds as unknown[]).filter((x): x is string => typeof x === 'string')
     : []
-  if (pageIds.length === 0 && igIds.length === 0) return bad('Select at least one page or Instagram account')
+  if (pageIds.length === 0 && igIds.length === 0) return bad(t('channels.errors.selectOne'))
 
   const purpose = str(body?.purpose, 80)
   const aiAgentId = str(body?.ai_agent_id, 64)
@@ -105,7 +108,7 @@ export async function POST(request: NextRequest) {
     if (!wantPage && !wantIg) continue
 
     const subErr = await subscribe(page.id, page.token)
-    const statusDetail = subErr ? `Webhook subscription failed: ${subErr}` : null
+    const statusDetail = subErr ? `${WEBHOOK_FAILED}${subErr}` : null
 
     if (wantPage) {
       const r = await insertChannel({
@@ -122,7 +125,7 @@ export async function POST(request: NextRequest) {
         secrets: { access_token: page.token },
       })
       if (r.ok) created.push(r.channel)
-      else errors.push({ id: page.id, type: 'messenger', error: r.conflict ? CONFLICT_MESSAGE : r.error })
+      else errors.push({ id: page.id, type: 'messenger', error: r.conflict ? conflict : r.error })
     }
 
     if (wantIg && page.ig) {
@@ -141,11 +144,11 @@ export async function POST(request: NextRequest) {
         secrets: { access_token: page.token },
       })
       if (r.ok) created.push(r.channel)
-      else errors.push({ id: page.ig.id, type: 'instagram', error: r.conflict ? CONFLICT_MESSAGE : r.error })
+      else errors.push({ id: page.ig.id, type: 'instagram', error: r.conflict ? conflict : r.error })
     }
   }
 
-  const status = created.length > 0 ? 201 : errors.some((e) => e.error === CONFLICT_MESSAGE) ? 409 : 400
+  const status = created.length > 0 ? 201 : errors.some((e) => e.error === conflict) ? 409 : 400
   const response = NextResponse.json({ created, errors }, { status })
   if (created.length > 0) clearCookies(response)
   return response

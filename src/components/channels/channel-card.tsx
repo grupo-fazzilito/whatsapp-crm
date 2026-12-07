@@ -20,6 +20,7 @@ import { MarketingMessagesBox } from './marketing-messages-box';
 import { CallingBox } from './calling-box';
 import { TelegramBusinessBox } from './telegram-business-box';
 import { TiktokMessagesBox } from './tiktok-messages-box';
+import { statusDetailText } from '@/lib/channels/status-detail';
 
 const STATUS_STYLE: Record<ChannelDTO['status'], string> = {
   connected: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
@@ -112,17 +113,11 @@ export function ChannelCard({ channel, agents, isAdmin, origin, onAgentChange, o
           </span>
         </div>
 
-        {channel.status_detail && (
+        {channel.status_detail && !(channel.status_detail === 'plan_limit' && plan?.disabled) && (
           <p className="flex items-start gap-1.5 rounded-md bg-amber-500/10 p-2 text-xs text-amber-700 dark:text-amber-300">
             <TriangleAlert className="mt-0.5 size-3.5 shrink-0" />
             <span className="break-words">
-              {channel.status_detail === 'reply_not_allowed'
-                ? t('channels.telegram.business.replyNotAllowed')
-                : channel.status_detail === 'tiktok_reauthorize'
-                  ? t('channels.tiktok.reauthorize')
-                  : channel.status_detail === 'paused'
-                    ? t('channels.card.pausedNote')
-                    : channel.status_detail}
+              {statusDetailText(channel.status_detail, t)}
             </span>
           </p>
         )}

@@ -49,7 +49,21 @@
       "pause": "Pause",
       "resume": "Resume",
       "delete": "Delete",
-      "pausedNote": "Paused: Whasalia neither receives nor answers messages on this channel (no AI, flows or automations) and nothing can be sent from the inbox. Use «Resume» to turn it back on."
+      "pausedNote": "Paused: Whasalia neither receives nor answers messages on this channel (no AI, flows or automations) and nothing can be sent from the inbox. Use «Resume» to turn it back on.",
+      "registerFailed": "The number couldn’t be registered on WhatsApp: {error}",
+      "webhookFailed": "Message delivery from Meta couldn’t be turned on: {error}. Connect the account again."
+    },
+    "errors": {
+      "conflict": "This account is already connected (maybe in another business).",
+      "numberTaken": "This WhatsApp number is already connected in another business.",
+      "noPhone": "This WhatsApp account has no phone number yet.",
+      "readNumbers": "We couldn’t read the WhatsApp account’s numbers: {error}",
+      "readNumber": "We couldn’t read the number from Meta: {error}",
+      "codeRejected": "Meta rejected the authorization ({error}). Start the connection again.",
+      "notConfigured": "The WhatsApp connection isn’t set up on the platform yet.",
+      "metaError": "Meta didn’t accept the details: {error}",
+      "sessionExpired": "Your Facebook session expired. Connect again.",
+      "selectOne": "Select at least one page or Instagram account."
     },
     "connect": {
       "title": "Connect channel",

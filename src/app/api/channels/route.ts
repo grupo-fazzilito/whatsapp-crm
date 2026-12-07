@@ -9,7 +9,6 @@ import { publicOrigin } from '@/lib/site-origin'
 import { getMetaConfig, metaAppReady } from '@/lib/platform/meta'
 import { CHANNEL_TYPES, type ChannelType } from '@/lib/channels/types'
 import {
-  CONFLICT_MESSAGE,
   PUBLIC_SELECT,
   assertAgentInWorkspace,
   bad,
@@ -18,7 +17,9 @@ import {
   str,
   subscribePage,
   subscribeWaba,
+  workspaceT,
 } from './_lib/shared'
+import { WEBHOOK_FAILED } from '@/lib/channels/status-detail'
 import { insertChannel, type NewChannel } from './_lib/create'
 import { PLAN_LIMIT, accountsPlan } from '@/lib/billing/accounts'
 import { newWidgetKey, parseWebchatSettings, webchatHandle } from './_lib/webchat'
@@ -126,7 +127,7 @@ export async function POST(request: Request) {
       let statusDetail: string | null = null
       if (wabaId && !skip) {
         const subErr = await subscribeWaba(wabaId, accessToken)
-        if (subErr) statusDetail = `Webhook subscription failed: ${subErr}`
+        if (subErr) statusDetail = `${WEBHOOK_FAILED}${subErr}`
       }
 
       input = {
@@ -155,7 +156,7 @@ export async function POST(request: Request) {
           return bad(`No pudimos verificar la página con Meta: ${err instanceof Error ? err.message : 'error desconocido'}`)
         }
         const subErr = await subscribePage(pageId, accessToken)
-        if (subErr) statusDetail = `Webhook subscription failed: ${subErr}`
+        if (subErr) statusDetail = `${WEBHOOK_FAILED}${subErr}`
       }
       input = {
         ...base,
@@ -184,7 +185,7 @@ export async function POST(request: Request) {
           return bad(`No pudimos verificar la cuenta de Instagram con Meta: ${err instanceof Error ? err.message : 'error desconocido'}`)
         }
         const subErr = await subscribePage(pageId, accessToken)
-        if (subErr) statusDetail = `Webhook subscription failed: ${subErr}`
+        if (subErr) statusDetail = `${WEBHOOK_FAILED}${subErr}`
       }
       input = {
         ...base,
@@ -245,7 +246,7 @@ export async function POST(request: Request) {
 
   const result = await insertChannel(input)
   if (!result.ok) {
-    return result.conflict ? bad(CONFLICT_MESSAGE, 409) : result.error === PLAN_LIMIT ? bad(PLAN_LIMIT, 402) : bad(result.error, 500)
+    return result.conflict ? bad(workspaceT(workspace)('channels.errors.conflict'), 409) : result.error === PLAN_LIMIT ? bad(PLAN_LIMIT, 402) : bad(result.error, 500)
   }
   return NextResponse.json(
     { channel: result.channel, ...(verifyToken ? { verify_token: verifyToken } : {}) },
