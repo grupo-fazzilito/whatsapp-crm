@@ -66,6 +66,8 @@ export interface WorkspaceInvitation {
   email: string
   role: Exclude<WorkspaceRole, 'owner'>
   sections?: SectionKey[] | null
+  inbox_scope?: InboxScope
+  can_see_contact_data?: boolean
   expires_at: string
   accepted_at: string | null
   created_at: string

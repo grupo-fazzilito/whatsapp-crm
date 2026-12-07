@@ -4,6 +4,7 @@ import { prisma } from '@/lib/db/prisma'
 import { tenantDb } from '@/lib/db/tenant'
 import { Prisma } from '@/generated/prisma/client'
 import { effectiveSections, type SectionKey } from './sections'
+import { effectiveInboxScope, type InboxScope } from '@/lib/inbox/scope'
 
 export function newInviteToken(): { token: string; hash: string } {
   const token = crypto.randomBytes(32).toString('base64url')
@@ -21,6 +22,8 @@ export interface PendingInvitation {
   role: 'admin' | 'agent'
   /** Sections an agent may open (null = all). */
   sections: SectionKey[] | null
+  /** What an agent's inbox shows (always 'all' for admins). */
+  inbox_scope: InboxScope
   /** Sees customers' phone and email (always for admins). */
   can_see_contact_data: boolean
   workspace_name: string
@@ -33,7 +36,7 @@ export async function findPendingInvitation(token: string): Promise<PendingInvit
   const data = await prisma.workspace_invitations
     .findUnique({
       where: { token_hash: hashInviteToken(token) },
-      select: { id: true, workspace_id: true, email: true, role: true, sections: true, can_see_contact_data: true, expires_at: true, accepted_at: true, workspaces: { select: { name: true } } },
+      select: { id: true, workspace_id: true, email: true, role: true, sections: true, inbox_scope: true, can_see_contact_data: true, expires_at: true, accepted_at: true, workspaces: { select: { name: true } } },
     })
     .catch((err) => {
       console.error('[invitations] lookup failed:', err instanceof Error ? err.message : err)
@@ -47,6 +50,7 @@ export async function findPendingInvitation(token: string): Promise<PendingInvit
     email: data.email,
     role: data.role as PendingInvitation['role'],
     sections: effectiveSections(data.role as PendingInvitation['role'], data.sections),
+    inbox_scope: effectiveInboxScope(data.role, data.inbox_scope),
     can_see_contact_data: data.role !== 'agent' || data.can_see_contact_data,
     workspace_name: ws?.name ?? '',
   }
@@ -56,7 +60,7 @@ export async function findPendingInvitation(token: string): Promise<PendingInvit
 export async function acceptInvitation(inv: PendingInvitation, userId: string): Promise<void> {
   const db = tenantDb(inv.workspace_id)
   await db.workspace_members.createMany({
-    data: [{ workspace_id: inv.workspace_id, user_id: userId, role: inv.role, sections: inv.sections ?? Prisma.DbNull, can_see_contact_data: inv.can_see_contact_data, status: 'active' }],
+    data: [{ workspace_id: inv.workspace_id, user_id: userId, role: inv.role, sections: inv.sections ?? Prisma.DbNull, inbox_scope: inv.inbox_scope, can_see_contact_data: inv.can_see_contact_data, status: 'active' }],
     skipDuplicates: true,
   })
   await db.workspace_invitations

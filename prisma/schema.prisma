@@ -2270,12 +2270,14 @@ model workspace_counters {
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model workspace_invitations {
   id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   workspace_id String     @db.Uuid
   email        String
   role         String     @default("agent")
   sections     Json?
+  inbox_scope  String     @default("all")
   can_see_contact_data Boolean @default(true)
   token_hash   String     @unique
   invited_by   String?    @db.Uuid

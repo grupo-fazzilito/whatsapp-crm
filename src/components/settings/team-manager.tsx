@@ -34,6 +34,7 @@ export function TeamManager() {
   const [inviteOpen, setInviteOpen] = useState(false);
   const [inviteSections, setInviteSections] = useState<Set<SectionKey>>(new Set());
   const [inviteContactData, setInviteContactData] = useState(true);
+  const [inviteInboxScope, setInviteInboxScope] = useState<InboxScope>('all');
   // Permissions dialog of an existing agent.
   const [editing, setEditing] = useState<WorkspaceMember | null>(null);
   const [editSections, setEditSections] = useState<Set<SectionKey>>(new Set());
@@ -64,6 +65,7 @@ export function TeamManager() {
     setEmail('');
     setInviteRole('agent');
     setInviteSections(initialSections(null, modules));
+    setInviteInboxScope('all');
     setInviteOpen(true);
   };
 
@@ -83,6 +85,7 @@ export function TeamManager() {
           email,
           role: inviteRole,
           sections: inviteRole === 'agent' ? sectionsPayload(inviteSections, modules) : null,
+          inbox_scope: inviteRole === 'agent' && inviteSections.has('inbox') ? inviteInboxScope : 'all',
           can_see_contact_data: inviteRole === 'agent' ? inviteContactData : true,
         }),
       });
@@ -316,7 +319,7 @@ export function TeamManager() {
                     <p className="truncate text-sm text-foreground">{inv.email}</p>
                     <p className="text-xs text-muted-foreground">
                       {t(`roles.${inv.role}`)}
-                      {inv.role === 'agent' && ` · ${accessLabel(inv.sections)}`} ·{' '}
+                      {inv.role === 'agent' && ` · ${accessLabel(inv.sections, inv.inbox_scope, inv.can_see_contact_data)}`} ·{' '}
                       {t('team.expires', { date: new Date(inv.expires_at).toLocaleDateString(locale) })}
                     </p>
                   </div>
@@ -360,6 +363,7 @@ export function TeamManager() {
               {inviteRole === 'agent' ? (
                 <>
                   <SectionPicker value={inviteSections} onChange={setInviteSections} />
+                  {inviteSections.has('inbox') && <InboxScopeSelect id="invite-inbox-scope" value={inviteInboxScope} onChange={setInviteInboxScope} />}
                   <ContactDataSwitch id="invite-contact-data" checked={inviteContactData} onChange={setInviteContactData} />
                 </>
               ) : (
@@ -389,24 +393,7 @@ export function TeamManager() {
               <DialogDescription>{t('team.access')}</DialogDescription>
             </DialogHeader>
             <SectionPicker value={editSections} onChange={setEditSections} />
-            {editSections.has('inbox') && (
-              <div className="grid gap-1.5">
-                <Label htmlFor="inbox-scope">{t('team.inboxScope.label')}</Label>
-                <select
-                  id="inbox-scope"
-                  className={selectClass}
-                  value={editInboxScope}
-                  onChange={(e) => setEditInboxScope(e.target.value as InboxScope)}
-                >
-                  {INBOX_SCOPES.map((s) => (
-                    <option key={s} value={s}>
-                      {t(`team.inboxScope.${s}`)}
-                    </option>
-                  ))}
-                </select>
-                <p className="text-xs text-muted-foreground">{t('team.inboxScope.hint')}</p>
-              </div>
-            )}
+            {editSections.has('inbox') && <InboxScopeSelect id="inbox-scope" value={editInboxScope} onChange={setEditInboxScope} />}
             <ContactDataSwitch id="edit-contact-data" checked={editContactData} onChange={setEditContactData} />
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setEditing(null)}>
@@ -425,6 +412,24 @@ export function TeamManager() {
 }
 
 /** "Ver teléfono y correo de los clientes" (agents; admins always see them). */
+/** What the agent's inbox shows: every chat, only theirs, or their groups'. */
+function InboxScopeSelect({ id, value, onChange }: { id: string; value: InboxScope; onChange: (v: InboxScope) => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="grid gap-1.5">
+      <Label htmlFor={id}>{t('team.inboxScope.label')}</Label>
+      <select id={id} className={selectClass} value={value} onChange={(e) => onChange(e.target.value as InboxScope)}>
+        {INBOX_SCOPES.map((s) => (
+          <option key={s} value={s}>
+            {t(`team.inboxScope.${s}`)}
+          </option>
+        ))}
+      </select>
+      <p className="text-xs text-muted-foreground">{t('team.inboxScope.hint')}</p>
+    </div>
+  );
+}
+
 function ContactDataSwitch({ id, checked, onChange }: { id: string; checked: boolean; onChange: (v: boolean) => void }) {
   const { t } = useI18n();
   return (

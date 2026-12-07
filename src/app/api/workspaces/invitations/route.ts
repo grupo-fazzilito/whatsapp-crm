@@ -5,11 +5,12 @@ import { normalizeSections, sectionsInvalid } from '@/lib/workspace/sections'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { hasRole, isUuid } from '@/lib/workspace/constants'
 import { newInviteToken } from '@/lib/workspace/invitations'
+import { isInboxScope } from '@/lib/inbox/scope'
 import { sendEmail } from '@/lib/email/send'
 import { publicOrigin } from '@/lib/site-origin'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const INVITATION_COLUMNS = { id: true, workspace_id: true, email: true, role: true, sections: true, can_see_contact_data: true, expires_at: true, accepted_at: true, created_at: true } as const
+const INVITATION_COLUMNS = { id: true, workspace_id: true, email: true, role: true, sections: true, inbox_scope: true, can_see_contact_data: true, expires_at: true, accepted_at: true, created_at: true } as const
 
 export async function GET() {
   const g = await requireWorkspace('admin')
@@ -26,8 +27,9 @@ export async function GET() {
   }
 }
 
-// POST {email, role, sections?, can_see_contact_data?} — creates (or refreshes) an invitation and
-// emails the link. sections: what an agent may open (null/all = everything).
+// POST {email, role, sections?, inbox_scope?, can_see_contact_data?} — creates (or refreshes) an
+// invitation and emails the link. sections: what an agent may open (null/all = everything);
+// inbox_scope: what an agent's inbox shows ('all' | 'assigned' | 'teams'), applied on accept.
 export async function POST(req: NextRequest) {
   const g = await requireWorkspace('admin')
   if (!g.ok) return g.response
@@ -38,6 +40,11 @@ export async function POST(req: NextRequest) {
   const sectionsError = sectionsInvalid(body.sections)
   if (sectionsError) return NextResponse.json({ error: sectionsError }, { status: 400 })
   const sections = role === 'agent' ? normalizeSections(body.sections) : null
+  if (body.inbox_scope !== undefined && body.inbox_scope !== null && !isInboxScope(body.inbox_scope)) {
+    return NextResponse.json({ error: 'El alcance de la bandeja no es válido.' }, { status: 400 })
+  }
+  // Owners and admins always see every conversation.
+  const inboxScope = role === 'agent' && isInboxScope(body.inbox_scope) ? body.inbox_scope : 'all'
   // Owners and admins always see customers' phone and email.
   const canSeeContactData = role !== 'agent' || body.can_see_contact_data !== false
   if (role === 'admin' && !hasRole(g.ctx.role, 'owner')) {
@@ -65,7 +72,7 @@ export async function POST(req: NextRequest) {
   let inv
   try {
     inv = await db.workspace_invitations.create({
-      data: { workspace_id: g.ctx.workspace.id, email, role, sections: sections ?? Prisma.DbNull, can_see_contact_data: canSeeContactData, token_hash: hash, invited_by: g.ctx.user.id },
+      data: { workspace_id: g.ctx.workspace.id, email, role, sections: sections ?? Prisma.DbNull, inbox_scope: inboxScope, can_see_contact_data: canSeeContactData, token_hash: hash, invited_by: g.ctx.user.id },
       select: INVITATION_COLUMNS,
     })
   } catch (err) {

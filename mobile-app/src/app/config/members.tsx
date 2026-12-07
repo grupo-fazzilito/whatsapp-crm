@@ -18,6 +18,7 @@ import {
   useRemoveMember,
   useRevokeInvitation,
   useUpdateMember,
+  type InboxScope,
   type TeamMember,
 } from '@/lib/settings-queries';
 import type { WorkspaceRole } from '@/lib/types';
@@ -25,6 +26,23 @@ import { useSession } from '@/providers/session';
 import { useTheme } from '@/theme';
 
 export const ROLE_LABELS: Record<WorkspaceRole, string> = { owner: 'Dueño', admin: 'Administrador', agent: 'Agente' };
+/** Alcance de la Bandeja (same choices as the web's Permisos). */
+const SCOPES: { value: InboxScope; label: string; short: string; description: string }[] = [
+  { value: 'all', label: 'Todas las conversaciones', short: 'Todas', description: 'Ve todos los chats del negocio.' },
+  {
+    value: 'assigned',
+    label: 'Solo las asignadas a él/ella',
+    short: 'Asignadas',
+    description: 'Solo los chats que tiene asignados.',
+  },
+  {
+    value: 'teams',
+    label: 'Las de sus grupos',
+    short: 'Sus grupos',
+    description: 'Los chats de sus grupos y los asignados a él/ella.',
+  },
+];
+const SCOPE_HINT = 'También aplica a contadores, búsqueda y notificaciones. Los administradores siempre ven todas.';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const fail = (err: unknown) =>
@@ -44,6 +62,7 @@ export default function MembersScreen() {
   const remove = useRemoveMember();
   const [email, setEmail] = useState('');
   const [inviteRole, setInviteRole] = useState<'agent' | 'admin'>('agent');
+  const [inviteScope, setInviteScope] = useState<InboxScope>('all');
   const [editing, setEditing] = useState<TeamMember | null>(null);
 
   if (members.isPending) return <StateView loading />;
@@ -56,7 +75,8 @@ export default function MembersScreen() {
       />
     );
 
-  const me = members.data.me;
+  // The route returns { user_id, role }; older servers sent the id alone.
+  const me = typeof members.data.me === 'string' ? members.data.me : members.data.me.user_id;
   // Owners can give any role; admins only manage agents.
   const assignable: WorkspaceRole[] = isOwner ? ['owner', 'admin', 'agent'] : ['agent'];
   const nameOf = (m: TeamMember) => m.profile?.full_name || m.profile?.email || '—';
@@ -65,10 +85,11 @@ export default function MembersScreen() {
     const value = email.trim().toLowerCase();
     if (!EMAIL_RE.test(value)) return Alert.alert('Correo no válido', 'Revisa el correo de la persona.');
     invite.mutate(
-      { email: value, role: inviteRole },
+      { email: value, role: inviteRole, inbox_scope: inviteRole === 'agent' ? inviteScope : 'all' },
       {
         onSuccess: (res) => {
           setEmail('');
+          setInviteScope('all');
           if (res.link) {
             Alert.alert('Invitación creada', 'No se pudo enviar el correo. Comparte este enlace con la persona.', [
               { text: 'Cerrar', style: 'cancel' },
@@ -152,6 +173,21 @@ export default function MembersScreen() {
                 ]}
               />
             ) : null}
+            {inviteRole === 'agent' ? (
+              <View style={styles.scope}>
+                <Text variant="label" muted>
+                  Qué conversaciones ve en la Bandeja
+                </Text>
+                <Segmented
+                  value={inviteScope}
+                  onChange={setInviteScope}
+                  options={SCOPES.map((s) => ({ value: s.value, label: s.short }))}
+                />
+                <Text variant="caption" muted>
+                  {SCOPE_HINT}
+                </Text>
+              </View>
+            ) : null}
             <Button title="Invitar" onPress={sendInvite} disabled={!email.trim()} loading={invite.isPending} />
           </View>
         </Section>
@@ -182,6 +218,9 @@ export default function MembersScreen() {
                 <Text variant="caption" muted numberOfLines={1}>
                   {m.profile?.email}
                   {m.status === 'disabled' ? ' · Desactivado' : ''}
+                  {m.role === 'agent' && m.inbox_scope && m.inbox_scope !== 'all'
+                    ? ` · Bandeja: ${SCOPES.find((s) => s.value === m.inbox_scope)?.short.toLowerCase()}`
+                    : ''}
                 </Text>
               </View>
               <Text variant="caption" color={m.role === 'agent' ? colors.textMuted : colors.primary}>
@@ -212,7 +251,11 @@ export default function MembersScreen() {
                   {inv.email}
                 </Text>
                 <Text variant="caption" muted>
-                  {ROLE_LABELS[inv.role]} · Vence {new Date(inv.expires_at).toLocaleDateString('es-PE')}
+                  {ROLE_LABELS[inv.role]}
+                  {inv.role === 'agent' && inv.inbox_scope && inv.inbox_scope !== 'all'
+                    ? ` · Bandeja: ${SCOPES.find((s) => s.value === inv.inbox_scope)?.short.toLowerCase()}`
+                    : ''}{' '}
+                  · Vence {new Date(inv.expires_at).toLocaleDateString('es-PE')}
                 </Text>
               </View>
               <Pressable
@@ -256,6 +299,31 @@ export default function MembersScreen() {
                 }
               />
             ))}
+            {editing.role === 'agent' && (!editing.sections || editing.sections.includes('inbox')) ? (
+              <>
+                <Text variant="label" muted style={styles.sheetLabel}>
+                  Qué conversaciones ve en la Bandeja
+                </Text>
+                {SCOPES.map((s) => (
+                  <SheetOption
+                    key={s.value}
+                    label={s.label}
+                    description={s.description}
+                    selected={(editing.inbox_scope ?? 'all') === s.value}
+                    onPress={() =>
+                      s.value !== (editing.inbox_scope ?? 'all') &&
+                      update.mutate(
+                        { memberId: editing.id, inbox_scope: s.value },
+                        { onSuccess: () => setEditing(null), onError: fail },
+                      )
+                    }
+                  />
+                ))}
+                <Text variant="caption" muted style={styles.sheetHint}>
+                  {SCOPE_HINT}
+                </Text>
+              </>
+            ) : null}
             <Text variant="label" muted style={styles.sheetLabel}>
               Acciones
             </Text>
@@ -273,4 +341,6 @@ const styles = StyleSheet.create({
   form: { gap: 12, padding: 14 },
   member: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 10 },
   sheetLabel: { paddingHorizontal: 12, paddingTop: 10, paddingBottom: 4 },
+  sheetHint: { paddingHorizontal: 12, paddingBottom: 4 },
+  scope: { gap: 6 },
 });
