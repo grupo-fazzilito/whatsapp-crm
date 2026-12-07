@@ -91,7 +91,7 @@ export const NAV: NavGroup[] = [
       {
         screen: 'store',
         sections: ['orders', 'catalog'],
-        label: 'Tienda',
+        label: 'Tienda online',
         icon: 'storefront-outline',
         module: 'orders',
         when: (c) => c.modules.products,
@@ -115,7 +115,7 @@ export const NAV: NavGroup[] = [
       {
         screen: 'captures',
         sections: ['contacts'],
-        label: 'Captaciones',
+        label: 'Captación',
         icon: 'home-outline',
         when: (c) => c.industry === 'real_estate',
       },

@@ -294,6 +294,10 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [ ] Probar en el teléfono las secciones web dentro de la app (que entren con la sesión, se vean bien en pantalla chica y no muestren precios ni botones de suscripción) — 🧑
 - [ ] Pasar a pantallas nativas las secciones más usadas en el teléfono (Reservas, Catálogo, Canales) si la versión web dentro de la app se siente lenta o incómoda — 🤖
 - [x] La app oculta del menú y de las pestañas las secciones que el agente no tiene marcadas (lee `sections` de `GET /api/workspaces`); sin Bandeja abre en su primera sección; dueños y administradores ven todo — 🤖 2026-12-07, rama `feat/mobile-hide-sections`
+- [x] App igual a la web en el celular, etapa 1: header de la web (menú, título a la izquierda, ayuda, campanita con notificaciones, modo claro/oscuro y menú de la cuenta con Disponible, Perfil, Ajustes y Cerrar sesión) en todas las pantallas; menú lateral como el de la web (logo, selector de negocio, Atención requerida, Negocio, Herramientas plegable, Ajustes y la cuenta abajo); ajustes que se le dan a un agente (Conector MCP, Configuración del negocio) como en la web; mismos nombres (Tienda online, Captación, Propietario) — 🤖 2026-12-07, rama `feat/mobile-web-look`
+- [ ] App igual a la web, etapa 2: revisar pantalla por pantalla contra la web en el celular (mismas opciones, mismo orden, mismos textos y botones) y anotar aquí cada diferencia: Panel, Bandeja, Contactos, Embudos, Tareas, Pedidos, Agentes IA, Reportes y Ajustes — 🤖
+- [ ] Decidir si la app abre en el Panel como la web (hoy abre en la Bandeja) — 🧑
+- [ ] Probar en el teléfono la etapa 1: header, campanita (abre el chat o pedido), modo claro/oscuro, Disponible, menú lateral y un agente con secciones cerradas — 🧑
 
 ---
 ---

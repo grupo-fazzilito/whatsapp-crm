@@ -9,10 +9,16 @@ import { useMe } from '@/lib/queries';
 import { useSession } from '@/providers/session';
 import { radius, useTheme } from '@/theme';
 
-const ROLE: Record<string, string> = { owner: 'Dueño', admin: 'Administrador', agent: 'Agente' };
+const ROLE: Record<string, string> = { owner: 'Propietario', admin: 'Administrador', agent: 'Agente' };
 
 /** Same order as the web settings menu (../src/components/layout/nav-groups.ts settingsTabs). */
-const GENERAL: { href: Href; label: string; icon: keyof typeof Ionicons.glyphMap; admin?: boolean }[] = [
+const GENERAL: {
+  href: Href;
+  label: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  admin?: boolean;
+  manage?: string;
+}[] = [
   { href: '/config/profile', label: 'Perfil', icon: 'person-outline' },
   { href: '/config/members', label: 'Miembros', icon: 'people-outline' },
   { href: '/config/teams', label: 'Grupos de atención', icon: 'people-circle-outline' },
@@ -20,12 +26,17 @@ const GENERAL: { href: Href; label: string; icon: keyof typeof Ionicons.glyphMap
   { href: '/config/tags', label: 'Etiquetas', icon: 'pricetag-outline' },
   { href: '/config/custom-fields', label: 'Campos personalizados', icon: 'list-outline' },
   { href: '/config/quick-replies', label: 'Respuestas rápidas', icon: 'flash-outline' },
-  { href: '/config/mcp', label: 'Conector MCP', icon: 'git-network-outline' },
+  { href: '/config/mcp', label: 'Conector MCP', icon: 'git-network-outline', manage: 'mcp' },
   { href: '/config/billing', label: 'Tokens', icon: 'sparkles-outline', admin: true },
   { href: '/config/invoicing', label: 'Facturación', icon: 'receipt-outline', admin: true },
   { href: '/config/integrations', label: 'Integraciones', icon: 'extension-puzzle-outline', admin: true },
   { href: '/config/backup', label: 'Respaldo', icon: 'cloud-download-outline', admin: true },
-  { href: '/config/business', label: 'Configuración del negocio', icon: 'storefront-outline', admin: true },
+  {
+    href: '/config/business',
+    label: 'Configuración del negocio',
+    icon: 'storefront-outline',
+    manage: 'business_setup',
+  },
 ];
 
 function Row({
@@ -65,7 +76,7 @@ function Row({
 
 export default function SettingsScreen() {
   const { colors } = useTheme();
-  const { user, workspace, role, memberships, signOut, can } = useSession();
+  const { user, workspace, role, memberships, signOut, can, manages } = useSession();
   const me = useMe();
   const name = me.data?.profile?.full_name || user?.name || user?.email || '';
 
@@ -100,7 +111,7 @@ export default function SettingsScreen() {
         GENERAL
       </Text>
       <View style={card}>
-        {GENERAL.filter((i) => !i.admin || can('admin')).map((i, n) => (
+        {GENERAL.filter((i) => (!i.admin || can('admin')) && (!i.manage || manages(i.manage))).map((i, n) => (
           <View key={i.label}>
             {n > 0 ? <View style={[styles.sep, { backgroundColor: colors.border }]} /> : null}
             <Row icon={i.icon} label={i.label} onPress={() => router.push(i.href)} />

@@ -10,7 +10,7 @@ import { Text } from '@/components/ui/text';
 import { useSession } from '@/providers/session';
 import { radius, useTheme } from '@/theme';
 
-const ROLE: Record<string, string> = { owner: 'Dueño', admin: 'Administrador', agent: 'Agente' };
+const ROLE: Record<string, string> = { owner: 'Propietario', admin: 'Administrador', agent: 'Agente' };
 
 export default function SelectWorkspaceScreen() {
   const { colors } = useTheme();

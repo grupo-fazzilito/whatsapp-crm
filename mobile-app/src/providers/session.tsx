@@ -24,6 +24,8 @@ interface SessionValue {
   role: WorkspaceRole | null;
   /** Sections the member may open (web Permisos); null = all (owners, admins, agents with «Todo»). */
   sections: string[] | null;
+  /** May change this setting (web canManage): admins, or an agent given it (templates, mcp, business_setup…). */
+  manages: (key: string) => boolean;
   memberships: WorkspacesResponse['memberships'];
   /** Orders module on (industry preset or settings.modules.orders), like the web sidebar. */
   ordersEnabled: boolean;
@@ -173,6 +175,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       workspace: status === 'ready' ? (ws.data?.workspace ?? active?.workspace ?? null) : null,
       role: status === 'ready' ? (ws.data?.role ?? null) : null,
       sections: status === 'ready' && ws.data?.role === 'agent' ? (ws.data.sections ?? null) : null,
+      manages: (key: string) =>
+        status === 'ready' && !!ws.data && (ws.data.role !== 'agent' || !!(ws.data.sections ?? []).includes(key)),
       memberships: ws.data?.memberships ?? [],
       ordersEnabled: status === 'ready' && modules.orders,
       modules,

@@ -17,10 +17,12 @@ import { AppHeader } from '@/components/app-header';
 import { usePushNavigation } from '@/hooks/use-push-navigation';
 import { useRealtime } from '@/hooks/use-realtime';
 import { ApiError } from '@/lib/api';
+import { restoreThemeMode } from '@/lib/theme-mode';
 import { SessionProvider, useSession } from '@/providers/session';
 import { useTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
+void restoreThemeMode();
 
 // Refetch when the app comes back to the foreground.
 AppState.addEventListener('change', (s) => focusManager.setFocused(s === 'active'));
@@ -92,6 +94,7 @@ function RootNavigator() {
           <Stack.Screen name="order/[id]" options={{ title: 'Pedido' }} />
           <Stack.Screen name="contact/[id]" options={{ title: 'Contacto' }} />
           <Stack.Screen name="agent/[id]" options={{ title: 'Agente' }} />
+          <Stack.Screen name="support" options={{ title: 'Soporte' }} />
           <Stack.Screen name="pipeline/[id]" options={{ title: 'Administrar embudo' }} />
           <Stack.Screen name="config/profile" options={{ title: 'Perfil' }} />
           <Stack.Screen name="config/members" options={{ title: 'Miembros' }} />

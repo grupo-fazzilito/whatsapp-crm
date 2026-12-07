@@ -25,7 +25,7 @@ import type { WorkspaceRole } from '@/lib/types';
 import { useSession } from '@/providers/session';
 import { useTheme } from '@/theme';
 
-export const ROLE_LABELS: Record<WorkspaceRole, string> = { owner: 'Dueño', admin: 'Administrador', agent: 'Agente' };
+export const ROLE_LABELS: Record<WorkspaceRole, string> = { owner: 'Propietario', admin: 'Administrador', agent: 'Agente' };
 /** Alcance de la Bandeja (same choices as the web's Permisos). */
 const SCOPES: { value: InboxScope; label: string; short: string; description: string }[] = [
   { value: 'all', label: 'Todas las conversaciones', short: 'Todas', description: 'Ve todos los chats del negocio.' },

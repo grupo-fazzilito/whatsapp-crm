@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Redirect, router, type Href } from 'expo-router';
+import { Redirect, router, useLocalSearchParams, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
@@ -44,6 +44,13 @@ function InboxList() {
   const [unreadOnly, setUnreadOnly] = useState(false);
   const [sheet, setSheet] = useState(false);
   const [query, setQuery] = useState('');
+  // Menu's «Atención requerida» opens this view (web /inbox?view=attention).
+  const { view, at } = useLocalSearchParams<{ view?: string; at?: string }>();
+  const [lastAt, setLastAt] = useState(at);
+  if (at !== lastAt) {
+    setLastAt(at);
+    if (view === 'attention') setFilters({ ...filters, view: 'attention' });
+  }
 
   const f = useMemo<ConversationFilters>(
     () => ({ ...filters, search: query, currentUserId: user?.id ?? null }),

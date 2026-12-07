@@ -29,6 +29,7 @@ export function useRealtime(workspaceId: string | null) {
       for (const k of pending) {
         if (k === 'conversations') qc.invalidateQueries({ queryKey: keys.conversations });
         else if (k === 'orders') qc.invalidateQueries({ queryKey: keys.orders });
+        else if (k === 'notifications') qc.invalidateQueries({ queryKey: ['notifications'] });
         else if (k === 'crm') {
           qc.invalidateQueries({ queryKey: ['contact'] });
           qc.invalidateQueries({ queryKey: ['tasks'] });
@@ -62,6 +63,8 @@ export function useRealtime(workspaceId: string | null) {
             schedule('conversations');
           } else if (change.table === 'orders') {
             schedule('orders');
+          } else if (change.table === 'notifications') {
+            schedule('notifications');
           } else if (change.table === 'tasks' || change.table === 'deals') {
             schedule('crm');
           }

@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Logo } from '@/components/logo';
+import { HeaderActions } from '@/components/header-actions';
 import { Text } from '@/components/ui/text';
-import { useTheme } from '@/theme';
+import { fonts, radius, useTheme } from '@/theme';
 
 type HeaderOptions = {
   title?: string;
@@ -14,9 +14,10 @@ type HeaderOptions = {
 };
 
 /**
- * The app's one header, on every screen: menu (or back) on the left, the
- * Whasalia logo centered, the screen's actions on the right, and the page
- * title below, always on the left in the same place.
+ * The web's top bar on a phone (../src/components/layout/header.tsx), on every
+ * screen: menu button and page title on the left; help, notifications,
+ * light / dark and the account on the right. Screens opened from another
+ * show a back arrow in place of the menu button.
  */
 export function AppHeader({
   options,
@@ -41,58 +42,50 @@ export function AppHeader({
     <View
       style={[
         styles.wrap,
-        { paddingTop: insets.top, backgroundColor: colors.surface, borderBottomColor: colors.border },
+        { paddingTop: insets.top, backgroundColor: colors.background, borderBottomColor: colors.border },
       ]}>
       <View style={styles.bar}>
-        <View pointerEvents="none" style={styles.logo}>
-          <Logo width={118} />
+        <View style={styles.left}>
+          {onBack || onMenu ? (
+            <Pressable
+              onPress={onBack ?? onMenu}
+              hitSlop={4}
+              accessibilityRole="button"
+              accessibilityLabel={onBack ? 'Volver' : 'Abrir menú'}
+              style={({ pressed }) => [styles.menu, pressed && { backgroundColor: colors.surfaceAlt }]}>
+              <Ionicons name={onBack ? 'chevron-back' : 'menu'} size={22} color={colors.textMuted} />
+            </Pressable>
+          ) : null}
+          {custom ? (
+            <View style={styles.custom}>{custom}</View>
+          ) : (
+            <Text numberOfLines={1} style={[styles.title, { color: colors.text }]} accessibilityRole="header">
+              {text}
+            </Text>
+          )}
         </View>
-        {onBack ? (
-          <Pressable
-            onPress={onBack}
-            hitSlop={10}
-            accessibilityRole="button"
-            accessibilityLabel="Volver"
-            style={styles.btn}>
-            <Ionicons name="chevron-back" size={26} color={colors.text} />
-          </Pressable>
-        ) : onMenu ? (
-          <Pressable
-            onPress={onMenu}
-            hitSlop={10}
-            accessibilityRole="button"
-            accessibilityLabel="Abrir menú"
-            style={styles.btn}>
-            <Ionicons name="menu" size={26} color={colors.text} />
-          </Pressable>
-        ) : (
-          <View style={styles.btn} />
-        )}
-        <View style={styles.right}>{right}</View>
+        <View style={styles.right}>
+          {right}
+          <HeaderActions compact={!!right} />
+        </View>
       </View>
-      {custom ? (
-        <View style={styles.titleRow}>{custom}</View>
-      ) : text ? (
-        <Text variant="title" numberOfLines={1} style={[styles.titleRow, styles.titleText]}>
-          {text}
-        </Text>
-      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   wrap: { borderBottomWidth: StyleSheet.hairlineWidth },
-  bar: {
-    height: 52,
-    flexDirection: 'row',
+  bar: { height: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16 },
+  left: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  menu: {
+    width: 40,
+    height: 40,
+    marginLeft: -8,
+    borderRadius: radius.md,
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 8,
+    justifyContent: 'center',
   },
-  logo: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center' },
-  btn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  right: { minWidth: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', paddingRight: 8 },
-  titleText: { fontSize: 22, lineHeight: 28 },
-  titleRow: { paddingHorizontal: 16, paddingBottom: 10, flexDirection: 'row', alignItems: 'center' },
+  custom: { flex: 1, minWidth: 0 },
+  title: { flexShrink: 1, fontFamily: fonts.semibold, fontSize: 16 },
+  right: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 });
