@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, ChevronDown, Menu, X, Sparkles } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
 import { useMarketingTheme } from "@/components/marketing/marketing-theme-provider";
 import { ThemeToggle } from "./theme-toggle";
@@ -77,6 +77,8 @@ export function GlassNavbar() {
     { name: t("mktShell.nav.about"), href: lp("/about-us") },
     { name: t("mktShell.nav.careers"), href: lp("/careers") },
     { name: t("mktShell.nav.blog"), href: lp("/blog") },
+    { name: t("mktShell.footer.integrations"), href: lp("/integrations") },
+    { name: t("mktShell.footer.help"), href: lp("/ayuda") },
   ];
 
   const maxWidth    = lerp(1152, 920,  progress);
@@ -125,7 +127,7 @@ export function GlassNavbar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -138,6 +140,43 @@ export function GlassNavbar() {
                 {link.name}
               </Link>
             ))}
+            {/* Every other public page, the same list the mobile menu shows */}
+            <div ref={dropdownRef} className="relative" onKeyDown={(e) => e.key === "Escape" && setDropdownOpen(false)}>
+              <button
+                type="button"
+                onClick={() => setDropdownOpen((o) => !o)}
+                aria-expanded={dropdownOpen}
+                aria-controls="mkt-solutions"
+                className={cn(
+                  "inline-flex items-center gap-1 text-[11px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap",
+                  dropdownLinks.some((l) => l.href === pathname) ? "text-emerald-500" : linkCls
+                )}
+              >
+                {t("mktShell.solutions")}
+                <ChevronDown className={cn("size-3 transition-transform", dropdownOpen && "rotate-180")} aria-hidden />
+              </button>
+              {dropdownOpen && (
+                <div
+                  id="mkt-solutions"
+                  className="absolute left-1/2 top-full z-50 mt-3 grid w-[26rem] -translate-x-1/2 grid-cols-2 gap-1 rounded-2xl border border-[var(--m-border-primary)] bg-[var(--m-bg-secondary)] p-2 shadow-xl backdrop-blur-xl"
+                >
+                  {dropdownLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setDropdownOpen(false)}
+                      aria-current={pathname === link.href ? "page" : undefined}
+                      className={cn(
+                        "rounded-lg px-3 py-2 text-xs font-semibold transition-colors hover:bg-emerald-500/10",
+                        pathname === link.href ? "text-emerald-500" : "text-[var(--m-text-secondary)] hover:text-[var(--m-text-heading)]"
+                      )}
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* Desktop actions */}
@@ -172,7 +211,7 @@ export function GlassNavbar() {
 
       {/* Mobile drawer */}
       {isOpen && (
-        <div className="fixed inset-0 top-[68px] z-40 p-6 flex flex-col justify-between md:hidden bg-[var(--m-bg-secondary)] border-t border-[var(--m-border-primary)] backdrop-blur-xl">
+        <div className="fixed inset-0 top-[68px] z-40 p-6 flex flex-col justify-between overflow-y-auto md:hidden bg-[var(--m-bg-secondary)] border-t border-[var(--m-border-primary)] backdrop-blur-xl">
           <div className="space-y-6">
             <div className="flex flex-col gap-4">
               <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--m-text-muted)]">
@@ -194,7 +233,7 @@ export function GlassNavbar() {
                 {t("mktShell.solutions")}
               </span>
               <div className="grid grid-cols-2 gap-3">
-                {dropdownLinks.slice(0, 6).map((link) => (
+                {dropdownLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
