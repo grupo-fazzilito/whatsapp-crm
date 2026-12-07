@@ -1,5 +1,5 @@
 import 'server-only'
-import { canAddChannel } from '@/lib/billing/accounts'
+import { canAddChannel, notifyBlockedConnection } from '@/lib/billing/accounts'
 import crypto from 'node:crypto'
 import type { Prisma } from '@/generated/prisma/client'
 import { prisma } from '@/lib/db/prisma'
@@ -186,10 +186,15 @@ export async function applyBusinessConnection(bot: LoadedChannel, conn: TgBusine
     })
     return
   }
-  if (!conn.is_enabled) return
-  // Free plan: one Telegram account (the bot itself counts).
+  if (!conn.is_enabled) {
+    await setBusinessBlocked(bot, conn.id, null)
+    return
+  }
+  // Free plan: one Telegram account (the bot itself counts). The connection
+  // starts in Telegram, so the bot's card and the admins get the notice.
   if (!(await canAddChannel(bot.workspace_id, 'telegram'))) {
-    console.warn(`[telegram] business connection for ${bot.workspace_id} skipped: free plan allows 1 Telegram account`)
+    const first = await setBusinessBlocked(bot, conn.id, { connection_id: conn.id, owner_name: ownerName, username, at: new Date().toISOString() })
+    if (first) await notifyBlockedConnection(bot.workspace_id, 'telegram_business')
     return
   }
   const ws = await prisma.workspaces.findUnique({ where: { id: bot.workspace_id }, select: { locale: true } })
@@ -210,6 +215,38 @@ export async function applyBusinessConnection(bot: LoadedChannel, conn: TgBusine
     select: { id: true },
   })
   if (bot.secrets.access_token) await saveChannelSecrets(created.id, { access_token: bot.secrets.access_token })
+  await setBusinessBlocked(bot, conn.id, null)
+}
+
+/** Personal account the free plan didn't let in, kept on the bot channel's settings. */
+export type BusinessBlocked = {
+  connection_id: string
+  owner_name: string | null
+  username: string | null
+  at: string
+}
+
+/**
+ * Records (or clears, with null) on the bot channel that this business
+ * connection was blocked by the free plan. Returns true when the block is new
+ * (not yet recorded for this connection), so the admins are told only once.
+ */
+async function setBusinessBlocked(bot: LoadedChannel, connectionId: string, blocked: BusinessBlocked | null): Promise<boolean> {
+  const db = tenantDb(bot.workspace_id)
+  const row = await db.channels.findFirst({ where: { id: bot.id }, select: { settings: true } })
+  if (!row) return false
+  const settings = (row.settings ?? {}) as Record<string, unknown>
+  const current = settings.business_blocked as BusinessBlocked | undefined
+  if (!blocked) {
+    if (!current || current.connection_id !== connectionId) return false
+    const { business_blocked: _drop, ...rest } = settings
+    void _drop
+    await db.channels.updateMany({ where: { id: bot.id }, data: { settings: rest as Prisma.InputJsonValue, updated_at: new Date() } })
+    return false
+  }
+  if (current?.connection_id === connectionId) return false
+  await db.channels.updateMany({ where: { id: bot.id }, data: { settings: { ...settings, business_blocked: blocked } as Prisma.InputJsonValue, updated_at: new Date() } })
+  return true
 }
 
 /** Business-account channels that send through this bot. */

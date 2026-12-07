@@ -204,6 +204,7 @@ export function ChannelsManager() {
                 }
                 onDelete={() => setDeleting(c)}
                 plan={planFor(c)}
+                unlimited={accounts.unlimited}
               />
             ))}
           </div>
