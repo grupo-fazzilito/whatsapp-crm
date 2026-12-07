@@ -29,8 +29,18 @@ export const ROLE_LABELS: Record<WorkspaceRole, string> = { owner: 'Dueño', adm
 /** Alcance de la Bandeja (same choices as the web's Permisos). */
 const SCOPES: { value: InboxScope; label: string; short: string; description: string }[] = [
   { value: 'all', label: 'Todas las conversaciones', short: 'Todas', description: 'Ve todos los chats del negocio.' },
-  { value: 'assigned', label: 'Solo las asignadas a él/ella', short: 'Asignadas', description: 'Solo los chats que tiene asignados.' },
-  { value: 'teams', label: 'Las de sus grupos', short: 'Sus grupos', description: 'Los chats de sus grupos y los asignados a él/ella.' },
+  {
+    value: 'assigned',
+    label: 'Solo las asignadas a él/ella',
+    short: 'Asignadas',
+    description: 'Solo los chats que tiene asignados.',
+  },
+  {
+    value: 'teams',
+    label: 'Las de sus grupos',
+    short: 'Sus grupos',
+    description: 'Los chats de sus grupos y los asignados a él/ella.',
+  },
 ];
 const SCOPE_HINT = 'También aplica a contadores, búsqueda y notificaciones. Los administradores siempre ven todas.';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -168,7 +178,11 @@ export default function MembersScreen() {
                 <Text variant="label" muted>
                   Qué conversaciones ve en la Bandeja
                 </Text>
-                <Segmented value={inviteScope} onChange={setInviteScope} options={SCOPES.map((s) => ({ value: s.value, label: s.short }))} />
+                <Segmented
+                  value={inviteScope}
+                  onChange={setInviteScope}
+                  options={SCOPES.map((s) => ({ value: s.value, label: s.short }))}
+                />
                 <Text variant="caption" muted>
                   {SCOPE_HINT}
                 </Text>
