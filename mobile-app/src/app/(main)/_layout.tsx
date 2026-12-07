@@ -4,6 +4,7 @@ import { Drawer, DrawerContentScrollView, type DrawerContentComponentProps } fro
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AppHeader } from '@/components/app-header';
 import { Avatar } from '@/components/ui/avatar';
 import { Text } from '@/components/ui/text';
 import { itemLabel, menuItems, menuScreenFor, NAV, sectionOpen, type NavContext } from '@/lib/nav';
@@ -23,11 +24,9 @@ export default function MainLayout() {
     <Drawer
       drawerContent={(props) => <MenuContent {...props} ctx={ctx} />}
       screenOptions={{
-        headerStyle: { backgroundColor: colors.surface },
-        headerShadowVisible: false,
-        headerTintColor: colors.text,
-        headerTitleStyle: { fontFamily: fonts.bold, fontSize: 19 },
-        headerTitleAlign: 'left',
+        header: ({ options, route, navigation }) => (
+          <AppHeader options={options} routeName={route.name} onMenu={navigation.toggleDrawer} />
+        ),
         drawerStyle: { backgroundColor: colors.surface, width: 300 },
         drawerType: 'front',
         swipeEdgeWidth: 40,
