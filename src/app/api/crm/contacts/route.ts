@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { clip, owns } from '@/lib/crm/server'
+import { addContactTags } from '@/lib/automations/events'
 
 /** GET /api/crm/contacts — any member. Up to 1000 contacts by name (deal form picker). → { contacts } */
 export async function GET() {
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
       select: { id: true },
     })
     if (tagIds.length) {
-      await db.contact_tags.createMany({ data: [...new Set(tagIds as string[])].map((tag_id) => ({ workspace_id: workspace.id, contact_id: contact.id, tag_id })) })
+      await addContactTags({ workspaceId: workspace.id, contactId: contact.id, tagIds: tagIds as string[] })
     }
     return NextResponse.json({ contact }, { status: 201 })
   } catch (err) {

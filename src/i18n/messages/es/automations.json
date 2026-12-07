@@ -83,17 +83,17 @@
       "conversation_assigned": {
         "pill": "Conversación asignada",
         "label": "Conversación asignada",
-        "hint": "Cuando se asigna a un agente"
+        "hint": "Cuando una conversación se asigna a alguien de tu equipo (a mano, por transferencia o en el reparto automático)"
       },
       "tag_added": {
         "pill": "Etiqueta agregada",
         "label": "Etiqueta agregada",
-        "hint": "Cuando se agrega una etiqueta a un contacto"
+        "hint": "Cuando se agrega la etiqueta a un contacto o a una de sus conversaciones"
       },
       "time_based": {
         "pill": "Programada",
         "label": "Programada",
-        "hint": "Según un horario recurrente"
+        "hint": "Se ejecuta en los días y a la hora que elijas"
       }
     },
     "steps": {
@@ -122,8 +122,6 @@
       "saveDraft": "Guardar borrador",
       "trigger": "Disparador",
       "triggerType": "Tipo de disparador",
-      "tagIdPlaceholder": "ID de la etiqueta",
-      "schedulePlaceholder": "Expresión cron o HH:mm",
       "keywords": "Palabras clave (separadas por comas)",
       "matchType": "Tipo de coincidencia",
       "matchContains": "Contiene",
@@ -139,20 +137,14 @@
       "addStep": "Agregar paso",
       "messageText": "Texto del mensaje",
       "messagePlaceholder": "¡Hola! Gracias por escribirnos…",
-      "templateName": "Nombre de la plantilla",
-      "language": "Idioma",
-      "tagId": "ID de la etiqueta",
       "mode": "Modo",
       "roundRobin": "Por turnos (round-robin)",
       "specificAgent": "Agente específico",
-      "agentId": "ID del agente",
       "field": "Campo",
       "fieldName": "Nombre",
       "fieldEmail": "Correo",
       "fieldCompany": "Empresa",
       "value": "Valor",
-      "pipelineId": "ID del embudo",
-      "stageId": "ID de la etapa",
       "title": "Título",
       "amount": "Cantidad",
       "unit": "Unidad",
@@ -168,16 +160,15 @@
         "message_content": "Contenido del mensaje",
         "time_of_day": "Hora del día"
       },
-      "operand": "Operando",
-      "operandContactField": "name / email / company",
-      "operandTag": "ID de la etiqueta",
       "url": "URL",
-      "bodyTemplate": "Plantilla del cuerpo (JSON)",
+      "bodyTemplate": "Cuerpo del envío (opcional)",
       "closeHelp": "Cambia el estado de la conversación a «cerrada». No necesita configuración.",
       "previewNoText": "todavía sin texto",
       "previewPickTemplate": "elige una plantilla",
       "previewWhen": "cuando: {subject}",
-      "previewNoUrl": "sin URL"
+      "previewNoUrl": "sin URL",
+      "bodyTemplatePlaceholder": "{\"mensaje\": \"{{message.text}}\"}",
+      "bodyTemplateHint": "Si lo dejas vacío, enviamos los datos del evento en JSON. Puedes usar {{message.text}}."
     },
     "templates": {
       "welcome_message": {
@@ -216,6 +207,72 @@
         "message": "¡Hola! 🏥 Gracias por contactar a nuestra clínica. Para pedir una cita, respóndenos con:\n\n1. Nombre completo del paciente\n2. Especialidad o médico de preferencia\n3. Fecha y hora de preferencia\n\nTambién puedes ver nuestra agenda y reservar directamente aquí: https://example.com/booking",
         "keywords": "cita, agendar, doctor, médico, turno, clínica, consulta, chequeo"
       }
+    },
+    "pickers": {
+      "tag": "Etiqueta",
+      "pickTag": "Elige una etiqueta…",
+      "noTags": "Todavía no tienes etiquetas. Créalas en Configuración → Etiquetas.",
+      "member": "Persona del equipo",
+      "pickMember": "Elige a alguien del equipo…",
+      "assignedTo": "Asignada a",
+      "anyMember": "Cualquier persona del equipo",
+      "pipeline": "Embudo",
+      "pickPipeline": "Elige un embudo…",
+      "noPipelines": "Todavía no tienes embudos. Créalos en la sección Embudos.",
+      "stage": "Etapa",
+      "pickStage": "Elige una etapa…",
+      "pickPipelineFirst": "Primero elige un embudo",
+      "template": "Plantilla de WhatsApp",
+      "pickTemplate": "Elige una plantilla aprobada…",
+      "noTemplates": "No tienes plantillas aprobadas por WhatsApp. Créalas en Configuración → Plantillas.",
+      "templateNotApproved": "{name} (no está aprobada o ya no existe)",
+      "missing": "Ya no existe: elige otra opción",
+      "loading": "Cargando…",
+      "pickField": "Elige un campo…",
+      "fields": {
+        "name": "Nombre",
+        "phone": "Teléfono",
+        "email": "Correo",
+        "company": "Empresa"
+      },
+      "from": "Desde",
+      "to": "Hasta"
+    },
+    "schedule": {
+      "repeat": "Se repite",
+      "weekly": "Cada semana",
+      "once": "Una sola vez",
+      "time": "Hora",
+      "date": "Fecha",
+      "days": "Días",
+      "everyDay": "Todos los días",
+      "someDays": "Solo los días marcados",
+      "dayShort": {
+        "0": "D",
+        "1": "L",
+        "2": "M",
+        "3": "M",
+        "4": "J",
+        "5": "V",
+        "6": "S"
+      },
+      "dayNames": {
+        "0": "Domingo",
+        "1": "Lunes",
+        "2": "Martes",
+        "3": "Miércoles",
+        "4": "Jueves",
+        "5": "Viernes",
+        "6": "Sábado"
+      },
+      "timeZoneHint": "Usamos la zona horaria de tu negocio.",
+      "audience": "¿Para quiénes?",
+      "noAudience": "Para nadie en particular (solo acciones del negocio)",
+      "audienceHint": "Se ejecuta para cada contacto con esta etiqueta (hasta 200 por vez). Cada mensaje enviado usa créditos.",
+      "noAudienceHint": "Se ejecuta una vez, sin contacto: sirve para webhooks o para crear negocios. Para escribirle a tus clientes, elige una etiqueta.",
+      "legacyUnreadable": "No pudimos leer el horario anterior («{value}»). Elige uno nuevo y guarda.",
+      "notSet": "Sin horario",
+      "summaryOnce": "El {date} a las {time}"
     }
   }
 }

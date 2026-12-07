@@ -256,7 +256,9 @@ export function MessageThread({
   onOpenDetails,
 }: MessageThreadProps) {
   const { user, profile } = useAuth();
-  const { workspace, can } = useWorkspace();
+  const { workspace, can, manages } = useWorkspace();
+  // «Simular cliente» is a testing tool: owners and admins only (the API checks it too).
+  const canSimulate = can("admin");
   const { t, locale } = useI18n();
   const dateLocale = locale === "es" ? esLocale : enUS;
   const workspaceId = workspace?.id;
@@ -1212,7 +1214,8 @@ export function MessageThread({
             </button>
           )}
 
-          {/* Customer-message simulator (testing aid) */}
+          {/* Customer-message simulator (testing aid, owners and admins only) */}
+          {canSimulate && (
           <button
             type="button"
             onClick={() => setShowSimulator(prev => !prev)}
@@ -1228,6 +1231,7 @@ export function MessageThread({
             <Sparkles className="h-3 w-3 text-teal-400" />
             <span className="hidden whitespace-nowrap 2xl:inline">{t("inbox.simulator.button")}</span>
           </button>
+          )}
 
           <PriorityPicker value={conversation.priority} onChange={handlePriorityChange} />
 
@@ -1359,8 +1363,8 @@ export function MessageThread({
           links={conversation.conversation_tags ?? EMPTY_LINKS}
           tags={tags}
           tagsById={tagsById}
-          canCreate
-          canManage={can("admin")}
+          canCreate={manages("tags")}
+          canManage={manages("tags")}
           onLinksChange={handleTagLinksChange}
           onTagCreated={(tag) => onTagCreated?.(tag)}
         />
@@ -1401,7 +1405,7 @@ export function MessageThread({
       </div>
 
       {/* Customer Message Simulator Bar */}
-      {showSimulator && (
+      {canSimulate && showSimulator && (
         <div className="flex flex-col gap-2 border-b border-teal-500/20 bg-teal-500/10 px-4 py-2.5 shrink-0">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-teal-400 flex items-center gap-1.5">

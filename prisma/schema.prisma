@@ -252,6 +252,7 @@ model automations {
   created_at                    DateTime                        @default(now()) @db.Timestamptz(6)
   updated_at                    DateTime                        @default(now()) @db.Timestamptz(6)
   workspace_id                  String                          @default(dbgenerated("active_ws()")) @db.Uuid
+  schedule_last_slot            String?
   automation_logs               automation_logs[]
   automation_pending_executions automation_pending_executions[]
   automation_steps              automation_steps[]
@@ -2180,6 +2181,7 @@ model users {
   mcp_activity                                                mcp_activity[]                  @relation("mcp_activity_user")
   business_integrations                                       business_integrations[]
   mcp_activity_undone                                         mcp_activity[]                  @relation("mcp_activity_undone_by")
+  assistant_chats                                             assistant_chats[]
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -2490,6 +2492,7 @@ model workspaces {
   report_exports        report_exports[]
   mcp_connections       mcp_connections[]
   mcp_activity          mcp_activity[]
+  assistant_chats       assistant_chats[]
   business_integrations business_integrations[]
 
   @@index([plan_id], map: "idx_workspaces_plan_id")
@@ -3120,4 +3123,20 @@ model csat_surveys {
 
   @@index([conversation_id, sent_at(sort: Desc)], map: "idx_csat_surveys_conv")
   @@index([workspace_id, sent_at], map: "idx_csat_surveys_ws")
+}
+
+/// Marian chats of one person in one business; deleted 30 days after the last message.
+model assistant_chats {
+  id           String     @id @db.Uuid
+  workspace_id String     @db.Uuid
+  user_id      String     @db.Uuid
+  title        String     @default("")
+  lines        Json       @default("[]")
+  created_at   DateTime   @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime   @default(now()) @db.Timestamptz(6)
+  workspaces   workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users        users      @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([workspace_id, user_id, updated_at(sort: Desc)], map: "assistant_chats_owner")
+  @@index([updated_at], map: "assistant_chats_updated")
 }

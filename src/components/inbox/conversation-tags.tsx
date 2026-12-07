@@ -22,9 +22,9 @@ interface ConversationTagsProps {
   links: ConversationTagLink[];
   tags: Tag[];
   tagsById: Map<string, Tag>;
-  /** Admins may create new tags inline. */
+  /** Owners, admins and agents with the «Etiquetas» permission may create new tags inline. */
   canCreate: boolean;
-  /** Shows the link to Settings → Tags (admins). */
+  /** Shows the link to Settings → Tags (same people). */
   canManage?: boolean;
   onLinksChange: (conversationId: string, links: ConversationTagLink[]) => void;
   onTagCreated: (tag: Tag) => void;

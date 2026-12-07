@@ -3,7 +3,7 @@ import type { Prisma } from '@/generated/prisma/client'
 import { tenantDb } from '@/lib/db/tenant'
 import { getAdapter, ChannelSendError, type LoadedChannel, type OutboundContent } from '@/lib/channels'
 import { locationText } from '@/lib/channels/types'
-import { defaultChannel, loadChannel } from '@/lib/channels/store'
+import { defaultChannel, isPaused, loadChannel } from '@/lib/channels/store'
 import { armFollowupsForOutbound } from '@/lib/automations/followups'
 import { isBsuid } from '@/lib/whatsapp/phone-utils'
 import { ensureMarketingState } from '@/lib/whatsapp/marketing-server'
@@ -156,6 +156,7 @@ export async function sendMessage(input: SendMessageInput): Promise<SendMessageR
     if ((channel.settings as Record<string, unknown> | null)?.plan_disabled === true) {
       throw new ChannelSendError('This account was disconnected: the free plan allows 1 account per service', 'not_configured')
     }
+    if (isPaused(channel)) throw new ChannelSendError('This channel is paused: reactivate it in Channels to send messages', 'not_configured')
     const recipient = await resolveRecipient(channel, conversation.contact_id, conversation.contact_identity_id)
     if (!recipient) throw new ChannelSendError(`Contact has no ${channel.type} identity`, 'unsupported')
     const outbound = channel.type === 'whatsapp' && content.type === 'template' ? await withTemplateCategory(channel, content) : content

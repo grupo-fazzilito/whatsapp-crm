@@ -40,6 +40,14 @@ export async function findChannelByExternalId(type: ChannelType, externalId: str
   return withSecrets(data as unknown as ChannelRow | null)
 }
 
+/**
+ * Paused (or otherwise disconnected) channel: Whasalia neither takes in what
+ * arrives through it nor answers or sends anything from it.
+ */
+export function isPaused(c: { status?: string | null }): boolean {
+  return c.status === 'disconnected'
+}
+
 /** First connected channel of a type in the workspace (legacy single-number paths). */
 export async function defaultChannel(workspaceId: string, type: ChannelType = 'whatsapp'): Promise<LoadedChannel | null> {
   const data = await tenantDb(workspaceId).channels.findFirst({

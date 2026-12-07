@@ -2,7 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, FileDown, Loader2, RotateCcw, Send, X } from "lucide-react";
+import { ArrowLeft, Check, FileDown, History, Loader2, MessageSquarePlus, Send, Trash2, X } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { useI18n } from "@/i18n/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -10,15 +10,19 @@ import { useWorkspace } from "@/hooks/use-workspace";
 import { usePaidPlan } from "@/hooks/use-paid-plan";
 import { hasRole } from "@/lib/workspace/constants";
 
-// Marian's chat, in a right-hand sidebar. The conversation lives in the
-// browser session (per business); every question goes to /api/assistant/chat
-// with the last turns, and changes wait for «Confirmar» (/api/assistant/confirm).
+// Marian's chat, in a right-hand sidebar. Every question goes to
+// /api/assistant/chat with the last turns, and changes wait for «Confirmar»
+// (/api/assistant/confirm). Each chat is saved (/api/assistant/chats) and kept
+// 30 days after its last message: «Nueva conversación» starts a clean one so
+// requests don't mix, and «Historial» reopens or deletes past ones.
 
 export const MARIAN_AVATAR = "/images/marian.svg";
 
 interface PendingAction {
   token: string;
+  /** One line per change. */
   summary: string;
+  count: number;
 }
 
 interface Line {
@@ -29,6 +33,16 @@ interface Line {
   /** Error bubble (not sent back to the model). */
   error?: "no_credits" | "rate_limited" | "ai_unavailable" | "generic";
 }
+
+interface ChatSummary {
+  id: string;
+  title: string;
+  updated_at: string;
+}
+
+const newId = () => crypto.randomUUID();
+/** What is saved: no confirmation tokens (they expire anyway). */
+const toStored = (lines: Line[]) => lines.map((l) => ({ role: l.role, content: l.content, links: l.links, error: l.error }));
 
 const ADMIN_SUGGESTIONS = ["day", "income", "orders", "leads", "pdf", "unanswered"] as const;
 const AGENT_SUGGESTIONS = ["day", "chats", "tasks", "bookings"] as const;
@@ -82,28 +96,86 @@ export function MarianPanel({ open, onOpenChange }: { open: boolean; onOpenChang
   );
   const firstName = (profile?.full_name || "").trim().split(/\s+/)[0] || "";
 
-  // Restore the conversation of this business for this browser session
-  // (when the business changes, during render: no effect round-trip).
+  // The open chat of this business in this browser session (restored during
+  // render when the business changes: no effect round-trip).
+  const [chatId, setChatId] = useState<string>("");
+  const [view, setView] = useState<"chat" | "history">("chat");
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
   if (storageKey !== loadedKey && typeof window !== "undefined") {
     setLoadedKey(storageKey);
-    let restored: Line[] = [];
+    let restored: { id?: string; lines?: Line[] } = {};
     try {
       const raw = storageKey ? sessionStorage.getItem(storageKey) : null;
-      restored = raw ? (JSON.parse(raw) as Line[]) : [];
+      const parsed = raw ? JSON.parse(raw) : null;
+      restored = Array.isArray(parsed) ? { lines: parsed } : (parsed ?? {});
     } catch {
-      restored = [];
+      restored = {};
     }
-    setLines(restored);
+    setChatId(restored.id || newId());
+    setLines(restored.lines ?? []);
+    setView("chat");
   }
   useEffect(() => {
     if (!storageKey || storageKey !== loadedKey) return;
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify(lines.slice(-40)));
+      sessionStorage.setItem(storageKey, JSON.stringify({ id: chatId, lines: lines.slice(-40) }));
     } catch {
       // storage full or blocked: the chat still works
     }
-  }, [lines, storageKey, loadedKey]);
+  }, [lines, chatId, storageKey, loadedKey]);
+
+  // Save the chat in the history once Marian has answered (debounced). Only
+  // after new messages: opening an old chat doesn't restart its 30 days.
+  const dirty = useRef(false);
+  useEffect(() => {
+    if (busy || !dirty.current || !chatId || !lines.length || storageKey !== loadedKey) return;
+    const timer = setTimeout(() => {
+      dirty.current = false;
+      void fetch(`/api/assistant/chats/${chatId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lines: toStored(lines) }),
+      }).catch(() => null);
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [lines, busy, chatId, storageKey, loadedKey]);
+
+  const startNewChat = () => {
+    setChatId(newId());
+    setLines([]);
+    setInput("");
+    setView("chat");
+    setTimeout(() => inputRef.current?.focus(), 50);
+  };
+
+  const [history, setHistory] = useState<ChatSummary[] | null>(null);
+  const openHistory = async () => {
+    setView("history");
+    setHistory(null);
+    const res = await fetch("/api/assistant/chats", { cache: "no-store" }).catch(() => null);
+    const data = res?.ok ? ((await res.json().catch(() => null)) as { chats?: ChatSummary[] } | null) : null;
+    setHistory(data?.chats ?? []);
+  };
+  const openChat = async (id: string) => {
+    const res = await fetch(`/api/assistant/chats/${id}`, { cache: "no-store" }).catch(() => null);
+    const data = res?.ok ? ((await res.json().catch(() => null)) as { chat?: { id: string; lines: Line[] } } | null) : null;
+    if (!data?.chat) {
+      setHistory((h) => (h ?? []).filter((c) => c.id !== id));
+      return;
+    }
+    setChatId(data.chat.id);
+    setLines(data.chat.lines);
+    setView("chat");
+  };
+  const deleteChat = async (id: string) => {
+    setHistory((h) => (h ?? []).filter((c) => c.id !== id));
+    await fetch(`/api/assistant/chats/${id}`, { method: "DELETE" }).catch(() => null);
+    if (id === chatId) {
+      setChatId(newId());
+      setLines([]);
+    }
+  };
+  const dateFmt = useMemo(() => new Intl.DateTimeFormat(locale === "en" ? "en-US" : "es-PE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), [locale]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -116,6 +188,7 @@ export function MarianPanel({ open, onOpenChange }: { open: boolean; onOpenChang
     async (question: string) => {
       const q = question.trim();
       if (!q || busy) return;
+      dirty.current = true;
       const next: Line[] = [...lines.map((l) => (l.pending ? { ...l, pending: null } : l)), { role: "user", content: q }];
       setLines(next);
       setInput("");
@@ -146,6 +219,7 @@ export function MarianPanel({ open, onOpenChange }: { open: boolean; onOpenChang
   const resolvePending = async (index: number, confirm: boolean) => {
     const line = lines[index];
     if (!line?.pending || busy) return;
+    dirty.current = true;
     const token = line.pending.token;
     setLines((l) => l.map((x, i) => (i === index ? { ...x, pending: null } : x)));
     if (!confirm) {
@@ -163,8 +237,10 @@ export function MarianPanel({ open, onOpenChange }: { open: boolean; onOpenChang
       let content: string;
       if (res.status === 400) content = t("assistant.errors.expired");
       else if (res.status === 403) content = t("assistant.errors.forbidden");
-      else if (!res.ok || !data.ok) content = data?.result ? `${t("assistant.errors.generic")}\n${data.result}` : t("assistant.errors.generic");
-      else content = t("assistant.done");
+      else if (!res.ok || !data.ok) {
+        const head = data?.done ? t("assistant.partlyDone", { done: String(data.done), total: String(data.total) }) : t("assistant.errors.generic");
+        content = data?.result ? `${head}\n${data.result}` : head;
+      } else content = data?.total > 1 ? t("assistant.doneMany", { n: String(data.total) }) : t("assistant.done");
       setLines((l) => [...l, { role: "assistant", content }]);
     } catch {
       setLines((l) => [...l, { role: "assistant", content: t("assistant.errors.generic"), error: "generic" }]);
@@ -187,18 +263,73 @@ export function MarianPanel({ open, onOpenChange }: { open: boolean; onOpenChang
               <span className="inline-block size-1.5 rounded-full bg-emerald-500" aria-hidden /> {t("assistant.role")}
             </SheetDescription>
           </div>
-          {lines.length > 0 && (
-            <button type="button" onClick={() => setLines([])} title={t("assistant.newChat")} aria-label={t("assistant.newChat")} className="rounded-md p-2 text-muted-foreground hover:bg-accent hover:text-foreground">
-              <RotateCcw className="size-4" />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => (view === "history" ? setView("chat") : void openHistory())}
+            title={t("assistant.history")}
+            aria-label={t("assistant.history")}
+            aria-pressed={view === "history"}
+            className="rounded-md p-2 text-muted-foreground hover:bg-accent hover:text-foreground aria-pressed:bg-accent aria-pressed:text-foreground"
+          >
+            <History className="size-4" />
+          </button>
           <button type="button" onClick={() => onOpenChange(false)} aria-label={t("assistant.close")} className="rounded-md p-2 text-muted-foreground hover:bg-accent hover:text-foreground">
             <X className="size-4" />
           </button>
         </div>
 
+        <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2">
+          {view === "history" ? (
+            <button type="button" onClick={() => setView("chat")} className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground">
+              <ArrowLeft className="size-3.5" aria-hidden /> {t("assistant.backToChat")}
+            </button>
+          ) : (
+            <span className="truncate text-xs text-muted-foreground">{lines.length ? t("assistant.currentChat") : t("assistant.emptyChat")}</span>
+          )}
+          <button
+            type="button"
+            onClick={startNewChat}
+            disabled={busy}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-emerald-300/70 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 disabled:opacity-50 dark:border-emerald-700/60 dark:bg-emerald-950/40 dark:text-emerald-200"
+          >
+            <MessageSquarePlus className="size-3.5" aria-hidden /> {t("assistant.newChat")}
+          </button>
+        </div>
+
+        {view === "history" && (
+          <div className="flex-1 overflow-y-auto px-4 py-4">
+            <h3 className="text-sm font-semibold">{t("assistant.historyTitle")}</h3>
+            <p className="mt-1 text-xs text-muted-foreground">{t("assistant.historyNote")}</p>
+            {history === null ? (
+              <Loader2 className="mx-auto mt-6 size-5 animate-spin text-muted-foreground" aria-label={t("assistant.typing")} />
+            ) : history.length === 0 ? (
+              <p className="mt-6 text-center text-sm text-muted-foreground">{t("assistant.historyEmpty")}</p>
+            ) : (
+              <ul className="mt-3 divide-y divide-border rounded-xl border border-border">
+                {history.map((c) => (
+                  <li key={c.id} className="flex items-center gap-2 px-3 py-2">
+                    <button type="button" onClick={() => void openChat(c.id)} className="min-w-0 flex-1 text-left">
+                      <span className={`block truncate text-sm ${c.id === chatId ? "font-semibold text-emerald-700 dark:text-emerald-400" : "text-foreground"}`}>{c.title || t("assistant.untitled")}</span>
+                      <span className="block text-[11px] text-muted-foreground">{dateFmt.format(new Date(c.updated_at))}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void deleteChat(c.id)}
+                      aria-label={t("assistant.deleteChat", { title: c.title || t("assistant.untitled") })}
+                      title={t("assistant.deleteChatShort")}
+                      className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-destructive"
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
         {/* Conversation */}
-        <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
+        <div ref={scrollRef} className={`flex-1 space-y-3 overflow-y-auto px-4 py-4 ${view === "history" ? "hidden" : ""}`} aria-live="polite">
           <Bubble role="assistant">
             <p className="font-medium">{t("assistant.greeting", { name: firstName || "👋" })}</p>
             <p className="mt-1 text-muted-foreground">{t("assistant.intro")}</p>
@@ -221,7 +352,7 @@ export function MarianPanel({ open, onOpenChange }: { open: boolean; onOpenChang
               ))}
               {l.pending && (
                 <div className="mt-2 rounded-lg border border-emerald-300/60 bg-white/70 p-2.5 text-xs dark:border-emerald-700/50 dark:bg-slate-900/50">
-                  <p className="font-medium text-foreground">{l.pending.summary}</p>
+                  <p className="font-medium whitespace-pre-line text-foreground">{l.pending.summary}</p>
                   <div className="mt-2 flex gap-2">
                     <button type="button" disabled={busy} onClick={() => resolvePending(i, true)} className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-500 disabled:opacity-50">
                       <Check className="size-3.5" aria-hidden /> {t("assistant.confirm")}
@@ -255,7 +386,7 @@ export function MarianPanel({ open, onOpenChange }: { open: boolean; onOpenChang
             e.preventDefault();
             void ask(input);
           }}
-          className="border-t border-border p-3"
+          className={`border-t border-border p-3 ${view === "history" ? "hidden" : ""}`}
         >
           <div className="flex items-end gap-2 rounded-xl border border-border bg-background px-3 py-2 focus-within:ring-2 focus-within:ring-emerald-500/40">
             <textarea

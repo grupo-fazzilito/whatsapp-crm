@@ -4,6 +4,7 @@
       "home": "Home",
       "features": "Features",
       "aiAutomation": "AI Automation",
+      "aiAgents": "AI Agents",
       "pricing": "Pricing",
       "sharedInbox": "Shared Inbox",
       "crm": "CRM Engine",
@@ -36,7 +37,8 @@
       "complaints": "Complaints Book",
       "apiDocs": "API docs",
       "help": "Help center",
-      "glossary": "Glossary"
+      "glossary": "Glossary",
+      "alternatives": "Alternatives"
     },
     "meta": {
       "home": {

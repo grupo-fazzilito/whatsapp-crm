@@ -2340,15 +2340,15 @@ function ConditionForm({
                 ))}
               </SelectContent>
             </Select>
+          ) : subject === "tag" ? (
+            <p className="rounded-md border border-slate-700 bg-slate-800/60 px-2 py-1.5 text-xs text-amber-300/90">
+              {t("flows.builder.tag.noTags")}
+            </p>
           ) : (
             <Input
               value={cfg.subject_key ?? ""}
               onChange={(e) => onUpdateConfig({ subject_key: e.target.value })}
-              placeholder={
-                subject === "var"
-                  ? t("flows.builder.condition.varPlaceholder")
-                  : t("flows.builder.condition.tagUuid")
-              }
+              placeholder={t("flows.builder.condition.varPlaceholder")}
               className="bg-slate-800 font-mono text-xs"
             />
           )}
@@ -2507,12 +2507,9 @@ function SetTagForm({
               </SelectContent>
             </Select>
           ) : (
-            <Input
-              value={cfg.tag_id ?? ""}
-              onChange={(e) => onUpdateConfig({ tag_id: e.target.value })}
-              placeholder={t("flows.builder.tag.uuid")}
-              className="bg-slate-800 font-mono text-xs"
-            />
+            <p className="rounded-md border border-slate-700 bg-slate-800/60 px-2 py-1.5 text-xs text-amber-300/90">
+              {t("flows.builder.tag.noTags")}
+            </p>
           )}
         </div>
       </div>

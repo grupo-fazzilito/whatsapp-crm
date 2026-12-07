@@ -74,7 +74,8 @@ export async function PATCH(request: Request, { params }: Params) {
     // An account the free plan disconnected comes back only with the plan.
     if (body.status === 'connected' && planDisabled(channel) && !(await unlimitedAccounts(wsId))) return bad(PLAN_LIMIT, 402)
     patch.status = body.status
-    if (body.status === 'connected') patch.status_detail = null
+    // 'paused' tells a pause by the business from a provider switching the account off.
+    patch.status_detail = body.status === 'connected' ? null : 'paused'
   }
 
   if ('settings' in body) {

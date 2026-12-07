@@ -67,20 +67,56 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
   },
   "instagram-y-messenger": {
     term: "Instagram and Messenger",
-    short: "Direct messages from your professional Instagram account and your Facebook page, answered in the Whasalia inbox.",
+    short: "Direct messages from your professional Instagram account and your Facebook page, connected together with Facebook and answered in the Whasalia inbox.",
     body: [
       "Instagram Direct and Messenger are the private messages of Instagram and of Facebook pages. Both connect through Meta's official API.",
-      "In Whasalia you connect them in Channels → Connect channel with “Continue with Facebook”: you pick the pages and Instagram accounts and press “Connect selected”. Instagram must be a professional account linked to a page, and in the Instagram app you must turn on “Allow access to messages”.",
-      "This way you answer Instagram and Facebook next to WhatsApp, with the same team, the same AI agents and automatic comment replies.",
+      "In Whasalia both connect with the same button, “Continue with Facebook”: in “Choose what to connect” you tick the pages (Messenger) and the Instagram accounts linked to them, and press “Connect selected”. Each page and each Instagram account becomes its own channel, with its own AI agent.",
+      "This way you answer Instagram and Facebook next to WhatsApp and Telegram, with the same team, the same AI agents and automatic comment replies.",
+    ],
+  },
+  "instagram-direct": {
+    term: "Instagram Direct",
+    short: "The direct messages of your professional Instagram account, answered in the Whasalia inbox.",
+    body: [
+      "Instagram Direct is Instagram's private message inbox. A business can connect it to a system through Meta's official API, as long as the account is professional and linked to a Facebook page.",
+      "In Whasalia you connect it in Channels → Connect channel → Instagram, with “Continue with Facebook”. First, in the Instagram app, turn on “Allow access to messages”. You receive text, photos, videos, audio and reactions, and answer from the inbox with your team or an AI agent.",
+      "You can send free-form replies up to 24 hours after the customer's last message. Instagram has no templates: after that, you have to wait for the customer to write again.",
+    ],
+  },
+  messenger: {
+    term: "Messenger",
+    short: "The private messages of your Facebook page, answered in the Whasalia inbox.",
+    body: [
+      "Messenger is Facebook's chat. When someone writes to your page, the message arrives through Messenger. It connects to a system through Meta's official API.",
+      "In Whasalia you connect it in Channels → Connect channel → Messenger, with “Continue with Facebook”: you pick the pages you manage and press “Connect selected”. Each page is a channel with its own AI agent.",
+      "As on Instagram, you can send free-form replies up to 24 hours after the customer's last message. You can also answer the comments on your Facebook posts automatically and message the person who commented privately.",
     ],
   },
   "bot-de-telegram": {
     term: "Telegram bot",
     short: "Your business's Telegram bot connected to Whasalia to receive and answer messages from the inbox.",
     body: [
-      "Telegram lets you create bots for free with @BotFather. Each bot has a link your customers open to write to you.",
-      "In Whasalia you connect it in Channels → Connect channel → Telegram: you create the bot in @BotFather, copy the token it gives you and paste it. With Telegram Premium you can also answer your personal account's chats through the bot (Telegram Business).",
-      "It's a channel with no approvals and no message costs, useful if your customers already use Telegram.",
+      "Telegram lets you create bots for free with @BotFather. Each bot has a link (t.me/…) your customers open to write to you.",
+      "In Whasalia you connect it in Channels → Connect channel → Telegram: you create the bot in @BotFather, copy the token it gives you, paste it in “Bot token” and press “Connect”. You receive text, photos, audio, documents and more, and answer from the inbox with your team or an AI agent. With Telegram Premium you can also answer your personal account's chats through the bot (Telegram Business).",
+      "It's a channel with no approvals, no cost per message and no 24-hour window. One catch: a bot can't write first, so the customer has to open the bot and message it.",
+    ],
+  },
+  "telegram-business": {
+    term: "Telegram Business",
+    short: "The Telegram Premium feature that lets your bot answer the chats of your personal Telegram account.",
+    body: [
+      "Telegram Business is part of Telegram Premium. It lets you connect a bot to your personal account so it handles your chats on your behalf.",
+      "In Whasalia you turn on Business Mode in @BotFather and then, in Telegram, go to Settings → Telegram Business → Chatbots and add your bot. Your chats reach the inbox as a separate channel called “Personal account” and replies go out with your name. What you type on your phone also shows in the inbox and pauses the AI in that chat.",
+      "The personal account counts as a second Telegram account, so you need the monthly plan. The bot only sees new messages, not earlier chats.",
+    ],
+  },
+  "menu-de-bienvenida": {
+    term: "Welcome menu",
+    short: "The options a customer gets when they first write to a channel, so the right AI agent or person handles them.",
+    body: [
+      "A welcome menu asks customers what they need (for example Products, Support or Appointments) before anyone answers. That way each case reaches the right place.",
+      "In Whasalia it is set per channel: in Channels, on the channel card, press “Configure” under “Welcome menu”. You write the question and up to 10 options, and choose who handles each one: an AI agent or your human team. On WhatsApp, up to 3 options go as buttons and 4 to 10 as a list. On Telegram they go as buttons. On Instagram, Messenger and the web chat it adapts to quick replies or a numbered menu.",
+      "When it's on, the menu takes priority over the channel's agent in new conversations.",
     ],
   },
   // Inbox
@@ -180,7 +216,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "Bulk actions save time when many chats need sorting, for example after a campaign.",
       "In Whasalia you press “Select” in the inbox, tick the conversations (or “Select all N”) and choose: Assign, Unassign, Transfer to team, Tag, Status, Resolve, Mark unread or Mark read.",
-      "When done you see how many were updated. If some couldn't be changed, it says so.",
+      "When you tag several chats, the tag also goes on each one's customer. When done you see how many were updated. If some couldn't be changed, it says so.",
     ],
   },
   "firma-del-agente": {
@@ -215,7 +251,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     term: "Roles",
     short: "Owner, Admin and Agent: they define what each person can do in Whasalia.",
     body: [
-      "A role groups permissions. Whasalia has three: Owner (who created the business), Admin and Agent.",
+      "A role groups permissions. Whasalia has three: Owner, Admin and Agent. Whoever creates the business becomes its owner, and there can be more than one.",
       "Agents answer chats; admins also set up the business, connect channels, see every conversation and manage Billing, Members, Integrations and Backup. For each agent you choose which sections they see, which conversations they see in the inbox and whether they can see customers' phone and email.",
       "Users are unlimited on every plan and there's no per-seat charge, so you can invite your whole team with the right role.",
     ],
@@ -243,7 +279,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "Which conversations an agent sees in the inbox: all of them, only those assigned to them, or those of their groups.",
     body: [
       "Inbox scope limits what each agent sees, so they focus on their own work or to protect information.",
-      "In Whasalia it's set in Settings → Members → Permissions, under “Which conversations they see in the Inbox”: All conversations, Only those assigned to them, or Those of their teams (and the ones assigned to them). It also applies to counters, search, notifications, the mobile app and the MCP connector.",
+      "In Whasalia it's set in Settings → Members → Permissions, under “Which conversations they see in the Inbox”: All conversations, Only those assigned to them, or Those of their teams (and the ones assigned to them). It also applies to counters, search, notifications and the MCP connector. It's chosen once the person has joined the business, not when inviting them.",
       "Admins always see every conversation.",
     ],
   },
@@ -327,7 +363,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "In Whasalia you only pay for what's automatic, and it's measured in credits. Answering by hand never costs anything, however many people are on your team.",
       "Credits are used by: AI replies and actions (replies, AI follow-ups, summaries, suggested replies, audio transcription, image reading, data saved to the CRM), each automatically answered comment (1 credit, always), each flow run by a customer (1 credit, however many steps), each automation message (1 credit) and each appointment reminder (1 credit). The full list with each action's cost is in Settings → Billing → “See usage”.",
-      "The free plan includes welcome credits to try the AI and the monthly plan includes 1,000 credits a month. If they run out, the AI pauses and messages reach the inbox for your team.",
+      "The free plan includes welcome credits to try the AI and the monthly plan includes a bundle of credits each month (the current amount is on the Pricing page). If they run out, the AI pauses and messages reach the inbox for your team.",
     ],
   },
   "creditos-adicionales": {
@@ -359,10 +395,10 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
   },
   "plan-mensual": {
     term: "Monthly plan",
-    short: "Whasalia's paid plan in Peruvian soles: 1,000 credits a month, unlimited accounts per service and extra credits if they run out.",
+    short: "Whasalia's paid plan in Peruvian soles: a bundle of credits each month, unlimited accounts per service and extra credits if they run out.",
     body: [
       "The monthly plan is paid in soles by card, through Culqi, and renews every month. The current price is on the Pricing page.",
-      "It includes 1,000 credits a month, unlimited accounts of each service, Marian with no cost per question, CSV exports and backups. If credits run out, extra credits follow and are billed proportionally on the next invoice, up to your extra usage limit. You subscribe with the “Subscribe” button in the top bar or in Settings → Billing.",
+      "It includes a bundle of credits each month (the current amount is on the Pricing page), unlimited accounts of each service, Marian with no cost per question, CSV exports and backups. If credits run out, extra credits follow and are billed proportionally on the next invoice, up to your extra usage limit. You subscribe with the “Subscribe” button in the top bar or in Settings → Billing.",
       "There's no per-user charge. You can cancel at any time and the plan stays active until the end of the paid period.",
     ],
   },
@@ -400,7 +436,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "A contact is a person your business talks to or wants to talk to.",
       "In Whasalia contacts are created by themselves when someone writes on a channel, or you add them by hand or import them from a CSV file in Contacts. Each one keeps its details, tags, custom fields, origin, deals and tasks.",
-      "If the same customer wrote to you on two channels, you can merge both contacts.",
+      "If the same customer wrote to you on two channels, you can merge both contacts. The Contacts list isn't exported from there: to get a copy, an admin downloads a backup.",
     ],
   },
   etiqueta: {
@@ -491,6 +527,69 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
       "The same customer may write to you on several channels and end up as two contacts. Merging them brings their history together.",
       "In Whasalia, from the contact's record, you use “Merge with another contact”, find the other one and choose which value to keep for each field. All the history moves to the contact that stays and the other one is deleted.",
       "You then see all the customer's conversations, deals and orders in one place.",
+    ],
+  },
+  "importar-contactos": {
+    term: "Contact import",
+    short: "Uploading a CSV file with phone numbers to create many contacts at once.",
+    body: [
+      "Importing brings into Whasalia the customer list you already had in Excel, another CRM or your phone.",
+      "In Whasalia you go to Contacts → “Import” and upload a comma-separated CSV. The “telefono” (or “phone”) column is required; name, email and company are optional, with Spanish or English headers. You see a preview and confirm with “Import N contacts”. At the end it tells you how many were imported and how many had an error.",
+      "Include the country code in every phone number, for example +51 for Peru, so the number matches when the customer writes to you on WhatsApp.",
+    ],
+  },
+  "motivo-de-perdida": {
+    term: "Lost reason",
+    short: "Why a deal was lost, such as “Price” or “Chose a competitor”; you pick it when you mark the deal as lost.",
+    body: [
+      "Recording why sales are lost shows what to fix: prices, response times, stock or follow-up.",
+      "In Whasalia, when you press “Mark lost” on a deal, you pick the reason in “Why was it lost?” and can add a comment; if you pick “Other”, the comment is required. Five reasons come by default: Price, Chose a competitor, No response, Bad timing and Other. An admin edits the list in Pipelines → “Manage pipeline” → “Lost reasons”, and “Restore defaults” brings back the original list.",
+      "Not to be confused with the close reason, which is picked when resolving a conversation in the inbox.",
+    ],
+  },
+  "valor-ponderado": {
+    term: "Weighted value",
+    short: "The revenue you can expect from a pipeline: each open deal's value multiplied by the probability of its stage.",
+    body: [
+      "A pipeline's total value adds up every opportunity as if all of them would close. The weighted value is more realistic, because a brand-new deal is worth less than one in negotiation.",
+      "In Whasalia it shows above the Pipelines board. The first stage counts about 10% and the probability rises with each stage up to 90%; won deals count 100% and lost deals are left out.",
+      "Next to it you see Total deals, Pipeline value, Avg deal size, Won this month and Lost this month.",
+    ],
+  },
+  "prioridad-de-conversacion": {
+    term: "Conversation priority",
+    short: "Low, Normal, High or Urgent: marks which chats to handle first in the inbox.",
+    body: [
+      "Priority helps the team handle important cases first, like a complaint or a big customer, even when they aren't the most recent.",
+      "In Whasalia you change it with “Change priority” in the conversation header. In the inbox list you can filter by priority and sort with “Priority (urgent first)”. The chat history shows who changed the priority.",
+      "Every conversation starts with Normal priority.",
+    ],
+  },
+  "atencion-requerida": {
+    term: "Attention needed",
+    short: "Chats waiting for a person because the AI agent handed the conversation to the team.",
+    body: [
+      "When the AI can't solve something, or the customer asks to talk to a person, the conversation waits for someone on the team.",
+      "In Whasalia those chats are gathered in the inbox's Attention view. Under “Inbox”, in the side menu, “Attention needed” shows how many chats are waiting; pressing it opens that view. If the conversation is assigned to someone, that person gets the “AI asks for a person” notification; if not, the available people in its group or on the team get it.",
+      "The chat leaves that view when someone on the team replies or the conversation is resolved.",
+    ],
+  },
+  "agenda-automatica": {
+    term: "Automatic schedule (Send schedule)",
+    short: "Sending the customer the free days and times so they pick their booking by tapping options in the chat, without the AI and without credits.",
+    body: [
+      "The automatic schedule lets the customer book on their own, without back-and-forth messages to find a time.",
+      "In Whasalia, with bookings turned on, you press “Send schedule” in the chat's reply box. You choose the “Service” (or “Let the customer choose”) and “Attended by” (or “Anyone with free time”); in real estate, also “What is visited”. The customer taps the day and time, and the booking shows up in the chat and in your bookings.",
+      "It doesn't use the AI or spend credits. On WhatsApp it can only be sent within the 24-hour window.",
+    ],
+  },
+  "llamadas-de-whatsapp": {
+    term: "WhatsApp calls",
+    short: "Voice calls your customers make to your WhatsApp number, answered by your team from the browser.",
+    body: [
+      "With calls turned on, your customers see the call button in your WhatsApp chat, like with any contact.",
+      "In Whasalia an admin turns them on in Channels, in the “WhatsApp calls” box of the number's card, with “Turn on calls”. The call rings in the dashboard of the people who see that conversation, and the first one to press “Answer” takes it with their computer's microphone.",
+      "Meta only allows them on numbers connected to the API alone (not in coexistence) and with a messaging limit of 2,000 unique recipients a day or more.",
     ],
   },
   // Sales
@@ -686,6 +785,61 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
       "This way you can check or update your CRM from your usual AI assistant. Each message sent to a customer from the connector uses 1 credit.",
     ],
   },
+  // Settings and permissions
+  propietario: {
+    term: "Owner",
+    short: "The highest role in a Whasalia business: they can do everything, including managing admins and other owners.",
+    body: [
+      "The owner is the person responsible for the business in Whasalia. Whoever creates the business becomes its owner, and there can be more than one.",
+      "Only an owner can invite admins, change the role of an admin or another owner, make new owners and remove admins or owners from the business. They do it in Settings → Members, with each person's role selector. A business always needs at least one owner: the last one can't be removed or have their role changed.",
+      "Like admins, the owner sees the whole dashboard, every conversation and customers' full data.",
+    ],
+  },
+  "permisos-de-configuracion": {
+    term: "Settings permissions",
+    short: "Permissions given to an agent one by one to change templates, tags, fields, groups or the business setup, or to use the MCP connector.",
+    body: [
+      "An agent uses what the business has already set up, but doesn't change it. Settings permissions open specific parts of that setup to them.",
+      "In Whasalia they're in the “Settings” group of “What they can see”, when inviting an agent or in Settings → Members → Permissions: “WhatsApp templates”, “Tags”, “Custom fields”, “Groups”, “Business setup” and “MCP connector (Claude, ChatGPT…)”. With each one, the agent can create and change that very thing; without it, they only use it.",
+      "They're never included in “Everything”: they're ticked one by one. Credits, Billing, Integrations, Backup and Members stay admin-only.",
+    ],
+  },
+  "nombres-personalizados": {
+    term: "Custom names",
+    short: "What your business calls its team, services, bookings and customers, for example Appointments or Patients.",
+    body: [
+      "Every industry has its own words: a clinic sees patients, a restaurant takes reservations and a barbershop books appointments.",
+      "In Whasalia you change them in Settings → Business setup → Industry & modules, under “Custom names”: Team, Service, Booking and Customer, each in singular and plural. If you leave one empty, the suggested name for your business type is used.",
+      "This way your team sees its usual vocabulary in the dashboard, for example in the side menu.",
+    ],
+  },
+  "fechas-especiales": {
+    term: "Special dates",
+    short: "Holidays, closures or days with different hours than usual, so the schedule and the AI respect them.",
+    body: [
+      "The weekly schedule doesn't cover everything: holidays, a stock-taking day or a day you open later.",
+      "In Whasalia you add them in Settings → Business setup → Hours, under “Special dates”: choose the date, whether it's “Closed all day” or open with other hours, and an optional reason, for example “Public holiday”.",
+      "Your AI agents take them into account: they don't offer appointments when you're closed and, if that day has other hours, they only offer those.",
+    ],
+  },
+  "negocio-workspace": {
+    term: "Business (workspace)",
+    short: "Each business in your account has its own channels, contacts, team, settings, plan and credits.",
+    body: [
+      "With a single Whasalia account you can run more than one business, for example two branches or two brands.",
+      "In Whasalia you switch business by pressing its name at the top of the side menu, and create another one with “Create business”. Each business has its own channels, contacts, team and settings, and also its own plan and credits. Whoever creates it becomes its owner.",
+      "This way one business's customers and conversations never mix with another's.",
+    ],
+  },
+  "respuesta-rapida-compartida": {
+    term: "Shared quick reply",
+    short: "A quick reply an admin makes available to the whole team.",
+    body: [
+      "Quick replies can be personal or shared. A personal one is only seen and used by whoever created it; a shared one is used by the whole team.",
+      "In Whasalia, when creating or editing a reply in Settings → Quick replies, an admin ticks “Share with the whole team”. In the list each one says “Shared” or “Personal”. Only admins can share replies and change or delete shared ones.",
+      "They make everyone answer the usual questions the same way: opening hours, payment methods or the shop's address.",
+    ],
+  },
 }
 
 export const HELP_EN: Record<string, HelpText> = {
@@ -699,7 +853,13 @@ export const HELP_EN: Record<string, HelpText> = {
           "Go to whasalia.com and press “Sign up free”.",
           "Enter your full name, business name, business type, country, email and a password.",
           "Press the button to send the code and type the 6-digit code that arrives in your email.",
-          "Done: you're in the dashboard. If you see “Continue with Google”, you can also sign up with your Google account and then fill in your business details.",
+          "Done: you're in the dashboard. If you see “Continue with Google” or “Continue with Facebook”, you can also sign up with that account and then fill in your business details.",
+        ],
+      },
+      {
+        heading: "The “Set up your business” wizard",
+        paragraphs: [
+          "Once you're in, the “Set up your business” wizard opens and asks for the essentials step by step: your business, contact, hours, what you sell, frequent questions and your AI agent. If you'd rather do it later, press “I'll set it up later” and pick it up from the Dashboard with “Continue setup”.",
         ],
       },
       {
@@ -736,22 +896,24 @@ export const HELP_EN: Record<string, HelpText> = {
   },
   "conectar-whatsapp": {
     title: "Connect WhatsApp (coexistence and new number)",
-    summary: "Connect your WhatsApp number to Whasalia through Meta's official API, keeping the phone app (coexistence) or as an API-only number.",
+    summary: "Connect your WhatsApp number to Whasalia through Meta's official API: keeping the WhatsApp Business app on your phone (coexistence) or as an API-only number.",
     sections: [
       {
         heading: "Before you start",
         bullets: [
           "You need to be an admin of the business in Whasalia.",
-          "Have your Facebook account at hand: Meta will ask you to sign in.",
+          "Have your Facebook account at hand: Meta will ask you to sign in and choose or create your WhatsApp Business account.",
           "Whasalia uses only Meta's official API (Cloud API) with its embedded signup. It doesn't use WhatsApp Web or unofficial apps.",
-          "On the free plan you can connect 1 WhatsApp number; on the monthly plan, as many as you want.",
+          "A number can be connected to only one Whasalia business at a time.",
+          "On the free plan you can connect 1 WhatsApp number. On the monthly plan you connect as many as you want: each number has its own card in Channels, its own AI agent and its own welcome menu.",
         ],
       },
       {
         heading: "Choose how to connect your number",
         bullets: [
-          "Coexistence: for the number you already use in the WhatsApp Business app. It keeps working on the phone and also reaches Whasalia. You bring your contacts and chat history (up to 6 months). You need WhatsApp Business app 2.24.17 or later and must open it at least once every 14 days. WhatsApp calls keep ringing on the phone.",
-          "WhatsApp API only (Cloud API): the number works only in Whasalia, without the app. You receive and answer WhatsApp calls from the inbox and get more sending capacity. It's verified with a code by SMS or call. If the number is already on WhatsApp, you must first delete that account in the app; the phone's history isn't brought over.",
+          "Coexistence: WhatsApp Business app + Whasalia. For the number you already use in the WhatsApp Business app. It keeps working on the phone and also reaches Whasalia. You bring your contacts and chat history (up to 6 months). You need WhatsApp Business app 2.24.17 or later and must open it at least once every 14 days.",
+          "Meta's limits in coexistence: WhatsApp calls keep ringing on the phone; at most 20 messages per second; groups, disappearing and view-once messages don't sync; broadcast lists become read-only; and linked devices such as WhatsApp Web are unlinked.",
+          "WhatsApp API only (Cloud API): the number works only in Whasalia, without the app. You can receive and answer WhatsApp calls from the inbox and get more sending capacity (up to 80 messages per second). It's verified with a code by SMS or call. If the number is already on WhatsApp, you must first delete that account in the app; the phone's history isn't brought over.",
         ],
       },
       {
@@ -760,51 +922,200 @@ export const HELP_EN: Record<string, HelpText> = {
           "Go to Channels and press “Connect channel”.",
           "Choose WhatsApp.",
           "In “How do you want to connect your number?”, choose “Coexistence: WhatsApp Business app + Whasalia” or “WhatsApp API only (Cloud API)”.",
-          "Optional: enter the 6-digit two-step verification PIN if your number already has one.",
+          "API only: if your number already has two-step verification, enter its 6-digit PIN in “Two-step verification PIN (optional)”. If it doesn't, Whasalia creates one and stores it encrypted.",
+          "Optional: in “AI agent” choose the agent that will answer on this number, or leave “No agent (humans only)”.",
           "Press “Connect WhatsApp”. A Meta window opens: sign in with Facebook and choose or create your WhatsApp Business account and the number.",
-          "For coexistence, scan the QR code Meta shows you with the WhatsApp Business app. For a new number, enter the code that arrives by SMS or call.",
-          "When you finish, the number shows as connected in Channels.",
+          "For coexistence, scan the QR code Meta shows you with the WhatsApp Business app. For API only, enter the code that arrives by SMS or call.",
+          "When you finish, Whasalia confirms the connection and the number shows up in Channels.",
         ],
       },
       {
         heading: "After connecting",
         bullets: [
-          "In coexistence, what you send from the phone shows in the inbox as “Sent from the phone” and the AI agent pauses in that conversation. Keep the app open for a few minutes so your contacts and history arrive.",
+          "In coexistence, keep the app open for a few minutes: your contacts and chat history arrive, marked as “Imported history”. What you send from the phone shows in the inbox as “Sent from the phone (WhatsApp Business)”.",
+          "AI agent: on the number's card, choose it under “AI agent”. With “No agent (humans only)” only your team answers. When someone replies from the inbox or, in coexistence, from the phone, the AI pauses in that conversation.",
+          "Welcome menu: press “Configure” on the card so customers pick an option when they first write and the agent or person you chose handles them.",
           "To send templates, add a payment method in WhatsApp Manager. Meta charges for templates at its official rates; Whasalia adds no markup.",
-          "For the AI to answer, edit the channel in Channels and choose an AI agent.",
+          "Calls: on an API-only number, the “WhatsApp calls” box on the card has “Turn on calls”. Calls ring in the inbox and are answered from the browser. Meta requires the number to have a messaging limit of 2,000 unique recipients a day or more.",
+          "With “Edit”, in the card menu, you change the channel name and purpose (for example Sales or Support).",
+        ],
+      },
+      {
+        heading: "What you receive and can send",
+        bullets: [
+          "You receive text, photos, videos, audio and voice notes, documents, stickers, locations, button replies, reactions and orders placed from the WhatsApp catalog.",
+          "From the inbox you send text, images, videos, audio and PDFs up to 16 MB, and you can react to messages.",
+          "Messages with options, such as the welcome menu, go out as WhatsApp buttons or lists.",
+          "If the customer comes from a click-to-WhatsApp ad or a campaign link, Whasalia saves that source on the contact.",
+        ],
+      },
+      {
+        heading: "24-hour window and templates",
+        paragraphs: [
+          "You can send free-form messages up to 24 hours after the customer's last message. In the conversation you see how much time is left.",
+          "When the window expires, the reply box shows “Window expired: use a template”. Press “Send template”, choose an approved template and fill in its variables. Templates are created in Settings → Templates and Meta reviews them before approving them. They also let you write to a customer first and send broadcasts.",
+        ],
+      },
+      {
+        heading: "Pause or resume the channel",
+        paragraphs: [
+          "If you need to stop serving a channel for a while without deleting it, an admin opens its card menu in Channels and presses “Pause”. It works the same on every channel.",
+          "While the channel is “Paused”, Whasalia ignores whatever arrives on it (messages, comments and calls), doesn't answer (no AI, flows or automations) and nothing can be sent from the inbox on that channel. The card explains this with a notice. What arrived during the pause doesn't show up in the inbox later.",
+          "To serve it again, press “Resume” in the same menu.",
+        ],
+      },
+      {
+        heading: "Disconnect and common problems",
+        bullets: [
+          "To disconnect a number, open its card menu and press “Delete”. Conversations are kept and marked “account disconnected”; if you connect the same number again, they come back to it.",
+          "“The Facebook SDK couldn't load”: turn off your ad or content blocker for Whasalia and try again.",
+          "“The Facebook connection was cancelled” or “We didn't receive the WhatsApp account from Facebook”: the Meta window closed before finishing. Start again and complete every step.",
+          "The number is already connected: a number can be in only one Whasalia business. Remove it from the other business first.",
+          "The card shows “Error” with a notice that the number couldn't be registered: check the two-step verification PIN, delete the channel and connect it again.",
+          "Coexistence: if you see “Chat history couldn't be requested”, new messages still arrive. Remember to open the app at least once every 14 days.",
+          "You can't send templates: check that they are approved in Settings → Templates and that your account has a payment method in WhatsApp Manager.",
         ],
       },
     ],
   },
-  "conectar-instagram-y-messenger": {
-    title: "Connect Instagram and Messenger",
-    summary: "Receive the direct messages of your professional Instagram account and your Facebook page in the Whasalia inbox.",
+  "conectar-instagram": {
+    title: "Connect Instagram",
+    summary: "Receive and answer the direct messages of your professional Instagram account in the Whasalia inbox, and answer the comments on your posts automatically.",
     sections: [
       {
         heading: "Requirements",
         bullets: [
-          "Be an admin of the business in Whasalia and manage the Facebook page.",
-          "Instagram must be a professional account linked to a Facebook page.",
+          "Be an admin of the business in Whasalia.",
+          "A professional Instagram account linked to a Facebook page you manage.",
           "In the Instagram app, on the business account, go to Settings → Messages and story replies → Connected tools and turn on “Allow access to messages”. Without this, direct messages don't reach Whasalia.",
+          "An Instagram account can be connected to only one Whasalia business at a time.",
+          "On the free plan you can connect 1 Instagram account; on the monthly plan, as many as you want.",
         ],
       },
       {
         heading: "Steps",
         steps: [
           "Go to Channels and press “Connect channel”.",
-          "Choose Instagram or Messenger.",
-          "Press “Continue with Facebook” and sign in.",
-          "Select the pages (Messenger) and Instagram accounts you want to answer.",
-          "Press “Connect selected”.",
+          "Choose Instagram.",
+          "Press “Continue with Facebook”, sign in and accept the permissions. If Facebook asks which pages to share, tick the page linked to your Instagram.",
+          "Back in Whasalia, in “Choose what to connect”, tick the account (it shows as Instagram @username under its page). If you want, also tick the page to answer Messenger.",
+          "Optional: write a purpose and choose the AI agent.",
+          "Press “Connect selected”. The account shows up in Channels.",
         ],
       },
       {
-        heading: "After connecting",
+        heading: "What you receive and can send",
         bullets: [
-          "Messages arrive in the Inbox next to WhatsApp and the other channels.",
-          "Choose an AI agent for each channel from Channels → Edit.",
-          "Set up automatic replies to your posts' comments in Automations → Comments. Each automatically answered comment uses 1 credit.",
-          "On the free plan you can connect 1 Instagram account and 1 Facebook page; on the monthly plan, as many as you want.",
+          "You receive text, photos, videos, audio, files and reactions. Replies to your stories arrive as text messages.",
+          "Whasalia shows the customer's name and @username when Meta shares them.",
+          "From the inbox you send text, images, videos, audio and PDFs up to 16 MB, and you can react to messages. Instagram shows text as is, without bold.",
+          "Messages with options, such as the welcome menu, show as quick replies (up to 13); with more options, as a numbered menu.",
+          "If the customer comes from an ad or a campaign link, Whasalia saves that source on the contact.",
+          "Comments: in Automations → Comments you create rules that answer the comments on your posts and message the person who commented privately. The private message is sent only once per comment, within 7 days (a Meta rule). Each automatically answered comment uses 1 credit.",
+        ],
+      },
+      {
+        heading: "24-hour window",
+        paragraphs: [
+          "You can send free-form replies up to 24 hours after the customer's last message. In the conversation you see how much time is left.",
+          "Instagram has no templates. When the window expires, the reply box shows “Window expired: wait for the customer to write”: you can only reply again once the customer writes.",
+        ],
+      },
+      {
+        heading: "AI agent and welcome menu",
+        bullets: [
+          "On the account's card, in Channels, choose the agent under “AI agent”. You can use a different agent on each channel, or “No agent (humans only)”.",
+          "With “Configure” under “Welcome menu”, customers pick an option when they first write and the agent or person you chose handles them.",
+          "When a team member replies, the AI pauses in that conversation.",
+        ],
+      },
+      {
+        heading: "Disconnect and reconnect",
+        bullets: [
+          "To disconnect, open the card menu and press “Delete”. Conversations are kept and marked “account disconnected”; if you connect the same account again, they come back to it. The comment rules of that account turn back on by themselves.",
+          "To reconnect, for example to grant a new permission, delete the account and connect it again with “Continue with Facebook”. While it's still connected it shows as “Already connected” and can't be ticked.",
+        ],
+      },
+      {
+        heading: "Common problems",
+        bullets: [
+          "Direct messages don't arrive: turn on “Allow access to messages” in the Instagram app (see the requirements).",
+          "“No professional Instagram account linked.”: switch the account to professional in Instagram and link it to your Facebook page. Then connect again.",
+          "“Your Facebook account doesn't manage any page (or you didn't select one).”: in the Facebook window tick the page linked to your Instagram, or ask for admin access to that page.",
+          "“You cancelled the login or didn't grant the required permissions.”: try again and accept every permission Facebook asks for.",
+          "“The Facebook session expired or no pages were found.”: you have 15 minutes to choose what to connect. Start again from “Connect channel”.",
+          "“Connected in another business”: that account is already in another Whasalia business. Remove it there first.",
+          "The card shows a webhook subscription notice, or messages stop going out with a token or permission error: delete the account and connect it again with “Continue with Facebook”.",
+          "Comment rules say “Missing permission: connect the account again in Channels.”: delete the account and connect it again to grant the comments permission.",
+        ],
+      },
+    ],
+  },
+  "conectar-messenger": {
+    title: "Connect Messenger (Facebook page)",
+    summary: "Receive and answer the messages of your Facebook page in the Whasalia inbox, and answer the comments on your posts automatically.",
+    sections: [
+      {
+        heading: "Requirements",
+        bullets: [
+          "Be an admin of the business in Whasalia.",
+          "Manage, on Facebook, the page you want to answer.",
+          "A page can be connected to only one Whasalia business at a time.",
+          "On the free plan you can connect 1 Facebook page; on the monthly plan, as many as you want.",
+        ],
+      },
+      {
+        heading: "Steps",
+        steps: [
+          "Go to Channels and press “Connect channel”.",
+          "Choose Messenger.",
+          "Press “Continue with Facebook”, sign in and accept the permissions. If Facebook asks which pages to share, tick the ones you want to answer.",
+          "Back in Whasalia, in “Choose what to connect”, tick Messenger on each page. If the page has a linked Instagram account, you can tick it too. “Select all” ticks every available one.",
+          "Optional: write a purpose and choose the AI agent.",
+          "Press “Connect selected”. Each page shows up in Channels as its own channel.",
+        ],
+      },
+      {
+        heading: "What you receive and can send",
+        bullets: [
+          "You receive text, photos, videos, audio, files and locations. Whasalia shows the customer's name when Meta shares it.",
+          "From the inbox you send text, images, videos, audio and PDFs up to 16 MB. Messenger shows text as is, without bold. On Messenger you can't react to messages from Whasalia.",
+          "Messages with options, such as the welcome menu, show as quick replies (up to 13); with more options, as a numbered menu.",
+          "If the customer comes from an ad or a campaign link, Whasalia saves that source on the contact.",
+          "Comments: in Automations → Comments you create rules that answer the comments on your Facebook posts and message the person who commented privately. The private message is sent only once per comment, within 7 days (a Meta rule). Each automatically answered comment uses 1 credit.",
+        ],
+      },
+      {
+        heading: "24-hour window",
+        paragraphs: [
+          "You can send free-form replies up to 24 hours after the customer's last message. In the conversation you see how much time is left.",
+          "Messenger has no templates in Whasalia. When the window expires, the reply box shows “Window expired: wait for the customer to write”: you can only reply again once the customer writes.",
+        ],
+      },
+      {
+        heading: "AI agent and welcome menu",
+        bullets: [
+          "On the page's card, in Channels, choose the agent under “AI agent”. Each page can have its own agent, or “No agent (humans only)”.",
+          "With “Configure” under “Welcome menu”, customers pick an option when they first write and the agent or person you chose handles them.",
+          "When a team member replies, the AI pauses in that conversation.",
+        ],
+      },
+      {
+        heading: "Disconnect and reconnect",
+        bullets: [
+          "To disconnect, open the card menu and press “Delete”. Conversations are kept and marked “account disconnected”; if you connect the same page again, they come back to it. The comment rules of that page turn back on by themselves.",
+          "To reconnect, for example to grant a new permission, delete the page and connect it again with “Continue with Facebook”. While it's still connected it shows as “Already connected” and can't be ticked.",
+        ],
+      },
+      {
+        heading: "Common problems",
+        bullets: [
+          "“Your Facebook account doesn't manage any page (or you didn't select one).”: in the Facebook window tick the page, or ask for admin access to that page.",
+          "“You cancelled the login or didn't grant the required permissions.”: try again and accept every permission Facebook asks for.",
+          "“The Facebook session expired or no pages were found.”: you have 15 minutes to choose what to connect. Start again from “Connect channel”.",
+          "“Connected in another business”: that page is already in another Whasalia business. Remove it there first.",
+          "The card shows a webhook subscription notice, or messages stop going out with a token or permission error: delete the page and connect it again with “Continue with Facebook”.",
+          "Comment rules say “Missing permission: connect the account again in Channels.”: delete the page and connect it again to grant the comments permission.",
         ],
       },
     ],
@@ -841,6 +1152,86 @@ export const HELP_EN: Record<string, HelpText> = {
       },
     ],
   },
+  "conectar-telegram": {
+    title: "Connect Telegram",
+    summary: "Connect your business's Telegram bot in minutes and answer its chats in the inbox. With Telegram Premium, also your personal account's chats (Telegram Business).",
+    sections: [
+      {
+        heading: "Requirements",
+        bullets: [
+          "Be an admin of the business in Whasalia.",
+          "A Telegram account to create the bot with @BotFather. It's free and needs no approvals.",
+          "A bot can be connected to only one Whasalia business at a time. If the bot was connected to another tool, it will stop receiving messages there.",
+          "On the free plan you can connect 1 Telegram account; on the monthly plan, as many as you want.",
+        ],
+      },
+      {
+        heading: "Create the bot and connect it",
+        steps: [
+          "In Telegram, open @BotFather and send /newbot. Whasalia has an “Open @BotFather” button.",
+          "Give it a name (e.g. “Ana's Store”) and a username ending in “bot” (e.g. AnasStoreBot).",
+          "BotFather replies with a token, similar to 123456789:AAH… Copy all of it.",
+          "In Whasalia go to Channels, press “Connect channel” and choose Telegram.",
+          "Paste the token in “Bot token”. Optional: change the name, write a purpose and choose the AI agent.",
+          "Press “Connect”. You'll see “Your bot's link” (t.me/…): share it on your website and social media so customers can write to you.",
+        ],
+      },
+      {
+        heading: "What you receive and can send",
+        bullets: [
+          "The customer opens your bot's link and writes to it. A bot can't write first: it only answers people who already messaged it.",
+          "You receive text, photos, videos, video messages, GIFs, voice notes, audio, documents, stickers, locations and shared contacts.",
+          "Only private chats are handled: messages from Telegram groups and channels don't reach the inbox.",
+          "From the inbox you send text, images, videos, audio and PDFs up to 16 MB. Bold and italics are kept.",
+          "Messages with options, such as the welcome menu, show as Telegram buttons.",
+        ],
+      },
+      {
+        heading: "No 24-hour window",
+        paragraphs: [
+          "Telegram has no reply window and no templates: you can answer a customer whenever you want, even days after they wrote. Telegram doesn't charge for messages.",
+          "If the customer blocked the bot, your messages aren't delivered.",
+        ],
+      },
+      {
+        heading: "AI agent and welcome menu",
+        bullets: [
+          "On the bot's card, in Channels, choose the agent under “AI agent”, or “No agent (humans only)”.",
+          "With “Configure” under “Welcome menu”, customers pick an option when they first write and the agent or person you chose handles them.",
+          "When a team member replies, the AI pauses in that conversation.",
+        ],
+      },
+      {
+        heading: "Reply from your personal account (Telegram Business)",
+        paragraphs: [
+          "With Telegram Premium, your bot can answer the chats of your personal Telegram account. Those chats reach the inbox as a separate channel called “Personal account”, and replies go out with your name.",
+        ],
+        steps: [
+          "On the bot's card, open “Reply from your personal account (Telegram Business)”.",
+          "In @BotFather, open your bot → Bot Settings → Business Mode and turn it on.",
+          "In your Telegram, go to Settings → Telegram Business → Chatbots, add your bot, choose which chats it handles and turn on “Reply to messages”.",
+          "Done: the “Personal account” channel shows up in Channels. If you connected the bot before this feature, first press “Update connection” on the bot's card.",
+        ],
+        bullets: [
+          "The personal account counts as a second Telegram account: you need the monthly plan. On the free plan that channel isn't created.",
+          "What you type on your phone also shows in the inbox and pauses the AI in that chat.",
+          "The bot only sees new messages, not earlier chats.",
+          "The channel starts with the bot's AI agent; you can change it on its card.",
+        ],
+      },
+      {
+        heading: "Disconnect and common problems",
+        bullets: [
+          "To disconnect, open the bot's card menu and press “Delete”. The bot stops sending messages to Whasalia and its “Personal account” channel is deleted too. Conversations are kept and marked “account disconnected”; if you connect the same bot again, they come back to it.",
+          "The token is invalid: copy the whole token @BotFather gave you, with the numbers, the colon and the rest.",
+          "You created a new token in @BotFather: on the bot's card press “Edit” and paste it in “New access token”. It must be the same bot; if it's another one, connect it as a new channel.",
+          "Your personal account's chats don't arrive: check that Business Mode is on in @BotFather and press “Update connection” on the bot's card.",
+          "The card says “The bot isn't allowed to reply”: in Telegram → Telegram Business → Chatbots, turn on “Reply to messages”.",
+          "A customer doesn't get your messages: they may have blocked the bot.",
+        ],
+      },
+    ],
+  },
   "invitar-equipo-y-permisos": {
     title: "Invite your team and set permissions",
     summary: "Add your team with no per-user charge and decide what each person can see and do: role, sections, conversations and contact data.",
@@ -848,8 +1239,8 @@ export const HELP_EN: Record<string, HelpText> = {
       {
         heading: "Roles",
         bullets: [
-          "Owner: who created the business.",
-          "Admin: sets up the business, connects channels, sees the whole dashboard and every conversation, and manages Billing, Members, Integrations and Backup.",
+          "Owner: can do everything. Whoever creates the business becomes its owner, and there can be more than one. Only an owner invites admins, changes the role of admins and owners, and removes them from the business.",
+          "Admin: sets up the business, connects channels, sees the whole dashboard and every conversation, manages Credits, Billing, Integrations and Backup, and invites and removes agents.",
           "Agent: answers chats and only sees the sections you give them.",
         ],
       },
@@ -857,18 +1248,36 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Invite a person",
         steps: [
           "Go to Settings → Members and press “Invite”.",
-          "Enter the person's email and choose the role.",
-          "If they're an Agent, tick the sections they can see and decide whether they can see customers' phone and email.",
+          "Enter the person's email and choose the role: Agent or, if you're an owner, also Admin.",
+          "If they're an Agent, tick under “What they can see” the sections they can open (or “Everything”) and decide whether they can see customers' phone and email.",
           "Send the invitation. They get an email with the link to join.",
+        ],
+        paragraphs: [
+          "Until it's accepted, the invitation shows in “Pending invitations”, on the same tab, with its expiry date. Which conversations they see in the Inbox is chosen later, in “Permissions”, once the person has joined.",
         ],
       },
       {
         heading: "Change an agent's permissions",
         paragraphs: ["In Settings → Members, press “Permissions” next to the person. You can change:"],
         bullets: [
-          "What they can see: the dashboard sections (Inbox, Contacts, Pipelines, Tasks, Reports, Broadcasts, Channels, WhatsApp templates, Tags, Groups, MCP connector and others). Their profile and Support are always available. For templates, tags and fields, having the section lets them create and change them; without it, they only use them.",
-          "Which conversations they see in the Inbox: All conversations, Only those assigned to them, or Those of their teams (and the ones assigned to them). It also applies to counters, search, notifications, the mobile app and the MCP connector.",
+          "What they can see: the dashboard sections, grouped into Main, Business, Tools and Settings. “Everything” ticks every section to see, but no settings permission (WhatsApp templates, Tags, Custom fields, Groups, Business setup and MCP connector): those are given one by one. With one of them the agent can create and change that very thing; without it, they only use it. Their profile and Support are always available.",
+          "Which conversations they see in the Inbox: All conversations, Only those assigned to them, or Those of their teams (and the ones assigned to them). It also applies to counters, search, notifications and the MCP connector.",
           "See customers' phone and email: on by default. When off, the person sees that data masked (for example +51 9•• ••• 678 and a•••@gmail.com) in the inbox, contacts, orders and Marian, and can't change it. They can still answer chats. It's enforced on the server.",
+        ],
+      },
+      {
+        heading: "Seeing isn't always changing",
+        paragraphs: [
+          "In AI agents, Automations and flows, Broadcasts, Channels, Catalog and Posts, an agent with the section sees everything, but creating or changing is for admins. The details are in the permissions table by role.",
+        ],
+      },
+      {
+        heading: "Change someone's role or remove them",
+        bullets: [
+          "In Settings → Members, each person's selector changes their role. An admin only manages agents; an owner can make people owners, admins or agents.",
+          "When you remove someone from the business, the conversations assigned to them become unassigned, so none is left unattended.",
+          "Anyone can leave with “Leave business”, except owners.",
+          "A business always needs at least one owner: the last one can't be removed or have their role changed.",
         ],
       },
       {
@@ -926,21 +1335,42 @@ export const HELP_EN: Record<string, HelpText> = {
   },
   "atender-en-la-bandeja": {
     title: "Work in the shared inbox",
-    summary: "How to answer, sort and close conversations in the Inbox: statuses, notes, mentions, transfers, close reasons, snooze, search and bulk actions.",
+    summary: "How to answer, sort and close conversations in the Inbox: views, filters, priority, tags, notes, mentions, transfers, close reasons, snooze, files, search and bulk actions.",
     sections: [
       {
         heading: "Views and statuses",
         bullets: [
           "Views: All, Mine, Unassigned, Attention (chats waiting for a person), Snoozed and Resolved.",
+          "When chats are waiting for a person, “Attention needed” shows under “Inbox” in the side menu, with how many there are. Pressing it opens the Attention view.",
           "Conversation statuses: Open, Pending and Resolved. If the customer writes in a resolved one, it reopens by itself.",
-          "Filter by tags and priority, and sort by most recent, priority or waiting for a reply.",
+        ],
+      },
+      {
+        heading: "Filter and sort",
+        bullets: [
+          "By channel: “All channels” or one connected account.",
+          "By status: “Open and pending”, Open only or Pending only.",
+          "By “Tags”. With “Include contact tags”, chats whose customer has that tag show up too.",
+          "By “Priority”.",
+          "Sort by “Most recent”, “Priority (urgent first)” or “Waiting for reply (oldest first)”.",
+        ],
+      },
+      {
+        heading: "Chat priority and tags",
+        bullets: [
+          "In the conversation header, “Change priority” sets Low, Normal, High or Urgent. Every chat starts at Normal.",
+          "With the “Tags” button, below the header, you add or remove tags. Every tag you add to the chat also goes on the customer, and if you remove it from the chat, it's removed from the customer.",
+          "To create a new tag from there, type its name in “Search or create a tag”. Only admins can create them.",
         ],
       },
       {
         heading: "Reply and collaborate",
         bullets: [
-          "Type in the reply box. Type / to insert a quick reply.",
+          "Type in the reply box. Type / to insert a quick reply. Shift+Enter adds a line break.",
+          "The paperclip attaches images, video, audio or PDF up to 16 MB.",
+          "On a message you can “Reply” quoting it, “Copy” its text and, on WhatsApp and Instagram, “React” with an emoji.",
           "Switch to “Internal note” to leave a message only your team sees. Type @ to mention a teammate; they get a notification.",
+          "If you use bookings, the “Send schedule” button in the reply box sends the customer the free times so they pick their booking by tapping options, without the AI and without credits.",
           "If the 24-hour window has expired, press “Send template” and choose an approved template.",
           "To pass the chat to another person or a group, press “Transfer” and, if you like, write a reason.",
         ],
@@ -955,9 +1385,16 @@ export const HELP_EN: Record<string, HelpText> = {
         paragraphs: ["Close reasons are created by an admin in Settings → Inbox groups → Close reasons, and Reports counts how many times each was used."],
       },
       {
-        heading: "Search inside a conversation",
+        heading: "Files and search inside a conversation",
         paragraphs: [
+          "The “Files” tab, next to “Chat”, gathers all the images, videos, audios and documents of the conversation, with who sent them. You can “Open” or “Download” each one.",
           "Press “Search this conversation” and type. Accents and capitals don't matter: “credito” finds “Crédito”. Enter goes to the previous (older) match and Shift+Enter to the next (newer) one. Esc closes the search.",
+        ],
+      },
+      {
+        heading: "When the WhatsApp number is no longer connected",
+        paragraphs: [
+          "If the chat belonged to a WhatsApp number you disconnected, a notice above the conversation shows “Continue from” and the connected number you choose. Pressing it opens the chat with the same customer on that number; if more than 24 hours have passed since their last message, the template list opens. The old chat stays as history.",
         ],
       },
       {
@@ -971,7 +1408,7 @@ export const HELP_EN: Record<string, HelpText> = {
       {
         heading: "Notifications",
         paragraphs: [
-          "The bell shows mentions, assignments, transfers, access requests and AI notices. “See all notifications” opens the full page, with filters by period (Today, Last 7 days, Last 30 days, All or Pick dates), by type and “Unread only”.",
+          "The bell shows mentions, assignments, transfers, access requests, AI notices and more. From there you turn on sound and desktop alerts. “See all notifications” opens the full page, with filters by period, by type and “Unread only”.",
         ],
       },
     ],
@@ -1090,7 +1527,7 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Test and assign to a channel",
         steps: [
           "In the Test tab, write as if you were a customer and choose the channel. Each test message uses credits.",
-          "Go to Channels, press Edit on the channel and choose the agent under “AI agent”.",
+          "Go to Channels and, on the channel card, choose the agent under “AI agent”.",
         ],
         paragraphs: [
           "When a team member replies in a chat, the AI pauses in that conversation. In AI agents → AI logs you see every answer the agent gave.",
@@ -1144,36 +1581,256 @@ export const HELP_EN: Record<string, HelpText> = {
   },
   "embudos-negocios-y-tareas": {
     title: "Sales pipelines, deals and tasks",
-    summary: "Follow each sales opportunity on a board by stage and schedule tasks so no follow-up is forgotten.",
+    summary: "Follow each sales opportunity on a board by stage, see how much is at stake and schedule tasks so no follow-up is forgotten.",
     sections: [
       {
-        heading: "Create a pipeline",
+        heading: "Create and manage a pipeline",
         steps: [
           "Go to Pipelines and press “Add pipeline”.",
-          "Name it. The default stages are created, from New lead to Won.",
-          "Use “Manage pipeline” to rename, add or delete stages.",
+          "Name it. The default stages are created: New lead, Qualified, Proposal sent, Negotiation and Won.",
+          "Use “Manage pipeline” to rename the pipeline and each stage, change each stage's color, add or delete stages and drag them to change the order.",
         ],
-        paragraphs: ["If you delete a stage that has deals, move or delete them first."],
+        bullets: [
+          "Only admins create, change and delete pipelines and stages.",
+          "If you delete a stage that has deals, move or delete them first.",
+          "“Delete pipeline” also deletes all its deals and can't be undone.",
+          "In real estate, “Create real estate pipeline” sets up a pipeline with the stages New lead, Qualified, Viewing scheduled, Viewed, Negotiation / Offer, Reservation and Closed won, with its own lost reasons.",
+        ],
+      },
+      {
+        heading: "Let the AI and your sales move deals",
+        paragraphs: [
+          "In “Manage pipeline”, tap ✨ on a stage. In “What “[stage name]” means for the AI” you describe when a customer moves to that stage; the AI agent reads it if “Register in the CRM” is on.",
+          "In the same section, “Move here automatically when they” takes the customer's deal to that stage when they book an appointment, complete an appointment, place an order or pay an order. If the customer has no open deal in that pipeline, one is created. A deal is never moved backwards, and this doesn't apply to the real estate pipeline.",
+        ],
       },
       {
         heading: "Create and move deals",
         steps: [
           "From a chat, in the contact panel, press “New” under Deals; or on the board press “Add deal”.",
-          "Enter the title and choose the contact, the stage and the value.",
+          "Enter the title and choose the contact, the stage and the value. You can also set the currency, “Expected close”, “Owner” and notes.",
           "Drag the card between stages as it moves forward.",
-          "At the end, press “Mark won” or “Mark lost” and write the reason.",
+          "At the end, press “Mark won” or “Mark lost”. If it was lost, pick the reason in “Why was it lost?”.",
         ],
-        paragraphs: ["If you turn on “Register in the CRM” in your AI agent, the AI also opens and moves deals forward based on what the customer says."],
+        paragraphs: [
+          "A won or lost deal can be opened again with “Reopen deal”. Above the board, “Show deals” filters between Open, Won, Lost or All.",
+          "If you turn on “Register in the CRM” in your AI agent, the AI also opens and moves deals forward based on what the customer says.",
+        ],
+      },
+      {
+        heading: "Lost reasons",
+        paragraphs: [
+          "An admin edits the list in “Manage pipeline” → “Lost reasons”: add or remove reasons and press “Save reasons”. “Restore defaults” brings back Price, Chose a competitor, No response, Bad timing and Other. When “Other” is picked, the details must be written.",
+        ],
+      },
+      {
+        heading: "Pipeline metrics",
+        bullets: [
+          "Total deals: every deal in the pipeline except lost ones.",
+          "Pipeline value: the sum of their values, without lost ones.",
+          "Avg deal size: the pipeline value divided by the number of deals.",
+          "Weighted value: each open deal's value times its stage probability, from about 10% at the first stage up to 90%; won deals count 100%.",
+          "Won this month and Lost this month: since the first day of the month.",
+        ],
       },
       {
         heading: "Tasks",
         steps: [
           "Go to Tasks and type in “New task…”, or in a chat press “Create task”.",
-          "Set the due date, priority, owner and, if you like, contact and deal.",
+          "Set the due date (with “Quick dates”: In 1 hour, Today, Tomorrow or In a week), priority, assignee and, if you like, contact and deal.",
           "Check your tasks in Pending, Overdue, Today, Upcoming and Completed.",
-          "When completing one, write the result and, if needed, use “Schedule a follow-up”.",
+          "When completing one, write the outcome and, if needed, use “Schedule a follow-up”.",
         ],
-        paragraphs: ["You get a notice when a task is about to be due or is overdue."],
+        bullets: [
+          "Admins can switch between “My tasks” and “Everyone” in “Show tasks for”.",
+          "When you open a task you can “Cancel task”, “Reopen” a completed one or “Delete task”.",
+          "You get a notice when a task is about to be due or is overdue.",
+        ],
+      },
+    ],
+  },
+  "contactos-importar-editar-y-unir": {
+    title: "Contacts: add, import, edit, merge and delete",
+    summary: "How to manage your customer list in Contacts: create one by hand, import a CSV, check their record, merge duplicates and delete.",
+    sections: [
+      {
+        heading: "The contact list",
+        paragraphs: [
+          "In Contacts you see all your customers in a table with Name, Phone, Email, Company, Tags and the date it was created. Search by name, phone or email. Contacts are also created by themselves when someone writes to you on a channel.",
+          "Admins always see Contacts; an agent sees it if they have the Contacts section in their permissions.",
+        ],
+      },
+      {
+        heading: "Add a contact",
+        steps: [
+          "Press “Add contact”.",
+          "Enter the phone with the country code, for example +51 for Peru. It's the only required field.",
+          "If you like, add name, email, company and tags, and press “Create”.",
+        ],
+      },
+      {
+        heading: "Import from a CSV file",
+        steps: [
+          "Prepare a comma-separated CSV with a “phone” (or “telefono”) column. Name, email and company columns are optional; headers can be in English or Spanish.",
+          "In Contacts press “Import” and upload the file.",
+          "Check the preview and press “Import N contacts”.",
+          "When it finishes you see how many were imported and how many had an error.",
+        ],
+        paragraphs: ["Importing creates new contacts: it doesn't update the ones that already exist. If a customer was already there, you can merge both contacts afterwards."],
+      },
+      {
+        heading: "The contact record",
+        paragraphs: [
+          "Tap a contact in the list to open their record. “Copy phone” copies their number. The record has five tabs:",
+        ],
+        bullets: [
+          "Details: name, phone, email and company. Change what you need and press “Save changes”.",
+          "Tags: tap a tag to add it or remove it.",
+          "Notes: notes about the customer that the whole team sees. They're the same notes as in the chat's contact panel.",
+          "Custom fields: your business's own data, such as birthday or district.",
+          "Deals: the customer's sales opportunities.",
+        ],
+      },
+      {
+        heading: "Merge two contacts of the same customer",
+        steps: [
+          "On the row of the contact that stays, open the actions menu and choose “Merge with another contact”.",
+          "Search the other contact by name, phone, email or username.",
+          "For each field, tap the value you want to keep: the one from “This contact (stays)” or from “The other one (deleted)”.",
+          "Press “Merge contacts”.",
+        ],
+        paragraphs: [
+          "The other contact's conversations, tags, accounts, notes, deals, orders, bookings and tasks move to the one that stays. Each conversation stays separate by account. Admins and agents with the Contacts section can merge contacts.",
+        ],
+      },
+      {
+        heading: "Edit and delete",
+        bullets: [
+          "“Edit”, in the row's actions menu, changes the details and tags.",
+          "“Delete” removes the contact. It asks you to confirm and can't be undone.",
+          "The Contacts list has no export button. To get a copy of your contacts, an admin downloads a backup in Settings → Backup, included in the monthly plan.",
+        ],
+      },
+    ],
+  },
+  "el-panel-del-contacto-en-el-chat": {
+    title: "The contact panel in the chat",
+    summary: "What you see and can do in the right-hand panel of each conversation: customer details, tags, notes, deals, tasks, bookings and orders.",
+    sections: [
+      {
+        heading: "At the top of the panel",
+        paragraphs: [
+          "When you open a conversation in the Inbox, on the right you see the customer's name and company, who handles the chat (“Handled by”), its group and the “Transfer” button. Below there are two tabs: Contact and CRM.",
+        ],
+      },
+      {
+        heading: "Contact tab",
+        bullets: [
+          "Details: Name, Phone, Email and Company. Press “Edit”, change what you need and press “Save”.",
+          "“Customer origin”: “Came from” shows the ad, post or campaign link they arrived through, or “Organic” if they wrote directly. Below, “Every arrival”.",
+          "“Channels”: the customer's accounts on each channel, for example their WhatsApp and their Instagram if you already merged their contacts.",
+          "“Tags”: the customer's tags and the open conversation's. Use “+ Add tag” to add another or the x to remove one.",
+          "“Notes”: notes about the customer that stay on their record and the whole team sees. They're different from internal notes, which stay inside the conversation.",
+        ],
+      },
+      {
+        heading: "CRM tab",
+        bullets: [
+          "“Deals”: the customer's open opportunities. “New” creates one; you can also change its stage or mark it won or lost.",
+          "“Tasks”: the to-dos with this customer. “New” creates a task linked to the contact and the conversation, and “See all my tasks” takes you to Tasks.",
+          "Bookings: if you use bookings, you see the customer's upcoming appointments, create one with “New” and open earlier ones with “View history”.",
+          "“Custom fields”: fill in your business's own data and press “Save fields”.",
+          "“Orders”: if you use orders, you see the open cart and the latest orders with their status and payment status.",
+          "In real estate, “Lead profile”: what the customer is looking for, their score out of 100 and the “Matches” with your listings, which you can send with “Send to chat”.",
+        ],
+      },
+      {
+        heading: "Chat tags and customer tags",
+        paragraphs: [
+          "In the conversation header, the “Tags” button tags the chat. Every tag you add there also goes on the customer, and if you remove it from the chat, it's removed from the customer. That way the tag shows up in Contacts and can be used to choose who gets a broadcast.",
+          "Anyone on the team can add existing tags. To create a new one from the chat, type its name in “Search or create a tag”; only admins can create them.",
+        ],
+      },
+    ],
+  },
+  "llamadas-de-whatsapp": {
+    title: "WhatsApp calls: answer from the inbox",
+    summary: "Turn on calls on your WhatsApp number so your customers can call you and your team answers from the browser.",
+    sections: [
+      {
+        heading: "Requirements",
+        bullets: [
+          "A WhatsApp number connected to the API alone. Meta doesn't allow calls in coexistence (with the WhatsApp Business app).",
+          "The number must have a messaging limit of 2,000 unique recipients a day or more. If it's on a lower tier, the card tells you.",
+          "Being an admin to turn them on.",
+          "To answer: a computer with a microphone and browser permission to use it.",
+        ],
+      },
+      {
+        heading: "Turn on calls",
+        steps: [
+          "Go to Channels and find your WhatsApp number's card.",
+          "In the “WhatsApp calls” box, press “Turn on calls”.",
+          "If you only want calls during your hours, tick “Only during business hours”. Outside those hours WhatsApp invites the customer to send a message.",
+        ],
+        paragraphs: ["From then on your customers see the call button in your WhatsApp chat. “Turn off” removes it."],
+      },
+      {
+        heading: "Answer a call",
+        bullets: [
+          "The call rings on any page of the dashboard for the people who see that conversation in their inbox.",
+          "Press “Answer” or “Decline”. If someone else answered first, you'll see “Someone else on the team already answered.”",
+          "During the call you can “Mute”, open the conversation and “Hang up”. If you leave the dashboard, the call drops.",
+          "If the browser asks for microphone permission, accept it; without it you can't answer.",
+        ],
+      },
+      {
+        heading: "After the call",
+        paragraphs: [
+          "The conversation history shows each call: who answered and how long it lasted, or whether it was missed or declined. In Reports, the “WhatsApp calls” section shows calls received, answered and missed, and time on calls.",
+        ],
+      },
+    ],
+  },
+  notificaciones: {
+    title: "Notifications: bell, sound and desktop alerts",
+    summary: "What Whasalia notifies you about, how to check your notifications and how to turn on sound and desktop alerts.",
+    sections: [
+      {
+        heading: "The bell",
+        paragraphs: [
+          "The bell, in the dashboard header, shows how many unread notifications you have. Open it to see the latest; tap one to go to the chat or page it's about. “Mark all as read” clears the counter, and “See all notifications” opens the full page.",
+        ],
+      },
+      {
+        heading: "What it tells you",
+        bullets: [
+          "Mentions: someone mentioned you with @ in an internal note.",
+          "Assignments and Transfers: a conversation was assigned or passed to you.",
+          "AI asks for a person: an AI agent handed a chat to the team.",
+          "Access requests: someone wants to write in a chat assigned to you.",
+          "Orders: an order arrived from your online store, if you see the Orders section.",
+          "Billing and credits: notices about your plan and credits, for admins only.",
+          "Reports: your PDF report is ready to download.",
+          "System: among others, “Task due soon” and “Task overdue” for your tasks.",
+        ],
+      },
+      {
+        heading: "Sound and desktop alerts",
+        steps: [
+          "Open the bell.",
+          "Use “Sound on” / “Sound off” to switch the sound.",
+          "Press “Turn on desktop alerts” and accept the browser permission.",
+        ],
+        paragraphs: [
+          "Mentions, assignments, transfers, AI requests for a person and access requests make a sound and show on the desktop. The desktop alert appears when Whasalia isn't the tab in front of you. Both settings are saved in each browser. If it says “Desktop alerts blocked by the browser”, allow them in your browser's site settings.",
+        ],
+      },
+      {
+        heading: "The notifications page",
+        paragraphs: [
+          "It shows all your notifications in the business. Filter by period (Today, Last 7 days, Last 30 days, All or Pick dates), by type and with “Unread only”.",
+        ],
       },
     ],
   },
@@ -1369,7 +2026,7 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Monthly plan",
         bullets: [
           "Paid in soles by card, through Culqi. The current price, including IGV, is on the Pricing page.",
-          "Includes 1,000 credits a month and unlimited accounts of each service.",
+          "Includes a bundle of credits each month (the current amount is on the Pricing page) and unlimited accounts of each service.",
           "Marian with no cost per question, CSV exports and backups.",
           "No per-user charge. You can cancel at any time: it stays active until the end of the paid month.",
         ],
@@ -1400,7 +2057,16 @@ export const HELP_EN: Record<string, HelpText> = {
           "Enter your card in Culqi's secure window and pay. The plan is active right away and you get your receipt by email.",
         ],
         paragraphs: [
-          "In Settings → Billing you see your plan, available credits, the next charge and your invoices with their receipt, and with “Your plan and billing” you change the card or the extra usage limit, or cancel. “See usage” shows what each action costs and your movements.",
+          "The plan and the credits belong to each business: if you run several, each one has its own.",
+        ],
+      },
+      {
+        heading: "Where you see your plan and credits",
+        paragraphs: ["They're two Settings tabs, for admins only:"],
+        bullets: [
+          "Settings → Credits: your “Available credits”, “What each action costs” in credits and your credits' “Activity”.",
+          "Settings → Billing: the “Invoices” for each monthly charge, with their receipt.",
+          "On either tab, the “Your plan and billing” link opens your plan's details: status, available credits, next billing date, estimated next charge and card. There you also change the card with “Change card”, adjust the “Monthly extra usage limit”, edit your “Billing details” or cancel with “Cancel plan”.",
         ],
       },
       {
@@ -1452,6 +2118,384 @@ export const HELP_EN: Record<string, HelpText> = {
           "Each team member connects their own. Agents see this option only if an admin gives them the MCP connector section.",
           "You can disconnect an app at any time.",
           "Each message sent to a customer from the connector uses 1 credit.",
+        ],
+      },
+    ],
+  },
+  "que-puede-hacer-cada-rol": {
+    title: "What each role can do: permissions table",
+    summary: "What the owner, admins and agents can do in Whasalia, and what changes when you give an agent a section or a settings permission.",
+    sections: [
+      {
+        heading: "The three roles",
+        bullets: [
+          "Owner: can do everything. They're the only ones who invite admins, change the role of admins and owners, and remove them from the business. There can be more than one.",
+          "Admin: sees the whole dashboard, every conversation and customers' full data. Sets up the business, connects channels, manages Credits, Billing, Integrations and Backup, and invites and removes agents.",
+          "Agent: answers chats and only sees the sections ticked for them, with the conversations and contact data they're allowed to see.",
+        ],
+      },
+      {
+        heading: "The sections an agent can see",
+        paragraphs: ["In Settings → Members → Permissions, “What they can see” groups the sections like this:"],
+        bullets: [
+          "Main: Home (the Dashboard), Inbox, Contacts, Pipelines and Tasks.",
+          "Business, depending on your modules: Bookings (also opens the professionals), Catalog (also the services) and Orders and store (also the online store and the waitlist).",
+          "Tools: AI agents (with FAQs and the AI log), Automations and flows (with comments and reminders), Posts, Broadcasts, Channels and Reports.",
+          "Settings: the settings permissions, explained below.",
+        ],
+      },
+      {
+        heading: "What “Everything” means",
+        paragraphs: [
+          "“Everything” ticks every section to see, including any added in the future, but no settings permission. Their profile and Support are always available.",
+          "If an agent opens a page they don't have, Whasalia takes them to their first open section. The block is also enforced on the server, not only in the menu.",
+        ],
+      },
+      {
+        heading: "Seeing is not changing",
+        paragraphs: ["In these sections the agent sees everything, but changes are for admins. You'll see notices like “Only admins can create or change agents.”:"],
+        bullets: [
+          "AI agents and FAQs.",
+          "Automations, flows, comment replies and reminders.",
+          "Broadcasts.",
+          "Channels: connecting, editing, pausing or deleting a channel, its welcome menu and its calls.",
+          "Catalog, services, professionals and the store settings.",
+          "Posts.",
+          "Pipelines: creating or changing pipelines, stages and loss reasons. Deals can be created and moved by any agent with the section.",
+          "Reports: the agent sees “My performance”; business-wide reports and their settings are for admins.",
+        ],
+      },
+      {
+        heading: "What an agent with the section can do",
+        bullets: [
+          "Contacts: create, edit, import from CSV, merge and delete.",
+          "Deals and tasks.",
+          "Orders: create, change the status and mark as paid.",
+          "Bookings: create and edit.",
+          "Create their own quick replies, which are personal.",
+          "Use templates, tags and shared quick replies.",
+        ],
+      },
+      {
+        heading: "Settings permissions",
+        paragraphs: [
+          "In the “Settings” group of “What they can see” you can give an agent, one by one: WhatsApp templates, Tags, Custom fields, Groups, Business setup and MCP connector (Claude, ChatGPT…). With each one they can create and change that very thing, like an admin; without it, they only use it.",
+          "With “Groups” they also manage auto-assignment. With “Business setup” they change the business profile, modules and hours and, if you have them, the payment methods and lead routing.",
+          "Credits, Billing, Integrations, Backup and Members are always admin-only.",
+        ],
+      },
+      {
+        heading: "Who manages the team",
+        bullets: [
+          "Inviting agents and changing their permissions: owners and admins.",
+          "Inviting admins, changing the role of an admin or owner and removing them: only an owner.",
+          "Sharing quick replies with the whole team: admins only.",
+        ],
+      },
+      {
+        heading: "Marian and the MCP connector",
+        paragraphs: [
+          "Marian and the MCP connector work with the same permissions as the person using them: they don't open sections that person doesn't have, they respect the conversations they can see, and they show contact data masked if it's masked for them.",
+        ],
+      },
+    ],
+  },
+  "tu-perfil-contrasena-y-sesiones": {
+    title: "Your profile, password, sessions and language",
+    summary: "Change your photo, name, email and password, sign out of all your devices, and choose the language, the theme and whether you're available.",
+    sections: [
+      {
+        heading: "Your profile",
+        paragraphs: ["Go to Settings → Profile, or press “Profile” in your photo's menu. There you change:"],
+        bullets: [
+          "Your photo: “Upload photo” or “Change photo”, as PNG, JPG, WebP or GIF up to 2 MB. “Remove” deletes it.",
+          "“Display name”: how your team sees you. Your photo and name appear in the header, the side menu and anywhere your teammates see you.",
+          "“Email”: if you change it, check both your current and your new inbox. Both must confirm before the change applies.",
+          "Under “Account details” you see your role, when you joined and your user ID.",
+        ],
+      },
+      {
+        heading: "Change your password",
+        steps: [
+          "In Settings → Profile, go to “Password”.",
+          "Enter your “Current password”, the “New password” (at least 8 characters) and “Confirm new password”.",
+          "Press “Update password”. You stay signed in on this device.",
+        ],
+      },
+      {
+        heading: "If you forgot your password",
+        steps: [
+          "On the sign-in screen, press “Forgot password?”.",
+          "Enter your email and press the button to send the code.",
+          "Type the 6-digit code you get by email and create your new password.",
+        ],
+        paragraphs: ["If the sign-in screen shows “Continue with Google” or “Continue with Facebook”, you can also sign in with that account."],
+      },
+      {
+        heading: "Sign out of all your devices",
+        paragraphs: [
+          "In Settings → Profile → “Active sessions”, press “Sign out of all devices” and confirm. You're signed out on every device where you signed in, including this one, and you'll have to sign in again. Use it if you lost a laptop or shared your password.",
+        ],
+      },
+      {
+        heading: "My Google Calendar",
+        paragraphs: [
+          "If your business uses the Professionals and schedule module with one Google Calendar per professional, Settings → Profile shows “My Google Calendar”. If your user is linked to a professional, you connect your calendar there: your bookings arrive as events and your busy times aren't offered to customers. If you're not linked, ask an admin to link you.",
+        ],
+      },
+      {
+        heading: "Language, theme and availability",
+        bullets: [
+          "Language: choose Spanish or English in the top bar or in your photo's menu.",
+          "Theme: switch between light and dark mode from the top bar.",
+          "“Available”: it's in your photo's menu. On, you get conversations through auto-assignment; off, you don't get automatic conversations.",
+        ],
+      },
+    ],
+  },
+  "configuracion-del-negocio": {
+    title: "Set up your business details, hours and modules",
+    summary: "Fill in your business details, choose its modules, what things are called and your hours, so your team and your AI agents work with real information.",
+    sections: [
+      {
+        heading: "Where it is",
+        paragraphs: [
+          "Go to Settings → Business setup. Admins see it, and so do agents with the “Business setup” permission. It has the Profile, Industry & modules and Hours tabs. Orders & payments shows up if you use the Orders module, and Lead routing for real estate businesses.",
+          "Your AI agents use this information to answer, so it's worth keeping it complete and up to date.",
+        ],
+      },
+      {
+        heading: "Profile",
+        bullets: [
+          "“Business name” and “Specialty”, for example Classic barbershop or Dental care.",
+          "“Description (used by the AI)”: what your business does, what sets it apart, its key policies and payment methods. Be clear and specific: your AI agents read this text.",
+          "“Contact & location”: phone, email, website, “Google Maps link”, address, city, state or province, postal code and country.",
+          "“Region”: the currency of your prices, the time zone for scheduling and the business's main language.",
+        ],
+      },
+      {
+        heading: "Industry & modules",
+        bullets: [
+          "“Business type”: sets the names your team sees, the available modules and how the AI behaves.",
+          "“Modules”: Appointments & bookings, Professionals and schedule, Services, Products, Orders and Symptom triage. Choosing the business type turns on the recommended ones (marked “Recommended”), and you can turn on any other, for example if your restaurant also takes appointments.",
+          "Capacity per time slot: for bookings not assigned to a team member, you choose how many are accepted at the same time, for example the tables available.",
+          "“Custom names”: what your business calls the team, services, bookings and customers, in singular and plural. If you leave one empty, the suggested name is used.",
+        ],
+      },
+      {
+        heading: "Hours",
+        bullets: [
+          "“Opening hours”: mark each day as open or closed, with its opening and closing time, and add a “Break” if you need one. It uses the business's time zone.",
+          "“Special dates”: holidays, closures or different hours on a specific date. Choose the date, “Closed all day” or other hours, and an optional reason.",
+          "“Booking length and start times”, with the bookings module: the “Booking length (no service)” and how often “Bookings start”: every 15, 30 or 60 minutes. If the booking is for a service, that service's length is used. “How does it work?” shows examples. Changes apply to new bookings.",
+        ],
+      },
+      {
+        heading: "Orders & payments",
+        paragraphs: [
+          "With the Orders module, this tab sets the “Enabled fulfillment options”, the “Delivery fee”, the “Minimum order”, whether to “Message the customer when the status changes” on their order, and your “Payment methods”.",
+        ],
+      },
+      {
+        heading: "The “Set up your business” wizard",
+        paragraphs: [
+          "In a new business, admins see the “Set up your business” wizard, which asks for the essentials step by step: Your business, Contact, Hours, What you sell, Questions, Your agent and Done. Each step explains how your AI agent uses it.",
+          "If you press “I'll set it up later”, you can pick it up again from the Dashboard, in the “Get your account running” list, with “Continue setup”. Everything you save there can be changed later in Business setup.",
+        ],
+      },
+    ],
+  },
+  "etiquetas-y-campos-personalizados": {
+    title: "Tags and custom fields",
+    summary: "Sort your customers with colored tags, which the AI can also add, and keep your own data on each contact with custom fields.",
+    sections: [
+      {
+        heading: "Create a tag",
+        steps: [
+          "Go to Settings → Tags and press “New tag”.",
+          "Enter the “Name” and pick a “Color”.",
+          "Optional: under “When the AI adds it”, describe when the AI agent should add it, for example “the customer asks about braces”.",
+          "Save the tag.",
+        ],
+      },
+      {
+        heading: "When the AI adds it",
+        paragraphs: [
+          "If you tell the AI when to use each tag, the agent adds it on its own. If you leave “When the AI adds it” empty, it only adds it when the name makes it very clear. Each tag the AI adds uses credits.",
+        ],
+      },
+      {
+        heading: "Where tags are used",
+        bullets: [
+          "In the inbox, to filter conversations by “Tags”.",
+          "In broadcasts, to send to contacts with certain tags or to exclude them.",
+          "If you delete a tag, it's removed from every contact. It can't be undone.",
+        ],
+      },
+      {
+        heading: "Create a custom field",
+        steps: [
+          "Go to Settings → Custom fields and press “Add field”.",
+          "Enter the “Field name”, for example Birthday or District.",
+          "Choose the “Type”: Text, Number, Date, List of options or Yes / No. For a list, enter the “Options”, one per line.",
+          "Press “Save”.",
+        ],
+        paragraphs: [
+          "Fields show up in the chat's CRM tab and on the contact's profile, where your team fills them in. If you delete a field, its value is erased from every contact.",
+        ],
+      },
+      {
+        heading: "Who can create them",
+        paragraphs: [
+          "In Settings, tags and fields are created and changed by admins and by agents with the “Tags” or “Custom fields” permission. The rest of the team uses them: they tag chats and fill in contacts' fields.",
+        ],
+      },
+    ],
+  },
+  "respuestas-rapidas": {
+    title: "Quick replies with shortcuts, variables and files",
+    summary: "Save the messages you write most with a shortcut, insert them by typing / in the chat and share them with your team.",
+    sections: [
+      {
+        heading: "Create a quick reply",
+        steps: [
+          "Go to Settings → Quick replies and press “New reply”.",
+          "Enter the “Shortcut”: lowercase letters, numbers, - and _, for example hours.",
+          "Enter a “Title” and the “Message”.",
+          "Optional: under “Attachments”, add up to 5 files.",
+          "Press “Save”.",
+        ],
+        paragraphs: ["If you don't have any yet, you can start from the /saludo, /horario and /pago examples with “Use this example”."],
+      },
+      {
+        heading: "Variables",
+        paragraphs: [
+          "In the message you can use {nombre}, {negocio}, {agente} and {fecha}. When you insert the reply they're replaced with the customer's name, your business's name, your name and today's date. If the customer has no name, the variable is dropped: “Hola {nombre}, …” becomes “Hola, …”.",
+        ],
+      },
+      {
+        heading: "Use them in the chat",
+        paragraphs: [
+          "In the inbox, type / in the message box and pick the reply, or keep typing its shortcut. The text stays in the box so you can review it before sending. If the channel doesn't support files, only the text is inserted.",
+        ],
+      },
+      {
+        heading: "Personal and shared",
+        bullets: [
+          "Each member creates their own replies, which only they see: they say “Personal”.",
+          "Admins can tick “Share with the whole team” so everyone can use it: it says “Shared”. Replies an admin creates come shared.",
+          "A shared reply can only be changed or deleted by admins; a personal one, by whoever created it.",
+        ],
+      },
+      {
+        heading: "Quick replies and templates",
+        paragraphs: [
+          "Quick replies don't need Meta's approval. On WhatsApp, outside the 24-hour window you need an approved template.",
+        ],
+      },
+    ],
+  },
+  "respaldo-de-datos": {
+    title: "Download a backup of your data",
+    summary: "Download a ZIP file with your conversations, contacts, products, automations and templates as CSV, to keep a copy outside Whasalia.",
+    sections: [
+      {
+        heading: "Before you start",
+        bullets: [
+          "Only admins see Settings → Backup.",
+          "Downloading backups is part of the monthly plan. On the free plan you'll see a notice to subscribe.",
+        ],
+      },
+      {
+        heading: "Steps",
+        steps: [
+          "Go to Settings → Backup.",
+          "Under “What to include”, tick what you want: Conversations, Contacts, Products, Automations or WhatsApp templates.",
+          "Optional: choose a range with “From” and “To”. If you leave the dates empty, you download the whole history. Dates use your business's time zone.",
+          "If you include conversations, decide whether to “Include the team's internal notes”.",
+          "Press “Download backup”.",
+        ],
+      },
+      {
+        heading: "What you get",
+        bullets: [
+          "A ZIP file with CSV files that open in Excel or Google Sheets.",
+          "In conversations, files (photos, audio, documents) are included as links. Opening them requires being signed in to Whasalia.",
+          "If you download several backups in a short time, you'll have to wait a while before the next one.",
+        ],
+      },
+    ],
+  },
+  "varios-negocios": {
+    title: "Run several businesses with one account",
+    summary: "Use a single account for several businesses, each with its own channels, contacts, team, settings, plan and credits.",
+    sections: [
+      {
+        heading: "Switch business",
+        paragraphs: [
+          "Press your business's name at the top of the side menu. You'll see the list of businesses you belong to: pick one and the dashboard switches to it.",
+        ],
+      },
+      {
+        heading: "Create another business",
+        steps: [
+          "Press your business's name at the top of the side menu and choose “Create business”.",
+          "Enter the “Business name” and choose the “Business type” and “Country”.",
+          "Press “Create”. Whasalia takes you to the new business and you become its owner.",
+        ],
+      },
+      {
+        heading: "What each business has",
+        bullets: [
+          "Its own channels, contacts, conversations and team.",
+          "Its own settings: details, hours, modules, AI agents and automations.",
+          "Its own plan and its own credits.",
+          "Your role can differ in each one: for example, owner in one and agent in another.",
+        ],
+      },
+      {
+        heading: "Join someone else's business",
+        paragraphs: [
+          "If someone invites you to their business, accept the invitation from the link in the email. That business is added to your list and you can move between them without signing out.",
+        ],
+      },
+    ],
+  },
+  "soporte-y-visita-guiada": {
+    title: "Get help: tickets, chat and guided tour",
+    summary: "Create a ticket for the Whasalia team, follow their replies in Support, chat live or replay the dashboard's guided tour.",
+    sections: [
+      {
+        heading: "Create a ticket",
+        steps: [
+          "Press the “Help and support” icon in the top bar and choose “Create ticket”.",
+          "Enter the “Subject” and choose the “Category” (Technical issue, Payments and credits, WhatsApp and channels, AI agents, Account and users or Other) and the “Priority” (Low, Normal or High).",
+          "Under “Description”, explain what's happening, what you expected and the steps to reproduce it. If it helps, use “Attach files”.",
+          "Press “Send ticket”. We'll reply there and by email.",
+        ],
+      },
+      {
+        heading: "Follow your tickets",
+        paragraphs: [
+          "“Help and support” → “My tickets” opens the Support page, with your tickets and the conversation with the support team. There you reply, create another one with “New ticket” or close it with “Close ticket”. Each ticket has a status:",
+        ],
+        bullets: [
+          "Open: the support team has received it.",
+          "In progress: the team is working on it.",
+          "Waiting for you: the team needs something from you.",
+          "Closed: if you reply, it reopens.",
+        ],
+      },
+      {
+        heading: "Live chat",
+        paragraphs: [
+          "“Live chat”, in the same menu, opens a chat with the Whasalia team. If it isn't available at that moment, create a ticket.",
+        ],
+      },
+      {
+        heading: "Guided tour",
+        paragraphs: [
+          "The guided tour shows you in a minute where everything is in the dashboard. To replay it whenever you like, press the compass icon (“Guided tour”) in the top bar.",
         ],
       },
     ],

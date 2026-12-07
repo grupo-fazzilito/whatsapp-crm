@@ -17,10 +17,12 @@ export function Footer() {
     { name: t("mktShell.nav.features"), href: lp("/features") },
     { name: t("mktShell.nav.pricing"), href: lp("/pricing") },
     { name: t("mktShell.nav.aiAutomation"), href: lp("/ai-automation") },
+    { name: t("mktShell.nav.aiAgents"), href: lp("/agentes-ia") },
     ...(CHANGELOG.length ? [{ name: t("mktShell.footer.changelog"), href: lp("/changelog") }] : []),
     { name: t("mktShell.footer.apiDocs"), href: lp("/api-docs") },
     { name: t("mktShell.footer.help"), href: lp("/ayuda") },
     { name: t("mktShell.footer.glossary"), href: lp("/glosario") },
+    { name: t("mktShell.footer.alternatives"), href: lp("/alternativas") },
   ];
 
   const quickLinks = [

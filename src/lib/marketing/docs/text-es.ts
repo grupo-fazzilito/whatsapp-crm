@@ -67,20 +67,56 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
   },
   "instagram-y-messenger": {
     term: "Instagram y Messenger",
-    short: "Los mensajes directos de tu cuenta profesional de Instagram y de tu página de Facebook, atendidos en la bandeja de Whasalia.",
+    short: "Los mensajes directos de tu cuenta profesional de Instagram y de tu página de Facebook, conectados juntos con Facebook y atendidos en la bandeja de Whasalia.",
     body: [
       "Instagram Direct y Messenger son los mensajes privados de Instagram y de las páginas de Facebook. Ambos se conectan con la API oficial de Meta.",
-      "En Whasalia los conectas en Canales → Conectar canal, con «Continuar con Facebook»: eliges las páginas y cuentas de Instagram y pulsas «Conectar seleccionados». Instagram debe ser una cuenta profesional vinculada a una página, y en la app de Instagram debes activar «Permitir acceso a los mensajes».",
-      "Así atiendes Instagram y Facebook junto a WhatsApp, con el mismo equipo, los mismos agentes de IA y las respuestas automáticas a comentarios.",
+      "En Whasalia los dos se conectan con el mismo botón, «Continuar con Facebook»: en «Elige qué conectar» marcas las páginas (Messenger) y las cuentas de Instagram vinculadas a ellas, y pulsas «Conectar seleccionados». Cada página y cada cuenta de Instagram queda como un canal aparte, con su propio agente de IA.",
+      "Así atiendes Instagram y Facebook junto a WhatsApp y Telegram, con el mismo equipo, los mismos agentes de IA y las respuestas automáticas a comentarios.",
+    ],
+  },
+  "instagram-direct": {
+    term: "Instagram Direct",
+    short: "Los mensajes directos de tu cuenta profesional de Instagram, atendidos en la bandeja de Whasalia.",
+    body: [
+      "Instagram Direct es la bandeja de mensajes privados de Instagram. Una empresa puede conectarla a un sistema con la API oficial de Meta, si la cuenta es profesional y está vinculada a una página de Facebook.",
+      "En Whasalia la conectas en Canales → Conectar canal → Instagram, con «Continuar con Facebook». Antes, en la app de Instagram, activa «Permitir acceso a los mensajes». Recibes textos, fotos, videos, audios y reacciones, y respondes desde la bandeja con tu equipo o un agente de IA.",
+      "Puedes responder con mensajes libres hasta 24 horas después del último mensaje del cliente. Instagram no tiene plantillas: pasado ese plazo, debes esperar a que el cliente vuelva a escribir.",
+    ],
+  },
+  messenger: {
+    term: "Messenger",
+    short: "Los mensajes privados de tu página de Facebook, atendidos en la bandeja de Whasalia.",
+    body: [
+      "Messenger es el chat de Facebook. Cuando alguien le escribe a tu página, el mensaje llega por Messenger. Se conecta a un sistema con la API oficial de Meta.",
+      "En Whasalia lo conectas en Canales → Conectar canal → Messenger, con «Continuar con Facebook»: eliges las páginas que administras y pulsas «Conectar seleccionados». Cada página es un canal con su propio agente de IA.",
+      "Como en Instagram, puedes responder con mensajes libres hasta 24 horas después del último mensaje del cliente. También puedes responder solo los comentarios de tus publicaciones de Facebook y escribirle por privado a quien comentó.",
     ],
   },
   "bot-de-telegram": {
     term: "Bot de Telegram",
     short: "Un bot de Telegram de tu negocio conectado a Whasalia para recibir y responder mensajes desde la bandeja.",
     body: [
-      "Telegram permite crear bots gratis con @BotFather. Cada bot tiene un enlace que tus clientes abren para escribirte.",
-      "En Whasalia lo conectas en Canales → Conectar canal → Telegram: creas el bot en @BotFather, copias el token que te da y lo pegas. Con Telegram Premium también puedes contestar los chats de tu cuenta personal a través del bot (Telegram Business).",
-      "Es un canal sin aprobaciones ni costos de mensajes, útil si tus clientes ya usan Telegram.",
+      "Telegram permite crear bots gratis con @BotFather. Cada bot tiene un enlace (t.me/…) que tus clientes abren para escribirte.",
+      "En Whasalia lo conectas en Canales → Conectar canal → Telegram: creas el bot en @BotFather, copias el token que te da, lo pegas en «Token del bot» y pulsas «Conectar». Recibes textos, fotos, audios, documentos y más, y respondes desde la bandeja con tu equipo o un agente de IA. Con Telegram Premium también puedes contestar los chats de tu cuenta personal a través del bot (Telegram Business).",
+      "Es un canal sin aprobaciones, sin costo por mensaje y sin ventana de 24 horas. Eso sí, un bot no puede escribir primero: el cliente debe abrir el bot y escribirle.",
+    ],
+  },
+  "telegram-business": {
+    term: "Telegram Business",
+    short: "La función de Telegram Premium que deja que tu bot conteste los chats de tu cuenta personal de Telegram.",
+    body: [
+      "Telegram Business es parte de Telegram Premium. Permite conectar un bot a tu cuenta personal para que atienda tus chats en tu nombre.",
+      "En Whasalia activas Business Mode en @BotFather y luego, en Telegram, vas a Ajustes → Telegram Business → Chatbots y agregas tu bot. Tus chats llegan a la bandeja como un canal aparte llamado «Cuenta personal» y las respuestas salen con tu nombre. Lo que escribes desde el celular también se ve en la bandeja y pausa a la IA en ese chat.",
+      "La cuenta personal cuenta como una segunda cuenta de Telegram, así que necesitas el plan mensual. El bot solo ve los mensajes nuevos, no los chats anteriores.",
+    ],
+  },
+  "menu-de-bienvenida": {
+    term: "Menú de bienvenida",
+    short: "Las opciones que recibe un cliente al escribir por primera vez a un canal, para que lo atienda el agente de IA o la persona correcta.",
+    body: [
+      "Un menú de bienvenida pregunta al cliente qué busca (por ejemplo Productos, Soporte o Citas) antes de atenderlo. Así cada caso llega a quien corresponde.",
+      "En Whasalia se configura por canal: en Canales, en la tarjeta del canal, pulsa «Configurar» en «Menú de bienvenida». Escribes la pregunta y hasta 10 opciones, y para cada una eliges quién la atiende: un agente de IA o tu equipo humano. En WhatsApp, hasta 3 opciones se envían como botones y de 4 a 10, como lista. En Telegram se envían como botones. En Instagram, Messenger y el chat web se adapta como respuestas rápidas o menú numerado.",
+      "Si está activo, el menú tiene prioridad sobre el agente del canal en las conversaciones nuevas.",
     ],
   },
   // Bandeja
@@ -180,7 +216,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "Las acciones masivas ahorran tiempo cuando hay que ordenar muchos chats, por ejemplo después de una campaña.",
       "En Whasalia pulsas «Seleccionar» en la bandeja, marcas las conversaciones (o «Seleccionar las N») y eliges: Asignar, Quitar asignación, Transferir a grupo, Etiquetar, Estado, Resolver, Marcar no leídas o Marcar leídas.",
-      "Al terminar ves cuántas se actualizaron. Si alguna no se pudo cambiar, se indica.",
+      "Al etiquetar varios chats, la etiqueta también queda en el cliente de cada uno. Al terminar ves cuántas se actualizaron. Si alguna no se pudo cambiar, se indica.",
     ],
   },
   "firma-del-agente": {
@@ -215,7 +251,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     term: "Roles",
     short: "Propietario, Administrador y Agente: definen qué puede hacer cada persona en Whasalia.",
     body: [
-      "Un rol agrupa permisos. En Whasalia hay tres: Propietario (quien creó el negocio), Administrador y Agente.",
+      "Un rol agrupa permisos. En Whasalia hay tres: Propietario, Administrador y Agente. Quien crea el negocio queda como propietario, y puede haber más de uno.",
       "Los agentes atienden chats; los administradores además configuran el negocio, conectan canales, ven todas las conversaciones y manejan Facturación, Miembros, Integraciones y Respaldo. A cada agente le eliges qué secciones ve, qué conversaciones ve en la bandeja y si puede ver el teléfono y el correo de los clientes.",
       "Los usuarios son ilimitados en todos los planes y no se cobra por persona, así que puedes invitar a todo tu equipo con el rol que le corresponda.",
     ],
@@ -243,7 +279,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "Qué conversaciones ve un agente en la bandeja: todas, solo las asignadas a él o las de sus grupos.",
     body: [
       "El alcance de bandeja limita lo que cada agente ve, para que se concentre en lo suyo o para proteger información.",
-      "En Whasalia se define en Ajustes → Miembros → Permisos, en «Qué conversaciones ve en la Bandeja»: Todas las conversaciones, Solo las asignadas a él/ella, o Las de sus grupos (y las asignadas a él/ella). También aplica a contadores, búsqueda, notificaciones, la app móvil y el Conector MCP.",
+      "En Whasalia se define en Ajustes → Miembros → Permisos, en «Qué conversaciones ve en la Bandeja»: Todas las conversaciones, Solo las asignadas a él/ella, o Las de sus grupos (y las asignadas a él/ella). También aplica a contadores, búsqueda, notificaciones y el Conector MCP. Se elige cuando la persona ya se unió al negocio, no al invitarla.",
       "Los administradores siempre ven todas las conversaciones.",
     ],
   },
@@ -327,7 +363,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "En Whasalia solo se paga lo automático, y se mide en créditos. Atender a mano nunca cuesta nada, sin importar cuántas personas tenga tu equipo.",
       "Usan créditos: las respuestas y acciones de la IA (respuestas, seguimientos con IA, resúmenes, respuestas sugeridas, transcripción de audios, lectura de imágenes, datos guardados en el CRM), cada comentario respondido automáticamente (1 crédito, siempre), cada flujo recorrido por un cliente (1 crédito, sin importar los pasos), cada mensaje de una automatización (1 crédito) y cada recordatorio de cita (1 crédito). La lista completa con el costo de cada acción está en Ajustes → Facturación → «Ver consumo».",
-      "El plan gratis trae créditos de regalo para probar la IA y el plan mensual incluye 1.000 créditos al mes. Si se acaban, la IA se pausa y los mensajes llegan a la bandeja para tu equipo.",
+      "El plan gratis trae créditos de regalo para probar la IA y el plan mensual incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios). Si se acaban, la IA se pausa y los mensajes llegan a la bandeja para tu equipo.",
     ],
   },
   "creditos-adicionales": {
@@ -359,10 +395,10 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
   },
   "plan-mensual": {
     term: "Plan mensual",
-    short: "El plan pago de Whasalia en soles: 1.000 créditos al mes, cuentas ilimitadas de cada servicio y créditos adicionales si se acaban.",
+    short: "El plan pago de Whasalia en soles: un paquete de créditos cada mes, cuentas ilimitadas de cada servicio y créditos adicionales si se acaban.",
     body: [
       "El plan mensual se paga en soles con tarjeta, a través de Culqi, y se renueva cada mes. El precio actual está en la página de Precios.",
-      "Incluye 1.000 créditos al mes, cuentas ilimitadas de cada servicio, Marian sin costo por pregunta, exportaciones a CSV y respaldos. Si se acaban los créditos, siguen créditos adicionales que se cobran proporcionalmente en la factura siguiente, hasta tu límite de consumo extra. Te suscribes con el botón «Suscribirme» de la barra superior o en Ajustes → Facturación.",
+      "Incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios), cuentas ilimitadas de cada servicio, Marian sin costo por pregunta, exportaciones a CSV y respaldos. Si se acaban los créditos, siguen créditos adicionales que se cobran proporcionalmente en la factura siguiente, hasta tu límite de consumo extra. Te suscribes con el botón «Suscribirme» de la barra superior o en Ajustes → Facturación.",
       "No se cobra por usuario. Puedes cancelar cuando quieras y el plan sigue activo hasta el fin del periodo pagado.",
     ],
   },
@@ -400,7 +436,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "Un contacto es una persona con la que tu negocio habla o quiere hablar.",
       "En Whasalia los contactos se crean solos cuando alguien escribe por un canal, o los agregas a mano o importándolos desde un archivo CSV en Contactos. Cada uno guarda sus datos, etiquetas, campos personalizados, origen, negocios y tareas.",
-      "Si un mismo cliente te escribió por dos canales, puedes unir ambos contactos.",
+      "Si un mismo cliente te escribió por dos canales, puedes unir ambos contactos. La lista de Contactos no se exporta desde ahí: para sacar una copia, un administrador descarga un respaldo.",
     ],
   },
   etiqueta: {
@@ -491,6 +527,69 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
       "Un mismo cliente puede escribirte por varios canales y quedar como dos contactos. Fusionarlos junta su historia.",
       "En Whasalia, desde la ficha del contacto, usas «Unir con otro contacto», buscas el otro y eliges qué valor conservar en cada dato. Todo el historial pasa al contacto que se queda y el otro se elimina.",
       "Así ves todas las conversaciones, negocios y pedidos del cliente en un solo lugar.",
+    ],
+  },
+  "importar-contactos": {
+    term: "Importar contactos",
+    short: "Subir un archivo CSV con teléfonos para crear muchos contactos de una vez.",
+    body: [
+      "Importar sirve para traer a Whasalia la lista de clientes que ya tenías en Excel, en otro CRM o en tu celular.",
+      "En Whasalia vas a Contactos → «Importar» y subes un CSV separado por comas. La columna «telefono» es obligatoria; «nombre», «correo» y «empresa» son opcionales (también se aceptan los encabezados en inglés phone, name, email y company). Ves una vista previa y confirmas con «Importar N contactos». Al final se indica cuántos se importaron y cuántos tuvieron error.",
+      "Incluye el código de país en cada teléfono, por ejemplo +51 para Perú, para que el número coincida cuando el cliente te escriba por WhatsApp.",
+    ],
+  },
+  "motivo-de-perdida": {
+    term: "Motivo de pérdida",
+    short: "La razón por la que se perdió un negocio, como «Precio» o «Eligió a la competencia»; se elige al marcarlo como perdido.",
+    body: [
+      "Registrar por qué se pierden las ventas muestra qué corregir: precios, tiempos de respuesta, stock o seguimiento.",
+      "En Whasalia, al pulsar «Marcar perdido» en un negocio, eliges el motivo en «¿Por qué se perdió?» y puedes agregar un comentario; si eliges «Otro», el comentario es obligatorio. Vienen cinco motivos: Precio, Eligió a la competencia, Sin respuesta, No era el momento y Otro. Un administrador edita la lista en Embudos → «Administrar embudo» → «Motivos de pérdida», y con «Restablecer predeterminados» vuelve a la lista original.",
+      "No confundir con el motivo de cierre, que se elige al resolver una conversación en la bandeja.",
+    ],
+  },
+  "valor-ponderado": {
+    term: "Valor ponderado",
+    short: "El ingreso que puedes esperar de un embudo: el valor de cada negocio abierto multiplicado por la probabilidad de su etapa.",
+    body: [
+      "El valor total de un embudo suma todas las oportunidades como si se fueran a cerrar. El valor ponderado es más realista, porque un negocio recién llegado vale menos que uno en negociación.",
+      "En Whasalia aparece arriba del tablero de Embudos. La primera etapa cuenta alrededor de 10 % y la probabilidad sube con cada etapa hasta 90 %; los ganados cuentan 100 % y los perdidos no se suman.",
+      "Junto a él ves Negocios, Valor del embudo, Ticket promedio, Ganados este mes y Perdidos este mes.",
+    ],
+  },
+  "prioridad-de-conversacion": {
+    term: "Prioridad de conversación",
+    short: "Baja, Normal, Alta o Urgente: marca qué chats atender primero en la bandeja.",
+    body: [
+      "La prioridad ayuda al equipo a atender primero los casos importantes, como un reclamo o un cliente grande, aunque no sean los más recientes.",
+      "En Whasalia la cambias con «Cambiar prioridad» en la cabecera de la conversación. En la lista de la bandeja puedes filtrar por prioridad y ordenar con «Prioridad (urgentes primero)». El historial del chat muestra quién cambió la prioridad.",
+      "Todas las conversaciones empiezan con prioridad Normal.",
+    ],
+  },
+  "atencion-requerida": {
+    term: "Atención requerida",
+    short: "Los chats que esperan a una persona porque el agente de IA pasó la conversación al equipo.",
+    body: [
+      "Cuando la IA no puede resolver algo, o el cliente pide hablar con una persona, la conversación queda esperando a alguien del equipo.",
+      "En Whasalia esos chats se juntan en la vista Atención de la bandeja. Debajo de «Bandeja», en el menú lateral, aparece «Atención requerida» con cuántos chats esperan; al pulsarlo abres esa vista. Si la conversación queda asignada a alguien, esa persona recibe la notificación «La IA pide una persona»; si no, la reciben las personas disponibles de su grupo o del equipo.",
+      "El chat sale de esa vista cuando alguien del equipo responde o cuando la conversación se resuelve.",
+    ],
+  },
+  "agenda-automatica": {
+    term: "Agenda automática (Enviar agenda)",
+    short: "Enviar al cliente los días y horas libres para que elija su cita tocando opciones en el chat, sin la IA y sin créditos.",
+    body: [
+      "La agenda automática permite que el cliente reserve solo, sin ir y venir de mensajes para encontrar un horario.",
+      "En Whasalia, con las reservas activas, pulsas «Enviar agenda» en la caja de respuesta del chat. Eliges el «Servicio» (o «Que el cliente elija») y «Quién atiende» (o «Cualquiera con horario libre»); en inmobiliarias, también «Qué se visita». El cliente toca el día y la hora, y la cita aparece en el chat y en tus reservas.",
+      "No usa la IA ni gasta créditos. En WhatsApp solo se puede enviar dentro de la ventana de 24 horas.",
+    ],
+  },
+  "llamadas-de-whatsapp": {
+    term: "Llamadas de WhatsApp",
+    short: "Llamadas de voz que tus clientes hacen a tu número de WhatsApp y que tu equipo contesta desde el navegador.",
+    body: [
+      "Con las llamadas activadas, tus clientes ven el botón de llamar en tu chat de WhatsApp, igual que con cualquier contacto.",
+      "En Whasalia un administrador las activa en Canales, en el recuadro «Llamadas de WhatsApp» de la tarjeta del número, con «Activar llamadas». La llamada suena en el panel de las personas que ven esa conversación, y la primera que pulsa «Contestar» la atiende con el micrófono de su computadora.",
+      "Meta solo las permite en números conectados únicamente a la API (no en coexistencia) y con un límite de mensajes de 2.000 destinatarios únicos al día o más.",
     ],
   },
   // Ventas
@@ -686,6 +785,61 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
       "Así puedes consultar o actualizar tu CRM desde tu asistente de IA de siempre. Cada mensaje enviado a un cliente desde el conector usa 1 crédito.",
     ],
   },
+  // Ajustes y permisos
+  propietario: {
+    term: "Propietario",
+    short: "El rol más alto de un negocio en Whasalia: puede hacer todo, incluso manejar a los administradores y a otros propietarios.",
+    body: [
+      "El propietario es el responsable del negocio en Whasalia. Quien crea el negocio queda como propietario, y puede haber más de uno.",
+      "Solo un propietario puede invitar administradores, cambiar el rol de un administrador o de otro propietario, nombrar nuevos propietarios y quitar a administradores o propietarios del negocio. Lo hace en Ajustes → Miembros, con el selector de rol de cada persona. Un negocio siempre necesita al menos un propietario: al último no se le puede quitar ni cambiar el rol.",
+      "Como los administradores, el propietario ve todo el panel, todas las conversaciones y los datos completos de los clientes.",
+    ],
+  },
+  "permisos-de-configuracion": {
+    term: "Permisos de configuración",
+    short: "Permisos que se dan a un agente, uno por uno, para cambiar plantillas, etiquetas, campos, grupos o la configuración del negocio, o para usar el Conector MCP.",
+    body: [
+      "Un agente usa lo que el negocio ya tiene configurado, pero no lo cambia. Los permisos de configuración le abren partes concretas de esa configuración.",
+      "En Whasalia están en el grupo «Configuración» de «Qué puede ver», al invitar a un agente o en Ajustes → Miembros → Permisos: «Plantillas de WhatsApp», «Etiquetas», «Campos personalizados», «Grupos», «Configuración del negocio» y «Conector MCP (Claude, ChatGPT…)». Con cada uno, el agente puede crear y cambiar eso mismo; sin él, solo lo usa.",
+      "Nunca vienen incluidos en «Todo»: se marcan uno por uno. Créditos, Facturación, Integraciones, Respaldo y Miembros siguen siendo solo de administradores.",
+    ],
+  },
+  "nombres-personalizados": {
+    term: "Nombres personalizados",
+    short: "Cómo llama tu negocio a su equipo, sus servicios, sus reservas y sus clientes, por ejemplo Turnos o Pacientes.",
+    body: [
+      "Cada rubro usa sus propias palabras: una clínica atiende pacientes, un restaurante toma reservas y una barbería da turnos.",
+      "En Whasalia se cambian en Ajustes → Configuración del negocio → Industria y módulos, en «Nombres personalizados»: Equipo, Servicio, Reserva y Cliente, cada uno en singular y en plural. Si dejas uno vacío, se usa el nombre sugerido para tu tipo de negocio.",
+      "Así tu equipo ve en el panel el vocabulario de siempre, por ejemplo en el menú lateral.",
+    ],
+  },
+  "fechas-especiales": {
+    term: "Fechas especiales",
+    short: "Feriados, cierres o días con un horario distinto al de siempre, para que la agenda y la IA los respeten.",
+    body: [
+      "El horario semanal no lo cubre todo: feriados, un inventario o un día que abres más tarde.",
+      "En Whasalia las agregas en Ajustes → Configuración del negocio → Horarios, en «Fechas especiales»: eliges la fecha, si está «Cerrado todo el día» o abre con otro horario, y un motivo opcional, por ejemplo «Día festivo».",
+      "Tus agentes de IA las tienen en cuenta: no ofrecen citas cuando estás cerrado y, si ese día tienes otro horario, ofrecen solo ese.",
+    ],
+  },
+  "negocio-workspace": {
+    term: "Negocio (espacio de trabajo)",
+    short: "Cada negocio de tu cuenta tiene sus propios canales, contactos, equipo, configuración, plan y créditos.",
+    body: [
+      "Con una sola cuenta de Whasalia puedes administrar más de un negocio, por ejemplo dos locales o dos marcas.",
+      "En Whasalia cambias de negocio pulsando su nombre, arriba en el menú lateral, y creas otro con «Crear negocio». Cada negocio tiene sus propios canales, contactos, equipo y configuración, y también su propio plan y sus propios créditos. Quien lo crea queda como propietario.",
+      "Así los clientes y las conversaciones de un negocio no se mezclan con los de otro.",
+    ],
+  },
+  "respuesta-rapida-compartida": {
+    term: "Respuesta rápida compartida",
+    short: "Una respuesta rápida que un administrador pone a disposición de todo el equipo.",
+    body: [
+      "Las respuestas rápidas pueden ser personales o compartidas. Una personal solo la ve y la usa quien la creó; una compartida la usa todo el equipo.",
+      "En Whasalia, al crear o editar una respuesta en Ajustes → Respuestas rápidas, un administrador marca «Compartir con todo el equipo». En la lista cada una dice «Compartida» o «Personal». Solo los administradores pueden compartir respuestas y cambiar o borrar las compartidas.",
+      "Sirven para que todos respondan igual lo de siempre: horarios, medios de pago o la dirección del local.",
+    ],
+  },
 }
 
 export const HELP_ES: Record<string, HelpText> = {
@@ -699,7 +853,13 @@ export const HELP_ES: Record<string, HelpText> = {
           "Entra a whasalia.com y pulsa «Regístrate gratis».",
           "Escribe tu nombre completo, el nombre del negocio, el tipo de negocio, tu país, tu correo y una contraseña.",
           "Pulsa «Enviar código» y escribe el código de 6 dígitos que llega a tu correo.",
-          "Listo: entras al panel. Si aparece «Continuar con Google», también puedes registrarte con tu cuenta de Google y luego completar los datos del negocio.",
+          "Listo: entras al panel. Si aparecen «Continuar con Google» o «Continuar con Facebook», también puedes registrarte con esa cuenta y luego completar los datos del negocio.",
+        ],
+      },
+      {
+        heading: "El asistente «Configura tu negocio»",
+        paragraphs: [
+          "Al entrar se abre el asistente «Configura tu negocio», que te pide lo más importante paso a paso: tu negocio, contacto, horario, qué vendes, preguntas frecuentes y tu agente de IA. Si prefieres hacerlo después, pulsa «Lo configuraré luego» y retómalo desde el Panel con «Continuar configuración».",
         ],
       },
       {
@@ -736,22 +896,24 @@ export const HELP_ES: Record<string, HelpText> = {
   },
   "conectar-whatsapp": {
     title: "Conectar WhatsApp (coexistencia y número nuevo)",
-    summary: "Conecta tu número de WhatsApp a Whasalia con la API oficial de Meta, conservando la app del celular (coexistencia) o como número solo API.",
+    summary: "Conecta tu número de WhatsApp a Whasalia con la API oficial de Meta: conservando la app WhatsApp Business del celular (coexistencia) o como número solo API.",
     sections: [
       {
         heading: "Antes de empezar",
         bullets: [
           "Necesitas ser administrador del negocio en Whasalia.",
-          "Ten a mano tu cuenta de Facebook: Meta te pedirá iniciar sesión.",
+          "Ten a mano tu cuenta de Facebook: Meta te pedirá iniciar sesión y elegir o crear tu cuenta de WhatsApp Business.",
           "Whasalia usa solo la API oficial de Meta (Cloud API) con su registro integrado. No usa WhatsApp Web ni apps no oficiales.",
-          "En el plan gratis puedes conectar 1 número de WhatsApp; con el plan mensual, los que quieras.",
+          "Un número solo puede estar conectado en un negocio de Whasalia a la vez.",
+          "En el plan gratis puedes conectar 1 número de WhatsApp. Con el plan mensual conectas los que quieras: cada número tiene su propia tarjeta en Canales, su agente de IA y su menú de bienvenida.",
         ],
       },
       {
         heading: "Elige cómo conectar tu número",
         bullets: [
-          "Coexistencia: para el número que ya usas en la app WhatsApp Business. Sigue funcionando en el celular y además llega a Whasalia. Traes tus contactos y el historial de chats (hasta 6 meses). Necesitas la app WhatsApp Business 2.24.17 o superior y abrirla al menos una vez cada 14 días. Las llamadas de WhatsApp siguen llegando al celular.",
-          "Solo API de WhatsApp (Cloud API): el número funciona solo en Whasalia, sin la app. Recibes y contestas llamadas de WhatsApp desde la bandeja y tienes más capacidad de envío. Se verifica con un código por SMS o llamada. Si el número ya está en WhatsApp, primero debes eliminar esa cuenta en la app; el historial del celular no se trae.",
+          "Coexistencia: app WhatsApp Business + Whasalia. Para el número que ya usas en la app WhatsApp Business. Sigue funcionando en el celular y además llega a Whasalia. Traes tus contactos y el historial de chats (hasta 6 meses). Necesitas la app WhatsApp Business 2.24.17 o superior y abrirla al menos una vez cada 14 días.",
+          "Límites de Meta en coexistencia: las llamadas de WhatsApp siguen llegando al celular; máximo 20 mensajes por segundo; no se sincronizan grupos, mensajes temporales ni de una sola vista; las listas de difusión quedan en solo lectura; y se desvinculan los dispositivos vinculados, como WhatsApp Web.",
+          "Solo API de WhatsApp (Cloud API): el número funciona solo en Whasalia, sin la app. Puedes recibir y contestar llamadas de WhatsApp desde la bandeja y tienes más capacidad de envío (hasta 80 mensajes por segundo). Se verifica con un código por SMS o llamada. Si el número ya está en WhatsApp, primero debes eliminar esa cuenta en la app; el historial del celular no se trae.",
         ],
       },
       {
@@ -760,51 +922,200 @@ export const HELP_ES: Record<string, HelpText> = {
           "Ve a Canales y pulsa «Conectar canal».",
           "Elige WhatsApp.",
           "En «¿Cómo quieres conectar tu número?», elige «Coexistencia: app WhatsApp Business + Whasalia» o «Solo API de WhatsApp (Cloud API)».",
-          "Opcional: escribe el PIN de verificación en dos pasos de 6 dígitos si tu número ya tiene uno.",
+          "Solo API: si tu número ya tiene verificación en dos pasos, escribe su PIN de 6 dígitos en «PIN de verificación en dos pasos (opcional)». Si no tiene, Whasalia crea uno y lo guarda cifrado.",
+          "Opcional: en «Agente de IA» elige el agente que responderá en este número, o deja «Sin agente (solo humanos)».",
           "Pulsa «Conectar WhatsApp». Se abre una ventana de Meta: inicia sesión con Facebook y elige o crea tu cuenta de WhatsApp Business y el número.",
-          "En coexistencia, escanea con la app WhatsApp Business el código QR que te muestra Meta. En número nuevo, escribe el código que llega por SMS o llamada.",
-          "Al terminar verás el número conectado en Canales.",
+          "En coexistencia, escanea con la app WhatsApp Business el código QR que te muestra Meta. En solo API, escribe el código que llega por SMS o llamada.",
+          "Al terminar, Whasalia confirma la conexión y el número aparece en Canales.",
         ],
       },
       {
         heading: "Después de conectar",
         bullets: [
-          "En coexistencia, lo que respondes desde el celular aparece en la bandeja como «Enviado desde el celular» y el agente de IA se pausa en esa conversación. Mantén la app abierta unos minutos para que lleguen los contactos y el historial.",
+          "En coexistencia, mantén la app abierta unos minutos: llegan tus contactos y el historial de chats, marcado como «Historial importado». Lo que respondes desde el celular aparece en la bandeja como «Enviado desde el celular (WhatsApp Business)».",
+          "Agente de IA: en la tarjeta del número, elígelo en «Agente de IA». Con «Sin agente (solo humanos)» atiende solo tu equipo. Cuando alguien responde desde la bandeja o, en coexistencia, desde el celular, la IA se pausa en esa conversación.",
+          "Menú de bienvenida: pulsa «Configurar» en la tarjeta para que el cliente elija una opción al escribir por primera vez y lo atienda el agente o la persona que elegiste.",
           "Para enviar plantillas, agrega un método de pago en WhatsApp Manager. Meta cobra las plantillas según sus tarifas oficiales; Whasalia no añade recargo.",
-          "Para que la IA responda, edita el canal en Canales y elige un agente de IA.",
+          "Llamadas: en un número solo API, el recuadro «Llamadas de WhatsApp» de la tarjeta tiene «Activar llamadas». Las llamadas suenan en la bandeja y se contestan desde el navegador. Meta pide que el número tenga un límite de mensajes de 2.000 destinatarios únicos al día o más.",
+          "Con «Editar», en el menú de la tarjeta, cambias el nombre y el propósito del canal (por ejemplo Ventas o Soporte).",
+        ],
+      },
+      {
+        heading: "Qué recibes y qué puedes enviar",
+        bullets: [
+          "Recibes textos, fotos, videos, audios y notas de voz, documentos, stickers, ubicaciones, respuestas a botones, reacciones y pedidos hechos desde el catálogo de WhatsApp.",
+          "Desde la bandeja envías texto, imágenes, videos, audios y PDF de hasta 16 MB, y puedes reaccionar a los mensajes.",
+          "Los mensajes con opciones, como el menú de bienvenida, se envían con botones o listas de WhatsApp.",
+          "Si el cliente llega desde un anuncio de clic a WhatsApp o desde un enlace de campaña, Whasalia guarda ese origen en el contacto.",
+        ],
+      },
+      {
+        heading: "Ventana de 24 horas y plantillas",
+        paragraphs: [
+          "Puedes escribir mensajes libres hasta 24 horas después del último mensaje del cliente. En la conversación ves cuánto tiempo queda.",
+          "Cuando la ventana vence, la caja de respuesta muestra «Ventana vencida: usa una plantilla». Pulsa «Enviar plantilla», elige una plantilla aprobada y completa sus variables. Las plantillas se crean en Ajustes → Plantillas y Meta las revisa antes de aprobarlas. También sirven para escribirle primero a un cliente y para las difusiones.",
+        ],
+      },
+      {
+        heading: "Pausar o reactivar el canal",
+        paragraphs: [
+          "Si necesitas dejar de atender por un canal un tiempo sin eliminarlo, un administrador abre el menú de su tarjeta en Canales y pulsa «Pausar». Funciona igual en todos los canales.",
+          "Mientras el canal está «En pausa», Whasalia ignora lo que llega por él (mensajes, comentarios y llamadas), no responde (ni la IA, ni los flujos, ni las automatizaciones) y no se puede enviar nada desde la bandeja por ese canal. La tarjeta lo explica con un aviso. Lo que llegó durante la pausa no aparece después en la bandeja.",
+          "Para volver a atender, pulsa «Reactivar» en el mismo menú.",
+        ],
+      },
+      {
+        heading: "Desconectar y problemas comunes",
+        bullets: [
+          "Para desconectar un número, abre el menú de su tarjeta y pulsa «Eliminar». Las conversaciones se conservan marcadas como «cuenta desconectada»; si vuelves a conectar el mismo número, regresan a él.",
+          "«No se pudo cargar el SDK de Facebook»: desactiva el bloqueador de anuncios o de contenido en Whasalia y vuelve a intentarlo.",
+          "«Se canceló la conexión con Facebook» o «No recibimos la cuenta de WhatsApp desde Facebook»: la ventana de Meta se cerró antes de terminar. Empieza de nuevo y completa todos los pasos.",
+          "El número ya está conectado: un número solo puede estar en un negocio de Whasalia. Elimínalo primero del otro negocio.",
+          "La tarjeta muestra «Error» con un aviso de que no se pudo registrar el número: revisa el PIN de verificación en dos pasos, elimina el canal y vuelve a conectarlo.",
+          "Coexistencia: si ves «No se pudo solicitar el historial de chats», los mensajes nuevos igual llegan. Recuerda abrir la app al menos una vez cada 14 días.",
+          "No puedes enviar plantillas: revisa que estén aprobadas en Ajustes → Plantillas y que tu cuenta tenga un método de pago en WhatsApp Manager.",
         ],
       },
     ],
   },
-  "conectar-instagram-y-messenger": {
-    title: "Conectar Instagram y Messenger",
-    summary: "Recibe en la bandeja de Whasalia los mensajes directos de tu cuenta profesional de Instagram y de tu página de Facebook.",
+  "conectar-instagram": {
+    title: "Conectar Instagram",
+    summary: "Recibe y responde en la bandeja de Whasalia los mensajes directos de tu cuenta profesional de Instagram, y responde solo los comentarios de tus publicaciones.",
     sections: [
       {
         heading: "Requisitos",
         bullets: [
-          "Ser administrador del negocio en Whasalia y administrar la página de Facebook.",
-          "Instagram debe ser una cuenta profesional vinculada a una página de Facebook.",
+          "Ser administrador del negocio en Whasalia.",
+          "Una cuenta profesional de Instagram vinculada a una página de Facebook que tú administres.",
           "En la app de Instagram, con la cuenta del negocio, ve a Configuración → Mensajes y respuestas a historias → Herramientas conectadas y activa «Permitir acceso a los mensajes». Sin esto, los mensajes directos no llegan a Whasalia.",
+          "Una cuenta de Instagram solo puede estar conectada en un negocio de Whasalia a la vez.",
+          "En el plan gratis puedes conectar 1 cuenta de Instagram; con el plan mensual, las que quieras.",
         ],
       },
       {
         heading: "Pasos",
         steps: [
           "Ve a Canales y pulsa «Conectar canal».",
-          "Elige Instagram o Messenger.",
-          "Pulsa «Continuar con Facebook» e inicia sesión.",
-          "Selecciona las páginas (Messenger) y las cuentas de Instagram que quieres atender.",
-          "Pulsa «Conectar seleccionados».",
+          "Elige Instagram.",
+          "Pulsa «Continuar con Facebook», inicia sesión y acepta los permisos. Si Facebook te pregunta qué páginas compartir, marca la página vinculada a tu Instagram.",
+          "De vuelta en Whasalia, en «Elige qué conectar», marca la cuenta (aparece como Instagram @usuario debajo de su página). Si quieres, marca también la página para atender Messenger.",
+          "Opcional: escribe un propósito y elige el agente de IA.",
+          "Pulsa «Conectar seleccionados». La cuenta aparece en Canales.",
         ],
       },
       {
-        heading: "Después de conectar",
+        heading: "Qué recibes y qué puedes enviar",
         bullets: [
-          "Los mensajes llegan a la Bandeja junto a WhatsApp y los demás canales.",
-          "Elige un agente de IA para cada canal desde Canales → Editar.",
-          "Configura respuestas automáticas a los comentarios de tus publicaciones en Automatizaciones → Comentarios. Cada comentario respondido automáticamente usa 1 crédito.",
-          "En el plan gratis puedes conectar 1 cuenta de Instagram y 1 página de Facebook; con el plan mensual, las que quieras.",
+          "Recibes textos, fotos, videos, audios, archivos y reacciones. Las respuestas a tus historias llegan como mensajes de texto.",
+          "Whasalia muestra el nombre y el @usuario del cliente cuando Meta los comparte.",
+          "Desde la bandeja envías texto, imágenes, videos, audios y PDF de hasta 16 MB, y puedes reaccionar a los mensajes. Instagram muestra el texto tal cual, sin negritas.",
+          "Los mensajes con opciones, como el menú de bienvenida, se ven como respuestas rápidas (hasta 13); con más opciones, como un menú numerado.",
+          "Si el cliente llega desde un anuncio o un enlace de campaña, Whasalia guarda ese origen en el contacto.",
+          "Comentarios: en Automatizaciones → Comentarios creas reglas que responden los comentarios de tus publicaciones y le escriben por privado a quien comentó. El mensaje privado se envía una sola vez por comentario, dentro de los 7 días (regla de Meta). Cada comentario respondido automáticamente usa 1 crédito.",
+        ],
+      },
+      {
+        heading: "Ventana de 24 horas",
+        paragraphs: [
+          "Puedes responder con mensajes libres hasta 24 horas después del último mensaje del cliente. En la conversación ves cuánto tiempo queda.",
+          "Instagram no tiene plantillas. Cuando la ventana vence, la caja de respuesta muestra «Ventana vencida: espera a que el cliente escriba»: solo podrás responder cuando el cliente vuelva a escribir.",
+        ],
+      },
+      {
+        heading: "Agente de IA y menú de bienvenida",
+        bullets: [
+          "En la tarjeta de la cuenta, en Canales, elige el agente en «Agente de IA». Puedes usar un agente distinto en cada canal, o «Sin agente (solo humanos)».",
+          "Con «Configurar» en «Menú de bienvenida», el cliente elige una opción al escribir por primera vez y lo atiende el agente o la persona que elegiste.",
+          "Cuando alguien del equipo responde, la IA se pausa en esa conversación.",
+        ],
+      },
+      {
+        heading: "Desconectar y volver a conectar",
+        bullets: [
+          "Para desconectar, abre el menú de la tarjeta y pulsa «Eliminar». Las conversaciones se conservan marcadas como «cuenta desconectada»; si vuelves a conectar la misma cuenta, regresan a ella. Las reglas de comentarios de esa cuenta se reactivan solas.",
+          "Para volver a conectar, por ejemplo para dar un permiso nuevo, elimina la cuenta y conéctala otra vez con «Continuar con Facebook». Mientras siga conectada aparece como «Ya conectado» y no se puede marcar.",
+        ],
+      },
+      {
+        heading: "Problemas comunes",
+        bullets: [
+          "Los mensajes directos no llegan: activa «Permitir acceso a los mensajes» en la app de Instagram (mira los requisitos).",
+          "«Sin cuenta de Instagram profesional vinculada.»: cambia la cuenta a profesional en Instagram y vincúlala a tu página de Facebook. Luego conecta de nuevo.",
+          "«Tu cuenta de Facebook no administra ninguna página (o no la seleccionaste).»: en la ventana de Facebook marca la página vinculada a tu Instagram, o pide acceso de administrador a esa página.",
+          "«Cancelaste el inicio de sesión o no concediste los permisos necesarios.»: vuelve a intentarlo y acepta todos los permisos que pide Facebook.",
+          "«La sesión de Facebook expiró o no se encontraron páginas.»: tienes 15 minutos para elegir qué conectar. Empieza otra vez desde «Conectar canal».",
+          "«Conectado en otro negocio»: esa cuenta ya está en otro negocio de Whasalia. Elimínala allí primero.",
+          "La tarjeta muestra un aviso de suscripción del webhook, o los mensajes dejan de salir con un error de token o de permisos: elimina la cuenta y conéctala de nuevo con «Continuar con Facebook».",
+          "Las reglas de comentarios dicen «Falta permiso: vuelve a conectar la cuenta en Canales»: elimina la cuenta y conéctala de nuevo para dar el permiso de comentarios.",
+        ],
+      },
+    ],
+  },
+  "conectar-messenger": {
+    title: "Conectar Messenger (página de Facebook)",
+    summary: "Recibe y responde en la bandeja de Whasalia los mensajes de tu página de Facebook, y responde solo los comentarios de tus publicaciones.",
+    sections: [
+      {
+        heading: "Requisitos",
+        bullets: [
+          "Ser administrador del negocio en Whasalia.",
+          "Administrar en Facebook la página que quieres atender.",
+          "Una página solo puede estar conectada en un negocio de Whasalia a la vez.",
+          "En el plan gratis puedes conectar 1 página de Facebook; con el plan mensual, las que quieras.",
+        ],
+      },
+      {
+        heading: "Pasos",
+        steps: [
+          "Ve a Canales y pulsa «Conectar canal».",
+          "Elige Messenger.",
+          "Pulsa «Continuar con Facebook», inicia sesión y acepta los permisos. Si Facebook te pregunta qué páginas compartir, marca las que quieres atender.",
+          "De vuelta en Whasalia, en «Elige qué conectar», marca Messenger en cada página. Si la página tiene una cuenta de Instagram vinculada, también puedes marcarla. Con «Seleccionar todo» marcas todas las disponibles.",
+          "Opcional: escribe un propósito y elige el agente de IA.",
+          "Pulsa «Conectar seleccionados». Cada página aparece en Canales como un canal aparte.",
+        ],
+      },
+      {
+        heading: "Qué recibes y qué puedes enviar",
+        bullets: [
+          "Recibes textos, fotos, videos, audios, archivos y ubicaciones. Whasalia muestra el nombre del cliente cuando Meta lo comparte.",
+          "Desde la bandeja envías texto, imágenes, videos, audios y PDF de hasta 16 MB. Messenger muestra el texto tal cual, sin negritas. En Messenger no se puede reaccionar a los mensajes desde Whasalia.",
+          "Los mensajes con opciones, como el menú de bienvenida, se ven como respuestas rápidas (hasta 13); con más opciones, como un menú numerado.",
+          "Si el cliente llega desde un anuncio o un enlace de campaña, Whasalia guarda ese origen en el contacto.",
+          "Comentarios: en Automatizaciones → Comentarios creas reglas que responden los comentarios de tus publicaciones de Facebook y le escriben por privado a quien comentó. El mensaje privado se envía una sola vez por comentario, dentro de los 7 días (regla de Meta). Cada comentario respondido automáticamente usa 1 crédito.",
+        ],
+      },
+      {
+        heading: "Ventana de 24 horas",
+        paragraphs: [
+          "Puedes responder con mensajes libres hasta 24 horas después del último mensaje del cliente. En la conversación ves cuánto tiempo queda.",
+          "Messenger no tiene plantillas en Whasalia. Cuando la ventana vence, la caja de respuesta muestra «Ventana vencida: espera a que el cliente escriba»: solo podrás responder cuando el cliente vuelva a escribir.",
+        ],
+      },
+      {
+        heading: "Agente de IA y menú de bienvenida",
+        bullets: [
+          "En la tarjeta de la página, en Canales, elige el agente en «Agente de IA». Cada página puede tener su propio agente, o «Sin agente (solo humanos)».",
+          "Con «Configurar» en «Menú de bienvenida», el cliente elige una opción al escribir por primera vez y lo atiende el agente o la persona que elegiste.",
+          "Cuando alguien del equipo responde, la IA se pausa en esa conversación.",
+        ],
+      },
+      {
+        heading: "Desconectar y volver a conectar",
+        bullets: [
+          "Para desconectar, abre el menú de la tarjeta y pulsa «Eliminar». Las conversaciones se conservan marcadas como «cuenta desconectada»; si vuelves a conectar la misma página, regresan a ella. Las reglas de comentarios de esa página se reactivan solas.",
+          "Para volver a conectar, por ejemplo para dar un permiso nuevo, elimina la página y conéctala otra vez con «Continuar con Facebook». Mientras siga conectada aparece como «Ya conectado» y no se puede marcar.",
+        ],
+      },
+      {
+        heading: "Problemas comunes",
+        bullets: [
+          "«Tu cuenta de Facebook no administra ninguna página (o no la seleccionaste).»: en la ventana de Facebook marca la página, o pide acceso de administrador a esa página.",
+          "«Cancelaste el inicio de sesión o no concediste los permisos necesarios.»: vuelve a intentarlo y acepta todos los permisos que pide Facebook.",
+          "«La sesión de Facebook expiró o no se encontraron páginas.»: tienes 15 minutos para elegir qué conectar. Empieza otra vez desde «Conectar canal».",
+          "«Conectado en otro negocio»: esa página ya está en otro negocio de Whasalia. Elimínala allí primero.",
+          "La tarjeta muestra un aviso de suscripción del webhook, o los mensajes dejan de salir con un error de token o de permisos: elimina la página y conéctala de nuevo con «Continuar con Facebook».",
+          "Las reglas de comentarios dicen «Falta permiso: vuelve a conectar la cuenta en Canales»: elimina la página y conéctala de nuevo para dar el permiso de comentarios.",
         ],
       },
     ],
@@ -841,6 +1152,86 @@ export const HELP_ES: Record<string, HelpText> = {
       },
     ],
   },
+  "conectar-telegram": {
+    title: "Conectar Telegram",
+    summary: "Conecta el bot de Telegram de tu negocio en minutos y atiende sus chats en la bandeja. Con Telegram Premium, también los chats de tu cuenta personal (Telegram Business).",
+    sections: [
+      {
+        heading: "Requisitos",
+        bullets: [
+          "Ser administrador del negocio en Whasalia.",
+          "Una cuenta de Telegram para crear el bot con @BotFather. Es gratis y no necesita aprobaciones.",
+          "Un bot solo puede estar conectado en un negocio de Whasalia a la vez. Si el bot estaba conectado a otro programa, dejará de recibir mensajes allí.",
+          "En el plan gratis puedes conectar 1 cuenta de Telegram; con el plan mensual, las que quieras.",
+        ],
+      },
+      {
+        heading: "Crear el bot y conectarlo",
+        steps: [
+          "En Telegram, abre @BotFather y escribe /newbot. En Whasalia tienes el botón «Abrir @BotFather».",
+          "Ponle un nombre (por ejemplo «Tienda Ana») y un usuario que termine en «bot» (por ejemplo TiendaAnaBot).",
+          "BotFather te responde con un token, parecido a 123456789:AAH… Cópialo completo.",
+          "En Whasalia ve a Canales, pulsa «Conectar canal» y elige Telegram.",
+          "Pega el token en «Token del bot». Opcional: cambia el nombre, escribe un propósito y elige el agente de IA.",
+          "Pulsa «Conectar». Verás el «Enlace de tu bot» (t.me/…): compártelo en tu web y redes para que tus clientes te escriban.",
+        ],
+      },
+      {
+        heading: "Qué recibes y qué puedes enviar",
+        bullets: [
+          "El cliente abre el enlace de tu bot y le escribe. Un bot no puede escribir primero: solo responde a quien ya le escribió.",
+          "Recibes textos, fotos, videos, videomensajes, GIF, notas de voz, audios, documentos, stickers, ubicaciones y contactos compartidos.",
+          "Solo se atienden chats privados: los mensajes de grupos y canales de Telegram no llegan a la bandeja.",
+          "Desde la bandeja envías texto, imágenes, videos, audios y PDF de hasta 16 MB. Se respetan las negritas y cursivas.",
+          "Los mensajes con opciones, como el menú de bienvenida, se ven como botones de Telegram.",
+        ],
+      },
+      {
+        heading: "Sin ventana de 24 horas",
+        paragraphs: [
+          "Telegram no tiene ventana de respuesta ni plantillas: puedes responder a un cliente cuando quieras, aunque haya escrito hace días. Telegram no cobra por los mensajes.",
+          "Si el cliente bloqueó el bot, tus mensajes no se entregan.",
+        ],
+      },
+      {
+        heading: "Agente de IA y menú de bienvenida",
+        bullets: [
+          "En la tarjeta del bot, en Canales, elige el agente en «Agente de IA», o «Sin agente (solo humanos)».",
+          "Con «Configurar» en «Menú de bienvenida», el cliente elige una opción al escribir por primera vez y lo atiende el agente o la persona que elegiste.",
+          "Cuando alguien del equipo responde, la IA se pausa en esa conversación.",
+        ],
+      },
+      {
+        heading: "Responder desde tu cuenta personal (Telegram Business)",
+        paragraphs: [
+          "Con Telegram Premium, tu bot puede contestar los chats de tu cuenta personal de Telegram. Esos chats llegan a la bandeja como un canal aparte llamado «Cuenta personal», y las respuestas salen con tu nombre.",
+        ],
+        steps: [
+          "En la tarjeta del bot, abre «Responder desde tu cuenta personal (Telegram Business)».",
+          "En @BotFather, abre tu bot → Bot Settings → Business Mode y actívalo.",
+          "En tu Telegram, ve a Ajustes → Telegram Business → Chatbots, agrega tu bot, elige qué chats atiende y activa «Responder a mensajes».",
+          "Listo: aparece el canal «Cuenta personal» en Canales. Si conectaste el bot antes de esta función, pulsa primero «Actualizar conexión» en la tarjeta del bot.",
+        ],
+        bullets: [
+          "La cuenta personal cuenta como una segunda cuenta de Telegram: necesitas el plan mensual. En el plan gratis no se crea ese canal.",
+          "Lo que escribes desde tu celular también se ve en la bandeja y pausa a la IA en ese chat.",
+          "El bot solo ve los mensajes nuevos, no los chats anteriores.",
+          "El canal empieza con el mismo agente de IA del bot; puedes cambiarlo en su tarjeta.",
+        ],
+      },
+      {
+        heading: "Desconectar y problemas comunes",
+        bullets: [
+          "Para desconectar, abre el menú de la tarjeta del bot y pulsa «Eliminar». El bot deja de enviar mensajes a Whasalia y también se elimina su canal «Cuenta personal». Las conversaciones se conservan marcadas como «cuenta desconectada»; si vuelves a conectar el mismo bot, regresan a él.",
+          "El token no es válido: copia el token completo que te dio @BotFather, con los números, los dos puntos y el resto.",
+          "Generaste un token nuevo en @BotFather: en la tarjeta del bot pulsa «Editar» y pégalo en «Nuevo token de acceso». Debe ser del mismo bot; si es de otro, conéctalo como un canal nuevo.",
+          "No llegan los chats de tu cuenta personal: revisa que Business Mode esté activo en @BotFather y pulsa «Actualizar conexión» en la tarjeta del bot.",
+          "La tarjeta dice «El bot no tiene permiso para responder»: en Telegram → Telegram Business → Chatbots, activa «Responder a mensajes».",
+          "Un cliente no recibe tus mensajes: puede que haya bloqueado el bot.",
+        ],
+      },
+    ],
+  },
   "invitar-equipo-y-permisos": {
     title: "Invitar a tu equipo y darle permisos",
     summary: "Suma a tu equipo sin costo por usuario y decide qué puede ver y hacer cada persona: rol, secciones, conversaciones y datos de contacto.",
@@ -848,8 +1239,8 @@ export const HELP_ES: Record<string, HelpText> = {
       {
         heading: "Roles",
         bullets: [
-          "Propietario: quien creó el negocio.",
-          "Administrador: configura el negocio, conecta canales, ve todo el panel y todas las conversaciones, y maneja Facturación, Miembros, Integraciones y Respaldo.",
+          "Propietario: puede hacer todo. Quien crea el negocio queda como propietario, y puede haber más de uno. Solo un propietario invita administradores, cambia el rol de administradores y propietarios, y los quita del negocio.",
+          "Administrador: configura el negocio, conecta canales, ve todo el panel y todas las conversaciones, maneja Créditos, Facturación, Integraciones y Respaldo, e invita y quita agentes.",
           "Agente: atiende chats y ve solo las secciones que le des.",
         ],
       },
@@ -857,18 +1248,36 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Invitar a una persona",
         steps: [
           "Ve a Ajustes → Miembros y pulsa «Invitar».",
-          "Escribe el correo de la persona y elige el rol.",
-          "Si es Agente, marca las secciones que podrá ver y decide si puede ver el teléfono y el correo de los clientes.",
+          "Escribe el correo de la persona y elige el rol: Agente o, si eres propietario, también Administrador.",
+          "Si es Agente, marca en «Qué puede ver» las secciones que podrá abrir (o «Todo») y decide si puede ver el teléfono y el correo de los clientes.",
           "Envía la invitación. Le llega un correo con el enlace para unirse.",
+        ],
+        paragraphs: [
+          "Mientras no la acepte, la invitación aparece en «Invitaciones pendientes», en la misma pestaña, con su fecha de vencimiento. Qué conversaciones ve en la Bandeja se elige después, en «Permisos», cuando la persona ya se unió.",
         ],
       },
       {
         heading: "Cambiar los permisos de un agente",
         paragraphs: ["En Ajustes → Miembros, pulsa «Permisos» junto a la persona. Puedes cambiar:"],
         bullets: [
-          "Qué puede ver: las secciones del panel (Bandeja de entrada, Contactos, Embudos, Tareas, Reportes, Difusiones, Canales, Plantillas de WhatsApp, Etiquetas, Grupos, Conector MCP y otras). Su perfil y Soporte siempre están disponibles. Para plantillas, etiquetas y campos, tener la sección permite crearlos y cambiarlos; sin ella, solo los usa.",
-          "Qué conversaciones ve en la Bandeja: Todas las conversaciones, Solo las asignadas a él/ella, o Las de sus grupos (y las asignadas a él/ella). También aplica a contadores, búsqueda, notificaciones, la app móvil y el Conector MCP.",
+          "Qué puede ver: las secciones del panel, agrupadas en Principal, Negocio, Herramientas y Configuración. «Todo» marca todas las secciones para ver, pero ningún permiso de configuración (Plantillas de WhatsApp, Etiquetas, Campos personalizados, Grupos, Configuración del negocio y Conector MCP): esos se dan uno por uno. Con uno de ellos el agente puede crear y cambiar eso mismo; sin él, solo lo usa. Su perfil y Soporte siempre están disponibles.",
+          "Qué conversaciones ve en la Bandeja: Todas las conversaciones, Solo las asignadas a él/ella, o Las de sus grupos (y las asignadas a él/ella). También aplica a contadores, búsqueda, notificaciones y el Conector MCP.",
           "Ver teléfono y correo de los clientes: viene activado. Apagado, la persona ve esos datos ocultos (por ejemplo +51 9•• ••• 678 y a•••@gmail.com) en la bandeja, contactos, pedidos y Marian, y no puede cambiarlos. Igual puede responder los chats. Se aplica en el servidor.",
+        ],
+      },
+      {
+        heading: "Ver no siempre es cambiar",
+        paragraphs: [
+          "En Agentes IA, Automatizaciones y flujos, Difusiones, Canales, Catálogo y Publicaciones, el agente que tiene la sección ve todo, pero crear o cambiar es de los administradores. El detalle está en la tabla de permisos por rol.",
+        ],
+      },
+      {
+        heading: "Cambiar el rol o quitar a alguien",
+        bullets: [
+          "En Ajustes → Miembros, el selector de cada persona cambia su rol. Un administrador solo maneja agentes; un propietario puede nombrar propietarios, administradores o agentes.",
+          "Al quitar a alguien del negocio, las conversaciones que tenía asignadas quedan sin asignar, para que ninguna se quede sin atender.",
+          "Cada uno puede irse con «Salir del negocio», menos los propietarios.",
+          "Un negocio siempre necesita al menos un propietario: al último no se le puede quitar ni cambiar el rol.",
         ],
       },
       {
@@ -926,21 +1335,42 @@ export const HELP_ES: Record<string, HelpText> = {
   },
   "atender-en-la-bandeja": {
     title: "Atender en la bandeja compartida",
-    summary: "Cómo responder, ordenar y cerrar conversaciones en la Bandeja: estados, notas, menciones, transferencias, motivos de cierre, posponer, búsqueda y acciones masivas.",
+    summary: "Cómo responder, ordenar y cerrar conversaciones en la Bandeja: vistas, filtros, prioridad, etiquetas, notas, menciones, transferencias, motivos de cierre, posponer, archivos, búsqueda y acciones masivas.",
     sections: [
       {
         heading: "Vistas y estados",
         bullets: [
           "Vistas: Todas, Mías, Sin asignar, Atención (chats que esperan a una persona), Pospuestas y Resueltas.",
+          "Cuando hay chats esperando a una persona, debajo de «Bandeja», en el menú lateral, aparece «Atención requerida» con cuántos son. Al pulsarlo abres la vista Atención.",
           "Estados de una conversación: Abierta, Pendiente y Resuelta. Si el cliente escribe en una resuelta, se reabre sola.",
-          "Filtra por etiquetas y prioridad, y ordena por más recientes, prioridad o esperando respuesta.",
+        ],
+      },
+      {
+        heading: "Filtrar y ordenar",
+        bullets: [
+          "Por canal: «Todos los canales» o una cuenta conectada.",
+          "Por estado: «Abiertas y pendientes», solo Abierta o solo Pendiente.",
+          "Por «Etiquetas». Con «Incluir etiquetas del contacto» también aparecen los chats cuyo cliente tiene esa etiqueta.",
+          "Por «Prioridad».",
+          "Ordena por «Más recientes», «Prioridad (urgentes primero)» o «Esperando respuesta (más antiguo primero)».",
+        ],
+      },
+      {
+        heading: "Prioridad y etiquetas del chat",
+        bullets: [
+          "En la cabecera de la conversación, con «Cambiar prioridad» eliges Baja, Normal, Alta o Urgente. Todas empiezan en Normal.",
+          "Con el botón «Etiquetas», debajo de la cabecera, pones o quitas etiquetas. Cada etiqueta que pones en el chat también queda en el cliente, y si la quitas del chat, se quita del cliente.",
+          "Para crear una etiqueta nueva desde ahí, escribe su nombre en «Buscar o crear etiqueta». Solo los administradores pueden crearlas.",
         ],
       },
       {
         heading: "Responder y colaborar",
         bullets: [
-          "Escribe en la caja de respuesta. Escribe / para insertar una respuesta rápida.",
+          "Escribe en la caja de respuesta. Escribe / para insertar una respuesta rápida. Shift+Enter hace un salto de línea.",
+          "Con el clip adjuntas imágenes, video, audio o PDF de hasta 16 MB.",
+          "Sobre un mensaje puedes «Responder» citándolo, «Copiar» su texto y, en WhatsApp e Instagram, «Reaccionar» con un emoji.",
           "Cambia a «Nota interna» para dejar un mensaje que solo ve tu equipo. Escribe @ para mencionar a un compañero; recibe una notificación.",
+          "Si usas reservas, el botón «Enviar agenda» de la caja de respuesta manda al cliente los horarios libres para que elija su cita tocando opciones, sin la IA y sin créditos.",
           "Si la ventana de 24 horas venció, pulsa «Enviar plantilla» y elige una plantilla aprobada.",
           "Para pasar el chat a otra persona o a un grupo, pulsa «Transferir» y, si quieres, escribe un motivo.",
         ],
@@ -955,9 +1385,16 @@ export const HELP_ES: Record<string, HelpText> = {
         paragraphs: ["Los motivos de cierre los crea un administrador en Ajustes → Grupos de atención → Motivos de cierre, y Reportes cuenta cuántas veces se usó cada uno."],
       },
       {
-        heading: "Buscar dentro de una conversación",
+        heading: "Archivos y búsqueda dentro de una conversación",
         paragraphs: [
+          "La pestaña «Archivos», junto a «Chat», junta todas las imágenes, videos, audios y documentos de la conversación, con quién los envió. Puedes «Abrir» o «Descargar» cada uno.",
           "Pulsa «Buscar en esta conversación» y escribe. No importan las tildes ni las mayúsculas: «credito» encuentra «Crédito». Con Enter vas a la coincidencia anterior (más antigua) y con Shift+Enter a la siguiente (más reciente). Esc cierra la búsqueda.",
+        ],
+      },
+      {
+        heading: "Cuando el número de WhatsApp ya no está conectado",
+        paragraphs: [
+          "Si el chat era de un número de WhatsApp que desconectaste, arriba de la conversación ves un aviso con «Continuar desde» y el número conectado que elijas. Al pulsarlo se abre el chat con el mismo cliente en ese número; si pasaron más de 24 horas desde su último mensaje, se abre la lista de plantillas. El chat anterior queda como historial.",
         ],
       },
       {
@@ -971,7 +1408,7 @@ export const HELP_ES: Record<string, HelpText> = {
       {
         heading: "Notificaciones",
         paragraphs: [
-          "La campana muestra menciones, asignaciones, transferencias, pedidos de acceso y avisos de la IA. Con «Ver todas las notificaciones» abres la página completa, con filtros por periodo (Hoy, Últimos 7 días, Últimos 30 días, Todo o Elegir fechas), por tipo y «Solo sin leer».",
+          "La campana muestra menciones, asignaciones, transferencias, pedidos de acceso, avisos de la IA y más. Desde ahí activas el sonido y los avisos del escritorio. Con «Ver todas las notificaciones» abres la página completa, con filtros por periodo, por tipo y «Solo sin leer».",
         ],
       },
     ],
@@ -1090,7 +1527,7 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Probar y asignar a un canal",
         steps: [
           "En la pestaña Probar, escribe como si fueras un cliente y elige el canal. Cada mensaje de prueba usa créditos.",
-          "Ve a Canales, pulsa Editar en el canal y elige el agente en «Agente de IA».",
+          "Ve a Canales y, en la tarjeta del canal, elige el agente en «Agente de IA».",
         ],
         paragraphs: [
           "Cuando una persona del equipo responde en un chat, la IA se pausa en esa conversación. En Agentes IA → Registro de IA ves cada respuesta del agente.",
@@ -1144,36 +1581,256 @@ export const HELP_ES: Record<string, HelpText> = {
   },
   "embudos-negocios-y-tareas": {
     title: "Embudos de venta, negocios y tareas",
-    summary: "Sigue cada oportunidad de venta en un tablero por etapas y programa tareas para no olvidar ningún seguimiento.",
+    summary: "Sigue cada oportunidad de venta en un tablero por etapas, mide cuánto hay en juego y programa tareas para no olvidar ningún seguimiento.",
     sections: [
       {
-        heading: "Crear un embudo",
+        heading: "Crear y administrar un embudo",
         steps: [
           "Ve a Embudos y pulsa «Nuevo embudo».",
-          "Ponle nombre. Se crean las etapas predeterminadas, de Nuevo lead a Ganado.",
-          "Con «Administrar embudo» cambia nombres, agrega o elimina etapas.",
+          "Ponle nombre. Se crean las etapas predeterminadas: Nuevo lead, Calificado, Propuesta enviada, Negociación y Ganado.",
+          "Con «Administrar embudo» cambia el nombre del embudo y de cada etapa, el color de cada etapa, agrega o elimina etapas y arrástralas para cambiar el orden.",
         ],
-        paragraphs: ["Si eliminas una etapa con negocios, primero muévelos o elimínalos."],
+        bullets: [
+          "Solo los administradores crean, cambian y eliminan embudos y etapas.",
+          "Si eliminas una etapa con negocios, primero muévelos o elimínalos.",
+          "«Eliminar embudo» borra también todos sus negocios y no se puede deshacer.",
+          "En inmobiliarias, «Crear embudo inmobiliario» arma un embudo con las etapas Nuevo lead, Calificado, Visita agendada, Visitó, Negociación / Oferta, Separación y Cierre ganado, y motivos de pérdida propios.",
+        ],
+      },
+      {
+        heading: "Que la IA y tus ventas muevan los negocios",
+        paragraphs: [
+          "En «Administrar embudo», toca ✨ en una etapa. En «Qué significa «[nombre de la etapa]» para la IA» describes cuándo un cliente pasa a esa etapa; el agente de IA lo lee si tiene activado «Registrar en el CRM».",
+          "En la misma sección, «Mover aquí automáticamente cuando» lleva el negocio del cliente a esa etapa cuando agenda una cita, completa una cita, hace un pedido o paga un pedido. Si el cliente no tiene un negocio abierto en ese embudo, se crea uno. Nunca se mueve un negocio hacia atrás, y no aplica al embudo inmobiliario.",
+        ],
       },
       {
         heading: "Crear y mover negocios",
         steps: [
           "Desde un chat, en el panel del contacto, pulsa «Nuevo» en Negocios; o en el tablero pulsa «Agregar negocio».",
-          "Escribe el título y elige el contacto, la etapa y el valor.",
+          "Escribe el título y elige el contacto, la etapa y el valor. También puedes poner la moneda, el «Cierre estimado», el «Responsable» y notas.",
           "Arrastra la tarjeta entre etapas a medida que avanza.",
-          "Al final, pulsa «Marcar ganado» o «Marcar perdido» y escribe el motivo.",
+          "Al final, pulsa «Marcar ganado» o «Marcar perdido». Si se perdió, elige el motivo en «¿Por qué se perdió?».",
         ],
-        paragraphs: ["Si activas «Registrar en el CRM» en tu agente de IA, la IA también abre y avanza negocios según lo que dice el cliente."],
+        paragraphs: [
+          "Un negocio ganado o perdido se puede volver a abrir con «Reabrir negocio». Arriba del tablero, «Mostrar negocios» filtra entre Abiertos, Ganados, Perdidos o Todos.",
+          "Si activas «Registrar en el CRM» en tu agente de IA, la IA también abre y avanza negocios según lo que dice el cliente.",
+        ],
+      },
+      {
+        heading: "Motivos de pérdida",
+        paragraphs: [
+          "Un administrador edita la lista en «Administrar embudo» → «Motivos de pérdida»: agrega o quita motivos y pulsa «Guardar motivos». Con «Restablecer predeterminados» vuelves a Precio, Eligió a la competencia, Sin respuesta, No era el momento y Otro. Si se elige «Otro», hay que escribir el detalle.",
+        ],
+      },
+      {
+        heading: "Métricas del embudo",
+        bullets: [
+          "Negocios: todos los del embudo menos los perdidos.",
+          "Valor del embudo: la suma de sus valores, sin los perdidos.",
+          "Ticket promedio: el valor del embudo entre el número de negocios.",
+          "Valor ponderado: el valor de cada negocio abierto por la probabilidad de su etapa, desde alrededor de 10 % en la primera hasta 90 %; los ganados cuentan 100 %.",
+          "Ganados este mes y Perdidos este mes: desde el primer día del mes.",
+        ],
       },
       {
         heading: "Tareas",
         steps: [
           "Ve a Tareas y escribe en «Nueva tarea…», o en un chat pulsa «Crear tarea».",
-          "Ponle fecha, prioridad, responsable y, si quieres, contacto y negocio.",
+          "Ponle fecha (con «Fechas rápidas»: En 1 hora, Hoy, Mañana o En una semana), prioridad, responsable y, si quieres, contacto y negocio.",
           "Revisa tus tareas en Pendientes, Vencidas, Hoy, Próximas y Completadas.",
           "Al completar una, escribe el resultado y, si hace falta, usa «Programar un seguimiento».",
         ],
-        paragraphs: ["Recibes un aviso cuando una tarea está por vencer o venció."],
+        bullets: [
+          "Los administradores pueden cambiar entre «Mis tareas» y «Todas» en «Ver tareas de».",
+          "Al abrir una tarea puedes «Cancelar tarea», «Reabrir» una completada o «Eliminar tarea».",
+          "Recibes un aviso cuando una tarea está por vencer o venció.",
+        ],
+      },
+    ],
+  },
+  "contactos-importar-editar-y-unir": {
+    title: "Contactos: agregar, importar, editar, unir y eliminar",
+    summary: "Cómo manejar tu lista de clientes en Contactos: crear uno a mano, importar un CSV, revisar su ficha, unir duplicados y eliminar.",
+    sections: [
+      {
+        heading: "La lista de contactos",
+        paragraphs: [
+          "En Contactos ves a todos tus clientes en una tabla con Nombre, Teléfono, Correo, Empresa, Etiquetas y la fecha en que se creó. Busca por nombre, teléfono o correo. Los contactos también se crean solos cuando alguien te escribe por un canal.",
+          "Los administradores siempre ven Contactos; un agente la ve si tiene la sección Contactos en sus permisos.",
+        ],
+      },
+      {
+        heading: "Agregar un contacto",
+        steps: [
+          "Pulsa «Agregar contacto».",
+          "Escribe el teléfono con el código de país, por ejemplo +51 para Perú. Es el único dato obligatorio.",
+          "Si quieres, agrega nombre, correo, empresa y etiquetas, y pulsa «Crear».",
+        ],
+      },
+      {
+        heading: "Importar desde un archivo CSV",
+        steps: [
+          "Prepara un CSV separado por comas con una columna «telefono». Las columnas «nombre», «correo» y «empresa» son opcionales; también sirven los encabezados en inglés phone, name, email y company.",
+          "En Contactos pulsa «Importar» y sube el archivo.",
+          "Revisa la vista previa y pulsa «Importar N contactos».",
+          "Al terminar ves cuántos se importaron y cuántos tuvieron error.",
+        ],
+        paragraphs: ["La importación crea contactos nuevos: no actualiza los que ya existen. Si un cliente ya estaba, después puedes unir los dos contactos."],
+      },
+      {
+        heading: "La ficha del contacto",
+        paragraphs: [
+          "Toca un contacto de la lista para abrir su ficha. Con «Copiar teléfono» copias su número. La ficha tiene cinco pestañas:",
+        ],
+        bullets: [
+          "Datos: nombre, teléfono, correo y empresa. Cambia lo que necesites y pulsa «Guardar cambios».",
+          "Etiquetas: toca una etiqueta para ponerla o quitarla.",
+          "Notas: apuntes sobre el cliente que ve todo el equipo. Son las mismas notas del panel del contacto en el chat.",
+          "Campos personalizados: los datos propios de tu negocio, como cumpleaños o distrito.",
+          "Negocios: las oportunidades de venta del cliente.",
+        ],
+      },
+      {
+        heading: "Unir dos contactos del mismo cliente",
+        steps: [
+          "En la fila del contacto que se queda, abre el menú de acciones y elige «Unir con otro contacto».",
+          "Busca el otro contacto por nombre, teléfono, correo o usuario.",
+          "En cada dato, toca el valor que quieres conservar: el de «Este contacto (se queda)» o el de «El otro (se elimina)».",
+          "Pulsa «Unir contactos».",
+        ],
+        paragraphs: [
+          "Las conversaciones, etiquetas, cuentas, notas, negocios, pedidos, citas y tareas del otro contacto pasan al que se queda. Cada conversación sigue separada por cuenta. Pueden unir contactos los administradores y los agentes que tienen la sección Contactos.",
+        ],
+      },
+      {
+        heading: "Editar y eliminar",
+        bullets: [
+          "Con «Editar», en el menú de acciones de la fila, cambias los datos y las etiquetas.",
+          "Con «Eliminar» borras el contacto. Te pide confirmar y no se puede deshacer.",
+          "La lista de Contactos no tiene botón para exportar. Para sacar una copia de tus contactos, un administrador descarga un respaldo en Ajustes → Respaldo, incluido en el plan mensual.",
+        ],
+      },
+    ],
+  },
+  "el-panel-del-contacto-en-el-chat": {
+    title: "El panel del contacto en el chat",
+    summary: "Qué ves y qué puedes hacer en el panel derecho de cada conversación: datos del cliente, etiquetas, notas, negocios, tareas, reservas y pedidos.",
+    sections: [
+      {
+        heading: "Arriba del panel",
+        paragraphs: [
+          "Al abrir una conversación en la Bandeja, a la derecha ves el nombre y la empresa del cliente, quién atiende el chat («Atiende»), su grupo y el botón «Transferir». Debajo hay dos pestañas: Contacto y CRM.",
+        ],
+      },
+      {
+        heading: "Pestaña Contacto",
+        bullets: [
+          "Datos: Nombre, Teléfono, Correo y Empresa. Pulsa «Editar», cambia lo que necesites y pulsa «Guardar».",
+          "«Origen del cliente»: en «Vino de» ves el anuncio, la publicación o el enlace de campaña por el que llegó, u «Orgánico» si escribió directo. Debajo, «Todas sus llegadas».",
+          "«Canales»: las cuentas del cliente en cada canal, por ejemplo su WhatsApp y su Instagram si ya uniste sus contactos.",
+          "«Etiquetas»: las del cliente y las de la conversación abierta. Usa «+ Añadir etiqueta» para poner otra o la x para quitarla.",
+          "«Notas»: apuntes sobre el cliente que quedan en su ficha y ve todo el equipo. Son distintas de las notas internas, que quedan dentro de la conversación.",
+        ],
+      },
+      {
+        heading: "Pestaña CRM",
+        bullets: [
+          "«Negocios»: las oportunidades abiertas del cliente. Con «Nuevo» creas una; también puedes cambiarla de etapa o marcarla como ganada o perdida.",
+          "«Tareas»: los pendientes con este cliente. Con «Nuevo» creas una tarea vinculada al contacto y a la conversación, y con «Ver todas mis tareas» vas a Tareas.",
+          "Reservas: si usas reservas, ves las próximas citas del cliente, creas una con «Nuevo» y abres las anteriores con «Ver historial».",
+          "«Campos personalizados»: llena los datos propios de tu negocio y pulsa «Guardar campos».",
+          "«Pedidos»: si usas pedidos, ves el carrito abierto y los últimos pedidos con su estado y el estado del pago.",
+          "En inmobiliarias, «Perfil del lead»: lo que busca el cliente, su puntaje sobre 100 y las «Coincidencias» con tus propiedades, que puedes mandar con «Enviar al chat».",
+        ],
+      },
+      {
+        heading: "Etiquetas del chat y del cliente",
+        paragraphs: [
+          "En la cabecera de la conversación, el botón «Etiquetas» pone etiquetas al chat. Cada etiqueta que agregas ahí también queda en el cliente, y si la quitas del chat, se quita del cliente. Así la etiqueta aparece en Contactos y sirve para elegir a quién enviar una difusión.",
+          "Las etiquetas existentes las puede poner cualquier persona del equipo. Para crear una nueva desde el chat, escribe su nombre en «Buscar o crear etiqueta»; solo los administradores pueden crearlas.",
+        ],
+      },
+    ],
+  },
+  "llamadas-de-whatsapp": {
+    title: "Llamadas de WhatsApp: contestar desde la bandeja",
+    summary: "Activa las llamadas en tu número de WhatsApp para que tus clientes te llamen y tu equipo conteste desde el navegador.",
+    sections: [
+      {
+        heading: "Requisitos",
+        bullets: [
+          "Un número de WhatsApp conectado solo a la API. Meta no permite llamadas en coexistencia (con la app WhatsApp Business).",
+          "Que el número tenga un límite de mensajes de 2.000 destinatarios únicos al día o más. Si está en un nivel menor, la tarjeta te lo indica.",
+          "Ser administrador para activarlas.",
+          "Para contestar: una computadora con micrófono y permiso del navegador para usarlo.",
+        ],
+      },
+      {
+        heading: "Activar las llamadas",
+        steps: [
+          "Ve a Canales y busca la tarjeta de tu número de WhatsApp.",
+          "En el recuadro «Llamadas de WhatsApp», pulsa «Activar llamadas».",
+          "Si quieres recibir llamadas solo en tu horario, marca «Solo en el horario de atención del negocio». Fuera de ese horario, WhatsApp invita al cliente a escribir.",
+        ],
+        paragraphs: ["Desde ese momento tus clientes ven el botón de llamar en tu chat de WhatsApp. Con «Desactivar» lo quitas."],
+      },
+      {
+        heading: "Contestar una llamada",
+        bullets: [
+          "La llamada suena en cualquier página del panel para las personas que ven esa conversación en su bandeja.",
+          "Pulsa «Contestar» o «Rechazar». Si otra persona contestó primero, verás «Otra persona del equipo ya contestó.».",
+          "Durante la llamada puedes «Silenciar», abrir la conversación y «Colgar». Si sales del panel, la llamada se corta.",
+          "Si el navegador pide permiso para el micrófono, acéptalo; sin él no se puede contestar.",
+        ],
+      },
+      {
+        heading: "Después de la llamada",
+        paragraphs: [
+          "El historial de la conversación muestra cada llamada: quién la atendió y cuánto duró, o si fue perdida o rechazada. En Reportes, la sección «Llamadas de WhatsApp» muestra las llamadas recibidas, atendidas y perdidas, y el tiempo en llamada.",
+        ],
+      },
+    ],
+  },
+  notificaciones: {
+    title: "Notificaciones: campana, sonido y avisos del escritorio",
+    summary: "Qué te avisa Whasalia, cómo revisar tus notificaciones y cómo activar el sonido y los avisos del escritorio.",
+    sections: [
+      {
+        heading: "La campana",
+        paragraphs: [
+          "La campana, en la cabecera del panel, muestra cuántas notificaciones tienes sin leer. Al abrirla ves las últimas; toca una para ir al chat o a la página que corresponde. Con «Marcar todas como leídas» limpias el contador, y con «Ver todas las notificaciones» abres la página completa.",
+        ],
+      },
+      {
+        heading: "Qué te avisa",
+        bullets: [
+          "Menciones: alguien te mencionó con @ en una nota interna.",
+          "Asignaciones y Transferencias: te asignaron o te pasaron una conversación.",
+          "La IA pide una persona: un agente de IA pasó un chat al equipo.",
+          "Pedidos de acceso: alguien quiere escribir en un chat asignado a ti.",
+          "Pedidos: llegó un pedido de tu tienda online, si ves la sección Pedidos.",
+          "Facturación y créditos: avisos de tu plan y tus créditos, solo para administradores.",
+          "Reportes: tu reporte PDF está listo para descargar.",
+          "Sistema: entre otros, «Tarea por vencer» y «Tarea vencida» para tus tareas.",
+        ],
+      },
+      {
+        heading: "Sonido y avisos del escritorio",
+        steps: [
+          "Abre la campana.",
+          "Usa «Sonido activado» / «Sonido apagado» para prender o apagar el sonido.",
+          "Pulsa «Activar avisos en el escritorio» y acepta el permiso del navegador.",
+        ],
+        paragraphs: [
+          "Suenan y salen en el escritorio las menciones, asignaciones, transferencias, los pedidos de una persona por la IA y los pedidos de acceso. El aviso del escritorio aparece cuando Whasalia no está en la pestaña que tienes al frente. Los dos ajustes se guardan en cada navegador. Si dice «Avisos del escritorio bloqueados en el navegador», habilítalos en la configuración del sitio en tu navegador.",
+        ],
+      },
+      {
+        heading: "La página de notificaciones",
+        paragraphs: [
+          "Muestra todas tus notificaciones del negocio. Filtra por periodo (Hoy, Últimos 7 días, Últimos 30 días, Todo o Elegir fechas), por tipo y con «Solo sin leer».",
+        ],
       },
     ],
   },
@@ -1369,7 +2026,7 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Plan mensual",
         bullets: [
           "Se paga en soles con tarjeta, a través de Culqi. El precio actual, con IGV, está en la página de Precios.",
-          "Incluye 1.000 créditos al mes y cuentas ilimitadas de cada servicio.",
+          "Incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios) y cuentas ilimitadas de cada servicio.",
           "Marian sin costo por pregunta, exportaciones a CSV y respaldos.",
           "No se cobra por usuario. Puedes cancelar cuando quieras: sigue activo hasta el fin del mes pagado.",
         ],
@@ -1400,7 +2057,16 @@ export const HELP_ES: Record<string, HelpText> = {
           "Escribe tu tarjeta en la ventana segura de Culqi y paga. El plan queda activo al instante y recibes tu comprobante por correo.",
         ],
         paragraphs: [
-          "En Ajustes → Facturación ves tu plan, los créditos disponibles, el próximo cobro, las facturas con su boleta o factura, y con «Tu plan y facturación» cambias la tarjeta, el límite de consumo extra o cancelas. Con «Ver consumo» ves cuánto cuesta cada acción y tus movimientos.",
+          "El plan y los créditos son de cada negocio: si administras varios, cada uno tiene los suyos.",
+        ],
+      },
+      {
+        heading: "Dónde ves tu plan y tus créditos",
+        paragraphs: ["Son dos pestañas de Ajustes, solo para administradores:"],
+        bullets: [
+          "Ajustes → Créditos: tus «Créditos disponibles», «Cuánto cuesta cada acción» en créditos y los «Movimientos» de tus créditos.",
+          "Ajustes → Facturación: las «Facturas» de cada cobro mensual, con su boleta o factura.",
+          "En cualquiera de las dos, el enlace «Tu plan y facturación» abre el detalle de tu plan: estado, créditos disponibles, próxima facturación, próximo cobro estimado y tarjeta. Ahí también cambias la tarjeta con «Cambiar tarjeta», ajustas el «Límite de consumo extra al mes», editas tus «Datos de facturación» o cancelas con «Cancelar plan».",
         ],
       },
       {
@@ -1452,6 +2118,384 @@ export const HELP_ES: Record<string, HelpText> = {
           "Cada persona del equipo conecta el suyo. Los agentes ven esta opción solo si un administrador les da la sección Conector MCP.",
           "Puedes desconectar una app cuando quieras.",
           "Cada mensaje enviado a un cliente desde el conector usa 1 crédito.",
+        ],
+      },
+    ],
+  },
+  "que-puede-hacer-cada-rol": {
+    title: "Qué puede hacer cada rol: tabla de permisos",
+    summary: "Lo que pueden hacer el propietario, los administradores y los agentes en Whasalia, y qué cambia cuando le das a un agente una sección o un permiso de configuración.",
+    sections: [
+      {
+        heading: "Los tres roles",
+        bullets: [
+          "Propietario: puede hacer todo. Es el único que invita administradores, cambia el rol de administradores y propietarios, y los quita del negocio. Puede haber más de uno.",
+          "Administrador: ve todo el panel, todas las conversaciones y los datos completos de los clientes. Configura el negocio, conecta canales, maneja Créditos, Facturación, Integraciones y Respaldo, e invita y quita agentes.",
+          "Agente: atiende chats y ve solo las secciones que le marcaron, con las conversaciones y los datos de contacto que le permitieron ver.",
+        ],
+      },
+      {
+        heading: "Las secciones que puede ver un agente",
+        paragraphs: ["En Ajustes → Miembros → Permisos, «Qué puede ver» agrupa las secciones así:"],
+        bullets: [
+          "Principal: Inicio (el Panel), Bandeja de entrada, Contactos, Embudos y Tareas.",
+          "Negocio, según tus módulos: Reservas (también abre los profesionales), Catálogo (también los servicios) y Pedidos y tienda (también la tienda online y la lista de espera).",
+          "Herramientas: Agentes IA (con las preguntas frecuentes y el registro de IA), Automatizaciones y flujos (con comentarios y recordatorios), Publicaciones, Difusiones, Canales y Reportes.",
+          "Configuración: los permisos de configuración, que se explican más abajo.",
+        ],
+      },
+      {
+        heading: "Qué significa «Todo»",
+        paragraphs: [
+          "«Todo» marca todas las secciones para ver, también las que se agreguen en el futuro, pero ningún permiso de configuración. Su perfil y Soporte siempre están disponibles.",
+          "Si un agente abre una página que no tiene, Whasalia lo lleva a su primera sección abierta. El bloqueo también se aplica en el servidor, no solo en el menú.",
+        ],
+      },
+      {
+        heading: "Ver no es lo mismo que cambiar",
+        paragraphs: ["En estas secciones el agente ve todo, pero los cambios son de los administradores. Verás avisos como «Solo los administradores pueden crear o modificar agentes.»:"],
+        bullets: [
+          "Agentes IA y preguntas frecuentes.",
+          "Automatizaciones, flujos, respuestas a comentarios y recordatorios.",
+          "Difusiones.",
+          "Canales: conectar, editar, pausar o eliminar un canal, su menú de bienvenida y sus llamadas.",
+          "Catálogo, servicios, profesionales y los ajustes de la tienda.",
+          "Publicaciones.",
+          "Embudos: crear o cambiar embudos, etapas y motivos de pérdida. Los negocios sí los crea y los mueve cualquier agente con la sección.",
+          "Reportes: el agente ve «Mi desempeño»; los reportes de todo el negocio y sus ajustes son de los administradores.",
+        ],
+      },
+      {
+        heading: "Lo que un agente con la sección sí puede hacer",
+        bullets: [
+          "Contactos: crear, editar, importar desde CSV, unir y borrar.",
+          "Negocios y tareas.",
+          "Pedidos: crear, cambiar el estado y marcar como pagado.",
+          "Reservas: crear y editar.",
+          "Crear sus propias respuestas rápidas, que son personales.",
+          "Usar las plantillas, las etiquetas y las respuestas rápidas compartidas.",
+        ],
+      },
+      {
+        heading: "Permisos de configuración",
+        paragraphs: [
+          "En el grupo «Configuración» de «Qué puede ver» puedes darle a un agente, uno por uno: Plantillas de WhatsApp, Etiquetas, Campos personalizados, Grupos, Configuración del negocio y Conector MCP (Claude, ChatGPT…). Con cada uno puede crear y cambiar eso mismo, como un administrador; sin él, solo lo usa.",
+          "Con «Grupos» también maneja la asignación automática. Con «Configuración del negocio» cambia el perfil, los módulos y los horarios del negocio y, si los tienes, los métodos de pago y la asignación de leads.",
+          "Créditos, Facturación, Integraciones, Respaldo y Miembros son siempre solo de administradores.",
+        ],
+      },
+      {
+        heading: "Quién maneja al equipo",
+        bullets: [
+          "Invitar agentes y cambiar sus permisos: propietarios y administradores.",
+          "Invitar administradores, cambiar el rol de un administrador o propietario y quitarlos: solo un propietario.",
+          "Compartir respuestas rápidas con todo el equipo: solo administradores.",
+        ],
+      },
+      {
+        heading: "Marian y el Conector MCP",
+        paragraphs: [
+          "Marian y el Conector MCP trabajan con los mismos permisos de la persona que los usa: no abren secciones que esa persona no tiene, respetan las conversaciones que puede ver y le muestran ocultos los datos de contacto si los tiene ocultos.",
+        ],
+      },
+    ],
+  },
+  "tu-perfil-contrasena-y-sesiones": {
+    title: "Tu perfil, contraseña, sesiones e idioma",
+    summary: "Cambia tu foto, tu nombre, tu correo y tu contraseña, cierra sesión en todos tus dispositivos y elige el idioma, el tema y si estás disponible.",
+    sections: [
+      {
+        heading: "Tu perfil",
+        paragraphs: ["Ve a Ajustes → Perfil, o pulsa «Perfil» en el menú de tu foto. Ahí cambias:"],
+        bullets: [
+          "Tu foto: «Subir foto» o «Cambiar foto», en PNG, JPG, WebP o GIF de hasta 2 MB. Con «Quitar» la borras.",
+          "«Nombre visible»: es como te ve tu equipo. Tu foto y tu nombre aparecen en la cabecera, en el menú lateral y donde tus compañeros te vean.",
+          "«Correo»: si lo cambias, revisa tu correo actual y el nuevo. Los dos deben confirmar antes de que el cambio se aplique.",
+          "En «Datos de la cuenta» ves tu rol, desde cuándo eres miembro y tu ID de usuario.",
+        ],
+      },
+      {
+        heading: "Cambiar tu contraseña",
+        steps: [
+          "En Ajustes → Perfil, ve a «Contraseña».",
+          "Escribe tu «Contraseña actual», la «Nueva contraseña» (de al menos 8 caracteres) y «Confirma la nueva contraseña».",
+          "Pulsa «Cambiar contraseña». Tu sesión sigue abierta en este dispositivo.",
+        ],
+      },
+      {
+        heading: "Si olvidaste tu contraseña",
+        steps: [
+          "En la pantalla de inicio de sesión, pulsa «¿Olvidaste tu contraseña?».",
+          "Escribe tu correo y pulsa «Enviar código».",
+          "Escribe el código de 6 dígitos que te llega por correo y crea tu nueva contraseña.",
+        ],
+        paragraphs: ["Si en la pantalla de inicio aparecen «Continuar con Google» o «Continuar con Facebook», también puedes entrar con esa cuenta."],
+      },
+      {
+        heading: "Cerrar sesión en todos tus dispositivos",
+        paragraphs: [
+          "En Ajustes → Perfil → «Sesiones activas», pulsa «Cerrar sesión en todos los dispositivos» y confirma. Se cierra la sesión en todos los dispositivos donde entraste, incluido este, y tendrás que volver a entrar. Úsalo si perdiste una laptop o compartiste tu contraseña.",
+        ],
+      },
+      {
+        heading: "Mi Google Calendar",
+        paragraphs: [
+          "Si tu negocio usa el módulo Profesionales y agenda con un Google Calendar por profesional, en Ajustes → Perfil aparece «Mi Google Calendar». Si tu usuario está vinculado a un profesional, conectas ahí tu calendario: tus reservas llegan como eventos y lo que tengas ocupado no se ofrece a los clientes. Si no estás vinculado, pide a un administrador que te vincule.",
+        ],
+      },
+      {
+        heading: "Idioma, tema y disponibilidad",
+        bullets: [
+          "Idioma: elige español o inglés en la barra superior o en el menú de tu foto.",
+          "Tema: cambia entre modo claro y oscuro desde la barra superior.",
+          "«Disponible»: está en el menú de tu foto. Encendido, recibes conversaciones por asignación automática; apagado, no te llegan conversaciones automáticas.",
+        ],
+      },
+    ],
+  },
+  "configuracion-del-negocio": {
+    title: "Configurar los datos, horarios y módulos de tu negocio",
+    summary: "Completa los datos de tu negocio, elige sus módulos, cómo se llaman las cosas y tus horarios, para que tu equipo y tus agentes de IA trabajen con información real.",
+    sections: [
+      {
+        heading: "Dónde está",
+        paragraphs: [
+          "Ve a Ajustes → Configuración del negocio. Lo ven los administradores y los agentes con el permiso «Configuración del negocio». Tiene las pestañas Perfil, Industria y módulos y Horarios. Pedidos y pagos aparece si usas el módulo Pedidos, y Asignación de leads en las inmobiliarias.",
+          "Tus agentes de IA usan esta información para responder, así que vale la pena tenerla completa y al día.",
+        ],
+      },
+      {
+        heading: "Perfil",
+        bullets: [
+          "«Nombre del negocio» y «Especialidad o giro», por ejemplo Barbería clásica u Odontología.",
+          "«Descripción (la usa la IA)»: qué hace tu negocio, qué lo distingue, sus políticas importantes y las formas de pago. Sé claro y concreto: tus agentes de IA leen este texto.",
+          "«Contacto y ubicación»: teléfono, correo, sitio web, «Enlace de Google Maps», dirección, ciudad, estado o provincia, código postal y país.",
+          "«Región»: la moneda de tus precios, la zona horaria para agendar y el idioma principal del negocio.",
+        ],
+      },
+      {
+        heading: "Industria y módulos",
+        bullets: [
+          "«Tipo de negocio»: define los nombres que ve tu equipo, los módulos disponibles y cómo se comporta la IA.",
+          "«Módulos»: Citas y reservas, Profesionales y agenda, Servicios, Productos, Pedidos y Triaje de síntomas. Al elegir el tipo de negocio se activan los recomendados (dicen «Recomendado»), y puedes activar cualquier otro, por ejemplo si tu restaurante también da citas.",
+          "Capacidad por horario: con reservas que no se asignan a una persona del equipo, eliges cuántas se aceptan al mismo tiempo, por ejemplo las mesas disponibles.",
+          "«Nombres personalizados»: cómo se llaman en tu negocio el equipo, los servicios, las reservas y los clientes, en singular y en plural. Si dejas uno vacío, se usa el nombre sugerido.",
+        ],
+      },
+      {
+        heading: "Horarios",
+        bullets: [
+          "«Horario de atención»: marca cada día como abierto o cerrado, con su hora de apertura y de cierre, y agrega un «Descanso» si lo necesitas. Usa la zona horaria del negocio.",
+          "«Fechas especiales»: feriados, cierres o un horario distinto en una fecha concreta. Elige la fecha, «Cerrado todo el día» u otro horario, y un motivo opcional.",
+          "«Duración y horarios de las citas», con el módulo de reservas: la «Duración de una cita (sin servicio)» y cada cuánto «Las citas empiezan»: cada 15, 30 o 60 minutos. Si la cita es de un servicio, se usa la duración de ese servicio. «¿Cómo funciona?» te muestra ejemplos. Los cambios aplican a las citas nuevas.",
+        ],
+      },
+      {
+        heading: "Pedidos y pagos",
+        paragraphs: [
+          "Con el módulo Pedidos, en esta pestaña eliges las «Opciones de entrega habilitadas», el «Costo de delivery», el «Pedido mínimo», si quieres «Avisar al cliente cuando cambie el estado» de su pedido, y tus «Métodos de pago».",
+        ],
+      },
+      {
+        heading: "El asistente «Configura tu negocio»",
+        paragraphs: [
+          "En un negocio nuevo, los administradores ven el asistente «Configura tu negocio», que pide lo más importante paso a paso: Tu negocio, Contacto, Horario, Qué vendes, Preguntas, Tu agente y Listo. Cada paso explica cómo lo usa tu agente de IA.",
+          "Si pulsas «Lo configuraré luego», lo retomas desde el Panel, en la lista «Pon en marcha tu cuenta», con «Continuar configuración». Todo lo que guardes ahí lo puedes cambiar después en Configuración del negocio.",
+        ],
+      },
+    ],
+  },
+  "etiquetas-y-campos-personalizados": {
+    title: "Etiquetas y campos personalizados",
+    summary: "Clasifica a tus clientes con etiquetas de colores, que la IA también puede poner, y guarda datos propios de cada contacto con campos personalizados.",
+    sections: [
+      {
+        heading: "Crear una etiqueta",
+        steps: [
+          "Ve a Ajustes → Etiquetas y pulsa «Nueva etiqueta».",
+          "Escribe el «Nombre» y elige un «Color».",
+          "Opcional: en «Cuándo la pone la IA», describe cuándo debe ponerla el agente de IA, por ejemplo «el cliente pregunta por ortodoncia o brackets».",
+          "Guarda la etiqueta.",
+        ],
+      },
+      {
+        heading: "Cuándo la pone la IA",
+        paragraphs: [
+          "Si le dices a la IA cuándo usar cada etiqueta, el agente la pone solo. Si dejas «Cuándo la pone la IA» vacío, solo la pone cuando el nombre lo deja muy claro. Cada etiqueta que pone la IA usa créditos.",
+        ],
+      },
+      {
+        heading: "Dónde se usan las etiquetas",
+        bullets: [
+          "En la bandeja, para filtrar las conversaciones por «Etiquetas».",
+          "En las difusiones, para enviar a los contactos con ciertas etiquetas o excluirlos.",
+          "Si eliminas una etiqueta, se quita de todos los contactos. No se puede deshacer.",
+        ],
+      },
+      {
+        heading: "Crear un campo personalizado",
+        steps: [
+          "Ve a Ajustes → Campos personalizados y pulsa «Agregar campo».",
+          "Escribe el «Nombre del campo», por ejemplo Cumpleaños o Distrito.",
+          "Elige el «Tipo»: Texto, Número, Fecha, Lista de opciones o Sí / No. Si es una lista, escribe las «Opciones», una por línea.",
+          "Pulsa «Guardar».",
+        ],
+        paragraphs: [
+          "Los campos aparecen en la pestaña CRM del chat y en la ficha del contacto, donde tu equipo los llena. Si eliminas un campo, se borra el valor que tenía en cada contacto.",
+        ],
+      },
+      {
+        heading: "Quién puede crearlos",
+        paragraphs: [
+          "En Ajustes, las etiquetas y los campos los crean y los cambian los administradores y los agentes con el permiso «Etiquetas» o «Campos personalizados». El resto del equipo los usa: pone etiquetas en los chats y llena los campos de los contactos.",
+        ],
+      },
+    ],
+  },
+  "respuestas-rapidas": {
+    title: "Respuestas rápidas con atajos, variables y archivos",
+    summary: "Guarda los mensajes que más escribes con un atajo, insértalos escribiendo / en el chat y compártelos con tu equipo.",
+    sections: [
+      {
+        heading: "Crear una respuesta rápida",
+        steps: [
+          "Ve a Ajustes → Respuestas rápidas y pulsa «Nueva respuesta».",
+          "Escribe el «Atajo»: minúsculas, números, - y _, por ejemplo horario.",
+          "Escribe un «Título» y el «Mensaje».",
+          "Opcional: en «Archivos adjuntos» añade hasta 5 archivos.",
+          "Pulsa «Guardar».",
+        ],
+        paragraphs: ["Si aún no tienes ninguna, puedes partir de los ejemplos /saludo, /horario y /pago con «Usar este ejemplo»."],
+      },
+      {
+        heading: "Variables",
+        paragraphs: [
+          "En el mensaje puedes usar {nombre}, {negocio}, {agente} y {fecha}. Al insertar la respuesta se cambian por el nombre del cliente, el nombre de tu negocio, tu nombre y la fecha de hoy. Si el cliente no tiene nombre, la variable se quita: «Hola {nombre}, …» queda como «Hola, …».",
+        ],
+      },
+      {
+        heading: "Usarlas en el chat",
+        paragraphs: [
+          "En la bandeja, escribe / en el cuadro del mensaje y elige la respuesta, o sigue escribiendo su atajo. El texto queda en el cuadro para que lo revises antes de enviarlo. Si el canal no admite archivos, se inserta solo el texto.",
+        ],
+      },
+      {
+        heading: "Personales y compartidas",
+        bullets: [
+          "Cada miembro crea sus propias respuestas, que solo ve él: dicen «Personal».",
+          "Los administradores pueden marcar «Compartir con todo el equipo» para que todos la usen: dicen «Compartida». Las que crea un administrador vienen compartidas.",
+          "Una respuesta compartida solo la cambian o la borran los administradores; una personal, quien la creó.",
+        ],
+      },
+      {
+        heading: "Respuestas rápidas y plantillas",
+        paragraphs: [
+          "Las respuestas rápidas no necesitan aprobación de Meta. En WhatsApp, fuera de la ventana de 24 horas necesitas una plantilla aprobada.",
+        ],
+      },
+    ],
+  },
+  "respaldo-de-datos": {
+    title: "Descargar un respaldo de tus datos",
+    summary: "Descarga un archivo ZIP con tus conversaciones, contactos, productos, automatizaciones y plantillas en CSV, para guardar una copia fuera de Whasalia.",
+    sections: [
+      {
+        heading: "Antes de empezar",
+        bullets: [
+          "Solo los administradores ven Ajustes → Respaldo.",
+          "Descargar respaldos es parte del plan mensual. En el plan gratis verás un aviso para suscribirte.",
+        ],
+      },
+      {
+        heading: "Pasos",
+        steps: [
+          "Ve a Ajustes → Respaldo.",
+          "En «Qué incluir», marca lo que quieres: Conversaciones, Contactos, Productos, Automatizaciones o Plantillas de WhatsApp.",
+          "Opcional: elige un rango con «Desde» y «Hasta». Si dejas las fechas vacías, descargas todo el historial. Las fechas usan la zona horaria de tu negocio.",
+          "Si incluyes conversaciones, decide si quieres «Incluir notas internas del equipo».",
+          "Pulsa «Descargar respaldo».",
+        ],
+      },
+      {
+        heading: "Qué recibes",
+        bullets: [
+          "Un archivo ZIP con archivos CSV que se abren en Excel o Google Sheets.",
+          "En las conversaciones, los archivos (fotos, audios, documentos) van como enlace. Para abrirlos hay que haber iniciado sesión en Whasalia.",
+          "Si descargas varios respaldos en poco tiempo, tendrás que esperar un rato antes del siguiente.",
+        ],
+      },
+    ],
+  },
+  "varios-negocios": {
+    title: "Administrar varios negocios con una cuenta",
+    summary: "Usa una sola cuenta para varios negocios, cada uno con sus propios canales, contactos, equipo, configuración, plan y créditos.",
+    sections: [
+      {
+        heading: "Cambiar de negocio",
+        paragraphs: [
+          "Pulsa el nombre de tu negocio, arriba en el menú lateral. Verás la lista de negocios a los que perteneces: elige uno y el panel cambia a ese negocio.",
+        ],
+      },
+      {
+        heading: "Crear otro negocio",
+        steps: [
+          "Pulsa el nombre de tu negocio, arriba en el menú lateral, y elige «Crear negocio».",
+          "Escribe el «Nombre del negocio», elige el «Tipo de negocio» y el «País».",
+          "Pulsa «Crear». Whasalia te lleva al negocio nuevo y quedas como su propietario.",
+        ],
+      },
+      {
+        heading: "Qué tiene cada negocio",
+        bullets: [
+          "Sus propios canales, contactos, conversaciones y equipo.",
+          "Su propia configuración: datos, horarios, módulos, agentes de IA y automatizaciones.",
+          "Su propio plan y sus propios créditos.",
+          "Tu rol puede ser distinto en cada uno: por ejemplo, propietario en uno y agente en otro.",
+        ],
+      },
+      {
+        heading: "Unirte al negocio de otra persona",
+        paragraphs: [
+          "Si alguien te invita a su negocio, acepta la invitación desde el enlace del correo. Ese negocio se suma a tu lista y puedes pasar de uno a otro sin cerrar sesión.",
+        ],
+      },
+    ],
+  },
+  "soporte-y-visita-guiada": {
+    title: "Pedir ayuda: tickets, chat y visita guiada",
+    summary: "Crea un ticket para el equipo de Whasalia, sigue sus respuestas en Soporte, chatea en vivo o repite la visita guiada del panel.",
+    sections: [
+      {
+        heading: "Crear un ticket",
+        steps: [
+          "Pulsa el ícono de «Ayuda y soporte» en la barra superior y elige «Crear ticket».",
+          "Escribe el «Asunto» y elige la «Categoría» (Problema técnico, Pagos y créditos, WhatsApp y canales, Agentes de IA, Cuenta y usuarios u Otro) y la «Prioridad» (Baja, Normal o Alta).",
+          "En «Descripción», cuenta qué pasa, qué esperabas y los pasos para que se repita. Si ayuda, usa «Adjuntar archivos».",
+          "Pulsa «Enviar ticket». Te responderemos por ahí y por correo.",
+        ],
+      },
+      {
+        heading: "Seguir tus tickets",
+        paragraphs: [
+          "En «Ayuda y soporte» → «Mis tickets» se abre la página Soporte, con tus tickets y la conversación con el equipo de soporte. Ahí respondes, creas otro con «Nuevo ticket» o lo cierras con «Cerrar ticket». Cada ticket tiene un estado:",
+        ],
+        bullets: [
+          "Abierto: el equipo de soporte ya lo recibió.",
+          "En proceso: el equipo está trabajando en él.",
+          "Esperando tu respuesta: el equipo necesita algo de ti.",
+          "Cerrado: si respondes, se vuelve a abrir.",
+        ],
+      },
+      {
+        heading: "Chat en vivo",
+        paragraphs: [
+          "«Chat online», en el mismo menú, abre un chat con el equipo de Whasalia. Si en ese momento no está disponible, crea un ticket.",
+        ],
+      },
+      {
+        heading: "Visita guiada",
+        paragraphs: [
+          "La visita guiada te muestra en un minuto dónde está cada cosa del panel. Para repetirla cuando quieras, pulsa el ícono de la brújula («Visita guiada») en la barra superior.",
         ],
       },
     ],

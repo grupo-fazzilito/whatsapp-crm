@@ -12,7 +12,7 @@ export async function GET() {
   return NextResponse.json({ hours: autoCloseHoursOf(ws?.settings) })
 }
 
-/** PUT /api/inbox/auto-close { hours: number | null } (admins) → { hours } */
+/** PUT /api/inbox/auto-close { hours: number | null } (admins, and agents with the «Grupos» setting) → { hours } */
 export async function PUT(request: Request) {
   const guard = await requireWorkspace('admin')
   if (!guard.ok) return guard.response

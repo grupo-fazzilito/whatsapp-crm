@@ -45,7 +45,7 @@
       "addShort": "Etiqueta",
       "search": "Buscar o crear etiqueta",
       "create": "Crear «{name}»",
-      "createAdminOnly": "Solo los administradores pueden crear etiquetas nuevas.",
+      "createAdminOnly": "Solo los administradores y quienes tienen el permiso «Etiquetas» pueden crear etiquetas nuevas.",
       "none": "Aún no hay etiquetas en este negocio.",
       "empty": "No hay etiquetas que coincidan.",
       "remove": "Quitar etiqueta {name}",
@@ -297,7 +297,7 @@
       "cancel": "Cancelar",
       "saved": "Grupo guardado",
       "deleted": "Grupo eliminado",
-      "adminOnly": "Solo los administradores pueden cambiar esta configuración.",
+      "adminOnly": "Solo los administradores y quienes tienen el permiso «Grupos» pueden cambiar esta configuración.",
       "autoAssign": {
         "title": "Asignación automática",
         "description": "Reparte las conversaciones nuevas y las que la IA pasa a una persona entre quienes están disponibles: por turnos, o a quien tenga menos conversaciones abiertas.",

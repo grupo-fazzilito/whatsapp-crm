@@ -808,10 +808,14 @@ async function advanceFromNodeKey(
       try {
         if (cfg.mode === "add") {
           // Upsert on (contact_id, tag_id): an existing row stays as is.
+          // A new tag fires tag_added automations (loaded lazily: DB + engine).
+          const { addContactTags } = await import("@/lib/automations/events");
           await quiet(
-            db.contact_tags.createMany({
-              data: [{ workspace_id: run.workspace_id, contact_id: run.contact_id!, tag_id: cfg.tag_id }],
-              skipDuplicates: true,
+            addContactTags({
+              workspaceId: run.workspace_id,
+              contactId: run.contact_id!,
+              tagIds: [cfg.tag_id],
+              conversationId: run.conversation_id,
             }),
           );
         } else {

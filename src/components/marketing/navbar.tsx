@@ -69,6 +69,7 @@ export function GlassNavbar() {
   const dropdownLinks = [
     { name: t("mktShell.nav.sharedInbox"), href: lp("/shared-team-inbox") },
     { name: t("mktShell.nav.crm"), href: lp("/crm") },
+    { name: t("mktShell.nav.aiAgents"), href: lp("/agentes-ia") },
     { name: t("mktShell.nav.analytics"), href: lp("/analytics") },
     { name: t("mktShell.nav.enterprise"), href: lp("/enterprise") },
     { name: t("mktShell.nav.security"), href: lp("/security") },

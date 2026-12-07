@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { Copy, Loader2, Mail, ShieldCheck, Trash2, UserPlus } from 'lucide-react';
+import { Copy, Loader2, Mail, ShieldCheck, Trash2, UserCheck, UserPlus, UserX } from 'lucide-react';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { useI18n } from '@/i18n/client';
 import type { WorkspaceRole } from '@/lib/workspace/constants';
@@ -109,6 +109,16 @@ export function TeamManager() {
     const data = await res.json();
     if (!res.ok) toast.error(data.error ?? t('common.error'));
     load();
+    return res.ok;
+  };
+
+  // Deactivated members keep their history but lose access to this business.
+  const setActive = async (m: WorkspaceMember, active: boolean) => {
+    const name = m.profile?.full_name || m.profile?.email || '';
+    if (!active && !window.confirm(t('team.confirmDeactivate', { name }))) return;
+    if (await updateMember(m.id, { status: active ? 'active' : 'disabled' })) {
+      toast.success(t(active ? 'team.reactivated' : 'team.deactivated', { name }));
+    }
   };
 
   const openAccess = (m: WorkspaceMember) => {
@@ -263,6 +273,18 @@ export function TeamManager() {
                       {t('team.permissions')}
                     </Button>
                   )}
+                  {canEdit &&
+                    (m.status === 'disabled' ? (
+                      <Button variant="outline" size="sm" onClick={() => setActive(m, true)}>
+                        <UserCheck className="size-4" />
+                        {t('team.reactivate')}
+                      </Button>
+                    ) : (
+                      <Button variant="ghost" size="sm" onClick={() => setActive(m, false)}>
+                        <UserX className="size-4" />
+                        {t('team.deactivate')}
+                      </Button>
+                    ))}
                   {(canEdit || (isMe && myRole !== 'owner')) && (
                     <Button
                       variant="ghost"

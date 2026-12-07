@@ -13,7 +13,8 @@ export const maxDuration = 60
  * and recent; the tool must still be one they may use (role re-checked).
  * No credit (the question already paid; tools charge their own, e.g. a message
  * sent to a customer).
- * → 200 { ok, result } | 400 expired | 403 forbidden
+ * Runs every change of the token in order.
+ * → 200 { ok, done, total, result: errors | null } | 400 expired | 403 forbidden
  */
 export async function POST(request: Request) {
   const guard = await requireWorkspace('agent')
@@ -30,15 +31,21 @@ export async function POST(request: Request) {
   const actor = await memberActor(user.id, workspace.id, { requireMcp: false })
   if (!actor) return NextResponse.json({ error: 'forbidden' }, { status: 403 })
   const tools = await collectTools(actor, body?.lang === 'en' ? 'en' : 'es')
-  const tool = tools.find((t) => t.name === pending.tool && t.write)
-  if (!tool) return NextResponse.json({ error: 'forbidden' }, { status: 403 })
+  const run = pending.map((a) => ({ ...a, tool: tools.find((t) => t.name === a.tool && t.write) }))
+  if (run.some((a) => !a.tool)) return NextResponse.json({ error: 'forbidden' }, { status: 403 })
 
-  try {
-    const result = await tool.run(pending.args)
-    const ok = !result.startsWith('ERROR:')
-    return NextResponse.json({ ok, result: ok ? result.slice(0, 2000) : result.slice(7, 600).trim() })
-  } catch (err) {
-    console.error('[assistant] confirm failed:', err instanceof Error ? err.message : err)
-    return NextResponse.json({ ok: false, result: null }, { status: 500 })
+  // One by one, so a failure says which change it was and the rest still run.
+  let done = 0
+  const errors: string[] = []
+  for (const a of run) {
+    try {
+      const result = await a.tool!.run(a.args)
+      if (result.startsWith('ERROR:')) errors.push(`${a.tool!.title}: ${result.slice(7, 300).trim()}`)
+      else done += 1
+    } catch (err) {
+      console.error('[assistant] confirm failed:', a.tool!.name, err instanceof Error ? err.message : err)
+      errors.push(a.tool!.title)
+    }
   }
+  return NextResponse.json({ ok: errors.length === 0, done, total: run.length, result: errors.length ? errors.join('\n').slice(0, 1500) : null })
 }

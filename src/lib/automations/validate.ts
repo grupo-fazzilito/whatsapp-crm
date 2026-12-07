@@ -2,6 +2,7 @@ import type { AutomationTriggerType } from '@/types'
 import type { ChannelType } from '@/lib/channels/types'
 import { CHANNEL_CAPABILITIES } from '@/lib/channels/capabilities'
 import { delayHours, normalizeNoReplyConfig, supportsTemplates } from './followup-rules'
+import { normalizeSchedule, scheduleTagId } from './schedule'
 
 // ------------------------------------------------------------
 // Pre-flight config validation for automations about to be activated.
@@ -119,7 +120,10 @@ function validateOne(step: StepLike, path: string, issues: ValidationIssue[]): v
       if (!nonEmpty(c.subject)) {
         issues.push({ path: `${path}.subject`, message: 'condition subject is required' })
       }
-      if (!nonEmpty(c.operand)) {
+      // message_content compares the message with `value`; the rest need an operand.
+      if (c.subject === 'message_content') {
+        if (!nonEmpty(c.value)) issues.push({ path: `${path}.value`, message: 'condition value is required' })
+      } else if (!nonEmpty(c.operand)) {
         issues.push({ path: `${path}.operand`, message: 'condition operand is required' })
       }
       break
@@ -181,8 +185,8 @@ export function validateTriggerForActivation(
       })
     }
   } else if (triggerType === 'time_based') {
-    if (!nonEmpty(cfg.schedule)) {
-      issues.push({ path: 'trigger.schedule', message: 'schedule is required' })
+    if (!normalizeSchedule(cfg)) {
+      issues.push({ path: 'trigger.schedule', message: 'schedule is required', code: 'schedule_required' })
     }
   } else if (triggerType === 'tag_added') {
     if (!nonEmpty(cfg.tag_id)) {
@@ -307,7 +311,57 @@ export function validateChannelRules(input: {
   }
 
   if (Array.isArray(input.steps)) walkWindow(input.steps, '', base)
+  if (input.triggerType === 'time_based' && Array.isArray(input.steps)) scheduleRules(input.triggerConfig, input.steps, issues)
   return issues
+}
+
+/** Steps that act on a contact (or its conversation). */
+const CONTACT_STEPS = new Set([
+  'send_message',
+  'ai_followup',
+  'send_template',
+  'add_tag',
+  'remove_tag',
+  'assign_conversation',
+  'update_contact_field',
+  'close_conversation',
+])
+
+/**
+ * «Programada»: without a tag the run has no contact, so contact steps
+ * can't work (error). With one, free-form messages only reach contacts
+ * who wrote in the last 24 h (warning: use a template).
+ */
+function scheduleRules(triggerConfig: unknown, steps: StepLike[], issues: ValidationIssue[]): void {
+  const hasAudience = scheduleTagId(triggerConfig) !== null
+  const visit = (list: StepLike[], prefix: string) => {
+    list.forEach((s, i) => {
+      const path = `${prefix}steps[${i}]`
+      const c = s.step_config ?? {}
+      const needsContact =
+        CONTACT_STEPS.has(s.step_type) ||
+        (s.step_type === 'condition' && (c.subject === 'tag_presence' || c.subject === 'contact_field'))
+      if (needsContact && !hasAudience) {
+        issues.push({
+          path,
+          message: 'this step needs a contact: choose the tag of the contacts this scheduled automation runs for',
+          code: 'schedule_needs_audience',
+        })
+      } else if (hasAudience && (s.step_type === 'send_message' || s.step_type === 'ai_followup')) {
+        issues.push({
+          path,
+          message: 'free-form messages only reach contacts who wrote in the last 24 h; use a template',
+          code: 'schedule_window',
+          severity: 'warning',
+        })
+      }
+      if (s.step_type === 'condition' && s.branches) {
+        if (s.branches.yes) visit(s.branches.yes, `${path}.yes.`)
+        if (s.branches.no) visit(s.branches.no, `${path}.no.`)
+      }
+    })
+  }
+  visit(steps, '')
 }
 
 /** Splits issues into blocking errors and warnings. */

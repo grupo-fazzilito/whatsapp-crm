@@ -4,12 +4,12 @@ import { createTranslator } from '@/i18n/translate'
 import type { AppLocale } from '@/i18n/config'
 import type { McpActor } from '@/lib/mcp/actor'
 import { buildPrompt } from './prompt'
-import { signPending } from './pending'
+import { MAX_PENDING, signPending } from './pending'
 import { collectTools, toolSpecs, type AssistantTool } from './tools'
 
 // One question to Marian: up to MAX_STEPS rounds of the model choosing tools.
-// Read tools run right away; the first tool that changes something stops the
-// loop and comes back as a pending action the person must confirm.
+// Read tools run right away; tools that change something stop the loop and
+// come back, all together, as pending actions the person must confirm.
 
 export const MAX_STEPS = 5
 const MAX_TOOL_TEXT = 12_000
@@ -21,9 +21,9 @@ export interface ChatLine {
 
 export interface PendingAction {
   token: string
+  /** One line per change. */
   summary: string
-  tool: string
-  args: Record<string, unknown>
+  count: number
 }
 
 export interface AssistantReply {
@@ -63,12 +63,14 @@ export async function runAssistant(input: {
     const r = await chatWithTools({ messages, tools: specs, meter })
     if (r.toolCalls.length === 0) return { reply: r.text.trim(), pending: null, links }
 
-    const write = r.toolCalls.find((c) => byName.get(c.name)?.write)
-    if (write) {
-      const tool = byName.get(write.name)!
-      const token = signPending({ tool: tool.name, args: write.arguments, userId: actor.user.id, workspaceId: actor.workspace.id })
-      const summary = [tool.title, argsSummary(write.arguments)].filter(Boolean).join(' — ')
-      return { reply: r.text.trim() || t('assistant.confirmAsk'), pending: { token, summary, tool: tool.name, args: write.arguments }, links }
+    const writes = r.toolCalls.filter((c) => byName.get(c.name)?.write).slice(0, MAX_PENDING)
+    if (writes.length) {
+      const actions = writes.map((c) => ({ tool: c.name, args: c.arguments }))
+      const token = signPending({ actions, userId: actor.user.id, workspaceId: actor.workspace.id })
+      const summary = writes.map((c) => [byName.get(c.name)!.title, argsSummary(c.arguments)].filter(Boolean).join(' — ')).join('\n')
+      // Our own words, not the model's: it may say «done» before anything ran.
+      const reply = writes.length === 1 ? t('assistant.confirmAsk') : t('assistant.confirmAskMany', { n: String(writes.length) })
+      return { reply, pending: { token, summary, count: writes.length }, links }
     }
 
     messages.push({ role: 'assistant', content: r.text, tool_calls: r.toolCalls })

@@ -2,6 +2,7 @@ import 'server-only'
 import { tenantDb } from '@/lib/db/tenant'
 import { canSpend, spend } from '@/lib/billing/credits'
 import { recordEvent } from '@/lib/inbox/server'
+import { addContactTags } from '@/lib/automations/events'
 import { zonedTimeToUtc } from '@/lib/bookings/reminders'
 import { zonedNow } from './time'
 import {
@@ -183,8 +184,8 @@ export async function applyAiCrm(input: ApplyCrmInput): Promise<CrmAction[]> {
 
     // 3) Tags.
     for (const tag of tags) {
-      await db.contact_tags.create({ data: { workspace_id: workspaceId, contact_id: contactId, tag_id: tag.id } })
-      done.push({ kind: 'tag', tag: tag.name })
+      const added = await addContactTags({ workspaceId, contactId, tagIds: [tag.id], conversationId })
+      if (added.length) done.push({ kind: 'tag', tag: tag.name })
     }
 
     // 4) Task for the team, on whoever has the chat.

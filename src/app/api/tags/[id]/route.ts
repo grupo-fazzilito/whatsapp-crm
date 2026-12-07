@@ -1,13 +1,15 @@
 import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { isUuid } from '@/lib/workspace/constants'
+import { TAGS_FORBIDDEN, canManageTags } from '@/lib/workspace/sections'
 
 const COLOR_RE = /^#[0-9a-f]{3,8}$/i
 
-/** PATCH /api/tags/[id] { name?, color?, ai_hint? } — admins. → { tag } */
+/** PATCH /api/tags/[id] { name?, color?, ai_hint? } — owners, admins and agents with «Etiquetas». → { tag } */
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const guard = await requireWorkspace('admin')
+  const guard = await requireWorkspace('agent')
   if (!guard.ok) return guard.response
+  if (!canManageTags(guard.ctx.role, guard.ctx.sections)) return NextResponse.json({ error: TAGS_FORBIDDEN }, { status: 403 })
   const { id } = await params
   if (!isUuid(id)) return NextResponse.json({ error: 'Not found' }, { status: 404 })
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
@@ -30,10 +32,11 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   }
 }
 
-/** DELETE /api/tags/[id] — admins. Contact/conversation links cascade. */
+/** DELETE /api/tags/[id] — owners, admins and agents with «Etiquetas». Contact/conversation links cascade. */
 export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const guard = await requireWorkspace('admin')
+  const guard = await requireWorkspace('agent')
   if (!guard.ok) return guard.response
+  if (!canManageTags(guard.ctx.role, guard.ctx.sections)) return NextResponse.json({ error: TAGS_FORBIDDEN }, { status: 403 })
   const { id } = await params
   if (!isUuid(id)) return NextResponse.json({ error: 'Not found' }, { status: 404 })
   try {

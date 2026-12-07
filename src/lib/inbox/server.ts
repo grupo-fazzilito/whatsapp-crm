@@ -6,6 +6,7 @@ import { notificationText, snippet } from './texts'
 import type { ConversationEventType, NotificationType } from './types'
 import { memberSees } from '@/lib/workspace/sections'
 import { filterByInboxScope } from './access'
+import { emitConversationAssigned } from '@/lib/automations/events'
 
 // Server-side inbox helpers (tenant client per workspace; profiles via the
 // platform client).
@@ -233,6 +234,7 @@ export async function autoAssignConversation(
     if (!updated.count) return null
 
     await markAssigned(workspaceId, pick)
+    void emitConversationAssigned({ workspaceId, conversationId, agentId: pick, previousAgentId: null })
     await recordEvent({
       workspaceId,
       conversationId,
@@ -329,8 +331,10 @@ export async function handOverConversation(input: HandoverInput): Promise<string
         where: { id: conversationId, assigned_agent_id: conv.assigned_agent_id ?? null },
         data: { assigned_agent_id: assignee },
       })
-      if (won.count) await markAssigned(workspaceId, assignee)
-      else assignee = (await db.conversations.findFirst({ where: { id: conversationId }, select: { assigned_agent_id: true } }))?.assigned_agent_id ?? null
+      if (won.count) {
+        await markAssigned(workspaceId, assignee)
+        void emitConversationAssigned({ workspaceId, conversationId, agentId: assignee, previousAgentId: conv.assigned_agent_id })
+      } else assignee = (await db.conversations.findFirst({ where: { id: conversationId }, select: { assigned_agent_id: true } }))?.assigned_agent_id ?? null
     }
     await db.conversations.updateMany({
       where: { id: conversationId },

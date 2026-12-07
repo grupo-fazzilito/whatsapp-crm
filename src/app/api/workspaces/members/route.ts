@@ -50,6 +50,9 @@ async function ownerCount(db: TenantDb) {
 
 // PATCH {memberId, role?, status?, sections?} — admins manage agents; only
 // owners grant or revoke owner/admin. The last owner can't be demoted.
+// status 'disabled' deactivates: they lose access to this business (web,
+// app, MCP), keep their history, and their open chats are unassigned;
+// 'active' reactivates. Nobody deactivates themselves.
 // sections: the panel sections an agent may open (null or all = everything).
 // inbox_scope: what an agent's inbox shows ('all' | 'assigned' | 'teams').
 // can_see_contact_data: whether an agent sees customers' phone and email.
@@ -73,6 +76,9 @@ export async function PATCH(req: NextRequest) {
     .catch(() => null)
   if (!target) return NextResponse.json({ error: 'Member not found' }, { status: 404 })
 
+  if (status === 'disabled' && target.user_id === g.ctx.user.id) {
+    return NextResponse.json({ error: 'No puedes desactivarte a ti mismo.' }, { status: 400 })
+  }
   const touchesPrivileged = target.role !== 'agent' || (role && role !== 'agent')
   if (touchesPrivileged && !hasRole(g.ctx.role, 'owner')) {
     return NextResponse.json({ error: 'Only owners can change admins or owners' }, { status: 403 })
@@ -104,6 +110,12 @@ export async function PATCH(req: NextRequest) {
     })
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 })
+  }
+  // Deactivated: their open chats go back to the queue (closed ones keep them, for history and reports).
+  if (status === 'disabled' && target.status !== 'disabled') {
+    await db.conversations
+      .updateMany({ where: { assigned_agent_id: target.user_id, status: { not: 'closed' } }, data: { assigned_agent_id: null } })
+      .catch((err) => console.error('[members] unassign failed:', err instanceof Error ? err.message : String(err)))
   }
   return NextResponse.json({ ok: true })
 }

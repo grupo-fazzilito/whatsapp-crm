@@ -4,6 +4,7 @@
       "home": "Inicio",
       "features": "Funciones",
       "aiAutomation": "Automatización con IA",
+      "aiAgents": "Agentes de IA",
       "pricing": "Precios",
       "sharedInbox": "Bandeja compartida",
       "crm": "Motor CRM",
@@ -36,7 +37,8 @@
       "complaints": "Libro de Reclamaciones",
       "apiDocs": "Documentación de la API",
       "help": "Centro de ayuda",
-      "glossary": "Glosario"
+      "glossary": "Glosario",
+      "alternatives": "Alternativas"
     },
     "meta": {
       "home": {
