@@ -43,9 +43,11 @@ interface Props {
    * `disconnectOn`, or already were (`disabled`).
    */
   plan?: { main: boolean; disconnectOn: string | null; disabled: boolean } | null;
+  /** Unlimited accounts (plan or courtesy): no free-plan notices. */
+  unlimited?: boolean;
 }
 
-export function ChannelCard({ channel, agents, isAdmin, origin, onAgentChange, onEdit, onEditMenu, onToggleStatus, onDelete, plan }: Props) {
+export function ChannelCard({ channel, agents, isAdmin, origin, onAgentChange, onEdit, onEditMenu, onToggleStatus, onDelete, plan, unlimited }: Props) {
   const t = useT();
   const { locale } = useI18n();
   const longDate = (iso: string) => new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'es-PE', { dateStyle: 'long' }).format(new Date(iso));
@@ -182,7 +184,7 @@ export function ChannelCard({ channel, agents, isAdmin, origin, onAgentChange, o
             {t('channels.telegram.business.channelNote')}
           </p>
         ) : channel.type === 'telegram' ? (
-          <TelegramBusinessBox channel={channel} isAdmin={isAdmin} />
+          <TelegramBusinessBox channel={channel} isAdmin={isAdmin} unlimited={unlimited} />
         ) : null}
 
         {channel.type === 'telegram' && telegramLink(channel) && (

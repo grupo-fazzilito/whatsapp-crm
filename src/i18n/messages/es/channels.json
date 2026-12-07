@@ -228,7 +228,9 @@
         "resynced": "Conexión actualizada",
         "replyNotAllowed": "El bot no tiene permiso para responder. En Telegram → Telegram Business → Chatbots, activa «Responder a mensajes».",
         "channelNote": "Responde desde tu cuenta personal a través de tu bot. Las respuestas salen con tu nombre.",
-        "accountLink": "Enlace de tu cuenta"
+        "accountLink": "Enlace de tu cuenta",
+        "blocked": "Tu cuenta personal no se conectó: el plan gratis permite 1 cuenta por servicio y este bot ya es tu cuenta de Telegram. Suscríbete al plan y se conectará con el siguiente mensaje que reciba.",
+        "blockedNamed": "Tu cuenta personal {who} no se conectó: el plan gratis permite 1 cuenta por servicio y este bot ya es tu cuenta de Telegram. Suscríbete al plan y se conectará con el siguiente mensaje que reciba."
       }
     },
     "plan": {

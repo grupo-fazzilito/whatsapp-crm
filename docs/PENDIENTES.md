@@ -247,7 +247,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 ## 9. Mantenimiento
 
 - [x] **«Pausar» un canal en todos los servicios**: un canal en pausa no recibe ni responde por WhatsApp, Instagram, Messenger, Telegram ni chat web — 🤖 2026-12-04, rama `fix/channel-pause`
-- [ ] **Telegram Business en el plan gratis**: la cuenta personal cuenta como un segundo Telegram y, sin plan, el canal no se crea y no se avisa nada. Mostrar el aviso de «1 cuenta por servicio» como en los demás canales — 🤖
+- [x] **Telegram Business en el plan gratis**: si la cuenta personal no entra por el límite de 1 cuenta por servicio, la tarjeta del bot en Canales lo avisa con «Ver plan» y los administradores reciben una notificación (una sola vez); al suscribirse se conecta con el siguiente mensaje — 🤖 2026-12-07, rama `fix/telegram-business-free-plan`
 - [ ] Dos errores de conexión salen en inglés al usuario en español («already connected» y «number registration failed»): traducirlos — 🤖
 
 - [x] Quitada la importación desde Mercado Libre y portales inmobiliarios; queda solo Catálogo → Importar (CSV / Excel) — 🤖 (2026-10-14, rama `feat/remove-portal-imports`)

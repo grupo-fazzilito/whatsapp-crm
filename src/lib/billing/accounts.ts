@@ -44,6 +44,12 @@ const TEXTS = {
       title: 'Se desconectaron cuentas adicionales',
       body: `Se desconectaron ${n === 1 ? '1 cuenta' : `${n} cuentas`} porque el plan gratis permite 1 por servicio. Suscríbete al plan para volver a conectarlas.`,
     }),
+    blocked: {
+      telegram_business: {
+        title: 'Tu cuenta personal de Telegram no se conectó',
+        body: 'El plan gratis permite 1 cuenta por servicio y tu bot ya es tu cuenta de Telegram. Suscríbete al plan y tu cuenta personal se conectará con el siguiente mensaje que reciba.',
+      },
+    },
   },
   en: {
     warn: (date: string) => ({
@@ -54,6 +60,12 @@ const TEXTS = {
       title: 'Extra accounts were disconnected',
       body: `${n === 1 ? '1 account was' : `${n} accounts were`} disconnected because the free plan allows 1 per service. Subscribe to the plan to connect them again.`,
     }),
+    blocked: {
+      telegram_business: {
+        title: 'Your personal Telegram account wasn’t connected',
+        body: 'The free plan allows 1 account per service and your bot is already your Telegram account. Subscribe to the plan and your personal account will connect with the next message it gets.',
+      },
+    },
   },
 }
 
@@ -63,6 +75,16 @@ async function notifyAdmins(workspaceId: string, text: { title: string; body: st
   await prisma.notifications.createMany({
     data: admins.map((a) => ({ workspace_id: workspaceId, user_id: a.user_id, type: 'billing', title: text.title, body: text.body, link: BILLING_LINK })),
   })
+}
+
+/**
+ * A connection started outside Whasalia (e.g. Telegram Business, from the
+ * owner's Telegram app) that the free plan blocked: the admins are told,
+ * with the link to the plan, since nobody is looking at a connect dialog.
+ */
+export async function notifyBlockedConnection(workspaceId: string, kind: 'telegram_business'): Promise<void> {
+  const ws = await prisma.workspaces.findUnique({ where: { id: workspaceId }, select: { locale: true } })
+  await notifyAdmins(workspaceId, TEXTS[ws?.locale === 'en' ? 'en' : 'es'].blocked[kind])
 }
 
 /**
