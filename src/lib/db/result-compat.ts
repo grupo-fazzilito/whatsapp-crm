@@ -308,25 +308,6 @@ export const resultCompat = Prisma.defineExtension({
     platform_settings: {
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
     },
-    portal_connections: {
-      expires_at: { needs: { expires_at: true }, compute: (r) => r.expires_at === null ? null : r.expires_at.toISOString() },
-      last_import_at: { needs: { last_import_at: true }, compute: (r) => r.last_import_at === null ? null : r.last_import_at.toISOString() },
-      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
-      updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
-    },
-    portal_feeds: {
-      last_run_at: { needs: { last_run_at: true }, compute: (r) => r.last_run_at === null ? null : r.last_run_at.toISOString() },
-      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
-      updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
-    },
-    portal_import_runs: {
-      started_at: { needs: { started_at: true }, compute: (r) => r.started_at.toISOString() },
-      finished_at: { needs: { finished_at: true }, compute: (r) => r.finished_at === null ? null : r.finished_at.toISOString() },
-    },
-    portfolio_items: {
-      created_at: { needs: { created_at: true }, compute: (r) => r.created_at === null ? null : r.created_at.toISOString() },
-      updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at === null ? null : r.updated_at.toISOString() },
-    },
     product_categories: {
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at === null ? null : r.created_at.toISOString() },
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at === null ? null : r.updated_at.toISOString() },

@@ -20,7 +20,6 @@ export const UNSCOPED_MODELS = new Set([
   'auth_verifications',
   'profiles',
   'platform_settings',
-  'portfolio_items',
   'channel_secrets',
   'workspaces',
 ])
