@@ -45,7 +45,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [x] Para que funcione con clientes reales: en la app de Meta agregar a la revisión `instagram_manage_comments`, `pages_read_engagement`, `pages_read_user_content` y `pages_manage_engagement` (video: comentar «precio» → respuesta pública + mensaje privado); si se usa una configuración de Facebook Login for Business, agregar esos permisos a la configuración — 🧑
 - [x] En la app de Meta → Webhooks: objeto **Instagram** suscrito al campo `comments` y objeto **Page** al campo `feed` — 🧑
 - [ ] Los negocios que ya conectaron Instagram/Facebook deben volver a conectar la cuenta para dar el permiso de comentarios — 🧑 (avisar)
-- [ ] Meta rechazó `pages_read_user_content` y `pages_manage_engagement` el 2026-11-18 (el video no mostraba la lectura en vivo ni el cambio de estado). Regrabar con el **Video 5** de `docs/meta-app-review.md` y volver a enviar solo esos dos permisos — 🧑. **Reenviado (2026-12-03), esperando respuesta de Meta**
+- [ ] Meta rechazó `pages_read_user_content` y `pages_manage_engagement` el 2026-11-18 (el video no mostraba la lectura en vivo ni el cambio de estado). Regrabar con el **Video 5** de `docs/meta-app-review.md` y volver a enviar solo esos dos permisos — 🧑. **Reenviado el 2026-11-18, esperando respuesta de Meta (revisión de hasta 20 días: ~2026-12-08)**
 - [x] **Visor de comentarios** (Automatizaciones → Comentarios → "Comentarios de tus publicaciones"): elegir cuenta y publicación, leer los comentarios en vivo, responder como la cuenta y ocultar/mostrar, con estado Sin responder / Respondido / Oculto. Facebook, Instagram y TikTok (también en modo de prueba). Sin tokens — 🤖 (2026-11-18, rama `feat/comment-viewer`)
 - [x] **Clientes de WhatsApp con nombre de usuario (BSUID)**: se reciben y se responden aunque Meta no comparta el teléfono; cambios de número o de BSUID unen al mismo contacto — 🤖 (2026-10-20, rama `feat/whatsapp-bsuid`)
 - [ ] Opcional: reservar el nombre de usuario de empresa de Whasalia en WhatsApp Manager (abierto desde el 29-jun-2026) — 🧑
@@ -246,7 +246,7 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 
 ## 9. Mantenimiento
 
-- [ ] **«Pausar» un canal no detiene WhatsApp, Instagram, Messenger ni Telegram**: el código solo bloquea los canales pausados del chat web; en los demás los mensajes siguen llegando y la IA sigue respondiendo. Revisar y bloquear igual en todos (encontrado al escribir la ayuda de canales, 2026-12-04) — 🤖
+- [x] **«Pausar» un canal en todos los servicios**: un canal en pausa no recibe ni responde por WhatsApp, Instagram, Messenger, Telegram ni chat web — 🤖 2026-12-04, rama `fix/channel-pause`
 - [ ] **Telegram Business en el plan gratis**: la cuenta personal cuenta como un segundo Telegram y, sin plan, el canal no se crea y no se avisa nada. Mostrar el aviso de «1 cuenta por servicio» como en los demás canales — 🤖
 - [ ] Dos errores de conexión salen en inglés al usuario en español («already connected» y «number registration failed»): traducirlos — 🤖
 
