@@ -1236,49 +1236,6 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
       "rel": "users"
     }
   },
-  "portal_connections": {
-    "expires_at": "timestamp",
-    "last_import_at": "timestamp",
-    "created_at": "timestamp",
-    "updated_at": "timestamp",
-    "users": {
-      "rel": "users"
-    },
-    "workspaces": {
-      "rel": "workspaces"
-    }
-  },
-  "portal_feeds": {
-    "last_run_at": "timestamp",
-    "created_at": "timestamp",
-    "updated_at": "timestamp",
-    "users": {
-      "rel": "users"
-    },
-    "workspaces": {
-      "rel": "workspaces"
-    },
-    "portal_import_runs": {
-      "rel": "portal_import_runs"
-    }
-  },
-  "portal_import_runs": {
-    "started_at": "timestamp",
-    "finished_at": "timestamp",
-    "portal_feeds": {
-      "rel": "portal_feeds"
-    },
-    "users": {
-      "rel": "users"
-    },
-    "workspaces": {
-      "rel": "workspaces"
-    }
-  },
-  "portfolio_items": {
-    "created_at": "timestamp",
-    "updated_at": "timestamp"
-  },
   "product_categories": {
     "created_at": "timestamp",
     "updated_at": "timestamp",
@@ -1705,15 +1662,6 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "platform_settings": {
       "rel": "platform_settings"
     },
-    "portal_connections": {
-      "rel": "portal_connections"
-    },
-    "portal_feeds": {
-      "rel": "portal_feeds"
-    },
-    "portal_import_runs": {
-      "rel": "portal_import_runs"
-    },
     "products": {
       "rel": "products"
     },
@@ -2114,15 +2062,6 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     },
     "pipelines": {
       "rel": "pipelines"
-    },
-    "portal_connections": {
-      "rel": "portal_connections"
-    },
-    "portal_feeds": {
-      "rel": "portal_feeds"
-    },
-    "portal_import_runs": {
-      "rel": "portal_import_runs"
     },
     "product_categories": {
       "rel": "product_categories"
