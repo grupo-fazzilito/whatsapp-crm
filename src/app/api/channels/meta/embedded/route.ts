@@ -19,9 +19,10 @@ import {
   type OnboardingMode,
   type PhoneInfo,
 } from '@/lib/whatsapp/embedded-signup'
-import { CONFLICT_MESSAGE, PUBLIC_SELECT, assertAgentInWorkspace, bad, str } from '../../_lib/shared'
+import { PUBLIC_SELECT, assertAgentInWorkspace, bad, str, workspaceT } from '../../_lib/shared'
 import { insertChannel } from '../../_lib/create'
 import { PLAN_LIMIT } from '@/lib/billing/accounts'
+import { REGISTER_FAILED, WEBHOOK_FAILED } from '@/lib/channels/status-detail'
 
 /**
  * WhatsApp Embedded Signup (official Meta onboarding, Tech Provider).
@@ -62,9 +63,10 @@ export async function POST(request: Request) {
   const guard = await requireWorkspace('admin')
   if (!guard.ok) return guard.response
   const { workspace, user } = guard.ctx
+  const t = workspaceT(workspace)
 
   const cfg = await getMetaConfig()
-  if (!metaAppReady(cfg)) return bad('WhatsApp signup is not configured on this platform yet.', 503)
+  if (!metaAppReady(cfg)) return bad(t('channels.errors.notConfigured'), 503)
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
   if (!body) return bad('Invalid JSON body')
@@ -92,7 +94,7 @@ export async function POST(request: Request) {
     token = await exchangeCode(ctx, { appId: cfg.appId!, appSecret: cfg.appSecret!, code })
   } catch (err) {
     console.error('[embedded-signup] code exchange failed:', graphMessage(err))
-    return bad(`Meta rejected the authorization code (${graphMessage(err)}). Start the connection again.`, 502)
+    return bad(t('channels.errors.codeRejected', { error: graphMessage(err) }), 502)
   }
 
   // Which number: the one the flow returned, else the WABA's first free one
@@ -102,7 +104,7 @@ export async function POST(request: Request) {
     try {
       phones = await listWabaPhones(ctx, wabaId, token)
     } catch (err) {
-      return bad(`Could not read the WhatsApp account's numbers: ${graphMessage(err)}`, 502)
+      return bad(t('channels.errors.readNumbers', { error: graphMessage(err) }), 502)
     }
   }
   // Every workspace (platform-level): a number can only be connected once.
@@ -113,15 +115,15 @@ export async function POST(request: Request) {
     })
     .catch(() => null)
   const takenIds = new Set((taken ?? []).map((r) => r.external_id))
-  if (requestedPhone && takenIds.has(requestedPhone)) return bad(CONFLICT_MESSAGE, 409)
+  if (requestedPhone && takenIds.has(requestedPhone)) return bad(t('channels.errors.conflict'), 409)
   const chosen = choosePhone(phones, requestedPhone, takenIds)
-  if (!chosen) return bad(phones.length ? CONFLICT_MESSAGE : 'This WhatsApp account has no phone number yet.', phones.length ? 409 : 400)
+  if (!chosen) return bad(phones.length ? t('channels.errors.conflict') : t('channels.errors.noPhone'), phones.length ? 409 : 400)
 
   let info: PhoneInfo
   try {
     info = await phoneInfo(ctx, chosen.id, token)
   } catch (err) {
-    return bad(`Could not read the number from Meta: ${graphMessage(err)}`, 502)
+    return bad(t('channels.errors.readNumber', { error: graphMessage(err) }), 502)
   }
   const coexistence = isCoexistence(mode, info)
   const warnings: string[] = []
@@ -149,10 +151,11 @@ export async function POST(request: Request) {
   const display = info.display_phone_number ?? chosen.display_phone_number ?? null
   const verifiedName = info.verified_name ?? chosen.verified_name ?? null
   const name = str(body.name, 80) ?? (verifiedName ? `WhatsApp · ${verifiedName}` : 'WhatsApp').slice(0, 80)
+  // Codes the channel card translates (lib/channels/status-detail).
   const statusDetail = registerError
-    ? `Number registration failed: ${registerError}`
+    ? `${REGISTER_FAILED}${registerError}`
     : warnings.length
-      ? `Webhook subscription failed: ${warnings[0].replace(/^webhook_subscription: /, '')}`
+      ? `${WEBHOOK_FAILED}${warnings[0].replace(/^webhook_subscription: /, '')}`
       : null
 
   const result = await insertChannel({
@@ -178,7 +181,7 @@ export async function POST(request: Request) {
     secrets: { access_token: token, two_step_pin: pin },
   })
   if (!result.ok) {
-    return result.conflict ? bad(CONFLICT_MESSAGE, 409) : result.error === PLAN_LIMIT ? bad(PLAN_LIMIT, 402) : bad(result.error, 500)
+    return result.conflict ? bad(t('channels.errors.conflict'), 409) : result.error === PLAN_LIMIT ? bad(PLAN_LIMIT, 402) : bad(result.error, 500)
   }
   let channel = result.channel
 

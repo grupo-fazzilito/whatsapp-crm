@@ -5,6 +5,7 @@ import { prisma } from '@/lib/db/prisma'
 import type { Prisma } from '@/generated/prisma/client'
 import { verifyPhoneNumber } from '@/lib/whatsapp/meta-api'
 import { defaultChannel, saveChannelSecrets } from '@/lib/channels/store'
+import { createTranslator } from '@/i18n/translate'
 
 /**
  * LEGACY shim over `channels` for the old single-number WhatsApp settings
@@ -141,7 +142,7 @@ export async function POST(request: Request) {
       const message = err instanceof Error ? err.message : 'Unknown Meta API error'
       console.error('Meta API verification failed during save:', message)
       return NextResponse.json(
-        { error: `Meta API error: ${message}` },
+        { error: createTranslator(workspace.locale === 'en' ? 'en' : 'es')('channels.errors.metaError', { error: message }) },
         { status: 400 }
       )
     }
@@ -152,7 +153,7 @@ export async function POST(request: Request) {
       .catch(() => null)
     if (owner && owner.workspace_id !== workspace.id) {
       return NextResponse.json(
-        { error: 'This WhatsApp number is already connected to another workspace.' },
+        { error: createTranslator(workspace.locale === 'en' ? 'en' : 'es')('channels.errors.numberTaken') },
         { status: 409 }
       )
     }

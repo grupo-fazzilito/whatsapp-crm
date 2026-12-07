@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { apiJson, selectClass, type AgentOption, type ChannelDTO } from './channel-types';
+import { statusDetailText } from '@/lib/channels/status-detail';
 
 // WhatsApp Embedded Signup (Meta's official onboarding) with the Facebook
 // JS SDK. The SDK is loaded only while this dialog is open. Two paths:
@@ -265,7 +266,7 @@ export function WhatsAppSignup({ agents, onCreated, onManual, onDone }: Props) {
           <p className="text-sm text-muted-foreground">{t('metawa.signup.doneStandard')}</p>
         )}
         {result.channel.status === 'error' && result.channel.status_detail && (
-          <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-xs text-amber-900 dark:text-amber-200">{result.channel.status_detail}</p>
+          <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-xs text-amber-900 dark:text-amber-200">{statusDetailText(result.channel.status_detail, t)}</p>
         )}
         <p className="text-xs text-muted-foreground">{t('metawa.signup.payment')}</p>
         <Button type="button" onClick={onDone} className="justify-self-end">
