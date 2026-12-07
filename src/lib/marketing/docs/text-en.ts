@@ -445,7 +445,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "A colored label to classify contacts and conversations, such as “VIP” or “Wholesale”.",
     body: [
       "Tags group customers by any criterion useful to your business.",
-      "In Whasalia admins create them in Settings → Tags or on the fly from a chat, and the whole team can apply them. If you tell the AI when to use each one, the agent applies them by itself. You can filter the inbox by tag, tag many chats at once and send broadcasts by tag.",
+      "In Whasalia admins and anyone with the «Tags» permission create them in Settings → Tags or on the fly from a chat, and the whole team can apply them. A tag put on a chat also goes on the contact, and removing it from the chat removes it from the contact. If you tell the AI when to use each one, the agent applies them by itself. You can filter the inbox by tag, tag many chats at once and send broadcasts by tag.",
       "A good tag list turns your contact base into segments ready to sell to.",
     ],
   },
