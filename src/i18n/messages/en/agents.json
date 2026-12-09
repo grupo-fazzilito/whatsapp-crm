@@ -32,6 +32,7 @@
       "personaPlaceholder": "e.g. Sofia, the barbershop's friendly receptionist. Uses emojis sparingly and always calls the customer by name.",
       "tone": "Tone",
       "language": "Language",
+      "languageHelp": "With «Spanish or English», it replies in Spanish and switches to English only when the customer clearly writes in English.",
       "instructions": "Instructions",
       "instructionsPlaceholder": "What to do and what not to. e.g.:\n- Always offer the haircut + beard bundle.\n- Never promise discounts.\n- Wholesale price questions go to a sales rep.",
       "instructionsHelp": "Business info (services, hours, FAQs) is added automatically; write this agent's own rules here.",
@@ -64,9 +65,9 @@
       "concise": "Concise"
     },
     "language": {
-      "auto": "Automatic (customer's language)",
-      "es": "Spanish",
-      "en": "English"
+      "auto": "Spanish or English (as the customer writes)",
+      "es": "Spanish only",
+      "en": "English only"
     },
     "skill": {
       "faq": "FAQs",

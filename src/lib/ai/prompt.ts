@@ -358,6 +358,22 @@ export function businessFacts(ctx: BusinessContext, agent: AiAgentRow): string[]
   return sections
 }
 
+/**
+ * The reply-language rule. This prompt is in English for the model only; the
+ * rule says so, since an English prompt pulls the model to answer in English.
+ * 'auto' still defaults to the business language (Spanish in Peru) and switches
+ * only when the customer clearly writes in another language.
+ */
+export function languageRule(language: string, locale: string): string {
+  const base = locale === 'en' ? 'English' : 'Spanish'
+  if (language === 'es' || language === 'en') {
+    const lang = language === 'en' ? 'English' : 'Spanish'
+    return `Always reply in ${lang}, whatever language this prompt or the customer uses.`
+  }
+  const other = base === 'Spanish' ? 'English' : 'Spanish'
+  return `Reply in ${base} (these instructions are in English only for you; that is not the customer's language). Switch to ${other} only when the customer's message is clearly written in ${other}; greetings, single words, numbers, product names or emojis are not enough to switch.`
+}
+
 /** System prompt for one agent turn. */
 export function buildSystemPrompt(input: PromptInput): string {
   const { ctx, agent, draft } = input
@@ -379,9 +395,8 @@ export function buildSystemPrompt(input: PromptInput): string {
       preset.ai.persona.en,
       agent.persona ? `Your personality: ${agent.persona}` : '',
       `Tone: ${TONES[agent.tone] ?? agent.tone}.`,
-      agent.language === 'auto'
-        ? `Always reply in the language the customer writes in (default ${locale === 'en' ? 'English' : 'Spanish'}).`
-        : `Always reply in ${agent.language === 'en' ? 'English' : 'Spanish'}.`,
+      languageRule(agent.language, locale),
+      'Answer exactly what the customer asked, in this same reply, with the concrete data from this prompt (price, stock, hours, address…). Never reply with only a greeting, an introduction or "how can I help you?" when the customer already asked something. Do not introduce yourself unless they ask who you are; at most start with a short "¡Hola!" on the first message, then answer.',
       /instagram|messenger/i.test(input.channelLabel)
         ? 'Write short chat messages. This channel shows text literally: do not use *bold*, _italics_ or other markup. Never invent information that is not in this prompt; if you do not know, say so and offer a human.'
         : 'Write short chat messages (WhatsApp style). Use *bold* sparingly. Never invent information that is not in this prompt; if you do not know, say so and offer a human.',
@@ -545,6 +560,7 @@ export function buildSystemPrompt(input: PromptInput): string {
 
   sections.push(
     [
+      `REMINDER: ${languageRule(agent.language, locale)} Answer the customer's question directly.`,
       'OUTPUT: a JSON object with: reply, intent, language (ISO code of the customer language), confidence (0-1), handover, transfer_to_agent_id ("" if none), booking_action ("none" if not booking), booking (object, may be empty).',
       leadAgent ? 'Also lead_profile (object with only the facts the customer gave; {} if none) and capture (only for owners offering their property; omit otherwise).' : '',
       input.crm ? 'Also crm (object, see CRM; omit it or {} when there is nothing new to register).' : '',

@@ -52,7 +52,7 @@ export const EMPTY_AGENT: AgentDraft = {
   persona: '',
   tone: 'friendly',
   instructions: '',
-  language: 'auto',
+  language: 'es',
   skills: ['faq', 'handover'],
   greeting_message: '',
   after_hours_message: '',

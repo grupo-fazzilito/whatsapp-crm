@@ -32,6 +32,7 @@
       "personaPlaceholder": "Ej. Sofía, recepcionista amable de la barbería. Usa emojis con moderación y siempre llama al cliente por su nombre.",
       "tone": "Tono",
       "language": "Idioma",
+      "languageHelp": "Con «Español o inglés», responde en español y cambia a inglés solo si el cliente escribe claramente en inglés.",
       "instructions": "Instrucciones",
       "instructionsPlaceholder": "Qué debe hacer y qué no. Ej.:\n- Ofrece siempre el paquete de corte + barba.\n- Nunca prometas descuentos.\n- Si preguntan por precios mayoristas, pasa con un asesor.",
       "instructionsHelp": "La información del negocio (servicios, horarios, preguntas frecuentes) se agrega automáticamente; aquí escribe las reglas propias de este agente.",
@@ -64,9 +65,9 @@
       "concise": "Conciso"
     },
     "language": {
-      "auto": "Automático (el del cliente)",
-      "es": "Español",
-      "en": "Inglés"
+      "auto": "Español o inglés (según escriba el cliente)",
+      "es": "Solo español",
+      "en": "Solo inglés"
     },
     "skill": {
       "faq": "Preguntas frecuentes",

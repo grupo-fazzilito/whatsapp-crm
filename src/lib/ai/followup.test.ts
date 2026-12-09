@@ -46,7 +46,7 @@ describe('buildFollowupSystemPrompt', () => {
     expect(p).toContain('on WhatsApp')
     expect(p).toContain('Your personality: cálida y cercana')
     expect(p).toContain('Tone: warm, friendly and close.')
-    expect(p).toContain('language the customer used (default Spanish)')
+    expect(p).toContain('Write in Spanish unless the customer clearly wrote in another language.')
     expect(p).toContain('Customer name: Ana')
     expect(p).toContain('Nunca ofrezcas descuentos.')
     expect(p).toContain('INSTRUCTIONS FOR THIS FOLLOW-UP (priority):\nMenciona que hay cupos el sábado.')

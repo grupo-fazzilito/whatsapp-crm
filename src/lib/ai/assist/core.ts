@@ -250,7 +250,7 @@ export function suggestPrompt(input: SuggestPromptInput): { system: string; user
   const language =
     p?.language === 'es' || p?.language === 'en'
       ? `Write in ${LANG_NAME[p.language]}.`
-      : `Write in the language the customer uses (default ${LANG_NAME[input.locale]}).`
+      : `Write in ${LANG_NAME[input.locale]} unless the customer clearly writes in another language.`
   return {
     system: [
       p

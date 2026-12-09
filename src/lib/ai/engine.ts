@@ -84,6 +84,11 @@ function fill(s: string, vars: Record<string, string>) {
   return s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '')
 }
 
+/** A message that only greets («hola», «buenas tardes», «hi!»), with no question or request. */
+export function isPureGreeting(text: string): boolean {
+  return /^(hola|ola|buen[oa]s?( d[ií]as| tardes| noches)?|hey|hi|hello|good (morning|afternoon|evening)|qu[eé] tal)[\s!.¡,👋😊🙂]*$/iu.test(text.trim())
+}
+
 function pickLang(agent: AiAgentRow, ctx: BusinessContext, detected?: string | null): Lang {
   if (agent.language === 'es' || agent.language === 'en') return agent.language
   if (detected?.toLowerCase().startsWith('en')) return 'en'
@@ -300,26 +305,25 @@ export async function runAgent(input: RunAgentInput): Promise<boolean> {
   // A quick-reply button of a template we sent: the business's rule for it guides this turn.
   const pressed = input.interactiveReplyId && !input.depth ? await pressedButtonRule(input.workspaceId, input.conversationId, text) : null
 
-  // 3) Greeting on the first message of a conversation (not when answering a template button).
-  const pureGreeting = /^(hola|buen[oa]s?( d[ií]as| tardes| noches)?|hey|hi|hello|good (morning|afternoon|evening)|qu[eé] tal)[\s!.¡,]*$/i.test(text)
-  if (input.isFirstInboundMessage && agent.greeting_message && !pressed) {
+  // 3) Greeting: only when the first message is nothing but a greeting. A first
+  // message that asks something («¿cuánto cuesta?») goes straight to the model,
+  // which answers it; the canned greeting would leave the question unanswered.
+  if (input.isFirstInboundMessage && agent.greeting_message && !pressed && isPureGreeting(text)) {
     await reply(input, agent, agent.greeting_message.replace(/\{business\}/gi, ctx.workspace.name))
-    if (pureGreeting) {
-      await log(input, agent, agent.greeting_message, 'greeting', 1)
-      return true
-    }
+    await log(input, agent, agent.greeting_message, 'greeting', 1)
+    return true
   }
 
   if (!(await llmConfigured())) {
     console.warn('[ai] no LLM provider configured; agent cannot answer')
-    return input.isFirstInboundMessage && !!agent.greeting_message
+    return false
   }
 
   // Prepaid credits: one per model turn (a transfer reuses the same turn).
   // Out of credits → the conversation stays with the team.
   if (!input.depth && !(await canSpend(input.workspaceId, 'reply'))) {
     console.warn('[ai] workspace out of AI credits; leaving the message to the team')
-    return input.isFirstInboundMessage && !!agent.greeting_message
+    return false
   }
 
   // 4) Model turn.

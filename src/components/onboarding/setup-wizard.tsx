@@ -311,7 +311,7 @@ function SetupWizard({ onClose }: { onClose: () => void }) {
           await api(`/api/agents/${agentId}`, { method: 'PATCH', body: fields });
         } else {
           const tpl = agentOptions.find((o) => o.key === template) ?? agentOptions[0];
-          const base = tpl ? agentFromTemplate(tpl, lang, { bookings: modules.bookings, products: modules.products, orders: modules.orders }) : { language: 'auto', enabled: true };
+          const base = tpl ? agentFromTemplate(tpl, lang, { bookings: modules.bookings, products: modules.products, orders: modules.orders }) : { language: 'es', enabled: true };
           const res = await api<{ agent: { id: string } }>('/api/agents', { method: 'POST', body: { ...base, ...fields } });
           setAgentId(res.agent.id);
         }
