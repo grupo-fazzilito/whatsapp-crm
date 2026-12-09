@@ -157,7 +157,7 @@ export function agentFromTemplate(
     skills,
     greeting_message: x.greeting || null,
     training_context: null,
-    language: 'auto',
+    language: 'es',
     enabled: true,
   }
 }

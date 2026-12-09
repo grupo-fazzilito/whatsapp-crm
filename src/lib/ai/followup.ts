@@ -73,7 +73,7 @@ export function buildFollowupSystemPrompt(input: FollowupPromptInput): string {
     `Tone: ${TONES[agent.tone] ?? agent.tone}.`,
     agent.language === 'es' || agent.language === 'en'
       ? `Write in ${agent.language === 'en' ? 'English' : 'Spanish'}.`
-      : `Write in the language the customer used (default ${input.locale === 'en' ? 'English' : 'Spanish'}).`,
+      : `Write in ${input.locale === 'en' ? 'English' : 'Spanish'} unless the customer clearly wrote in another language.`,
     '',
     'TASK: the customer stopped replying to our last message. Write ONE short follow-up message (1–2 sentences, WhatsApp style) that:',
     '- picks up exactly where the conversation left off (refer to what was being discussed);',

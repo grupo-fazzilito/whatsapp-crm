@@ -17,7 +17,7 @@ model ai_agents {
   persona             String?
   tone                String           @default("friendly")
   instructions        String?
-  language            String           @default("auto")
+  language            String           @default("es")
   skills              String[]         @default(["faq", "handover"])
   greeting_message    String?
   after_hours_message String?

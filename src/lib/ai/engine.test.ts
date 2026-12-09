@@ -29,7 +29,8 @@ vi.mock('./bookings', () => ({ createBookingFromDraft: h.createBookingFromDraft,
 vi.mock('./prompt', async (orig) => ({ ...(await orig<typeof import('./prompt')>()), buildSystemPrompt: () => 'SYSTEM' }))
 
 import { pgTest } from '@/lib/test-utils/pg'
-import { HANDOVER_PAUSE_MS, runAgent, toCatalogQuery } from './engine'
+import { HANDOVER_PAUSE_MS, isPureGreeting, runAgent, toCatalogQuery } from './engine'
+import { languageRule } from './prompt'
 
 const pg = await pgTest()
 
@@ -196,6 +197,27 @@ describe.skipIf(!pg)('runAgent', () => {
     expect(await made.db.contact_notes.count({ where: { contact_id: contactId } })).toBe(1)
   })
 
+  it('first message with a question: answers it, never the canned greeting', async () => {
+    const greeter = { ...sales, greeting_message: 'Hola, soy Max de {business}, ¿en qué te ayudo?' }
+    h.completeJson.mockResolvedValueOnce(out({ reply: 'El polo cuesta S/ 50.' }))
+    expect(await runAgent({ ...input(greeter), messageText: '¿Cuánto cuesta esto?', isFirstInboundMessage: true })).toBe(true)
+    expect(sentTexts()).toEqual(['El polo cuesta S/ 50.'])
+  })
+
+  it('first message that only greets: sends the greeting without a model turn', async () => {
+    const greeter = { ...sales, greeting_message: 'Hola, soy Max de {business}' }
+    expect(await runAgent({ ...input(greeter), messageText: 'Buenas tardes!', isFirstInboundMessage: true })).toBe(true)
+    expect(h.completeJson).not.toHaveBeenCalled()
+    expect(sentTexts()).toEqual(['Hola, soy Max de Demo'])
+  })
+
+  it('out of credits on a first question: sends nothing, not even the greeting', async () => {
+    h.canSpend.mockResolvedValueOnce(false)
+    const greeter = { ...sales, greeting_message: 'Hola, soy Max' }
+    expect(await runAgent({ ...input(greeter), messageText: '¿Tienen delivery?', isFirstInboundMessage: true })).toBe(false)
+    expect(sentTexts()).toEqual([])
+  })
+
   it('booking confirm: calls createBookingFromDraft with the merged draft and clears it', async () => {
     await made.db.conversations.update({ where: { id: conversationId }, data: { ai_state: { booking: { date: '2099-01-10' } } } })
     h.createBookingFromDraft.mockResolvedValueOnce({ ok: true, bookingId: 'b1', staffName: null, serviceName: null })
@@ -221,5 +243,24 @@ describe('catalog_search → searchProducts query', () => {
   it('passes the budget currency so price bounds only compare that currency', () => {
     expect(toCatalogQuery({ text: 'casa', max_price: 300000, currency: 'dólares' })).toMatchObject({ maxPrice: 300000, priceCurrency: 'USD' })
     expect(toCatalogQuery({ text: 'depa', max_price: 3000 })).toMatchObject({ maxPrice: 3000, priceCurrency: null })
+  })
+})
+
+describe('isPureGreeting', () => {
+  it('only matches messages that just greet', () => {
+    for (const t of ['hola', 'Hola!', 'buenas tardes', 'Buenos días 👋', 'hi', 'qué tal']) expect(isPureGreeting(t), t).toBe(true)
+    for (const t of ['¿Cuánto cuesta esto?', 'hola, cuánto cuesta?', 'Hola quiero una cita', 'precio']) expect(isPureGreeting(t), t).toBe(false)
+  })
+})
+
+describe('languageRule', () => {
+  it('fixed languages always win', () => {
+    expect(languageRule('es', 'es')).toMatch(/^Always reply in Spanish/)
+    expect(languageRule('en', 'es')).toMatch(/^Always reply in English/)
+  })
+  it('auto defaults to the business language and switches only on clear text', () => {
+    const r = languageRule('auto', 'es')
+    expect(r).toMatch(/^Reply in Spanish/)
+    expect(r).toContain('Switch to English only when')
   })
 })

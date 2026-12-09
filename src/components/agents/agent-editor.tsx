@@ -189,10 +189,11 @@ export function AgentEditor({ agent, allAgents, readOnly, onClose, onSaved }: Pr
               <div className="grid gap-1.5">
                 <Label htmlFor="ag-lang">{t('agents.field.language')}</Label>
                 <select id="ag-lang" className={selectClass} value={draft.language} onChange={(e) => set('language', e.target.value as AgentDraft['language'])}>
-                  <option value="auto">{t('agents.language.auto')}</option>
                   <option value="es">{t('agents.language.es')}</option>
+                  <option value="auto">{t('agents.language.auto')}</option>
                   <option value="en">{t('agents.language.en')}</option>
                 </select>
+                {draft.language === 'auto' && <p className="text-xs text-muted-foreground">{t('agents.field.languageHelp')}</p>}
               </div>
             </div>
 
