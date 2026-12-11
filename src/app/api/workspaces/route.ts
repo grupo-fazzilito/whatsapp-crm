@@ -5,6 +5,7 @@ import { tenantDb } from '@/lib/db/tenant'
 import { getWorkspaceContext, listMemberships, workspaceCookieOptions } from '@/lib/workspace/context'
 import { WORKSPACE_COOKIE } from '@/lib/workspace/constants'
 import { INDUSTRY_IDS } from '@/lib/industries'
+import { countryDefaults, marketOf } from '@/lib/workspace/countries'
 
 // GET — active workspace + every membership (for the switcher).
 export async function GET() {
@@ -50,9 +51,10 @@ export async function POST(req: NextRequest) {
         name,
         slug: row?.slug as string,
         industry,
-        country: body.country || null,
-        currency: body.currency || 'USD',
-        timezone: body.timezone || 'America/Lima',
+        // Only the markets (Peru, Venezuela): the country decides how it pays.
+        country: marketOf(body.country),
+        currency: body.currency || countryDefaults(marketOf(body.country)).currency,
+        timezone: body.timezone || countryDefaults(marketOf(body.country)).timezone,
         locale: body.locale === 'en' ? 'en' : 'es',
         created_by: user.id,
       },

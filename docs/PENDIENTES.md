@@ -3,7 +3,7 @@
 Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fecha.
 **Quién:** 🧑 = Toño · 🤖 = Claude · 🧑→🤖 = Toño da los datos y Claude lo configura.
 
-Última actualización: 2026-12-02
+Última actualización: 2026-12-11
 
 ---
 
@@ -116,6 +116,18 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 - [x] **Canales repetidos (abuso de cuentas gratis)**: cada WhatsApp, Instagram, Facebook, TikTok o Telegram que se conecta queda registrado por negocio (se guarda aunque borren el canal o la cuenta). Admin panel → «Reused channels» lista los que están en más de una cuenta, con dueño, fecha, plan y créditos, y el botón «Quitar créditos» (solo cuentas gratis; al plan pago no se le quita nada). El dueño ve un aviso de abuso una vez la próxima vez que entra — 🤖 2026-12-02, rama `feat/channel-abuse-log` (migración 50)
 
 - [ ] **Planes especiales (admin → Special plans):** probar en Culqi de prueba la suscripción con el enlace oculto, el cambio «de inmediato» con la tarjeta guardada y una renovación; probar un plan por transferencia con su comprobante SUNAT cuando esté activo. (Decidido: el plan estándar se detiene en el límite de consumo adicional que pone el cliente; solo los planes especiales no tienen límite.) — 🧑🤖
+
+## 5d. Venezuela (misma app, créditos prepagados con Mispidi)
+
+Decidido 2026-12-11: el mismo Whasalia vende en Perú y Venezuela. Perú sigue con el plan mensual (Culqi, soles, IGV, SUNAT). Venezuela compra **créditos prepagados**: **US$ 6 por cada 1,000** (mínimo 1,000, de 1,000 en 1,000), no vencen, y **cada 1,000 créditos suman 30 días de plan pagado**. Mispidi cobra en bolívares a la tasa BCV. La factura venezolana la emite una empresa aliada.
+
+- [x] **País del negocio = mercado**: al registrarse solo se elige Perú o Venezuela (con su moneda y zona horaria); el negocio no puede cambiar de país por su cuenta (lo cambia el admin en Clientes). Admin → Clientes muestra el país, filtra por país y cuenta cuántos hay de cada uno — 🤖 2026-12-11, rama `feat/venezuela-country`
+- [ ] **Datos de Mispidi**: credenciales de prueba (`short_name`, contraseña, `agreement_id`, `webhook_secret`) y luego las de producción con su URL; cuenta bancaria registrada en Mispidi — 🧑
+- [ ] **Preguntar a Mispidi**: ¿la tasa BCV queda fija al crear el cobro o al pagar? ¿Planean cobro recurrente o guardar tarjetas? — 🧑
+- [ ] **Compra de créditos con Mispidi** (Configuración → Facturación para negocios de Venezuela): elegir de 1,000 en 1,000, pagar en Mispidi, acreditar con su aviso de pago, historial de compras; sin IGV, SUNAT ni consumo extra — 🤖
+- [ ] **Superadmin**: precio por 1,000 créditos de Venezuela editable, lista de compras y descarga para la empresa aliada que factura — 🤖
+- [ ] **Datos de facturación de Venezuela**: RIF o cédula y razón social (en lugar de RUC/DNI); confirmar con la empresa aliada qué datos necesita — 🧑→🤖
+- [ ] **Sitio público**: precios según el país (S/ para Perú, US$ para Venezuela), quitar «solo Perú»; términos y privacidad que incluyan Venezuela (revisar con un abogado) — 🤖 / 🧑
 
 ## 6. Sitio y seguridad
 

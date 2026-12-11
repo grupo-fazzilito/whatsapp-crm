@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { useI18n } from "@/i18n/client";
 import { PRESETS } from "@/lib/industries";
-import { COUNTRIES, countryDefaults, DEFAULT_COUNTRY, DEFAULT_TIMEZONE } from "@/lib/workspace/countries";
+import { SALES_COUNTRIES, countryDefaults, DEFAULT_COUNTRY } from "@/lib/workspace/countries";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -114,7 +114,7 @@ function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; onOpenCh
           industry,
           country,
           currency: d.currency,
-          timezone: DEFAULT_TIMEZONE,
+          timezone: countryDefaults(country).timezone,
           locale,
         }),
       });
@@ -155,7 +155,7 @@ function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; onOpenCh
           <div className="space-y-1.5">
             <Label htmlFor="ws-country">{t("workspace.country")}</Label>
             <select id="ws-country" className={selectClass} value={country} onChange={(e) => setCountry(e.target.value)}>
-              {COUNTRIES.map((c) => (
+              {SALES_COUNTRIES.map((c) => (
                 <option key={c.code} value={c.code}>
                   {c.name[locale]} ({c.currency})
                 </option>

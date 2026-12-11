@@ -40,6 +40,19 @@ export const COUNTRIES: CountryInfo[] = [
   { code: 'IN', name: { es: 'India', en: 'India' }, currency: 'INR', timezone: 'Asia/Kolkata', dialCode: '91' },
 ]
 
+/**
+ * Where Whasalia sells: each business belongs to one market, from its country.
+ * Peru pays a monthly plan with Culqi in soles; Venezuela buys prepaid credits
+ * with Mispidi in dollars. Any other country (older businesses) counts as Peru.
+ */
+export type Market = 'PE' | 'VE'
+export const MARKETS: readonly Market[] = ['PE', 'VE']
+export function marketOf(country: string | null | undefined): Market {
+  return country?.toUpperCase() === 'VE' ? 'VE' : 'PE'
+}
+/** The countries a new business can pick (the markets). */
+export const SALES_COUNTRIES: CountryInfo[] = MARKETS.map((m) => COUNTRIES.find((c) => c.code === m)!)
+
 export function countryDefaults(code: string | null | undefined): CountryInfo {
   return COUNTRIES.find((c) => c.code === code) ?? COUNTRIES.find((c) => c.code === 'US')!
 }

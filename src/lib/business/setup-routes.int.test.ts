@@ -103,6 +103,15 @@ describe.skipIf(!pg)('business setup routes on PostgreSQL', async () => {
     expect((await wsRoute.PATCH(json('PATCH', { slug: 'x' }))).status).toBe(400)
   })
 
+  it('workspace: the business cannot move itself to another market (Peru ↔ Venezuela)', async () => {
+    as(a)
+    await pg!.prisma.workspaces.update({ where: { id: a.workspaceId }, data: { country: 'PE' } })
+    expect((await wsRoute.PATCH(json('PATCH', { country: 'VE' }))).status).toBe(400)
+    // Same market (or unchanged) saves as usual.
+    expect((await wsRoute.PATCH(json('PATCH', { country: 'PE', name: 'Clinic A' }))).status).toBe(200)
+    expect((await pg!.prisma.workspaces.findUniqueOrThrow({ where: { id: a.workspaceId } })).country).toBe('PE')
+  })
+
   it('payment methods: QR urls must be own uploads; replaced files are removed; reorder', async () => {
     as(a)
     const own = `/api/files/catalog/${a.workspaceId}/payments/q1.png`

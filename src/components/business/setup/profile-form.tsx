@@ -189,7 +189,8 @@ export function ProfileForm({ workspace, readOnly }: { workspace: Workspace; rea
           {field('postal_code', 'business.setup.profile.postalCode', { maxLength: 20 })}
           <div className="grid gap-1.5">
             <Label htmlFor="bp-country">{t('business.setup.profile.country')}</Label>
-            <select id="bp-country" className={selectClass} value={draft.country} disabled={readOnly} onChange={(e) => set('country', e.target.value)}>
+            {/* The country decides how the business pays (Peru or Venezuela): only support changes it. */}
+            <select id="bp-country" className={selectClass} value={draft.country} disabled aria-describedby="bp-country-help" onChange={(e) => set('country', e.target.value)}>
               <option value="">—</option>
               {COUNTRIES.map((c) => (
                 <option key={c.code} value={c.code}>
@@ -197,6 +198,7 @@ export function ProfileForm({ workspace, readOnly }: { workspace: Workspace; rea
                 </option>
               ))}
             </select>
+            <p id="bp-country-help" className="text-xs text-muted-foreground">{t('business.setup.profile.countryLocked')}</p>
           </div>
         </CardContent>
       </Card>
