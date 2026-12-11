@@ -300,6 +300,8 @@ model bookings {
   sheets_synced                 Boolean?              @default(false)
   reminder_4h_sent              Boolean?              @default(false)
   reminder_2h_sent              Boolean?              @default(false)
+  /// Smallest offset (minutes before) of the reminders already sent; null = none. Replaces the reminder_*_sent flags.
+  reminder_sent_minutes         Int?
   workspace_id                  String                @default(dbgenerated("active_ws()")) @db.Uuid
   service_id                    String?               @db.Uuid
   product_id                    String?               @db.Uuid

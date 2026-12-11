@@ -8,6 +8,7 @@ import { safeTimeZone } from '@/lib/ai/time'
 import type { Workspace } from '@/lib/workspace/types'
 import { buildBookingMessage, type BookingMessageKind } from './messages'
 import { selectDueReminders, utcDate, type ReminderCandidate } from './reminders'
+import { REMINDER_STEP, isLongReminder, reminderOffsetLabel, reminderSettings, type ReminderRule } from './reminder-settings'
 import { afterViewingReminder } from '@/lib/real-estate/leads/visits'
 import { sendBookingReminder } from './reminder-send'
 import { ensureReminderTemplates } from './reminder-template'
@@ -26,9 +27,7 @@ export interface BookingBundle {
   party_size: number | null
   feedback_sent: boolean | null
   followup_sent: boolean | null
-  reminder_24h_sent: boolean | null
-  reminder_4h_sent: boolean | null
-  reminder_2h_sent: boolean | null
+  reminder_sent_minutes: number | null
   contact: { id: string; name: string | null } | null
   staff: { name: string | null } | null
   service: { name: string | null } | null
@@ -46,9 +45,7 @@ const BUNDLE_SELECT = {
   party_size: true,
   feedback_sent: true,
   followup_sent: true,
-  reminder_24h_sent: true,
-  reminder_4h_sent: true,
-  reminder_2h_sent: true,
+  reminder_sent_minutes: true,
   contacts: { select: { id: true, name: true } },
   staff: { select: { name: true } },
   services: { select: { name: true } },
@@ -80,7 +77,7 @@ export async function loadBookingBundle(workspaceId: string, bookingId: string):
   return data ? toBundle(data) : null
 }
 
-export function bookingMessageText(kind: BookingMessageKind, b: BookingBundle, ws: WorkspaceLite): string {
+export function bookingMessageText(kind: BookingMessageKind, b: BookingBundle, ws: WorkspaceLite, inTime?: string): string {
   return buildBookingMessage(kind, {
     locale: ws.locale === 'en' ? 'en' : 'es',
     industry: ws.industry,
@@ -92,6 +89,7 @@ export function bookingMessageText(kind: BookingMessageKind, b: BookingBundle, w
     date: b.booking_date,
     time: b.booking_time,
     partySize: b.party_size,
+    inTime,
   })
 }
 
@@ -162,16 +160,17 @@ export async function notifyFromRequest(
  */
 export async function processBookingReminders(now = new Date()): Promise<{ processed: number; skipped: number }> {
   // Platform cron over every workspace.
-  // Local dates differ from UTC by at most ~14h: a ±1 day window around
-  // the UTC date covers "the next 24h" in every zone.
+  // Local dates differ from UTC by at most ~14h: from a day before to three
+  // days after the UTC date covers "the next 48h" in every zone.
   let data: Record<string, unknown>[]
   try {
     data = await prisma.bookings.findMany({
       select: BUNDLE_SELECT,
       where: {
         status: { in: ['confirmed', 'pending'] },
-        booking_date: { gte: utcDate(now, -1), lte: utcDate(now, 2) },
-        OR: [{ reminder_24h_sent: false }, { reminder_4h_sent: false }, { reminder_2h_sent: false }],
+        booking_date: { gte: utcDate(now, -1), lte: utcDate(now, 3) },
+        // The 30-minute reminder is the last one there can be.
+        OR: [{ reminder_sent_minutes: null }, { reminder_sent_minutes: { gt: REMINDER_STEP } }],
       },
     })
   } catch (err) {
@@ -180,18 +179,26 @@ export async function processBookingReminders(now = new Date()): Promise<{ proce
 
   const rows = data.map(toBundle)
     .filter((b) => b.workspace)
-    .map((b) => ({ ...b, timeZone: safeTimeZone(b.workspace!.timezone) }) satisfies ReminderCandidate & BookingBundle)
+    .map((b) => {
+      const rules = reminderSettings(b.workspace!.settings).list
+      return { ...b, rules, offsets: rules.map((r) => r.minutes), timeZone: safeTimeZone(b.workspace!.timezone) } satisfies ReminderCandidate & BookingBundle & { rules: ReminderRule[] }
+    })
 
   let processed = 0
   let skipped = 0
   for (const due of selectDueReminders(rows, now)) {
     const b = due.booking
-    const res = await sendBookingReminder(b, b.workspace!, due.kind, bookingMessageText(`reminder_${due.kind}`, b, b.workspace!))
-    // Tried once: the flags move on either way, with the reason when it didn't go out.
+    const rule = b.rules.find((r) => r.minutes === due.minutes)!
+    const lang = b.workspace!.locale === 'en' ? 'en' : 'es'
+    const defaultText = isLongReminder(due.minutes)
+      ? bookingMessageText('reminder_24h', b, b.workspace!)
+      : bookingMessageText('reminder_soon', b, b.workspace!, reminderOffsetLabel(due.minutes, lang))
+    const res = await sendBookingReminder(b, b.workspace!, rule, defaultText)
+    // Tried once: the booking moves on either way, with the reason when it didn't go out.
     try {
       await tenantDb(b.workspace_id).bookings.updateMany({
         where: { id: b.id },
-        data: { ...due.updates, reminder_error: res.ok || res.reason === 'off' ? null : res.reason },
+        data: { reminder_sent_minutes: due.minutes, reminder_error: res.ok ? null : res.reason },
       })
     } catch (upErr) {
       console.error(`[bookings] reminder flags update failed for ${b.id}:`, upErr instanceof Error ? upErr.message : upErr)

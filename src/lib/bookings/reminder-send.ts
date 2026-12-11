@@ -8,8 +8,7 @@ import { industryLabel } from '@/lib/industries'
 import { createTranslator } from '@/i18n/translate'
 import type { ChannelType } from '@/lib/channels'
 import { formatBookingDate, formatBookingTime } from './messages'
-import type { ReminderKind } from './reminders'
-import { fillReminderText, parseReminderReply, reminderReplyId, reminderSettings, type ReminderPlaceholder } from './reminder-settings'
+import { fillReminderText, parseReminderReply, reminderReplyId, type ReminderPlaceholder, type ReminderRule } from './reminder-settings'
 import { REMINDER_TEMPLATE_NAME, reminderButtons, reminderTemplate, reminderTemplateComponents } from './reminder-template'
 import type { BookingBundle } from './server'
 
@@ -49,10 +48,9 @@ export function reminderValues(b: BookingBundle, ws: Ws): Record<ReminderPlaceho
   }
 }
 
-/** `kind: 'manual'` = the "Reminder" button on a booking (no on/off setting, default text). */
-export async function sendBookingReminder(b: BookingBundle, ws: Ws, kind: ReminderKind | 'manual', defaultText: string): Promise<ReminderResult> {
-  const settings = reminderSettings(ws.settings)
-  if (kind !== 'manual' && settings.off.includes(kind)) return { ok: false, reason: 'off' }
+/** `rule: 'manual'` = the "Reminder" button on a booking (default text). */
+export async function sendBookingReminder(b: BookingBundle, ws: Ws, rule: ReminderRule | 'manual', defaultText: string): Promise<ReminderResult> {
+  const kind = rule === 'manual' ? 'manual' : `${rule.minutes}m`
   if (!b.contact_id) return { ok: false, reason: 'no_contact' }
   if (!(await canSpend(ws.id, 'reminder'))) return { ok: false, reason: 'no_credits' }
 
@@ -64,11 +62,11 @@ export async function sendBookingReminder(b: BookingBundle, ws: Ws, kind: Remind
   const channelType = (conv?.channels?.type ?? 'whatsapp') as ChannelType
   const lang: Lang = ws.locale === 'en' ? 'en' : 'es'
   const values = reminderValues(b, ws)
-  const metadata = { source: 'booking', kind: kind === 'manual' ? 'reminder' : `reminder_${kind}`, booking_id: b.id }
+  const metadata = { source: 'booking', kind: rule === 'manual' ? 'reminder' : `reminder_${kind}`, booking_id: b.id }
 
   let sent: Awaited<ReturnType<typeof sendMessage>>
   if (windowState(channelType, (conv?.last_customer_message_at as string | null) ?? null).open) {
-    const custom = kind === 'manual' ? undefined : settings.texts[kind]
+    const custom = rule === 'manual' ? undefined : rule.text
     const buttons = reminderButtons(lang)
     sent = await sendMessage({
       workspaceId: ws.id,

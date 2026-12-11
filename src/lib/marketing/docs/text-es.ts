@@ -635,7 +635,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "Un mensaje automático antes de cada cita con los botones «Confirmo» y «Cambiar fecha».",
     body: [
       "Los recordatorios reducen las inasistencias.",
-      "En Whasalia se configuran en Automatizaciones → Recordatorios: «24 horas antes», «4 horas antes» y «2 horas antes», y puedes desactivar los que no quieras. Se envían solos antes de cada cita confirmada o pendiente; si se agenda con poca anticipación, solo sale el más cercano. «Confirmo» marca la asistencia y «Cambiar fecha» le deja al cliente elegir otro horario. Si el cliente no escribió en las últimas 24 horas, sale con una plantilla aprobada de WhatsApp.",
+      "En Whasalia se configuran en Automatizaciones → Recordatorios: agregas los que quieras (hasta 10) y eliges cuánto antes sale cada uno, de 30 minutos a 48 horas, de media hora en media hora; puedes eliminar cualquiera y escribir su propio texto. Al empezar vienen «24 horas antes», «4 horas antes» y «2 horas antes». Se envían solos antes de cada cita confirmada o pendiente; si se agenda con poca anticipación, solo sale el más cercano. «Confirmo» marca la asistencia y «Cambiar fecha» le deja al cliente elegir otro horario. Si el cliente no escribió en las últimas 24 horas, sale con una plantilla aprobada de WhatsApp.",
       "Cada recordatorio enviado usa 1 crédito.",
     ],
   },
@@ -2343,7 +2343,7 @@ export const HELP_ES: Record<string, HelpText> = {
           "Profesionales y servicios: horarios, ausencias, precios y duraciones. Ver «Profesionales, horarios y servicios».",
           "Con la habilidad Citas y reservas, el agente de IA consulta, agenda y reprograma. Con «Enviar agenda», el cliente elige día y hora tocando opciones en el chat, sin IA y sin gastar créditos.",
           "Google Calendar (un calendario general o uno por profesional) y Calendly. Ver «Conectar Google Calendar y Calendly».",
-          "Recordatorios 24, 4 y 2 horas antes, con «Confirmo» y «Cambiar fecha». Ver «Recordatorios automáticos de citas».",
+          "Recordatorios a la hora que elijas (de 30 minutos a 48 horas antes), con «Confirmo» y «Cambiar fecha». Ver «Recordatorios automáticos de citas».",
         ],
       },
     ],

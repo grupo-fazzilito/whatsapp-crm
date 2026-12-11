@@ -1,34 +1,34 @@
 import { describe, expect, it } from 'vitest'
 import { decideReminder, hoursUntilBooking, selectDueReminders, zonedTimeToUtc, type ReminderCandidate } from './reminders'
 
-const none = { reminder_24h_sent: false, reminder_4h_sent: false, reminder_2h_sent: false }
+const DEFAULTS = [1440, 240, 120]
 
-describe('decideReminder (cascade)', () => {
-  it('sends the 2h reminder and marks every flag when <= 2.5h away', () => {
-    expect(decideReminder(2, none)).toEqual({
-      kind: '2h',
-      updates: { reminder_24h_sent: true, reminder_4h_sent: true, reminder_2h_sent: true },
-    })
-  })
-
-  it('sends the 4h reminder between 2.5h and 5h', () => {
-    expect(decideReminder(4.2, none)).toEqual({ kind: '4h', updates: { reminder_24h_sent: true, reminder_4h_sent: true } })
-  })
-
-  it('sends the 24h reminder between 5h and 24h', () => {
-    expect(decideReminder(12, none)).toEqual({ kind: '24h', updates: { reminder_24h_sent: true } })
+describe('decideReminder', () => {
+  it('sends the closest reminder whose time has come', () => {
+    expect(decideReminder(100, DEFAULTS, null)).toBe(120)
+    expect(decideReminder(3 * 60, DEFAULTS, null)).toBe(240)
+    expect(decideReminder(12 * 60, DEFAULTS, null)).toBe(1440)
   })
 
   it('sends nothing when already sent, too far away or in the past', () => {
-    expect(decideReminder(2, { reminder_24h_sent: true, reminder_4h_sent: true, reminder_2h_sent: true }).kind).toBeNull()
-    expect(decideReminder(30, none).kind).toBeNull()
-    expect(decideReminder(-1, none).kind).toBeNull()
-    expect(decideReminder(0, none).kind).toBeNull()
+    expect(decideReminder(100, DEFAULTS, 120)).toBeNull()
+    expect(decideReminder(30 * 60, DEFAULTS, null)).toBeNull()
+    expect(decideReminder(-1, DEFAULTS, null)).toBeNull()
+    expect(decideReminder(0, DEFAULTS, null)).toBeNull()
   })
 
-  it('skips to the 4h reminder when the 24h one was already sent', () => {
-    expect(decideReminder(3, { ...none, reminder_24h_sent: true }).kind).toBe('4h')
-    expect(decideReminder(10, { ...none, reminder_24h_sent: true }).kind).toBeNull()
+  it('moves on to the next reminder once the earlier one went out', () => {
+    expect(decideReminder(3 * 60, DEFAULTS, 1440)).toBe(240)
+    expect(decideReminder(10 * 60, DEFAULTS, 1440)).toBeNull()
+  })
+
+  it('works with any half-hour offset up to 48 hours', () => {
+    const list = [2880, 90, 30]
+    expect(decideReminder(47 * 60, list, null)).toBe(2880)
+    expect(decideReminder(85, list, 2880)).toBe(90)
+    expect(decideReminder(25, list, 90)).toBe(30)
+    expect(decideReminder(25, list, 30)).toBeNull()
+    expect(decideReminder(25, [], null)).toBeNull()
   })
 })
 
@@ -65,7 +65,8 @@ describe('selectDueReminders', () => {
     booking_time: time,
     status: 'confirmed',
     timeZone: 'America/Mexico_City',
-    ...none,
+    offsets: DEFAULTS,
+    reminder_sent_minutes: null,
     ...extra,
   })
 
@@ -76,18 +77,20 @@ describe('selectDueReminders', () => {
         row('in-4h', '2026-10-06', '13:00'), // 4h → 4h reminder
         row('tomorrow-morning', '2026-10-07', '08:00'), // 23h → 24h reminder
         row('in-2-days', '2026-10-08', '10:00'), // 49h → nothing yet
+        row('custom-48h', '2026-10-08', '08:00', { offsets: [2880] }), // 47h → its 48h reminder
         row('past', '2026-10-06', '08:30'), // already started
         row('cancelled', '2026-10-06', '11:00', { status: 'cancelled' }),
-        row('already-reminded', '2026-10-06', '11:00', { reminder_24h_sent: true, reminder_4h_sent: true, reminder_2h_sent: true }),
+        row('already-reminded', '2026-10-06', '11:00', { reminder_sent_minutes: 120 }),
         row('pending', '2026-10-06', '12:00', { status: 'pending' }), // 3h → 4h reminder
       ],
       now,
     )
-    expect(due.map((d) => [d.booking.id, d.kind])).toEqual([
-      ['in-2h', '2h'],
-      ['in-4h', '4h'],
-      ['tomorrow-morning', '24h'],
-      ['pending', '4h'],
+    expect(due.map((d) => [d.booking.id, d.minutes])).toEqual([
+      ['in-2h', 120],
+      ['in-4h', 240],
+      ['tomorrow-morning', 1440],
+      ['custom-48h', 2880],
+      ['pending', 240],
     ])
   })
 

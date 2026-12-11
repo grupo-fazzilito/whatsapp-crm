@@ -5,12 +5,9 @@
 
 import { safeTimeZone } from '@/lib/ai/time'
 
-export type ReminderKind = '24h' | '4h' | '2h'
-
-export interface ReminderFlags {
-  reminder_24h_sent: boolean | null
-  reminder_4h_sent: boolean | null
-  reminder_2h_sent: boolean | null
+export interface ReminderState {
+  /** Smallest offset (minutes before) already sent for this booking; null = none yet. */
+  reminder_sent_minutes: number | null
 }
 
 /** Offset (ms) of `timeZone` from UTC at instant `ts`. */
@@ -53,41 +50,33 @@ export function hoursUntilBooking(date: string, time: string, timeZone: string, 
 }
 
 /**
- * Which reminder is due `hoursUntil` hours before the booking. Only the
- * closest one is sent; later flags imply the earlier ones so a booking
- * created 3 hours ahead doesn't also get the 24h message on the next run.
+ * Which reminder (minutes before the booking) is due `minutesUntil` minutes
+ * before it. Only the closest one goes out, and every larger offset counts
+ * as done with it, so a booking made 3 hours ahead gets the 2-hour reminder
+ * and never the 24-hour one.
  */
-export function decideReminder(
-  hoursUntil: number,
-  flags: ReminderFlags,
-): { kind: ReminderKind | null; updates: Partial<Record<keyof ReminderFlags, boolean>> } {
-  if (!(hoursUntil > 0)) return { kind: null, updates: {} }
-  if (hoursUntil <= 2.5 && !flags.reminder_2h_sent) {
-    return { kind: '2h', updates: { reminder_2h_sent: true, reminder_4h_sent: true, reminder_24h_sent: true } }
-  }
-  if (hoursUntil > 2.5 && hoursUntil <= 5 && !flags.reminder_4h_sent) {
-    return { kind: '4h', updates: { reminder_4h_sent: true, reminder_24h_sent: true } }
-  }
-  if (hoursUntil > 5 && hoursUntil <= 24 && !flags.reminder_24h_sent) {
-    return { kind: '24h', updates: { reminder_24h_sent: true } }
-  }
-  return { kind: null, updates: {} }
+export function decideReminder(minutesUntil: number, offsets: number[], sentMinutes: number | null): number | null {
+  if (!(minutesUntil > 0)) return null
+  const due = offsets.filter((m) => minutesUntil <= m && (sentMinutes == null || m < sentMinutes))
+  return due.length ? Math.min(...due) : null
 }
 
-export interface ReminderCandidate extends ReminderFlags {
+export interface ReminderCandidate extends ReminderState {
   id: string
   booking_date: string
   booking_time: string
   status: string
   /** IANA zone of the booking's workspace. */
   timeZone: string
+  /** The workspace's reminders, in minutes before the booking. */
+  offsets: number[]
 }
 
 export interface DueReminder<T extends ReminderCandidate> {
   booking: T
-  kind: ReminderKind
+  /** Minutes before the booking of the reminder to send. */
+  minutes: number
   hoursUntil: number
-  updates: Partial<Record<keyof ReminderFlags, boolean>>
 }
 
 /** Bookings that need a reminder right now, each judged in its own zone. */
@@ -97,8 +86,8 @@ export function selectDueReminders<T extends ReminderCandidate>(bookings: T[], n
     if (b.status !== 'confirmed' && b.status !== 'pending') continue
     if (!b.booking_date || !b.booking_time) continue
     const hoursUntil = hoursUntilBooking(b.booking_date, b.booking_time, b.timeZone, now)
-    const { kind, updates } = decideReminder(hoursUntil, b)
-    if (kind) out.push({ booking: b, kind, hoursUntil, updates })
+    const minutes = decideReminder(hoursUntil * 60, b.offsets, b.reminder_sent_minutes)
+    if (minutes != null) out.push({ booking: b, minutes, hoursUntil })
   }
   return out
 }

@@ -192,7 +192,8 @@
       "cancelled": "Hola{name}. Cancelamos tu {booking} del *{date}* a las *{time}*{withStaff}.\n\nSi quieres reagendar, responde a este mensaje.\n\n— {business}",
       "completed": "🙏 ¡Hola{name}! Gracias por tu visita a *{business}*. Esperamos que todo haya salido muy bien.\n\nSi tienes alguna pregunta, responde a este mensaje.",
       "feedback": "⭐ ¡Hola{name}! ¿Cómo te fue en tu {booking}{withStaff}?\n\nTu opinión nos ayuda a mejorar. Responde con un número del 1 al 5:\n5️⃣ Excelente\n4️⃣ Muy bien\n3️⃣ Regular\n2️⃣ Mal\n1️⃣ Muy mal\n\n¡Gracias por elegir *{business}*!",
-      "followup": "👋 ¡Hola{name}! Ha pasado una semana desde tu {booking}{withStaff}. ¿Cómo estás?\n\nSi quieres agendar de nuevo o tienes alguna pregunta, responde a este mensaje y te ayudamos.\n\n— {business}"
+      "followup": "👋 ¡Hola{name}! Ha pasado una semana desde tu {booking}{withStaff}. ¿Cómo estás?\n\nSi quieres agendar de nuevo o tienes alguna pregunta, responde a este mensaje y te ayudamos.\n\n— {business}",
+      "reminder_soon": "🔔 ¡Hola{name}! Tu {booking}{withStaff} es a las *{time}* (en {in}). ¡Te esperamos!\n\n— {business}"
     },
     "campaigns": {
       "reactivation": {
@@ -305,7 +306,7 @@
         "changeHuman": "Claro, en un momento alguien del equipo te ayuda a cambiar la fecha."
       },
       "error": {
-        "off": "Este recordatorio está desactivado.",
+        "off": "No hay recordatorios activos.",
         "no_contact": "La cita no tiene un contacto.",
         "no_credits": "No hay créditos suficientes: los recordatorios cuestan 1 crédito.",
         "no_channel": "El contacto no tiene un canal conectado para escribirle.",
@@ -321,12 +322,7 @@
         "title": "Recordatorios de {bookings}",
         "description": "Se envían solos antes de cada {booking} (confirmados o pendientes) con dos botones: «Confirmo», que marca la asistencia como confirmada, y «Cambiar fecha», que le muestra al cliente los horarios libres para elegir otro; al elegirlo, el horario anterior se cancela solo.",
         "cost": "Cada recordatorio enviado cuesta 1 crédito.",
-        "kind": {
-          "24h": "24 horas antes",
-          "4h": "4 horas antes",
-          "2h": "2 horas antes"
-        },
-        "kindHelp": "Si se agenda con poca anticipación, solo sale el recordatorio más cercano.",
+        "kindHelp": "Elige cuánto antes sale cada recordatorio, de 30 minutos a 48 horas. Si se agenda con poca anticipación, solo sale el recordatorio más cercano.",
         "customText": "Texto propio (opcional)",
         "defaultText": "Vacío = texto predeterminado:",
         "placeholders": "Puedes usar: {list}",
@@ -347,12 +343,17 @@
           "noWhatsapp": "Conecta un número de WhatsApp para que se cree la plantilla.",
           "open": "Ver plantilla"
         },
-        "readOnly": "Solo los administradores pueden cambiar los recordatorios."
+        "readOnly": "Solo los administradores pueden cambiar los recordatorios.",
+        "before": "{time} antes",
+        "add": "Agregar recordatorio",
+        "remove": "Eliminar recordatorio",
+        "when": "Cuándo se envía",
+        "empty": "No hay recordatorios: no se enviará ninguno solo. Agrega uno para empezar.",
+        "max": "Puedes tener hasta {n} recordatorios."
       },
       "suggested": {
-        "24h": "⏰ ¡Hola {nombre}! Te recordamos tu {cita} de {servicio}: *{fecha}* a las *{hora}*.\n\n— {negocio}",
-        "4h": "🔔 ¡Hola {nombre}! Tu {cita} es hoy a las *{hora}*. ¡Te esperamos!\n\n— {negocio}",
-        "2h": "🔔 ¡Hola {nombre}! Tu {cita} es a las *{hora}*, en unas 2 horas. ¡Te esperamos!\n\n— {negocio}"
+        "long": "⏰ ¡Hola {nombre}! Te recordamos tu {cita} de {servicio}: *{fecha}* a las *{hora}*.\n\n— {negocio}",
+        "soon": "🔔 ¡Hola {nombre}! Tu {cita} es a las *{hora}*. ¡Te esperamos!\n\n— {negocio}"
       }
     }
   }

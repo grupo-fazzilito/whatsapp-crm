@@ -38,7 +38,7 @@ export async function PATCH(request: Request, { params }: Params) {
       where: { id },
       data: {
         ...data,
-        ...(whenChanged ? { reminder_24h_sent: false, reminder_4h_sent: false, reminder_2h_sent: false } : {}),
+        ...(whenChanged ? { reminder_sent_minutes: null } : {}),
         updated_at: new Date(),
       },
     })

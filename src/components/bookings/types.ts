@@ -25,9 +25,7 @@ export interface Booking {
   conversation_id: string | null
   feedback_sent: boolean | null
   followup_sent: boolean | null
-  reminder_24h_sent: boolean | null
-  reminder_4h_sent: boolean | null
-  reminder_2h_sent: boolean | null
+  reminder_sent_minutes?: number | null
   created_at: string
   updated_at: string
   contact: { id: string; name: string | null; phone: string | null } | null
