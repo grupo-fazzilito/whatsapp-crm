@@ -51,13 +51,18 @@ export async function getTokenSubscription(workspaceId: string): Promise<TokenSu
 }
 
 /**
- * True while the workspace pays the plan (active, trial or a renewal being
- * retried), up to a few days past its period end: unlimited accounts and
- * extra credits. False on a DB error (treated as the free plan).
+ * True while the workspace has the paid plan: Peru's monthly plan (active,
+ * trial or a renewal being retried, up to a few days past its period end) or
+ * the days bought with prepaid credits (Venezuela, `paid_until`). Unlimited
+ * accounts and the other paid features. False on a DB error (treated as the free plan).
  */
 export async function hasActiveSubscription(workspaceId: string, now = new Date()): Promise<boolean> {
   try {
-    const row = await prisma.token_subscriptions.findUnique({ where: { workspace_id: workspaceId }, select: { status: true, current_period_end: true } })
+    const [row, ws] = await Promise.all([
+      prisma.token_subscriptions.findUnique({ where: { workspace_id: workspaceId }, select: { status: true, current_period_end: true } }),
+      prisma.workspaces.findUnique({ where: { id: workspaceId }, select: { paid_until: true } }),
+    ])
+    if (ws?.paid_until && new Date(ws.paid_until).getTime() > now.getTime()) return true
     if (!row || !ACTIVE.has(row.status)) return false
     return !row.current_period_end || new Date(row.current_period_end).getTime() + GRACE_MS > now.getTime()
   } catch (err) {

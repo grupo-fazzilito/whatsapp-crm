@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   Shield, Users, BarChart2, Settings, LogOut,
-  Menu, X, ChevronRight, Building2, Coins, LifeBuoy, Webhook, BookOpen, KeyRound, UserRound, CreditCard, ShieldAlert, Crown,
+  Menu, X, ChevronRight, Building2, Coins, LifeBuoy, Webhook, BookOpen, KeyRound, UserRound, CreditCard, ShieldAlert, Crown, ShoppingCart,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/client";
@@ -19,6 +19,7 @@ const NAV = [
   { href: "/admin-panel/clients",  label: "clients",   icon: Users      },
   { href: "/admin-panel/subscriptions", label: "subscriptions", icon: CreditCard },
   { href: "/admin-panel/plans",    label: "plans", icon: Crown  },
+  { href: "/admin-panel/ve-purchases", label: "vePurchases", icon: ShoppingCart },
   { href: "/admin-panel/billing",  label: "tokens",    icon: Coins      },
   { href: "/admin-panel/channel-abuse", label: "channelAbuse", icon: ShieldAlert },
   { href: "/admin-panel/support",  label: "support",   icon: LifeBuoy   },

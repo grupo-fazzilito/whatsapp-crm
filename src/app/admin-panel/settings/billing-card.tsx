@@ -11,21 +11,24 @@ const inputCls =
 const labelCls = "block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5";
 
 type Culqi = "live" | "test" | null;
+type Mispidi = "live" | "test" | null;
 const SUB_FIELDS = ["base_price", "plan_tokens", "step_price", "step_tokens"] as const;
 const RULE_FIELDS = ["welcome_credits", "expiry_months", "low_credit_threshold"] as const;
 
-/** Platform admin: the monthly plan (Peru, Culqi, soles) and the credit rules. */
+/** Platform admin: the monthly plan (Peru, Culqi, soles), Venezuela's prepaid credits (Mispidi, US$) and the credit rules. */
 export function BillingCard() {
   const { t } = useI18n();
   const [billing, setBilling] = useState<BillingSettings | null>(null);
   const [culqi, setCulqi] = useState<Culqi>(null);
+  const [mispidi, setMispidi] = useState<Mispidi>(null);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const apply = (d: { billing: BillingSettings; culqi: Culqi }) => {
+  const apply = (d: { billing: BillingSettings; culqi: Culqi; mispidi?: Mispidi }) => {
     setBilling(d.billing);
     setCulqi(d.culqi);
+    setMispidi(d.mispidi ?? null);
   };
 
   useEffect(() => {
@@ -108,6 +111,48 @@ export function BillingCard() {
             <label htmlFor="bill-setup-help" className={labelCls}>{t("billingAdmin.setupHelpPrice")}</label>
             <input id="bill-setup-help" type="number" min="0" step="0.01" value={billing.setup_help_price} onChange={(e) => setBilling((b) => (b ? { ...b, setup_help_price: toNum(e.target.value) } : b))} aria-describedby="bill-setup-help-hint" className={inputCls} />
             <p id="bill-setup-help-hint" className="mt-1 text-[11px] text-slate-500">{t("billingAdmin.setupHelpPriceHint")}</p>
+          </div>
+        </div>
+      </fieldset>
+
+      {/* Venezuela: prepaid credits with Mispidi (US$) */}
+      <fieldset className="space-y-4 border-t border-slate-800 pt-5">
+        <legend className="mb-3 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-200">
+          {t("billingAdmin.ve.title")}
+          <span
+            className={cn(
+              "rounded-full border px-2 py-0.5 text-[11px] font-medium normal-case tracking-normal",
+              mispidi === "live" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300" : "border-amber-500/30 bg-amber-500/10 text-amber-300",
+            )}
+          >
+            {t(`billingAdmin.ve.mispidi.${mispidi ?? "missing"}`)}
+          </span>
+        </legend>
+        <p className="text-xs text-slate-400">{t("billingAdmin.ve.hint")}</p>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="bill-ve-price" className={labelCls}>{t("billingAdmin.ve.price")}</label>
+            <input
+              id="bill-ve-price"
+              type="number"
+              min="0.01"
+              step="0.01"
+              value={billing.venezuela.price_cents / 100}
+              onChange={(e) => setBilling((b) => (b ? { ...b, venezuela: { ...b.venezuela, price_cents: Math.round(toNum(e.target.value) * 100) } } : b))}
+              className={inputCls}
+            />
+          </div>
+          <div>
+            <label htmlFor="bill-ve-days" className={labelCls}>{t("billingAdmin.ve.days")}</label>
+            <input
+              id="bill-ve-days"
+              type="number"
+              min="0"
+              step="1"
+              value={billing.venezuela.plan_days}
+              onChange={(e) => setBilling((b) => (b ? { ...b, venezuela: { ...b.venezuela, plan_days: Math.round(toNum(e.target.value)) } } : b))}
+              className={inputCls}
+            />
           </div>
         </div>
       </fieldset>

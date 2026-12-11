@@ -9,10 +9,15 @@ import { workspacePlan } from '@/lib/billing/plan-store'
 import { getTokenSubscription } from '@/lib/billing/subscriptions'
 import { overageUsage, subscriptionInvoices } from '@/lib/billing/overage'
 import { culqiConfig } from '@/lib/billing/culqi'
+import { mispidiConfig } from '@/lib/billing/mispidi'
+import { listPurchases } from '@/lib/billing/ve-purchases'
+import { hasActiveSubscription } from '@/lib/billing/subscriptions'
+import { marketOf } from '@/lib/workspace/countries'
 
 /**
- * GET /api/billing (admins) → plan, balance, next expiry, prices, payer data,
- * recent movements and this month's usage by action.
+ * GET /api/billing (admins) → market, plan, balance, next expiry, prices, payer
+ * data, recent movements, this month's usage by action and (Venezuela) the
+ * credit purchases.
  */
 export async function GET() {
   const guard = await requireWorkspace('admin')
@@ -28,7 +33,14 @@ export async function GET() {
   monthStart.setUTCDate(1)
   monthStart.setUTCHours(0, 0, 0, 0)
 
+  const market = marketOf(guard.ctx.workspace.country)
   const [billed, assigned] = await Promise.all([billedSpecialPlan(ws).catch(() => null), assignedSpecialPlan(ws).catch(() => null)])
+  // Venezuela: prepaid credits with Mispidi, and the paid plan they bought.
+  const [paid, purchases, paidUntil] = await Promise.all([
+    hasActiveSubscription(ws),
+    market === 'VE' ? listPurchases(ws).catch(() => []) : Promise.resolve([]),
+    db.workspaces.findFirst({ where: { id: ws }, select: { paid_until: true } }).then((w) => w?.paid_until ?? null, () => null),
+  ])
   const [subscription, overage, invoices, plan, balance, settings, account, lots, ledger, usage] = await Promise.all([
     getTokenSubscription(ws).catch(() => null),
     overageUsage(ws).catch(() => null),
@@ -47,6 +59,13 @@ export async function GET() {
   const next = lots.data?.[0] ?? null
 
   return NextResponse.json({
+    /** Peru (monthly plan, Culqi, soles) or Venezuela (prepaid credits, Mispidi, US$). */
+    market,
+    /** Has the paid plan now (either market). */
+    paid,
+    /** Venezuela: paid plan bought with credits, until then. */
+    paid_until: paidUntil ? new Date(paidUntil).toISOString() : null,
+    venezuela: market === 'VE' ? { pricing: settings.venezuela, ready: !!mispidiConfig(), purchases } : null,
     plan: { id: plan.id, name: plan.name, price: plan.price },
     balance,
     next_expiry: nextExpiryView(next, subscription),

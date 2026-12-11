@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { useWorkspace } from '@/hooks/use-workspace';
 import { useI18n } from '@/i18n/client';
+import { marketOf } from '@/lib/workspace/countries';
 
 /** Where every "subscribe" link opens the plan dialog. */
 export const PLAN_LINK = '/settings?tab=invoicing&plan=1';
@@ -68,5 +69,8 @@ export function useSocialCaptionCost(): number | null {
 export function usePaidOnlyToast(): () => void {
   const { t } = useI18n();
   const router = useRouter();
-  return () => toast.info(t('billing.paidOnly.exports'), { action: { label: t('billing.paidOnly.subscribe'), onClick: () => router.push(PLAN_LINK) } });
+  const { workspace } = useWorkspace();
+  // Venezuela gets the paid plan by buying credits.
+  const label = marketOf(workspace?.country) === 'VE' ? t('vePurchase.title') : t('billing.paidOnly.subscribe');
+  return () => toast.info(t('billing.paidOnly.exports'), { action: { label, onClick: () => router.push(PLAN_LINK) } });
 }

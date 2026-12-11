@@ -305,7 +305,8 @@
       "webhooks": "Webhooks",
       "settings": "Settings",
       "profile": "Profile",
-      "access": "Access log"
+      "access": "Access log",
+      "vePurchases": "Venezuela purchases"
     },
     "shell": {
       "agency": "Agency",

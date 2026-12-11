@@ -6,6 +6,8 @@ import type { SubscriptionPricing } from '@/lib/billing/subscription-pricing';
 import type { OverageView, SubscriptionView } from './subscription-card';
 import type { BillingAccount } from './account-form';
 import type { SpecialPlanView } from '@/lib/billing/special-plans';
+import type { VenezuelaPricing } from '@/lib/billing/credit-packs';
+import type { Market } from '@/lib/workspace/countries';
 
 // What GET /api/billing returns, shared by Settings → Tokens and Settings → Billing.
 
@@ -36,7 +38,33 @@ export interface InvoiceRow {
   receipt: { kind: string; number: string | null; status: string } | null;
 }
 
+/** A credit purchase (Venezuela, Mispidi). */
+export interface PurchaseRow {
+  id: string;
+  credits: number;
+  amount_cents: number;
+  currency: string;
+  plan_days: number;
+  status: string;
+  created_at: string;
+  paid_at: string | null;
+}
+
+export interface VenezuelaBilling {
+  pricing: VenezuelaPricing;
+  /** Mispidi's keys are set. */
+  ready: boolean;
+  purchases: PurchaseRow[];
+}
+
 export interface BillingData {
+  /** Peru (monthly plan, Culqi) or Venezuela (prepaid credits, Mispidi). */
+  market: Market;
+  /** Has the paid plan now. */
+  paid: boolean;
+  /** Venezuela: the paid plan bought with credits lasts until then. */
+  paid_until: string | null;
+  venezuela: VenezuelaBilling | null;
   plan: { id: string; name: string; price: number };
   balance: number;
   next_expiry: { at: string; credits: number; renews?: boolean } | null;

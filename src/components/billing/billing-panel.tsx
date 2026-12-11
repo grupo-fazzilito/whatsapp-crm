@@ -30,7 +30,7 @@ export function BillingPanel() {
   const s = data.settings;
   const replyCost = s.action_costs.reply || 1;
   // Paid plan: testing agents costs nothing.
-  const paidPlan = !!data.subscription && ['active', 'trialing', 'past_due'].includes(data.subscription.status);
+  const paidPlan = data.paid;
   const depleted = s.enforce && data.balance < replyCost;
   const low = !depleted && data.balance <= s.low_credit_threshold;
   return (

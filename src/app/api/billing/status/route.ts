@@ -9,6 +9,7 @@ import { getBillingSettings } from '@/lib/billing/settings'
 import { assignedSpecialPlan } from '@/lib/billing/special-plan-store'
 import { specialPricing } from '@/lib/billing/special-plans'
 import { planCents } from '@/lib/billing/subscription-pricing'
+import { marketOf } from '@/lib/workspace/countries'
 
 /** GET /api/billing/status (any member) → balance, next expiry, low/depleted flags (banner + dashboard card). */
 export async function GET() {
@@ -32,8 +33,12 @@ export async function GET() {
     playground_free: paid,
     social_caption_cost: actionCost('social_caption', settings),
     paid,
-    // Monthly price the business would pay to subscribe (the "Suscribirme" button).
-    plan_price_cents: paid ? null : await subscribePriceCents(ws),
+    /** Peru (subscribe to the monthly plan) or Venezuela (buy prepaid credits). */
+    market: marketOf(guard.ctx.workspace.country),
+    // Monthly price the business would pay to subscribe (the "Suscribirme" button; Peru only).
+    plan_price_cents: paid || marketOf(guard.ctx.workspace.country) === 'VE' ? null : await subscribePriceCents(ws),
+    // Venezuela: US$ cents per 1,000 prepaid credits (the "Comprar créditos" button).
+    credit_price_cents: marketOf(guard.ctx.workspace.country) === 'VE' ? (await getBillingSettings()).venezuela.price_cents : null,
     next_expiry: nextExpiryView(next.data, sub),
     enforce: settings.enforce,
     low: balance <= settings.low_credit_threshold,

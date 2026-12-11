@@ -1,4 +1,5 @@
 // The next credits to expire, as the screens show them (pure: no database).
+import { NEVER_EXPIRES } from './credit-packs'
 
 export interface NextExpiryView {
   at: string
@@ -20,6 +21,8 @@ export function nextExpiryView(
 ): NextExpiryView | null {
   if (!lot) return null
   const at = new Date(lot.expires_at)
+  // Credits bought in Venezuela never expire.
+  if (at.getTime() >= NEVER_EXPIRES.getTime()) return null
   if (lot.source === 'subscription' && sub && ACTIVE.has(sub.status) && sub.current_period_end) {
     const end = new Date(sub.current_period_end)
     if (end.getTime() < at.getTime()) return { at: end.toISOString(), credits: lot.credits_remaining, renews: !sub.cancel_at_period_end }

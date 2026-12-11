@@ -8,8 +8,15 @@ import type { SubscriptionPricing } from '@/lib/billing/subscription-pricing';
 import { SubscriptionCard, type OverageView, type SubscriptionView } from './subscription-card';
 import type { BillingAccount } from './account-form';
 import type { SpecialPlanView } from '@/lib/billing/special-plans';
+import type { Market } from '@/lib/workspace/countries';
+import type { VenezuelaBilling } from './billing-data';
+import { CreditPurchaseCard } from './credit-purchase-card';
 
 interface Data {
+  market?: Market;
+  paid?: boolean;
+  paid_until?: string | null;
+  venezuela?: VenezuelaBilling | null;
   balance: number;
   subscription: SubscriptionView | null;
   overage: OverageView | null;
@@ -49,13 +56,16 @@ export function PlanDialog({ open, onOpenChange, onPaid }: { open: boolean; onOp
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{t('subscription.title')}</DialogTitle>
+          <DialogTitle>{data?.market === 'VE' ? t('vePurchase.dialogTitle') : t('subscription.title')}</DialogTitle>
           {data && <DialogDescription>{t('billing.dialog.balance', { n: nf.format(data.balance) })}</DialogDescription>}
         </DialogHeader>
         {failed ? (
           <p className="text-sm text-red-600 dark:text-red-400">{t('billing.errors.generic')}</p>
         ) : !data ? (
           <Loader2 className="size-5 animate-spin text-slate-400" aria-label={t('common.loading')} />
+        ) : data.market === 'VE' && data.venezuela ? (
+          // Venezuela: prepaid credits with Mispidi (the payment page opens; the return lands in Billing).
+          <CreditPurchaseCard data={data.venezuela} paid={!!data.paid} paidUntil={data.paid_until ?? null} onChanged={onPaid} compact />
         ) : (
           <SubscriptionCard
             pricing={data.subscription_pricing}

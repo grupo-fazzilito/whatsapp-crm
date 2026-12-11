@@ -4,14 +4,21 @@ import { isPlatformAdmin } from '@/lib/admin/guard'
 import { normalizeBilling, type BillingSettings } from '@/lib/billing/pricing'
 import { getBillingSettings, saveBillingSettings } from '@/lib/billing/settings'
 import { culqiConfig } from '@/lib/billing/culqi'
+import { mispidiConfig } from '@/lib/billing/mispidi'
 
-// Platform admin: the plan's prices and the credit rules. Culqi's keys live in
-// the environment (CULQI_*); this only says whether they are set.
+// Platform admin: the plan's prices (Peru), Venezuela's credit price and the
+// credit rules. Culqi's and Mispidi's keys live in the environment (CULQI_*,
+// MISPIDI_*); this only says whether they are set.
 
 async function view() {
   const culqi = culqiConfig()
   // Test keys (pk_test_) charge nothing: handy while Culqi reviews the site.
-  return { billing: await getBillingSettings(), culqi: culqi ? (culqi.publicKey.startsWith('pk_live_') ? 'live' : 'test') : null }
+  const mispidi = mispidiConfig()
+  return {
+    billing: await getBillingSettings(),
+    culqi: culqi ? (culqi.publicKey.startsWith('pk_live_') ? 'live' : 'test') : null,
+    mispidi: mispidi ? (/sandbox|sim\./.test(mispidi.baseUrl) ? 'test' : 'live') : null,
+  }
 }
 
 export async function GET() {
@@ -31,6 +38,7 @@ export async function PUT(req: Request) {
       ...body.billing,
       action_costs: { ...current.action_costs, ...(body.billing.action_costs ?? {}) },
       subscription: { ...current.subscription, ...(body.billing.subscription ?? {}) },
+      venezuela: { ...current.venezuela, ...(body.billing.venezuela ?? {}) },
     }),
     user?.id ?? null,
   )

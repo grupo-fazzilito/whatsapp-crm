@@ -31,10 +31,10 @@ export async function GET() {
   if (!(await isAuthed()))
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  let workspaces: { id: string; name: string; country: string | null; industry: string; business_type_detail: string | null; city: string | null; phone: string | null; created_at: string | null; created_by: string | null; unlimited_accounts: boolean }[];
+  let workspaces: { id: string; name: string; country: string | null; paid_until: string | null; industry: string; business_type_detail: string | null; city: string | null; phone: string | null; created_at: string | null; created_by: string | null; unlimited_accounts: boolean }[];
   try {
     workspaces = (await prisma.workspaces.findMany({
-      select: { id: true, name: true, country: true, industry: true, business_type_detail: true, city: true, phone: true, created_at: true, created_by: true, unlimited_accounts: true },
+      select: { id: true, name: true, country: true, paid_until: true, industry: true, business_type_detail: true, city: true, phone: true, created_at: true, created_by: true, unlimited_accounts: true },
       orderBy: { created_at: "desc" },
     })) as unknown as typeof workspaces;
   } catch (err) {
@@ -144,8 +144,10 @@ export async function GET() {
       market:          marketOf(w.country),
       country:         w.country,
       unlimited_accounts: w.unlimited_accounts,
-      plan: planState(subMap.get(w.id)),
-      plan_renews_at: planState(subMap.get(w.id)) === "free" ? null : (subMap.get(w.id)?.current_period_end ?? null),
+      // Venezuela: the days bought with credits count as the paid plan, until paid_until.
+      ...(w.paid_until && new Date(w.paid_until) > new Date()
+        ? { plan: "subscribed" as const, plan_renews_at: w.paid_until }
+        : { plan: planState(subMap.get(w.id)), plan_renews_at: planState(subMap.get(w.id)) === "free" ? null : (subMap.get(w.id)?.current_period_end ?? null) }),
       owner_id:        ownerId,
       name:            profile?.full_name ?? u?.user_metadata?.full_name ?? w.name ?? "",
       email:           u?.email ?? profile?.email ?? "",

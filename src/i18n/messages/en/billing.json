@@ -195,6 +195,17 @@
       "live": "Culqi live",
       "test": "Culqi test mode",
       "missing": "Culqi keys missing"
+    },
+    "ve": {
+      "title": "Venezuela · prepaid credits (Mispidi)",
+      "hint": "Venezuelan businesses buy credits in steps of 1,000 (minimum 1,000) and pay in bolívares at the BCV rate. Credits never expire; every 1,000 add days of the paid plan.",
+      "price": "Price per 1,000 credits (US$)",
+      "days": "Paid-plan days per 1,000",
+      "mispidi": {
+        "live": "Mispidi live",
+        "test": "Mispidi test",
+        "missing": "Mispidi not set up"
+      }
     }
   },
   "metaUsage": {
@@ -348,6 +359,64 @@
     "subscribe": {
       "button": "Subscribe · {price} a month",
       "pitch": "Move to the paid plan: {price} a month with {n} credits included and unlimited accounts on every service."
+    }
+  },
+  "vePurchase": {
+    "title": "Buy credits",
+    "description": "Pay with Mispidi in bolívares at the day's BCV rate (instant debit, Pago Móvil or crypto). Credits never expire and every purchase adds days of the paid plan: unlimited accounts of each service and every plan feature.",
+    "paidUntil": "You have the paid plan until {date}.",
+    "freePlan": "You are on the free plan (1 account per service). Buying credits turns on the paid plan.",
+    "credits": "Credits to buy",
+    "less": "1,000 fewer credits",
+    "more": "1,000 more credits",
+    "step": "In steps of 1,000 (minimum 1,000) · {price} per 1,000",
+    "total": "Total",
+    "planDaysLabel": "Paid plan",
+    "planDays": "+{n} days",
+    "notes": "The amount is charged in bolívares at the day's BCV rate. Credits never expire; when the paid plan ends you keep your credits and go back to the free plan.",
+    "pay": "Pay {price} with Mispidi",
+    "notReady": "Mispidi payments are not active yet. Contact support to buy credits.",
+    "history": "Your purchases",
+    "empty": "You have not bought credits yet.",
+    "row": "{n} credits",
+    "status": {
+      "paid": "Paid",
+      "pending": "Processing"
+    },
+    "outcome": {
+      "paid": "Payment received! {n} credits were added to your account.",
+      "pending": "Mispidi has not confirmed the payment yet. If you paid, your credits will load in a few minutes.",
+      "failed": "The payment did not go through. You can try again."
+    },
+    "buyButton": "Buy credits · {price} per 1,000",
+    "dialogTitle": "Buy credits"
+  },
+  "vePurchasesAdmin": {
+    "title": "Venezuela purchases",
+    "subtitle": "Prepaid credits paid with Mispidi. The download (paid only) is for the allied company that issues the invoices.",
+    "month": "Month",
+    "download": "Download CSV",
+    "empty": "No purchases this month.",
+    "totals": {
+      "paid": "Paid purchases",
+      "credits": "Credits sold",
+      "usd": "Total charged"
+    },
+    "col": {
+      "date": "Date",
+      "business": "Business",
+      "billing": "Billing",
+      "credits": "Credits",
+      "usd": "Amount",
+      "rate": "BCV rate",
+      "ves": "Amount in Bs",
+      "status": "Status"
+    },
+    "status": {
+      "paid": "Paid",
+      "pending": "Processing",
+      "expired": "Expired",
+      "failed": "Failed"
     }
   }
 }
