@@ -15,6 +15,7 @@ import { SubscriptionCard } from './subscription-card';
 import { DOC_TYPES } from '@/lib/billing/account';
 import { AccountForm } from './account-form';
 import { useBillingData } from './billing-data';
+import { CreditPurchaseCard } from './credit-purchase-card';
 
 const ACTIVE = new Set(['active', 'trialing', 'past_due']);
 
@@ -42,6 +43,8 @@ export function InvoicingPanel() {
     );
   }
   if (!data) return <p className="text-sm text-red-600">{t('billing.errors.generic')}</p>;
+  // Venezuela buys prepaid credits with Mispidi (no monthly plan, IGV or SUNAT).
+  if (data.market === 'VE' && data.venezuela) return <CreditPurchaseCard data={data.venezuela} paid={data.paid} paidUntil={data.paid_until} onChanged={() => void load()} />;
 
   const sub = data.subscription;
   const active = !!sub && ACTIVE.has(sub.status);

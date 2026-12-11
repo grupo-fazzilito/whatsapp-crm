@@ -7,6 +7,7 @@ import { useWorkspace } from "@/hooks/use-workspace";
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 import { PlanDialog } from "./plan-dialog";
+import { marketOf } from "@/lib/workspace/countries";
 
 interface Status {
   balance: number;
@@ -70,7 +71,7 @@ export function CreditsBanner() {
         )}
       >
         <Coins className="size-3.5" aria-hidden />
-        {t("billing.banner.action")}
+        {marketOf(workspace?.country) === "VE" ? t("vePurchase.title") : t("billing.banner.action")}
       </button>
       <PlanDialog open={buying} onOpenChange={setBuying} onPaid={() => setReload((n) => n + 1)} />
     </div>

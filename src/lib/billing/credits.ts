@@ -6,6 +6,7 @@ import { actionCost, type BillableAction } from './pricing'
 import { workspaceBillingSettings } from './special-plan-store'
 import { emitPlatformEvent } from '@/lib/webhooks/platform'
 import { overageRoom, topUpOverage } from './overage'
+import { marketOf } from '@/lib/workspace/countries'
 
 // Credit checks and spending for AI actions. The AI asks `canSpend` before
 // calling a model and `spend` once the action produced something for the
@@ -118,6 +119,18 @@ async function addOverage(workspaceId: string, needed: number): Promise<boolean>
   }
 }
 
+// Venezuela buys prepaid credits (no plan subscription, no extra credits).
+const VE_TEXTS = {
+  es: {
+    low: (n: number) => ({ title: 'Te quedan pocos créditos', body: `Quedan ${n} créditos. Cuando se acaben, la IA y las respuestas a comentarios se pausan. Compra créditos en Configuración → Facturación.` }),
+    depleted: () => ({ title: 'Se acabaron tus créditos', body: 'Tus agentes de IA y las respuestas a comentarios están en pausa, y los mensajes llegan a la bandeja para tu equipo. Compra créditos en Configuración → Facturación para reactivarlos.' }),
+  },
+  en: {
+    low: (n: number) => ({ title: 'Your credits are running low', body: `${n} credits left. When they run out, the AI and comment replies pause. Buy credits in Settings → Billing.` }),
+    depleted: () => ({ title: 'You are out of credits', body: 'Your AI agents and comment replies are paused, and messages go to your team inbox. Buy credits in Settings → Billing to turn them back on.' }),
+  },
+}
+
 const TEXTS = {
   es: {
     low: (n: number) => ({ title: 'Te quedan pocos créditos', body: `Quedan ${n} créditos. Con el plan, al acabarse sigue con créditos adicionales hasta tu límite de consumo extra; sin plan, la IA y las respuestas a comentarios se pausan.` }),
@@ -152,10 +165,11 @@ export async function notifyBilling(workspaceId: string, kind: 'low' | 'depleted
       await emitPlatformEvent(workspaceId, kind === 'low' ? 'tokens.low' : 'tokens.depleted', { balance: kind === 'low' ? credits : await creditBalance(workspaceId).catch(() => 0) })
     }
     const [ws, admins] = await Promise.all([
-      db.workspaces.findFirst({ where: { id: workspaceId }, select: { locale: true } }),
+      db.workspaces.findFirst({ where: { id: workspaceId }, select: { locale: true, country: true } }),
       db.workspace_members.findMany({ where: { status: 'active', role: { in: ['owner', 'admin'] } }, select: { user_id: true } }),
     ])
-    const t = TEXTS[ws?.locale === 'en' ? 'en' : 'es'][kind](credits)
+    const lang = ws?.locale === 'en' ? 'en' : 'es'
+    const t = marketOf(ws?.country) === 'VE' && (kind === 'low' || kind === 'depleted') ? VE_TEXTS[lang][kind](credits) : TEXTS[lang][kind](credits)
     if (!admins.length) return
     try {
       await db.notifications.createMany({

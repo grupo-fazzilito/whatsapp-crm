@@ -6,11 +6,13 @@ import { enforceAccountLimits } from './accounts'
 import { renewCulqiSubscriptions } from './culqi-subscriptions'
 import { renewManualSubscriptions } from './manual-plans'
 import { runSunatReceipts } from './sunat/receipts'
+import { reconcilePurchases } from './ve-purchases'
 
 /**
  * Billing work of the platform cron: close extra-credit months nobody closed,
  * renew the Culqi plans whose month ended (plan + extra credits in one
- * charge), issue or retry their SUNAT receipts, enforce the free plan's one
+ * charge), credit Venezuela's Mispidi purchases a webhook missed, issue or
+ * retry their SUNAT receipts, enforce the free plan's one
  * account per service, and expire old credit lots. Each part fails on its own without stopping the rest.
  */
 export async function runBillingCron(): Promise<{ expiredLots: number }> {
@@ -28,6 +30,11 @@ export async function runBillingCron(): Promise<{ expiredLots: number }> {
     await renewManualSubscriptions()
   } catch (err) {
     console.error('[billing] transfer-paid renewals failed:', err instanceof Error ? err.message : err)
+  }
+  try {
+    await reconcilePurchases()
+  } catch (err) {
+    console.error('[billing] mispidi purchases failed:', err instanceof Error ? err.message : err)
   }
   try {
     await runSunatReceipts()

@@ -828,6 +828,17 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
       "rel": "workspaces"
     }
   },
+  "credit_purchases": {
+    "bcv_rate": "decimal",
+    "created_at": "timestamp",
+    "paid_at": "timestamp",
+    "users": {
+      "rel": "users"
+    },
+    "workspaces": {
+      "rel": "workspaces"
+    }
+  },
   "credit_lots": {
     "expires_at": "timestamp",
     "created_at": "timestamp",
@@ -1624,6 +1635,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     "credit_ledger": {
       "rel": "credit_ledger"
     },
+    "credit_purchases": {
+      "rel": "credit_purchases"
+    },
     "credit_lots": {
       "rel": "credit_lots"
     },
@@ -1902,6 +1916,10 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
     },
     "extra_accounts_since": "timestamp",
     "plan_changed_at": "timestamp",
+    "paid_until": "timestamp",
+    "credit_purchases": {
+      "rel": "credit_purchases"
+    },
     "plans": {
       "rel": "plans"
     },

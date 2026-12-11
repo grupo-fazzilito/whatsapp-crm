@@ -1017,6 +1017,31 @@ model credit_ledger {
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// Venezuela: prepaid credits bought with Mispidi (US$, charged in bolívares at the BCV rate).
+model credit_purchases {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  workspace_id String     @db.Uuid
+  provider     String     @default("mispidi")
+  credits      Int
+  amount_cents Int
+  currency     String     @default("USD")
+  plan_days    Int        @default(0)
+  status       String     @default("pending")
+  session_id   String?    @unique
+  payment_url  String?
+  bcv_rate     Decimal?   @db.Decimal
+  lot_id       String?    @db.Uuid
+  last_error   String?
+  created_by   String?    @db.Uuid
+  created_at   DateTime   @default(now()) @db.Timestamptz(6)
+  paid_at      DateTime?  @db.Timestamptz(6)
+  users        users?     @relation(fields: [created_by], references: [id], onUpdate: NoAction)
+  workspaces   workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([workspace_id, created_at(sort: Desc)], map: "idx_credit_purchases_ws")
+  @@index([created_at], map: "idx_credit_purchases_pending", where: raw("(status = 'pending'::text)"))
+}
+
 model credit_lots {
   id                          String                        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   workspace_id                String                        @db.Uuid
@@ -2051,6 +2076,7 @@ model users {
   conversations_conversations_resolved_byTousers              conversations[]                 @relation("conversations_resolved_byTousers")
   conversations_conversations_user_idTousers                  conversations[]                 @relation("conversations_user_idTousers")
   credit_ledger                                               credit_ledger[]
+  credit_purchases                                                 credit_purchases[]
   credit_lots                                                 credit_lots[]
   custom_fields                                               custom_fields[]
   dashboard_layouts                                           dashboard_layouts[]
@@ -2320,6 +2346,9 @@ model workspaces {
   extra_accounts_since          DateTime?                       @db.Timestamptz(6)
   unlimited_accounts            Boolean                         @default(false)
   plan_changed_at               DateTime                        @default(now()) @db.Timestamptz(6)
+  /// Paid plan bought with prepaid credits (Venezuela): paid features until then.
+  paid_until                    DateTime?                       @db.Timestamptz(6)
+  credit_purchases              credit_purchases[]
   plans                         plans                           @relation(fields: [plan_id], references: [id], onDelete: NoAction, onUpdate: Cascade)
   ai_agents                     ai_agents[]
   ai_chat_logs                  ai_chat_logs[]

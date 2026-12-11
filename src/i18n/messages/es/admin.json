@@ -305,7 +305,8 @@
       "webhooks": "Webhooks",
       "settings": "Configuración",
       "profile": "Perfil",
-      "access": "Registro de accesos"
+      "access": "Registro de accesos",
+      "vePurchases": "Compras Venezuela"
     },
     "shell": {
       "agency": "Agencia",

@@ -197,6 +197,11 @@ export const resultCompat = Prisma.defineExtension({
       id: { needs: { id: true }, compute: (r) => Number(r.id) },
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
     },
+    credit_purchases: {
+      bcv_rate: { needs: { bcv_rate: true }, compute: (r) => r.bcv_rate === null ? null : r.bcv_rate.toNumber() },
+      created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+      paid_at: { needs: { paid_at: true }, compute: (r) => r.paid_at === null ? null : r.paid_at.toISOString() },
+    },
     credit_lots: {
       expires_at: { needs: { expires_at: true }, compute: (r) => r.expires_at.toISOString() },
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
@@ -447,6 +452,7 @@ export const resultCompat = Prisma.defineExtension({
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at === null ? null : r.updated_at.toISOString() },
       extra_accounts_since: { needs: { extra_accounts_since: true }, compute: (r) => r.extra_accounts_since === null ? null : r.extra_accounts_since.toISOString() },
       plan_changed_at: { needs: { plan_changed_at: true }, compute: (r) => r.plan_changed_at.toISOString() },
+      paid_until: { needs: { paid_until: true }, compute: (r) => r.paid_until === null ? null : r.paid_until.toISOString() },
     },
     platform_webhook_endpoints: {
       disabled_at: { needs: { disabled_at: true }, compute: (r) => r.disabled_at === null ? null : r.disabled_at.toISOString() },

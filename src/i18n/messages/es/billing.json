@@ -195,6 +195,17 @@
       "live": "Culqi en producción",
       "test": "Culqi en modo prueba",
       "missing": "Culqi sin llaves"
+    },
+    "ve": {
+      "title": "Venezuela · créditos prepagados (Mispidi)",
+      "hint": "Los negocios de Venezuela compran créditos de 1,000 en 1,000 (mínimo 1,000) y pagan en bolívares a la tasa BCV. Los créditos no vencen; cada 1,000 suman días de plan pagado.",
+      "price": "Precio por 1,000 créditos (US$)",
+      "days": "Días de plan pagado por cada 1,000",
+      "mispidi": {
+        "live": "Mispidi en producción",
+        "test": "Mispidi de prueba",
+        "missing": "Mispidi sin configurar"
+      }
     }
   },
   "metaUsage": {
@@ -348,6 +359,64 @@
     "subscribe": {
       "button": "Suscribirme · {price} al mes",
       "pitch": "Pasa al plan pagado: {price} al mes con {n} créditos incluidos y cuentas ilimitadas en cada servicio."
+    }
+  },
+  "vePurchase": {
+    "title": "Comprar créditos",
+    "description": "Paga con Mispidi en bolívares a la tasa BCV del día (débito inmediato, Pago Móvil o cripto). Los créditos no vencen y cada compra suma días de plan pagado: cuentas ilimitadas de cada servicio y todas las funciones del plan.",
+    "paidUntil": "Tienes el plan pagado hasta el {date}.",
+    "freePlan": "Estás en el plan gratis (1 cuenta por servicio). Al comprar créditos se activa el plan pagado.",
+    "credits": "Créditos a comprar",
+    "less": "1,000 créditos menos",
+    "more": "1,000 créditos más",
+    "step": "De 1,000 en 1,000 (mínimo 1,000) · {price} cada 1,000",
+    "total": "Total",
+    "planDaysLabel": "Plan pagado",
+    "planDays": "+{n} días",
+    "notes": "El monto se cobra en bolívares a la tasa BCV del día. Los créditos no vencen; si el plan pagado termina, conservas tus créditos y vuelves al plan gratis.",
+    "pay": "Pagar {price} con Mispidi",
+    "notReady": "Los pagos con Mispidi aún no están activos. Escríbenos a soporte para comprar créditos.",
+    "history": "Tus compras",
+    "empty": "Aún no has comprado créditos.",
+    "row": "{n} créditos",
+    "status": {
+      "paid": "Pagado",
+      "pending": "En proceso"
+    },
+    "outcome": {
+      "paid": "¡Pago recibido! Se sumaron {n} créditos a tu cuenta.",
+      "pending": "Mispidi aún no confirma el pago. Si pagaste, tus créditos se cargarán en unos minutos.",
+      "failed": "El pago no se completó. Puedes intentarlo de nuevo."
+    },
+    "buyButton": "Comprar créditos · {price} cada 1,000",
+    "dialogTitle": "Comprar créditos"
+  },
+  "vePurchasesAdmin": {
+    "title": "Compras de Venezuela",
+    "subtitle": "Créditos prepagados pagados con Mispidi. La descarga (solo pagadas) es para la empresa aliada que emite las facturas.",
+    "month": "Mes",
+    "download": "Descargar CSV",
+    "empty": "No hay compras este mes.",
+    "totals": {
+      "paid": "Compras pagadas",
+      "credits": "Créditos vendidos",
+      "usd": "Total cobrado"
+    },
+    "col": {
+      "date": "Fecha",
+      "business": "Negocio",
+      "billing": "Facturación",
+      "credits": "Créditos",
+      "usd": "Monto",
+      "rate": "Tasa BCV",
+      "ves": "Monto en Bs",
+      "status": "Estado"
+    },
+    "status": {
+      "paid": "Pagada",
+      "pending": "En proceso",
+      "expired": "Vencida",
+      "failed": "Fallida"
     }
   }
 }

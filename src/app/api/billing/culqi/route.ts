@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
+import { marketOf } from '@/lib/workspace/countries'
 import { setCulqiCancel, subscribeCulqi, updateCulqiCard } from '@/lib/billing/culqi-subscriptions'
 import { planByLink } from '@/lib/billing/special-plan-store'
 import { prisma } from '@/lib/db/prisma'
@@ -36,6 +37,10 @@ export async function POST(request: Request) {
   const ws = guard.ctx.workspace.id
   const body = (await request.json().catch(() => null)) as { action?: string; token_id?: unknown; overage_limit?: unknown; plan_token?: unknown; device_id?: unknown; authentication_3ds?: unknown } | null
   if (!body) return NextResponse.json({ error: 'invalid_body' }, { status: 400 })
+  // Venezuela buys prepaid credits with Mispidi; the Culqi plan is Peru's.
+  if ((body.action === 'subscribe' || body.action === 'card') && marketOf(guard.ctx.workspace.country) === 'VE') {
+    return NextResponse.json({ error: 'not_peru' }, { status: 400 })
+  }
 
   if (body.action === 'subscribe' || body.action === 'card') {
     // Card attempts are charges: keep them few.

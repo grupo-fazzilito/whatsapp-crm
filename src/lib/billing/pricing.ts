@@ -2,6 +2,7 @@
 // panel (platform_settings 'billing'). Credits come with the monthly plan
 // (Peru, Culqi) and the welcome gift. Pure — safe in tests and on the client.
 import { DEFAULT_SUBSCRIPTION, normalizeSubscription, type SubscriptionPricing } from './subscription-pricing'
+import { DEFAULT_VENEZUELA, normalizeVenezuela, type VenezuelaPricing } from './credit-packs'
 
 /** Billable actions (AI, and automatic comment replies) and what each one costs in credits. */
 export const BILLABLE_ACTIONS = ['reply', 'followup', 'summary', 'suggest', 'transcription', 'vision', 'comment_reply', 'reminder', 'playground', 'social_caption', 'crm_action', 'call_minute', 'mcp_reply', 'api_reply', 'automation_message', 'assistant'] as const
@@ -25,6 +26,8 @@ export interface BillingSettings {
   subscription: SubscriptionPricing
   /** Assisted setup over Google Meet, one-time, in soles with IGV (0 = don't show a price). */
   setup_help_price: number
+  /** Venezuela: prepaid credits with Mispidi (US$ per 1,000 and the paid-plan days they add). */
+  venezuela: VenezuelaPricing
 }
 
 export const DEFAULT_BILLING: BillingSettings = {
@@ -35,6 +38,7 @@ export const DEFAULT_BILLING: BillingSettings = {
   enforce: true,
   subscription: DEFAULT_SUBSCRIPTION,
   setup_help_price: 250,
+  venezuela: DEFAULT_VENEZUELA,
 }
 
 const num = (v: unknown, min: number, max: number, fallback: number, int = false): number => {
@@ -56,6 +60,7 @@ export function normalizeBilling(stored: Partial<BillingSettings> | null | undef
     enforce: s.enforce !== false,
     subscription: normalizeSubscription(s.subscription),
     setup_help_price: Math.round(num(s.setup_help_price, 0, 100_000, DEFAULT_BILLING.setup_help_price) * 100) / 100,
+    venezuela: normalizeVenezuela(s.venezuela),
   }
 }
 
