@@ -147,11 +147,11 @@ describe.skipIf(!pg)('business setup routes on PostgreSQL', async () => {
     expect(res.status).toBe(200)
     const { id } = await res.json()
 
-    await a.db.bookings.updateMany({ where: { id }, data: { reminder_24h_sent: true } })
+    await a.db.bookings.updateMany({ where: { id }, data: { reminder_sent_minutes: 1440 } })
     expect((await bookingIdRoute.PATCH(json('PATCH', { status: 'pending' }), params(id))).status).toBe(200)
-    expect((await a.db.bookings.findFirstOrThrow({ where: { id } })).reminder_24h_sent).toBe(true)
+    expect((await a.db.bookings.findFirstOrThrow({ where: { id } })).reminder_sent_minutes).toBe(1440)
     expect((await bookingIdRoute.PATCH(json('PATCH', { booking_time: '11:00' }), params(id))).status).toBe(200)
-    expect((await a.db.bookings.findFirstOrThrow({ where: { id } })).reminder_24h_sent).toBe(false)
+    expect((await a.db.bookings.findFirstOrThrow({ where: { id } })).reminder_sent_minutes).toBeNull()
 
     const day = await (await bookingsRoute.GET(new Request('http://local/api/bookings?date=2030-01-10&active=1'))).json()
     expect(day.bookings).toHaveLength(1)

@@ -45,7 +45,7 @@ describe.skipIf(!pg)('booking reminders', async () => {
     return { booking_date: d.toISOString().slice(0, 10), booking_time: d.toISOString().slice(11, 16) }
   }
   const book = (hours: number, status = 'confirmed') =>
-    p.bookings.create({ data: { workspace_id: W, contact_id: contact.id, service_id: service.id, staff_id: barber.id, ...at(hours), status, duration_minutes: 30, reminder_24h_sent: false, reminder_4h_sent: false, reminder_2h_sent: false }, select: { id: true } })
+    p.bookings.create({ data: { workspace_id: W, contact_id: contact.id, service_id: service.id, staff_id: barber.id, ...at(hours), status, duration_minutes: 30, reminder_sent_minutes: null }, select: { id: true } })
   const reminderDebits = () => p.credit_ledger.count({ where: { workspace_id: W, action: 'reminder' } })
   const mine = () => sent.filter((s) => s.conversationId === conv.id)
   const run = async () => {
@@ -68,21 +68,33 @@ describe.skipIf(!pg)('booking reminders', async () => {
     expect(mine()[0].content.type).toBe('buttons')
     expect(mine()[0].content.text).toContain('Corte clásico')
     expect(mine()[0].content.options?.map((o) => o.id)).toEqual([`rem:confirm:${b.id}`, `rem:change:${b.id}`])
-    expect(await p.bookings.findUniqueOrThrow({ where: { id: b.id } })).toMatchObject({ reminder_24h_sent: true, reminder_error: null })
+    expect(await p.bookings.findUniqueOrThrow({ where: { id: b.id } })).toMatchObject({ reminder_sent_minutes: 1440, reminder_error: null })
     expect(await reminderDebits()).toBe(before + 1)
     await run()
     expect(mine()).toHaveLength(1)
   })
 
-  it('uses the business text and skips reminders turned off', async () => {
-    await p.workspaces.update({ where: { id: W }, data: { settings: { booking_reminders: { off: ['4h'], texts: { '24h': 'Hola {nombre}, tu {cita} es el {fecha} a las {hora}.' } } } } })
-    const b24 = await book(20)
-    const b4 = await book(3)
+  it("uses the business's own reminder times and texts", async () => {
+    await p.workspaces.update({
+      where: { id: W },
+      data: { settings: { booking_reminders: { list: [{ minutes: 2880, text: 'Hola {nombre}, tu {cita} es el {fecha} a las {hora}.' }, { minutes: 90 }] } } },
+    })
+    const b47 = await book(47)
+    const b3 = await book(3)
+    const b1 = await book(1)
     await run()
-    expect(mine()).toHaveLength(1)
-    expect(mine()[0].content.text).toMatch(/^Hola Ana Torres, tu turno es el .+ a las \d{2}:\d{2}\.$/)
-    expect(await p.bookings.findUniqueOrThrow({ where: { id: b4.id } })).toMatchObject({ reminder_4h_sent: true, reminder_error: null })
-    expect((await p.bookings.findUniqueOrThrow({ where: { id: b24.id } })).reminder_24h_sent).toBe(true)
+    // 47 h and 3 h away get the 48-hour reminder (its own text); 1 h away gets the 90-minute one.
+    expect(mine()).toHaveLength(3)
+    expect(mine().filter((m) => /^Hola Ana Torres, tu turno es el .+ a las \d{2}:\d{2}\.$/.test(m.content.text ?? ''))).toHaveLength(2)
+    expect(mine().filter((m) => m.content.text?.includes('1 hora y 30 minutos'))).toHaveLength(1)
+    expect((await p.bookings.findUniqueOrThrow({ where: { id: b47.id } })).reminder_sent_minutes).toBe(2880)
+    expect((await p.bookings.findUniqueOrThrow({ where: { id: b3.id } })).reminder_sent_minutes).toBe(2880)
+    expect((await p.bookings.findUniqueOrThrow({ where: { id: b1.id } })).reminder_sent_minutes).toBe(90)
+    await p.workspaces.update({ where: { id: W }, data: { settings: { booking_reminders: { list: [] } } } })
+    const none = await book(2)
+    await run()
+    expect(mine()).toHaveLength(3)
+    expect((await p.bookings.findUniqueOrThrow({ where: { id: none.id } })).reminder_sent_minutes).toBeNull()
     await p.workspaces.update({ where: { id: W }, data: { settings: {} } })
   })
 
@@ -92,7 +104,7 @@ describe.skipIf(!pg)('booking reminders', async () => {
     const missing = await book(20)
     await run()
     expect(mine()).toHaveLength(0)
-    expect(await p.bookings.findUniqueOrThrow({ where: { id: missing.id } })).toMatchObject({ reminder_24h_sent: true, reminder_error: 'template_missing' })
+    expect(await p.bookings.findUniqueOrThrow({ where: { id: missing.id } })).toMatchObject({ reminder_sent_minutes: 1440, reminder_error: 'template_missing' })
 
     await p.message_templates.create({ data: { workspace_id: W, name: REMINDER_TEMPLATE_NAME, language: 'es', category: 'Utility', body_text: 'x', status: 'Pending' } })
     const pending = await book(21)

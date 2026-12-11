@@ -1,25 +1,43 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { BellRing, Coins, Loader2 } from "lucide-react";
-import { useT } from "@/i18n/client";
+import { BellRing, Coins, Loader2, Plus, Trash2 } from "lucide-react";
+import { useI18n, useT } from "@/i18n/client";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/components/business/api";
 import { cn } from "@/lib/utils";
-import { REMINDER_KINDS, REMINDER_PLACEHOLDERS, REMINDER_TEXT_MAX, type ReminderSettings } from "@/lib/bookings/reminder-settings";
-import type { ReminderKind } from "@/lib/bookings/reminders";
+import {
+  DEFAULT_REMINDERS,
+  REMINDER_MAX_COUNT,
+  REMINDER_OFFSETS,
+  REMINDER_PLACEHOLDERS,
+  REMINDER_TEXT_MAX,
+  isLongReminder,
+  reminderOffsetLabel,
+  type ReminderSettings,
+} from "@/lib/bookings/reminder-settings";
 
 interface Loaded {
   settings: ReminderSettings;
-  defaults: Record<ReminderKind, string>;
+  /** Default texts; `soon` has "{in}" where the offset goes. */
+  defaults: { long: string; soon: string };
   whatsapp: boolean;
   template: { id: string; status: string; rejection_reason: string | null } | null;
+}
+
+/** One reminder on the screen; `key` keeps React rows stable while the time changes. */
+interface Row {
+  key: number;
+  minutes: number;
+  text: string;
+  /** Custom text open (otherwise the default text is used). */
+  custom: boolean;
 }
 
 const STATUS_VARIANT: Record<string, string> = {
@@ -28,25 +46,23 @@ const STATUS_VARIANT: Record<string, string> = {
   Rejected: "border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-300",
 };
 
-/** Automations → Reminders: booking reminders on/off, their texts and the WhatsApp template. */
+/** Automations → Reminders: the business's booking reminders (add, remove, when and text) and the WhatsApp template. */
 export default function RemindersPage() {
   const t = useT();
+  const lang = useI18n().locale === "en" ? "en" : "es";
   const { can, label, modules, refresh } = useWorkspace();
   const isAdmin = can("admin");
   const [data, setData] = useState<Loaded | null>(null);
-  const [off, setOff] = useState<ReminderKind[]>([]);
-  const [texts, setTexts] = useState<Partial<Record<ReminderKind, string>>>({});
-  const [editing, setEditing] = useState<Partial<Record<ReminderKind, boolean>>>({});
+  const [rows, setRows] = useState<Row[]>([]);
   const [saving, setSaving] = useState(false);
+  const nextKey = useRef(0);
 
   const load = useCallback(async () => {
     const res = await fetch("/api/business/reminders", { cache: "no-store" }).catch(() => null);
     if (!res?.ok) return;
     const body = (await res.json()) as Loaded;
     setData(body);
-    setOff(body.settings.off);
-    setTexts(body.settings.texts);
-    setEditing(Object.fromEntries(REMINDER_KINDS.map((k) => [k, !!body.settings.texts[k]])));
+    setRows(body.settings.list.map((r) => ({ key: nextKey.current++, minutes: r.minutes, text: r.text ?? "", custom: !!r.text })));
   }, []);
 
   useEffect(() => {
@@ -67,11 +83,23 @@ export default function RemindersPage() {
     );
   }
 
+  const before = (minutes: number) => t("bookings.reminders.page.before", { time: reminderOffsetLabel(minutes, lang) });
+  const defaultText = (minutes: number) => (isLongReminder(minutes) ? data.defaults.long : data.defaults.soon.replace("{in}", reminderOffsetLabel(minutes, lang)));
+  const update = (key: number, patch: Partial<Row>) => setRows((prev) => prev.map((r) => (r.key === key ? { ...r, ...patch } : r)));
+
+  const add = () => {
+    const used = new Set(rows.map((r) => r.minutes));
+    // The usual ones first (24 h, 4 h, 2 h), then 1 hour, then the first free time.
+    const minutes = [...DEFAULT_REMINDERS, 60, ...REMINDER_OFFSETS].find((m) => !used.has(m));
+    if (minutes == null) return;
+    setRows((prev) => [...prev, { key: nextKey.current++, minutes, text: "", custom: false }].sort((a, b) => b.minutes - a.minutes));
+  };
+
   const save = async () => {
     setSaving(true);
     try {
-      const clean = Object.fromEntries(REMINDER_KINDS.filter((k) => editing[k] && texts[k]?.trim()).map((k) => [k, texts[k]!.trim()]));
-      await api("/api/business/workspace", { method: "PATCH", body: { settings: { booking_reminders: { off, texts: clean } } } });
+      const list = rows.map((r) => (r.custom && r.text.trim() ? { minutes: r.minutes, text: r.text.trim() } : { minutes: r.minutes }));
+      await api("/api/business/workspace", { method: "PATCH", body: { settings: { booking_reminders: { list } } } });
       toast.success(t("bookings.reminders.page.saved"));
       await refresh();
       await load();
@@ -97,81 +125,107 @@ export default function RemindersPage() {
       </div>
 
       <section className="grid gap-3">
-        {REMINDER_KINDS.map((kind) => {
-          const on = !off.includes(kind);
-          const id = `reminder-text-${kind}`;
+        <p className="text-xs text-muted-foreground">{t("bookings.reminders.page.kindHelp", { booking })}</p>
+        {rows.length === 0 && <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("bookings.reminders.page.empty")}</p>}
+        {rows.map((row) => {
+          const id = `reminder-text-${row.key}`;
+          const whenId = `reminder-when-${row.key}`;
+          const taken = new Set(rows.filter((r) => r.key !== row.key).map((r) => r.minutes));
           return (
-            <div key={kind} className="rounded-xl border border-border bg-card p-4">
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="inline-flex items-center gap-2 font-semibold text-foreground">
+            <div key={row.key} className="rounded-xl border border-border bg-card p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
                   <BellRing className="h-4 w-4 text-primary" aria-hidden="true" />
-                  {t(`bookings.reminders.page.kind.${kind}`)}
-                </h2>
-                <Switch
-                  checked={on}
-                  disabled={!isAdmin}
-                  onCheckedChange={(v) => setOff((prev) => (v ? prev.filter((k) => k !== kind) : [...prev, kind]))}
-                  aria-label={t(`bookings.reminders.page.kind.${kind}`)}
-                />
-              </div>
-              {on && (
-                <div className="mt-3 grid gap-2">
-                  {editing[kind] ? (
-                    <>
-                      <label htmlFor={id} className="text-sm font-medium text-foreground">
-                        {t("bookings.reminders.page.customText")}
-                      </label>
-                      <Textarea
-                        id={id}
-                        rows={4}
-                        maxLength={REMINDER_TEXT_MAX}
-                        value={texts[kind] ?? ""}
-                        disabled={!isAdmin}
-                        onChange={(e) => setTexts((prev) => ({ ...prev, [kind]: e.target.value }))}
-                      />
-                      <p className="text-xs text-muted-foreground">
-                        {t("bookings.reminders.page.placeholders", { list: REMINDER_PLACEHOLDERS.map((p) => `{${p}}`).join(" ") })}
-                      </p>
-                      {isAdmin && (
-                        <button
-                          type="button"
-                          className="justify-self-start text-xs font-medium text-primary underline-offset-2 hover:underline"
-                          onClick={() => setEditing((prev) => ({ ...prev, [kind]: false }))}
-                        >
-                          {t("bookings.reminders.page.reset")}
-                        </button>
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      <p className="text-xs text-muted-foreground">{t("bookings.reminders.page.defaultText")}</p>
-                      <p className="whitespace-pre-wrap rounded-lg bg-muted/60 p-3 text-sm text-foreground">{data.defaults[kind]}</p>
-                      {isAdmin && (
-                        <button
-                          type="button"
-                          className="justify-self-start text-xs font-medium text-primary underline-offset-2 hover:underline"
-                          onClick={() => {
-                            setTexts((prev) => ({ ...prev, [kind]: prev[kind]?.trim() ? prev[kind] : t(`bookings.reminders.suggested.${kind}`) }));
-                            setEditing((prev) => ({ ...prev, [kind]: true }));
-                          }}
-                        >
-                          {t("bookings.reminders.page.useSuggested")}
-                        </button>
-                      )}
-                    </>
-                  )}
+                  <label htmlFor={whenId} className="sr-only">
+                    {t("bookings.reminders.page.when")}
+                  </label>
+                  <Select
+                    value={String(row.minutes)}
+                    disabled={!isAdmin}
+                    onValueChange={(v) => setRows((prev) => prev.map((r) => (r.key === row.key ? { ...r, minutes: Number(v) } : r)).sort((a, b) => b.minutes - a.minutes))}
+                  >
+                    <SelectTrigger id={whenId} className="h-9 w-60 font-semibold">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="max-h-72">
+                      {REMINDER_OFFSETS.filter((m) => !taken.has(m))
+                        .reverse()
+                        .map((m) => (
+                          <SelectItem key={m} value={String(m)}>
+                            {before(m)}
+                          </SelectItem>
+                        ))}
+                    </SelectContent>
+                  </Select>
                 </div>
-              )}
+                {isAdmin && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="text-muted-foreground hover:text-destructive"
+                    onClick={() => setRows((prev) => prev.filter((r) => r.key !== row.key))}
+                    aria-label={`${t("bookings.reminders.page.remove")}: ${before(row.minutes)}`}
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                )}
+              </div>
+              <div className="mt-3 grid gap-2">
+                {row.custom ? (
+                  <>
+                    <label htmlFor={id} className="text-sm font-medium text-foreground">
+                      {t("bookings.reminders.page.customText")}
+                    </label>
+                    <Textarea id={id} rows={4} maxLength={REMINDER_TEXT_MAX} value={row.text} disabled={!isAdmin} onChange={(e) => update(row.key, { text: e.target.value })} />
+                    <p className="text-xs text-muted-foreground">
+                      {t("bookings.reminders.page.placeholders", { list: REMINDER_PLACEHOLDERS.map((p) => `{${p}}`).join(" ") })}
+                    </p>
+                    {isAdmin && (
+                      <button
+                        type="button"
+                        className="justify-self-start text-xs font-medium text-primary underline-offset-2 hover:underline"
+                        onClick={() => update(row.key, { custom: false })}
+                      >
+                        {t("bookings.reminders.page.reset")}
+                      </button>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <p className="text-xs text-muted-foreground">{t("bookings.reminders.page.defaultText")}</p>
+                    <p className="whitespace-pre-wrap rounded-lg bg-muted/60 p-3 text-sm text-foreground">{defaultText(row.minutes)}</p>
+                    {isAdmin && (
+                      <button
+                        type="button"
+                        className="justify-self-start text-xs font-medium text-primary underline-offset-2 hover:underline"
+                        onClick={() =>
+                          update(row.key, {
+                            custom: true,
+                            text: row.text.trim() ? row.text : t(`bookings.reminders.suggested.${isLongReminder(row.minutes) ? "long" : "soon"}`),
+                          })
+                        }
+                      >
+                        {t("bookings.reminders.page.useSuggested")}
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
             </div>
           );
         })}
-        <p className="text-xs text-muted-foreground">{t("bookings.reminders.page.kindHelp", { booking })}</p>
         {isAdmin && (
-          <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="button" variant="outline" onClick={add} disabled={rows.length >= REMINDER_MAX_COUNT}>
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              {t("bookings.reminders.page.add")}
+            </Button>
             <Button onClick={() => void save()} disabled={saving}>
               {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {t("bookings.reminders.page.save")}
             </Button>
+            {rows.length >= REMINDER_MAX_COUNT && <p className="text-xs text-muted-foreground">{t("bookings.reminders.page.max", { n: REMINDER_MAX_COUNT })}</p>}
           </div>
         )}
       </section>

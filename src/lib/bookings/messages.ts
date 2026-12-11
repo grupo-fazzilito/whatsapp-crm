@@ -12,6 +12,7 @@ export type BookingMessageKind =
   | 'reminder_24h'
   | 'reminder_4h'
   | 'reminder_2h'
+  | 'reminder_soon'
   | 'cancelled'
   | 'completed'
   | 'feedback'
@@ -30,6 +31,8 @@ export interface BookingMessageInput {
   /** Local 'HH:MM' of the business. */
   time: string
   partySize?: number | null
+  /** 'reminder_soon': how long until the booking ("2 horas"). */
+  inTime?: string
 }
 
 const INTL_LOCALE = { es: 'es-MX', en: 'en-US' } as const
@@ -71,6 +74,7 @@ export function buildBookingMessage(kind: BookingMessageKind, input: BookingMess
     withStaff: input.staffName ? t('bookings.messages.withStaff', { staff: input.staffName }) : '',
     service: input.serviceName ? t('bookings.messages.serviceSuffix', { service: input.serviceName }) : '',
     party: input.partySize ? t('bookings.messages.partySuffix', { count: input.partySize }) : '',
+    in: input.inTime ?? '',
   }
   return t(`bookings.messages.${kind}`, vars)
 }

@@ -635,7 +635,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "An automatic message before each appointment with “Confirm” and “Change date” buttons.",
     body: [
       "Reminders reduce no-shows.",
-      "In Whasalia they're set up in Automations → Reminders: “24 hours before”, “4 hours before” and “2 hours before”, and you can turn off the ones you don't want. They're sent by themselves before each confirmed or pending appointment; when booked at short notice, only the closest one goes out. “I confirm” confirms attendance and “Change date” lets the customer pick another time. If the customer hasn't written in the last 24 hours, it goes out as an approved WhatsApp template.",
+      "In Whasalia they're set up in Automations → Reminders: add the ones you want (up to 10) and choose how long before each goes out, from 30 minutes to 48 hours, in half-hour steps; you can remove any and write its own text. You start with “24 hours before”, “4 hours before” and “2 hours before”. They're sent by themselves before each confirmed or pending appointment; when booked at short notice, only the closest one goes out. “I confirm” confirms attendance and “Change date” lets the customer pick another time. If the customer hasn't written in the last 24 hours, it goes out as an approved WhatsApp template.",
       "Each reminder sent uses 1 credit.",
     ],
   },
@@ -2343,7 +2343,7 @@ export const HELP_EN: Record<string, HelpText> = {
           "Professionals and services: hours, time off, prices and durations. See “Professionals, hours and services”.",
           "With the Appointments & bookings skill, the AI agent checks, books and reschedules. With “Send schedule”, the customer picks a day and time by tapping options in the chat, with no AI and no credits used.",
           "Google Calendar (one general calendar or one per professional) and Calendly. See “Connect Google Calendar and Calendly”.",
-          "Reminders 24, 4 and 2 hours before, with “I confirm” and “Change date”. See “Automatic appointment reminders”.",
+          "Reminders at the time you choose (30 minutes to 48 hours before), with “I confirm” and “Change date”. See “Automatic appointment reminders”.",
         ],
       },
     ],

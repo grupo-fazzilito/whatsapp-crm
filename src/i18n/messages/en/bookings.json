@@ -192,7 +192,8 @@
       "cancelled": "Hi{name}. Your {booking} on *{date}* at *{time}*{withStaff} has been cancelled.\n\nIf you'd like to reschedule, just reply to this message.\n\n— {business}",
       "completed": "🙏 Hi{name}! Thanks for visiting *{business}*. We hope everything went well.\n\nIf you have any questions, just reply to this message.",
       "feedback": "⭐ Hi{name}! How was your {booking}{withStaff}?\n\nYour feedback helps us improve. Reply with a number from 1 to 5:\n5️⃣ Excellent\n4️⃣ Very good\n3️⃣ OK\n2️⃣ Poor\n1️⃣ Very poor\n\nThanks for choosing *{business}*!",
-      "followup": "👋 Hi{name}! It's been a week since your {booking}{withStaff}. How are you doing?\n\nIf you'd like to book again or have any questions, reply to this message and we'll help.\n\n— {business}"
+      "followup": "👋 Hi{name}! It's been a week since your {booking}{withStaff}. How are you doing?\n\nIf you'd like to book again or have any questions, reply to this message and we'll help.\n\n— {business}",
+      "reminder_soon": "🔔 Hi{name}! Your {booking}{withStaff} is at *{time}* (in {in}). See you soon!\n\n— {business}"
     },
     "campaigns": {
       "reactivation": {
@@ -305,7 +306,7 @@
         "changeHuman": "Sure, someone from the team will help you change the date shortly."
       },
       "error": {
-        "off": "This reminder is turned off.",
+        "off": "There are no active reminders.",
         "no_contact": "The booking has no contact.",
         "no_credits": "Not enough credits: reminders cost 1 credit.",
         "no_channel": "The contact has no connected channel to message.",
@@ -321,12 +322,7 @@
         "title": "{bookings} reminders",
         "description": "Sent on their own before every {booking} (confirmed or pending) with two buttons: “I confirm”, which marks attendance as confirmed, and “Change date”, which shows the customer the free times to pick another; once picked, the previous time is cancelled on its own.",
         "cost": "Each reminder sent costs 1 credit.",
-        "kind": {
-          "24h": "24 hours before",
-          "4h": "4 hours before",
-          "2h": "2 hours before"
-        },
-        "kindHelp": "When booked at short notice, only the closest reminder goes out.",
+        "kindHelp": "Choose how long before each reminder goes out, from 30 minutes to 48 hours. If a booking is made at short notice, only the closest reminder goes out.",
         "customText": "Your own text (optional)",
         "defaultText": "Empty = default text:",
         "placeholders": "You can use: {list}",
@@ -347,12 +343,17 @@
           "noWhatsapp": "Connect a WhatsApp number so the template can be created.",
           "open": "View template"
         },
-        "readOnly": "Only admins can change the reminders."
+        "readOnly": "Only admins can change the reminders.",
+        "before": "{time} before",
+        "add": "Add reminder",
+        "remove": "Remove reminder",
+        "when": "When it goes out",
+        "empty": "No reminders: none will go out on their own. Add one to start.",
+        "max": "You can have up to {n} reminders."
       },
       "suggested": {
-        "24h": "⏰ Hi {nombre}! A reminder of your {cita} for {servicio}: *{fecha}* at *{hora}*.\n\n— {negocio}",
-        "4h": "🔔 Hi {nombre}! Your {cita} is today at *{hora}*. See you!\n\n— {negocio}",
-        "2h": "🔔 Hi {nombre}! Your {cita} is at *{hora}*, in about 2 hours. See you!\n\n— {negocio}"
+        "long": "⏰ Hi {nombre}! A reminder of your {cita} for {servicio}: *{fecha}* at *{hora}*.\n\n— {negocio}",
+        "soon": "🔔 Hi {nombre}! Your {cita} is at *{hora}*. See you soon!\n\n— {negocio}"
       }
     }
   }
