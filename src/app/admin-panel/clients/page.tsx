@@ -16,6 +16,7 @@ import { ChannelIcon } from "@/components/inbox/channel-badge";
 import { CHANNEL_TYPE_LABELS } from "@/lib/channels/capabilities";
 import type { ChannelType } from "@/lib/channels/types";
 import type { PlanState } from "@/lib/billing/subscription-status";
+import { MARKETS, type Market } from "@/lib/workspace/countries";
 
 interface Client {
   id: string;
@@ -41,6 +42,8 @@ interface Client {
   channels: ClientChannel[];
   /** Courtesy: unlimited accounts without the plan. */
   unlimited_accounts?: boolean;
+  /** Peru (monthly plan, Culqi) or Venezuela (prepaid credits, Mispidi). */
+  market: Market;
   /** Paid plan: subscribed, canceling at month end, past due, or free. */
   plan?: PlanState;
   plan_renews_at?: string | null;
@@ -79,9 +82,13 @@ const CHANNEL_STATUS_CLS: Record<string, string> = {
 const connectedTypes = (c: Client) =>
   CHANNEL_ORDER.filter((type) => c.channels.some((ch) => ch.type === type && ch.status === "connected"));
 
-type SortKey = "name" | "email" | "contacts" | "conversations" | "joined_at" | "last_sign_in";
+type SortKey = "name" | "email" | "market" | "contacts" | "conversations" | "joined_at" | "last_sign_in";
 type FilterStatus = "all" | "active" | "inactive" | "banned";
 type PlanFilter = "all" | "paid" | PlanState;
+const MARKET_CLS: Record<Market, string> = {
+  PE: "bg-red-500/10 border-red-500/30 text-red-200",
+  VE: "bg-amber-500/10 border-amber-500/30 text-amber-200",
+};
 const PLAN_CLS: Record<PlanState, string> = {
   subscribed: "bg-emerald-500/10 border-emerald-500/30 text-emerald-300",
   canceling: "bg-amber-500/10 border-amber-500/30 text-amber-300",
@@ -106,6 +113,7 @@ export default function AdminClientsPage() {
   const [statusF,  setStatusF]  = useState<FilterStatus>("all");
   const [channelF, setChannelF] = useState<ChannelFilter>("all");
   const [planF, setPlanF] = useState<PlanFilter>("all");
+  const [marketF, setMarketF] = useState<"all" | Market>("all");
   const [sortKey,  setSortKey]  = useState<SortKey>("joined_at");
   const [sortDir,  setSortDir]  = useState<"asc"|"desc">("desc");
   const [detail,   setDetail]   = useState<Client|null>(null);
@@ -174,7 +182,8 @@ export default function AdminClientsPage() {
       const matchC = channelF === "all" ? true : channelF === "none" ? live.length === 0 : live.includes(channelF);
       const plan = c.plan ?? "free";
       const matchP = planF === "all" ? true : planF === "paid" ? plan !== "free" : plan === planF;
-      return matchQ && matchS && matchC && matchP;
+      const matchM = marketF === "all" || c.market === marketF;
+      return matchQ && matchS && matchC && matchP && matchM;
     });
     return [...r].sort((a, b) => {
       const av = a[sortKey] ?? "", bv = b[sortKey] ?? "";
@@ -182,7 +191,7 @@ export default function AdminClientsPage() {
         ? av - bv : String(av).localeCompare(String(bv));
       return sortDir === "asc" ? cmp : -cmp;
     });
-  }, [clients, search, statusF, channelF, planF, sortKey, sortDir]);
+  }, [clients, search, statusF, channelF, planF, marketF, sortKey, sortDir]);
 
   const toggleSort = (k: SortKey) => {
     if (sortKey === k) setSortDir(d => d === "asc" ? "desc" : "asc");
@@ -204,6 +213,19 @@ export default function AdminClientsPage() {
     setDetail(prev => prev && prev.id === c.id ? { ...prev, unlimited_accounts: value } : prev);
   };
 
+
+  const setMarket = async (c: Client, market: Market) => {
+    setSavingFlags(true);
+    const res = await fetch("/api/admin/clients", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: c.id, action: "set_market", value: market }),
+    }).catch(() => null);
+    setSavingFlags(false);
+    if (!res?.ok) return alert(t("admin.clients.market.saveFailed"));
+    setClients(p => p.map(x => x.id === c.id ? { ...x, market } : x));
+    setDetail(prev => prev && prev.id === c.id ? { ...prev, market } : prev);
+  };
 
   const toggleActive = async (c: Client) => {
     setToggling(c.id);
@@ -268,7 +290,7 @@ export default function AdminClientsPage() {
               <Users className="size-6 text-emerald-400"/> {t("admin.clientsPage.title")}
             </h1>
             <p className="mt-1 text-sm text-slate-400">
-              {t("admin.clientsPage.registered", { count: clients.length })} · {t("admin.clientsPage.activeCount", { count: clients.filter(c=>c.is_active&&!c.is_banned).length })} · {CHANNEL_ORDER.slice(0, 3).map((type) => `${clients.filter((c) => connectedTypes(c).includes(type)).length} ${CHANNEL_TYPE_LABELS[type]}`).join(" · ")}
+              {t("admin.clientsPage.registered", { count: clients.length })} · {t("admin.clientsPage.activeCount", { count: clients.filter(c=>c.is_active&&!c.is_banned).length })} · {MARKETS.map((m) => `${clients.filter((c) => c.market === m).length} ${t(`admin.clients.market.${m}`)}`).join(" · ")} · {CHANNEL_ORDER.slice(0, 3).map((type) => `${clients.filter((c) => connectedTypes(c).includes(type)).length} ${CHANNEL_TYPE_LABELS[type]}`).join(" · ")}
             </p>
           </div>
           <button onClick={load} className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-700 text-slate-400 hover:text-white hover:bg-slate-800 text-xs font-semibold transition-colors">
@@ -296,6 +318,11 @@ export default function AdminClientsPage() {
             {CHANNEL_ORDER.map((type) => <option key={type} value={type}>{CHANNEL_TYPE_LABELS[type]}</option>)}
             <option value="none">{t("admin.clients.noChannels")}</option>
           </select>
+          <select value={marketF} onChange={e=>setMarketF(e.target.value as "all" | Market)} aria-label={t("admin.clients.market.filter")}
+            className="px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
+            <option value="all">{t("admin.clients.market.all")}</option>
+            {MARKETS.map((m) => <option key={m} value={m}>{t(`admin.clients.market.${m}`)}</option>)}
+          </select>
           <select value={planF} onChange={e=>setPlanF(e.target.value as PlanFilter)} aria-label={t("adminSubs.planBadge")}
             className="px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
             <option value="all">{t("adminSubs.planBadge")}: {t("adminSubs.filters.all")}</option>
@@ -316,7 +343,7 @@ export default function AdminClientsPage() {
                 <thead>
                   <tr className="border-b border-slate-800 bg-slate-900/60">
                     {([
-                      ["name",t("admin.clientsPage.colClient"),true],["email",t("admin.clientsPage.colEmail"),true],
+                      ["name",t("admin.clientsPage.colClient"),true],["market",t("admin.clients.market.label"),true],["email",t("admin.clientsPage.colEmail"),true],
                       ["status",t("admin.clientsPage.colStatus"),false],["plan",t("adminSubs.planBadge"),false],["channels",t("admin.clients.channels"),false],
                       ["contacts",t("admin.clientsPage.colContacts"),true],["conversations",t("admin.clientsPage.colConvos"),true],
                       ["joined_at",t("admin.clientsPage.colJoined"),true],["last_sign_in",t("admin.clientsPage.colLastLogin"),true],
@@ -333,7 +360,7 @@ export default function AdminClientsPage() {
                 <tbody>
                   <AnimatePresence initial={false}>
                     {filtered.length === 0 ? (
-                      <tr><td colSpan={10} className="px-4 py-12 text-center text-sm text-slate-500">{t("admin.clientsPage.noClients")}</td></tr>
+                      <tr><td colSpan={11} className="px-4 py-12 text-center text-sm text-slate-500">{t("admin.clientsPage.noClients")}</td></tr>
                     ) : filtered.map((c, i) => {
                       const sb = statusBadge(c);
                       return (
@@ -351,6 +378,9 @@ export default function AdminClientsPage() {
                                 {c.clinic_name && <p className="text-[10px] text-slate-500">{c.clinic_name}</p>}
                               </div>
                             </div>
+                          </td>
+                          <td className="px-4 py-3">
+                            <span className={cn("whitespace-nowrap text-[10px] font-bold px-2 py-0.5 rounded-full border", MARKET_CLS[c.market])}>{t(`admin.clients.market.${c.market}`)}</span>
                           </td>
                           <td className="px-4 py-3 text-slate-300 max-w-[160px] truncate">{c.email}</td>
                           <td className="px-4 py-3">
@@ -553,6 +583,16 @@ export default function AdminClientsPage() {
                           ))}
                       </ul>
                     )}
+                  </div>
+
+                  {/* Peru or Venezuela: how it pays */}
+                  <div className="space-y-1.5">
+                    <label htmlFor="client-market" className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{t("admin.clients.market.label")}</label>
+                    <select id="client-market" value={detail.market} disabled={savingFlags} onChange={(e) => void setMarket(detail, e.target.value as Market)}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-700 bg-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500">
+                      {MARKETS.map((m) => <option key={m} value={m}>{t(`admin.clients.market.${m}`)}</option>)}
+                    </select>
+                    <p className="text-[10px] text-slate-500">{t("admin.clients.market.hint")}</p>
                   </div>
 
                   {/* Courtesy: unlimited accounts without the plan */}

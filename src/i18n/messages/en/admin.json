@@ -254,6 +254,15 @@
       "unlimited": {
         "label": "Unlimited accounts without the plan (courtesy)",
         "hint": "Can connect several accounts of each service without subscribing. AI credits are still charged separately."
+      },
+      "market": {
+        "label": "Country",
+        "filter": "Country",
+        "all": "All countries",
+        "PE": "Peru",
+        "VE": "Venezuela",
+        "hint": "Sets how it pays: Peru with the monthly plan (Culqi, soles); Venezuela with prepaid credits (Mispidi, dollars).",
+        "saveFailed": "Could not change the country."
       }
     },
     "menu": {

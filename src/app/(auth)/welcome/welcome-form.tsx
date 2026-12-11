@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { AuthLogo } from "@/components/auth/auth-logo";
 import { InteractiveGrid } from "@/components/marketing/interactive-grid";
 import { PRESETS } from "@/lib/industries";
-import { COUNTRIES, countryDefaults, DEFAULT_COUNTRY, DEFAULT_TIMEZONE } from "@/lib/workspace/countries";
+import { SALES_COUNTRIES, countryDefaults, DEFAULT_COUNTRY } from "@/lib/workspace/countries";
 import { useI18n } from "@/i18n/client";
 import { trackSignUp } from "@/components/analytics/events";
 
@@ -45,7 +45,7 @@ export function WelcomeForm({ next = null }: { next?: string | null }) {
         industry,
         country,
         currency: defaults.currency,
-        timezone: DEFAULT_TIMEZONE,
+        timezone: countryDefaults(country).timezone,
         locale,
       }),
     }).catch(() => null);
@@ -117,7 +117,7 @@ export function WelcomeForm({ next = null }: { next?: string | null }) {
                 {t("authPages.welcome.country")}
               </Label>
               <select id="welcome-country" value={country} onChange={(e) => setCountry(e.target.value)} className={fieldCls}>
-                {COUNTRIES.map((c) => (
+                {SALES_COUNTRIES.map((c) => (
                   <option key={c.code} value={c.code}>
                     {c.name[locale]} ({c.currency})
                   </option>

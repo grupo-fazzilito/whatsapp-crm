@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db/prisma";
 import { getSessionUser } from "@/lib/auth/session";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { planState } from "@/lib/billing/subscription-status";
+import { MARKETS, marketOf, type Market } from "@/lib/workspace/countries";
 
 // Accounts (list, ban, delete) via src/lib/auth/users; data via the platform Prisma client.
 
@@ -30,10 +31,10 @@ export async function GET() {
   if (!(await isAuthed()))
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  let workspaces: { id: string; name: string; industry: string; business_type_detail: string | null; city: string | null; phone: string | null; created_at: string | null; created_by: string | null; unlimited_accounts: boolean }[];
+  let workspaces: { id: string; name: string; country: string | null; industry: string; business_type_detail: string | null; city: string | null; phone: string | null; created_at: string | null; created_by: string | null; unlimited_accounts: boolean }[];
   try {
     workspaces = (await prisma.workspaces.findMany({
-      select: { id: true, name: true, industry: true, business_type_detail: true, city: true, phone: true, created_at: true, created_by: true, unlimited_accounts: true },
+      select: { id: true, name: true, country: true, industry: true, business_type_detail: true, city: true, phone: true, created_at: true, created_by: true, unlimited_accounts: true },
       orderBy: { created_at: "desc" },
     })) as unknown as typeof workspaces;
   } catch (err) {
@@ -139,6 +140,9 @@ export async function GET() {
       id:              w.id,
       workspace_id:    w.id,
       workspace_name:  w.name,
+      // Peru or Venezuela: how it pays.
+      market:          marketOf(w.country),
+      country:         w.country,
       unlimited_accounts: w.unlimited_accounts,
       plan: planState(subMap.get(w.id)),
       plan_renews_at: planState(subMap.get(w.id)) === "free" ? null : (subMap.get(w.id)?.current_period_end ?? null),
@@ -186,9 +190,16 @@ export async function PATCH(req: NextRequest) {
   if (!(await isAuthed()))
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const { id, action, value } = await req.json() as { id: string; action: "activate" | "deactivate" | "set_unlimited_accounts"; value?: boolean };
+  const { id, action, value } = await req.json() as { id: string; action: "activate" | "deactivate" | "set_unlimited_accounts" | "set_market"; value?: boolean | string };
   if (!id || !action)
     return NextResponse.json({ error: "Missing id or action" }, { status: 400 });
+
+  // Peru or Venezuela: only the platform moves a business between markets (it changes how it pays).
+  if (action === "set_market") {
+    if (!(MARKETS as readonly unknown[]).includes(value)) return NextResponse.json({ error: "Invalid value" }, { status: 400 });
+    await prisma.workspaces.updateMany({ where: { id }, data: { country: value as Market, updated_at: new Date() } });
+    return NextResponse.json({ ok: true });
+  }
 
   // Courtesy: unlimited accounts of every service without the plan (internal or partner businesses).
   if (action === "set_unlimited_accounts") {

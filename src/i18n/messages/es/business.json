@@ -76,6 +76,7 @@
         "state": "Estado / Provincia",
         "postalCode": "Código postal",
         "country": "País",
+        "countryLocked": "El país define cómo pagas Whasalia. Para cambiarlo, escribe a soporte.",
         "regionTitle": "Región",
         "regionDescription": "Moneda para precios, zona horaria para agendar y el idioma principal del negocio.",
         "currency": "Moneda",

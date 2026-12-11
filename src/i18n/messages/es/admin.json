@@ -254,6 +254,15 @@
       "unlimited": {
         "label": "Cuentas ilimitadas sin plan (cortesía)",
         "hint": "Puede conectar varias cuentas de cada servicio sin suscribirse. Los créditos de IA se siguen cobrando aparte."
+      },
+      "market": {
+        "label": "País",
+        "filter": "País",
+        "all": "Todos los países",
+        "PE": "Perú",
+        "VE": "Venezuela",
+        "hint": "Define cómo paga: Perú con plan mensual (Culqi, soles); Venezuela con créditos prepagados (Mispidi, dólares).",
+        "saveFailed": "No se pudo cambiar el país."
       }
     },
     "menu": {

@@ -15,7 +15,7 @@ import { useTheme } from "@/hooks/use-theme";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { PRESETS } from "@/lib/industries";
-import { COUNTRIES, countryDefaults, DEFAULT_COUNTRY, DEFAULT_TIMEZONE } from "@/lib/workspace/countries";
+import { SALES_COUNTRIES, countryDefaults, DEFAULT_COUNTRY } from "@/lib/workspace/countries";
 import { useI18n } from "@/i18n/client";
 import { SocialButtons } from "@/components/auth/social-buttons";
 import { trackSignUp } from "@/components/analytics/events";
@@ -272,7 +272,7 @@ export function SignupForm({ providers, socialError, next = null }: { providers:
           businessType,
           country,
           currency: countryDefaults(country).currency,
-          timezone: DEFAULT_TIMEZONE,
+          timezone: countryDefaults(country).timezone,
           locale,
           invite: inviteToken,
           password,
@@ -521,7 +521,7 @@ export function SignupForm({ providers, socialError, next = null }: { providers:
                       onChange={(e) => setCountry(e.target.value)}
                       className="h-9.5 w-full border border-[var(--m-input-border)] bg-[var(--m-input-bg)] text-xs text-[var(--m-text-primary)] rounded-lg px-3 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                     >
-                      {COUNTRIES.map((c) => (
+                      {SALES_COUNTRIES.map((c) => (
                         <option key={c.code} value={c.code}>
                           {c.name[locale]} ({c.currency})
                         </option>
