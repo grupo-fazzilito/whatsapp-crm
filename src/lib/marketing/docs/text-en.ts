@@ -2843,7 +2843,7 @@ export const HELP_EN: Record<string, HelpText> = {
           "“Business name” and “Specialty”, for example Classic barbershop or Dental care.",
           "“Description (used by the AI)”: what your business does, what sets it apart, its key policies and payment methods. Be clear and specific: your AI agents read this text.",
           "“Contact & location”: phone, email, website, “Google Maps link”, address, city, state or province, postal code and country.",
-          "“Region”: the currency of your prices, the “Time zone” and the business's main language. The time zone (in Peru, America/Lima) is used for your hours and bookings, in Reports, on the Dashboard and in the “Time of day” condition of automations.",
+          "“Region”: the currency of your prices, the “Time zone” and the business's main language. The time zone (America/Lima in Peru, America/Caracas in Venezuela) is used for your hours and bookings, in Reports, on the Dashboard and in the “Time of day” condition of automations.",
         ],
       },
       {

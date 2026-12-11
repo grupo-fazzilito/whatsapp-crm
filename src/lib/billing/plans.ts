@@ -3,6 +3,7 @@
 // (see ./pricing and ./subscription-pricing). Pure — safe on the client.
 import { BILLABLE_ACTIONS, type BillableAction, type BillingSettings } from './pricing'
 import type { SubscriptionPricing } from './subscription-pricing'
+import type { VenezuelaPricing } from './credit-packs'
 
 export const FREE_PLAN_ID = 'free'
 
@@ -28,12 +29,14 @@ export function planFromRow(row: { id: string; name: string; price_monthly: unkn
   }
 }
 
-/** What the public pricing needs from the billing settings (no secrets). Peru only: soles. */
+/** What the public pricing needs from the billing settings (no secrets): Peru's plan in soles, Venezuela's prepaid credits in US$. */
 export interface PublicPricing {
   plans: Plan[]
   currency: 'PEN'
-  /** The monthly plan (soles, Culqi). */
+  /** The monthly plan (Peru: soles, Culqi). */
   subscription: SubscriptionPricing
+  /** Prepaid credits (Venezuela: US$, Mispidi). */
+  venezuela: VenezuelaPricing
   /** Picture of each plan (set in the admin panel), or null. */
   images: { free: string | null; paid: string | null }
   credits: {
@@ -48,6 +51,7 @@ export function publicPricing(settings: BillingSettings, plans: Plan[]): PublicP
     plans,
     currency: 'PEN',
     subscription: settings.subscription,
+    venezuela: settings.venezuela,
     images: { free: null, paid: null },
     credits: {
       welcome: settings.welcome_credits,

@@ -270,6 +270,23 @@
       "breakdown": "{base} + VAT (IGV) {igv}",
       "cta": "Subscribe · {price}/mo",
       "playground": "Test your AI agents for free and without limit, no credits used"
+    },
+    "country": {
+      "label": "Prices for",
+      "PE": "Peru (soles)",
+      "VE": "Venezuela (dollars)"
+    },
+    "ve": {
+      "name": "Prepaid credits",
+      "tagline": "Buy credits when you need them.",
+      "description": "For businesses in Venezuela: buy AI credits when you need them, with no monthly fee. Every {n} credits include {days} days of paid plan with unlimited accounts of each service, unlimited broadcasts and a PDF catalog without watermark.",
+      "per": "per {n} credits",
+      "days": "Every {n} credits include {days} days of paid plan",
+      "noExpiry": "Credits never expire",
+      "step": "Bought in steps of {n} (minimum {n})",
+      "renews": "No subscription or automatic charges: buy more credits whenever you want and the plan days add up.",
+      "payment": "Paid with Mispidi in bolívares at the day's BCV rate (instant debit, Pago Móvil or crypto). Invoice issued by Fazzilito Venezuela.",
+      "cta": "Buy credits · {price} per {n}"
     }
   }
 }

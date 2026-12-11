@@ -8,6 +8,9 @@ import { useI18n, useLocalePath } from "@/i18n/client";
 import type { PublicPricing } from "@/lib/billing/plans";
 import { formatSoles } from "@/lib/billing/plans";
 import { formatPlanCents, igvBreakdown, planCents } from "@/lib/billing/subscription-pricing";
+import { PACK_STEP, formatUsd } from "@/lib/billing/credit-packs";
+import type { Market } from "@/lib/workspace/countries";
+import { cn } from "@/lib/utils";
 
 /** Integrations included in every plan (each links to its page). */
 const INTEGRATIONS: { name: string; slug: string }[] = [
@@ -55,8 +58,16 @@ function Integrations({ label }: { label: string }) {
 export function PricingCards({ pricing }: { pricing: PublicPricing }) {
   const { t } = useI18n();
   const { credits } = pricing;
-  // Whasalia sells in Peru: the plan in soles (Culqi).
+  // Peru: the monthly plan in soles (Culqi). Venezuela: prepaid credits in US$ (Mispidi).
   const plan = pricing.subscription;
+  const ve = pricing.venezuela;
+  const [market, setMarket] = useState<Market>("PE");
+  useEffect(() => {
+    // ?pais=venezuela opens the Venezuelan prices (links from Venezuelan pages and ads).
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL
+    if (new URLSearchParams(window.location.search).get("pais") === "venezuela") setMarket("VE");
+  }, []);
+  const isVe = market === "VE";
   // The two buttons float at the bottom of the screen while the plans are in view.
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
@@ -70,6 +81,23 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
 
   return (
     <div ref={ref} className="space-y-6 pb-20">
+    <div role="radiogroup" aria-label={t("mktPlans.country.label")} className="mx-auto flex w-fit items-center gap-1 rounded-full border border-[var(--m-border-primary)] p-1">
+      {(["PE", "VE"] as const).map((m) => (
+        <button
+          key={m}
+          type="button"
+          role="radio"
+          aria-checked={market === m}
+          onClick={() => setMarket(m)}
+          className={cn(
+            "rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60",
+            market === m ? "bg-emerald-500 text-slate-950" : "text-[var(--m-text-secondary)] hover:text-[var(--m-text-heading)]",
+          )}
+        >
+          {t(`mktPlans.country.${m}`)}
+        </button>
+      ))}
+    </div>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
       {pricing.plans.map((plan) => (
         <SpotlightCard
@@ -90,7 +118,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
               <h3 className="text-sm text-[var(--m-text-secondary)] font-semibold">{t("mktPlans.plan.tagline")}</h3>
               <p className="text-xs leading-relaxed text-[var(--m-text-tertiary)]">{t("mktPlans.plan.description")}</p>
               <div className="flex items-baseline gap-1.5 py-2 border-y border-[var(--m-border-primary)]/50">
-                <span className="text-4xl font-extrabold text-[var(--m-text-heading)]">{formatSoles(plan.price)}</span>
+                <span className="text-4xl font-extrabold text-[var(--m-text-heading)]">{isVe ? formatUsd(Math.round(plan.price * 100)).replace(".00", "") : formatSoles(plan.price)}</span>
                 <span className="text-xs text-[var(--m-text-muted)]">{t("mktPlans.plan.period")}</span>
               </div>
               {credits.welcome > 0 && (
@@ -136,6 +164,47 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
 
       <SpotlightCard interactive={true} className="border-[var(--m-border-primary)]/85" glowColor="rgba(148, 163, 184, 0.08)">
         <div className="space-y-6 flex flex-col justify-between h-full">
+          {isVe ? (
+            <>
+          <div className="space-y-4">
+            <PlanImage src={pricing.images.paid} alt={t("mktPlans.ve.name")} />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--m-text-tertiary)] uppercase tracking-widest">
+              <Sparkles className="size-3.5 text-emerald-400" /> {t("mktPlans.ve.name")}
+            </span>
+            <h3 className="text-sm text-[var(--m-text-secondary)] font-semibold">{t("mktPlans.ve.tagline")}</h3>
+            <p className="text-xs leading-relaxed text-[var(--m-text-tertiary)]">{t("mktPlans.ve.description", { days: ve.plan_days, n: PACK_STEP.toLocaleString("en-US") })}</p>
+            <div className="flex items-baseline gap-1.5 py-2 border-y border-[var(--m-border-primary)]/50">
+              <span className="text-4xl font-extrabold text-[var(--m-text-heading)]">{formatUsd(ve.price_cents)}</span>
+              <span className="text-xs text-[var(--m-text-muted)]">{t("mktPlans.ve.per", { n: PACK_STEP.toLocaleString("en-US") })}</span>
+            </div>
+            <ul className="space-y-2.5 text-xs text-[var(--m-text-tertiary)]">
+              {[
+                ...(ve.plan_days > 0 ? [t("mktPlans.ve.days", { days: ve.plan_days, n: PACK_STEP.toLocaleString("en-US") })] : []),
+                t("mktPlans.ve.noExpiry"),
+                t("mktPlans.sub.accounts"),
+                t("mktPlans.sub.broadcasts"),
+                t("mktPlans.sub.store"),
+                t("mktPlans.sub.playground"),
+                t("mktPlans.sub.mcp"),
+                t("mktPlans.ve.step", { n: PACK_STEP.toLocaleString("en-US") }),
+              ].map((line) => (
+                <li key={line} className="flex items-start gap-2">
+                  <Check className="size-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>{line}</span>
+                </li>
+              ))}
+              <Integrations label={t("mktPlans.sub.integrations")} />
+            </ul>
+          </div>
+          <div className="pt-2">
+            <div className="space-y-1 text-[10px] text-[var(--m-text-muted)] leading-relaxed">
+              <p>{t("mktPlans.ve.renews")}</p>
+              <p>{t("mktPlans.ve.payment")}</p>
+            </div>
+          </div>
+            </>
+            ) : (
+            <>
           <div className="space-y-4">
             <PlanImage src={pricing.images.paid} alt={t("mktPlans.tokens.name")} />
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--m-text-tertiary)] uppercase tracking-widest">
@@ -175,6 +244,8 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
               <p>{t("mktPlans.sub.payment")}</p>
             </div>
           </div>
+            </>
+            )}
         </div>
       </SpotlightCard>
     </div>
@@ -191,11 +262,11 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
           {t("mktPlans.plan.cta")}
         </Link>
         <Link
-          href="/subscribe"
+          href={isVe ? "/signup?pais=venezuela" : "/subscribe"}
           className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-3 py-3 text-center text-xs font-bold text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.2)] transition-colors hover:bg-emerald-400"
         >
           <CreditCard className="size-3.5 shrink-0" aria-hidden />
-          {t("mktPlans.sub.cta", { price: formatPlanCents(planCents(plan)) })}
+          {isVe ? t("mktPlans.ve.cta", { price: formatUsd(ve.price_cents), n: PACK_STEP.toLocaleString("en-US") }) : t("mktPlans.sub.cta", { price: formatPlanCents(planCents(plan)) })}
         </Link>
       </div>
     </div>

@@ -2843,7 +2843,7 @@ export const HELP_ES: Record<string, HelpText> = {
           "«Nombre del negocio» y «Especialidad o giro», por ejemplo Barbería clásica u Odontología.",
           "«Descripción (la usa la IA)»: qué hace tu negocio, qué lo distingue, sus políticas importantes y las formas de pago. Sé claro y concreto: tus agentes de IA leen este texto.",
           "«Contacto y ubicación»: teléfono, correo, sitio web, «Enlace de Google Maps», dirección, ciudad, estado o provincia, código postal y país.",
-          "«Región»: la moneda de tus precios, la «Zona horaria» y el idioma principal del negocio. La zona horaria (en Perú, America/Lima) se usa en tus horarios y reservas, en Reportes, en el Panel y en la condición «Hora del día» de las automatizaciones.",
+          "«Región»: la moneda de tus precios, la «Zona horaria» y el idioma principal del negocio. La zona horaria (America/Lima en Perú, America/Caracas en Venezuela) se usa en tus horarios y reservas, en Reportes, en el Panel y en la condición «Hora del día» de las automatizaciones.",
         ],
       },
       {

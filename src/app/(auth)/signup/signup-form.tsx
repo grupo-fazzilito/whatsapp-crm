@@ -59,7 +59,7 @@ const stepsList = [
 const businessTypeOptions = (locale: "es" | "en") =>
   PRESETS.map((p) => ({ value: p.id, label: p.name[locale] }));
 
-export function SignupForm({ providers, socialError, next = null }: { providers: SocialProvider[]; socialError: boolean; next?: string | null }) {
+export function SignupForm({ providers, socialError, next = null, initialCountry }: { providers: SocialProvider[]; socialError: boolean; next?: string | null; initialCountry?: string }) {
   const { mode } = useTheme();
   const isLight = mode === "light";
   const router = useRouter();
@@ -71,7 +71,7 @@ export function SignupForm({ providers, socialError, next = null }: { providers:
   const [businessType, setBusinessType] = useState("");
   const { locale, t } = useI18n();
   const businessTypes = businessTypeOptions(locale);
-  const [country, setCountry] = useState(DEFAULT_COUNTRY);
+  const [country, setCountry] = useState(initialCountry ?? DEFAULT_COUNTRY);
   // Set when arriving from a team invitation (/signup?invite=...&email=...):
   // the account joins that workspace instead of creating a new one.
   const [inviteToken, setInviteToken] = useState<string | null>(null);
