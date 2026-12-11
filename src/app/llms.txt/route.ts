@@ -1,3 +1,4 @@
+import { PACK_STEP, formatUsd } from '@/lib/billing/credit-packs'
 import { getPublicPricing } from '@/lib/billing/settings'
 import { formatPlanCents, planCents } from '@/lib/billing/subscription-pricing'
 import { INTEGRATION_PAGES } from '@/lib/marketing/integration-pages'
@@ -15,12 +16,13 @@ export async function GET() {
   const pricing = await getPublicPricing()
   const plan = pricing.subscription
   const price = `S/ ${formatPlanCents(planCents(plan))}`
+  const veUsd = formatUsd(pricing.venezuela.price_cents)
   const t = createTranslator('es')
   const integrations = INTEGRATION_PAGES.map((p) => `- [${t(`mktIntPages.${p.key}.name`)}](${SITE}/es/integrations/${p.slug})`).join('\n')
 
   const body = `# Whasalia
 
-> Whasalia es un CRM y bandeja compartida para WhatsApp, Instagram, Messenger, Telegram y el chat de tu web, con agentes de IA que responden, venden y agendan citas. Hecho para negocios de Perú: precios en soles y pago con tarjeta (Culqi). Tiene un plan gratis para siempre.
+> Whasalia es un CRM y bandeja compartida para WhatsApp, Instagram, Messenger, Telegram y el chat de tu web, con agentes de IA que responden, venden y agendan citas. Hecho para negocios de Perú y Venezuela: en Perú, plan mensual en soles con tarjeta (Culqi); en Venezuela, créditos prepagados en dólares que se pagan en bolívares (Mispidi). Tiene un plan gratis para siempre.
 
 ## Datos clave (verificados)
 
@@ -42,6 +44,7 @@ export async function GET() {
 
 - **Plan gratis para siempre:** todo el CRM, bandeja compartida, usuarios ilimitados, reportes, automatizaciones y flujos; 1 cuenta conectada por servicio (1 WhatsApp, 1 Instagram, 1 página de Facebook…) y créditos de regalo para probar la IA.
 - **Plan mensual: ${price} al mes (incluye IGV)** con ${plan.plan_tokens.toLocaleString('es-PE')} créditos para la IA cada mes, cuentas ilimitadas de cada servicio y créditos adicionales si se acaban, solo por lo que se usa, hasta el límite que elijas.
+- **Venezuela: créditos prepagados a ${veUsd} cada ${PACK_STEP.toLocaleString('es-PE')} créditos**, pagados en bolívares a la tasa BCV con Mispidi (débito inmediato, Pago Móvil o cripto). No vencen y cada ${PACK_STEP.toLocaleString('es-PE')} créditos incluyen ${pricing.venezuela.plan_days} días de plan pagado (cuentas ilimitadas). Sin suscripción ni cobros automáticos.
 - Se paga solo por lo automático: acciones de la IA, comentarios respondidos automáticamente, flujos y automatizaciones. Atender a mano no cuesta nada, sin importar cuántos asesores tengas.
 - Meta cobra aparte los mensajes de plantilla de WhatsApp según sus tarifas oficiales; Whasalia no añade recargo.
 - Detalle: ${SITE}/es/pricing
@@ -72,7 +75,7 @@ ${integrations}
 
 ## English summary
 
-Whasalia is a CRM and shared team inbox for WhatsApp, Instagram, Messenger, Telegram and website chat, with AI agents that answer, sell and book appointments. Unlimited users on every plan (no per-seat pricing), roles, teams, per-agent inbox scope, round-robin assignment and per-agent metrics, so it fits teams of any size. WhatsApp connects through Meta's official API in minutes: either keep your current WhatsApp Business app number (coexistence, linked by scanning a QR code from the WhatsApp Business app) or register a new API-only number. Free-forever plan; paid plan ${price}/month in Peruvian soles. English site: ${SITE}/en
+Whasalia is a CRM and shared team inbox for WhatsApp, Instagram, Messenger, Telegram and website chat, with AI agents that answer, sell and book appointments. Unlimited users on every plan (no per-seat pricing), roles, teams, per-agent inbox scope, round-robin assignment and per-agent metrics, so it fits teams of any size. WhatsApp connects through Meta's official API in minutes: either keep your current WhatsApp Business app number (coexistence, linked by scanning a QR code from the WhatsApp Business app) or register a new API-only number. Free-forever plan; in Peru a paid plan of ${price}/month in soles, in Venezuela prepaid credits at ${veUsd} per ${PACK_STEP.toLocaleString('en-US')} (paid in bolívares through Mispidi). English site: ${SITE}/en
 `
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } })
 }

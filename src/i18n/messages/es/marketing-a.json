@@ -270,6 +270,23 @@
       "breakdown": "{base} + IGV {igv}",
       "cta": "Suscribirme · {price}/mes",
       "playground": "Prueba tus agentes de IA gratis y sin límite, sin gastar créditos"
+    },
+    "country": {
+      "label": "Precios para",
+      "PE": "Perú (soles)",
+      "VE": "Venezuela (dólares)"
+    },
+    "ve": {
+      "name": "Créditos prepagados",
+      "tagline": "Compras créditos cuando los necesitas.",
+      "description": "Para negocios de Venezuela: compra créditos de IA cuando los necesites, sin mensualidad. Cada {n} créditos incluyen {days} días de plan pagado con cuentas ilimitadas de cada servicio, difusiones ilimitadas y catálogo en PDF sin marca de agua.",
+      "per": "por cada {n} créditos",
+      "days": "Cada {n} créditos incluyen {days} días de plan pagado",
+      "noExpiry": "Los créditos no vencen",
+      "step": "Compra de {n} en {n} (mínimo {n})",
+      "renews": "Sin suscripción ni cobros automáticos: compras más créditos cuando quieras y los días de plan se suman.",
+      "payment": "Pago con Mispidi en bolívares a la tasa BCV del día (débito inmediato, Pago Móvil o cripto). Factura emitida por Fazzilito Venezuela.",
+      "cta": "Comprar créditos · {price} cada {n}"
     }
   }
 }

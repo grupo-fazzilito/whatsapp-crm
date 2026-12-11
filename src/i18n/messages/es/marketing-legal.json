@@ -228,5 +228,226 @@
     "contactTitle": "Contactar con soporte",
     "emailLabel": "Correo de soporte",
     "footer": "Pasados los 2 días, tu cuenta, tu perfil y los negocios donde eres el único propietario, con todos sus datos, se eliminan de forma permanente de nuestro sistema."
+  },
+  "mktTermsServiceVe": {
+    "badge": "Documento legal",
+    "title": "Términos del servicio · Venezuela",
+    "updated": "Última actualización: 11 de diciembre de 2026",
+    "intro": "Estos Términos del servicio (los \"Términos\") rigen el uso de Whasalia (la \"Plataforma\") por negocios con sede en Venezuela: un CRM con agentes de IA para WhatsApp, Instagram, Messenger, Telegram y el chat de tu web, y cualquier contenido, servicio o función que se ofrezca en la Plataforma o a través de ella. Al acceder a Whasalia o usarla, aceptas quedar obligado por estos Términos, nuestra Política de privacidad y cualquier otra política a la que aquí se haga referencia. Si no estás de acuerdo, te pedimos que no uses la Plataforma.",
+    "s1": {
+      "title": "1. Acceso y registro",
+      "body": "Para usar Whasalia debes tener al menos 18 años o, si tienes entre 13 y 18 años, contar con el consentimiento de tu madre, padre o tutor. Al registrarte, declaras que toda la información proporcionada es exacta y completa. Eres responsable de mantener la confidencialidad de tu cuenta y tu contraseña."
+    },
+    "s2": {
+      "title": "2. Licencia de uso",
+      "body": "Whasalia te otorga una licencia limitada, no exclusiva e intransferible para acceder a la Plataforma y usarla con las cuentas de tu negocio (WhatsApp, Instagram, Messenger, Telegram y chat web), con sujeción a estos Términos. No puedes:",
+      "i1": "Revender, sublicenciar ni transferir tu acceso a ningún tercero.",
+      "i2": "Eliminar ningún aviso de derechos de autor, marca registrada o propiedad.",
+      "i3": "Aplicar ingeniería inversa, descompilar ni intentar extraer el código fuente de la Plataforma.",
+      "i4": "Usar la Plataforma con fines ilícitos, abusivos o no autorizados, incluidos el spam o cualquier actividad prohibida por WhatsApp/Meta.",
+      "i5": "Modificar, copiar ni crear obras derivadas de ninguna parte de la Plataforma."
+    },
+    "s3": {
+      "title": "3. Contenido y conducta del usuario",
+      "body": "Eres el único responsable de cualquier contenido, mensaje o dato que envíes o automatices con Whasalia. Aceptas no usar la Plataforma para acosar, amenazar o vulnerar los derechos de otras personas, ni para publicar o transmitir material ilícito, dañino u ofensivo. Nos reservamos el derecho de suspender o cancelar cuentas por infracciones."
+    },
+    "s4": {
+      "title": "4. Pagos y reembolsos",
+      "body": "La Plataforma es gratuita con el plan Free Forever (1 cuenta por servicio). En Venezuela, las acciones de IA y el plan pagado se pagan con créditos prepagados, con precio en dólares estadounidenses (US$), que la pasarela Mispidi cobra en bolívares a la tasa oficial del Banco Central de Venezuela (BCV) vigente al momento del pago. Los créditos no vencen, y cada compra suma los días de plan pagado que se indican al comprar. No hay cobros automáticos ni renovaciones: solo pagas cuando compras créditos. Las compras son definitivas y no reembolsables, salvo lo que indique nuestra Política de pagos y reembolsos para Venezuela. La factura fiscal la emite Fazzilito Venezuela (RIF J-408510308), nuestra empresa aliada en Venezuela."
+    },
+    "s5": {
+      "title": "5. Propiedad intelectual",
+      "body": "Todo el contenido, el software, las marcas comerciales y los materiales de Whasalia son propiedad de Whasalia o de sus licenciantes. No puedes usar, reproducir ni distribuir ninguna parte de la Plataforma, salvo en la medida en que estos Términos lo permitan expresamente."
+    },
+    "s6": {
+      "title": "6. Exención de responsabilidad",
+      "body": "LA PLATAFORMA SE OFRECE \"TAL CUAL\" Y \"SEGÚN DISPONIBILIDAD\", SIN GARANTÍA DE NINGÚN TIPO. WHASALIA RECHAZA TODA GARANTÍA, EXPRESA O IMPLÍCITA, INCLUIDAS LAS DE COMERCIABILIDAD, IDONEIDAD PARA UN FIN DETERMINADO Y NO INFRACCIÓN. NO GARANTIZAMOS QUE LA PLATAFORMA FUNCIONE DE FORMA ININTERRUMPIDA, SIN ERRORES O DE MANERA SEGURA."
+    },
+    "s7": {
+      "title": "7. Limitación de responsabilidad",
+      "body": "En la máxima medida permitida por la ley, Whasalia no será responsable de ningún daño indirecto, incidental, especial, consecuente o punitivo, ni de ninguna pérdida de beneficios o de datos, derivados de tu uso de la Plataforma."
+    },
+    "s8": {
+      "title": "8. Indemnización",
+      "body": "Aceptas indemnizar y mantener indemnes a Whasalia y a sus directivos, administradores y empleados frente a cualquier reclamación, daño o gasto derivado de tu uso de la Plataforma o del incumplimiento de estos Términos."
+    },
+    "s9": {
+      "title": "9. Cambios en los Términos",
+      "body": "Podemos actualizar estos Términos en cualquier momento. El uso continuado de Whasalia después de los cambios constituye la aceptación de los nuevos Términos. Te recomendamos revisar esta página periódicamente."
+    },
+    "s10": {
+      "title": "10. Ley aplicable",
+      "body": "Estos Términos se rigen por las leyes de la República Bolivariana de Venezuela. Toda controversia quedará sometida a la jurisdicción de los tribunales competentes de Caracas, Distrito Capital, Venezuela."
+    },
+    "s11": {
+      "title": "11. Contacto",
+      "before": "Si tienes preguntas o inquietudes sobre estos Términos, escríbenos a ",
+      "after": "."
+    }
+  },
+  "mktTermsConditionsVe": {
+    "badge": "Documento legal",
+    "title": "Términos y condiciones · Venezuela",
+    "updated": "Última actualización: 11 de diciembre de 2026",
+    "intro": "Te damos la bienvenida a Whasalia. Estos Términos y condiciones (los \"Términos\") rigen el acceso y uso del sitio web, el panel SaaS, los motores de automatización, las API y las interfaces de gestión de relaciones con clientes que ofrece Whasalia (\"nosotros\" o \"nuestro\") a negocios con sede en Venezuela. Al registrarte en nuestra Plataforma o utilizarla, aceptas cumplir estos Términos y quedar obligado por ellos.",
+    "s1": {
+      "title": "1. Plan, créditos de IA y pagos",
+      "body": "Crear una cuenta en Whasalia otorga a tu negocio una licencia no exclusiva, intransferible y revocable para usar la plataforma con el plan gratuito (1 cuenta por servicio) o con el plan pagado que activa al comprar créditos.",
+      "i1": "Las acciones de IA se pagan con créditos prepagados, con precio en dólares estadounidenses (US$). La pasarela Mispidi los cobra en bolívares a la tasa oficial del BCV vigente al momento del pago, por débito inmediato, Pago Móvil u otros medios que ofrezca. Los créditos no vencen.",
+      "i2": "Cada compra de créditos suma los días de plan pagado que se indican al comprar (cuentas ilimitadas de cada servicio y las demás funciones del plan). Cuando esos días terminan, el negocio vuelve al plan gratuito y conserva los créditos que le queden. No hay cobros automáticos ni renovaciones.",
+      "i3": "Los servicios a medida (configuración asistida, desarrollos o consultoría) se cotizan y pagan aparte, antes de empezar. La factura fiscal de cada pago la emite Fazzilito Venezuela (RIF J-408510308), nuestra empresa aliada en Venezuela."
+    },
+    "s2": {
+      "title": "2. Responsabilidades del usuario y uso aceptable",
+      "body": "Aceptas usar Whasalia únicamente para operaciones comerciales lícitas y en estricto cumplimiento de las leyes locales, nacionales e internacionales.",
+      "i1": "Debes verificar y gestionar los permisos de cualquier miembro del equipo que agregues a tu espacio de trabajo.",
+      "i2": "Eres responsable de obtener el consentimiento explícito (opt-in) de los usuarios finales/clientes antes de enviarles mensajes.",
+      "i3": "Tienes prohibido usar esta Plataforma para distribuir spam, ofertas fraudulentas, mensajes amenazantes o material publicitario no solicitado.",
+      "i4": "No debes aplicar ingeniería inversa, descompilar ni intentar alterar el rendimiento de nuestros nodos SaaS."
+    },
+    "s3": {
+      "title": "3. Cumplimiento de las políticas de Meta y WhatsApp",
+      "body": "Whasalia opera con la API oficial de WhatsApp Business proporcionada por Meta. Todos los clientes deben cumplir las políticas para desarrolladores de Meta y las directrices de WhatsApp Business Platform.",
+      "i1": "Declaras que el perfil de tu negocio, los logotipos y los enlaces que envíes para su verificación son auténticos.",
+      "i2": "Quedan estrictamente prohibidos los envíos masivos indiscriminados, el bombardeo automatizado de mensajes y los scrapers.",
+      "i3": "Aceptas cumplir los procesos de aprobación previa de plantillas de WhatsApp."
+    },
+    "s4": {
+      "title": "4. Suspensión y cancelación de la cuenta",
+      "body": "Nos reservamos el derecho de suspender o cancelar de forma permanente tu acceso al espacio de trabajo, sin reembolso, en las siguientes circunstancias:",
+      "i1": "Detección de mensajes masivos no autorizados o de denuncias automáticas de spam por parte de usuarios de WhatsApp.",
+      "i2": "Suspensión o cancelación de tu cuenta de WhatsApp Business (WABA) por parte de Meta debido a infracciones de sus políticas.",
+      "i3": "Incumplimiento de las políticas de uso aceptable o de la normativa local aplicable."
+    },
+    "s5": {
+      "title": "5. Propiedad intelectual",
+      "body": "Toda la tecnología, las interfaces gráficas de usuario, los diseños de chatbots, las visualizaciones de flujos de trabajo, los logotipos y los módulos de código a medida siguen siendo propiedad intelectual exclusiva de Whasalia o de sus licenciantes. No puedes distribuir ni copiar ninguna parte de nuestro software."
+    },
+    "s6": {
+      "title": "6. Limitaciones del servicio y exenciones de responsabilidad",
+      "body": "Whasalia se ofrece \"TAL CUAL\" y \"SEGÚN DISPONIBILIDAD\". Aunque mantenemos un alto nivel de estabilidad de la plataforma, no garantizamos que el servicio sea ininterrumpido.",
+      "i1": "No somos responsables de los retrasos en la entrega ni de las interrupciones causadas directamente por fallos de los nodos de la API de Meta/WhatsApp.",
+      "i2": "No controlamos las conexiones de los operadores de los clientes ni la cobertura de red de los destinatarios."
+    },
+    "s7": {
+      "title": "7. Ley aplicable y jurisdicción",
+      "body": "Estos Términos y cualquier controversia derivada del uso de esta Plataforma se regirán, interpretarán y harán cumplir de conformidad con las leyes de la República Bolivariana de Venezuela. Toda controversia quedará sometida a la jurisdicción de los tribunales competentes de Caracas, Distrito Capital, Venezuela."
+    },
+    "s8": {
+      "title": "8. Contacto",
+      "body": "Si tienes preguntas sobre estos Términos y condiciones, ponte en contacto con Whasalia:",
+      "emailLabel": "Correo electrónico:"
+    }
+  },
+  "mktRefundVe": {
+    "badge": "Política de reembolso",
+    "title": "Política de pagos y reembolsos · Venezuela",
+    "updated": "Última actualización: 11 de diciembre de 2026",
+    "intro": "Whasalia es gratis para siempre con el plan Free Forever. En Venezuela, lo único que se paga son los créditos prepagados, que usan tus agentes de IA y activan el plan pagado. Esta política explica cómo funcionan esos pagos y cuándo procede un reembolso.",
+    "s1": {
+      "title": "1. Plan Free Forever",
+      "body": "El uso de la plataforma Whasalia es gratuito con el plan Free Forever (1 cuenta por servicio): no cobramos mensualidad, configuración ni permanencia.",
+      "i1": "No pedimos datos bancarios para crear tu cuenta.",
+      "i2": "El plan pagado se activa solo cuando compras créditos, por los días que se indican al comprar. No hay cobros automáticos ni renovaciones.",
+      "i3": "Puedes dejar de usar Whasalia cuando quieras, sin penalidad."
+    },
+    "s2": {
+      "title": "2. Créditos de IA",
+      "body": "Los créditos tienen precio en dólares estadounidenses (US$) y se compran de 1,000 en 1,000. Mispidi cobra el monto en bolívares a la tasa oficial del BCV vigente al momento del pago. Los créditos solo se descuentan cuando un agente de IA realiza una acción, por ejemplo responder un mensaje. Si te quedas sin créditos, los agentes se pausan y el resto de la plataforma sigue funcionando.",
+      "i1": "Los créditos comprados no vencen, y no son reembolsables ni transferibles a otro negocio."
+    },
+    "s3": {
+      "title": "3. Cobros de Meta",
+      "body": "Los mensajes de plantilla de WhatsApp los cobra Meta directamente a tu cuenta de WhatsApp Business, según sus tarifas oficiales.",
+      "i1": "Whasalia no cobra ni reembolsa esos cargos; cualquier reclamo sobre ellos se gestiona con Meta."
+    },
+    "s4": {
+      "title": "4. Servicios a medida",
+      "body": "Si contratas con nosotros servicios adicionales (configuración asistida, desarrollos o consultoría), las condiciones de pago y de reembolso se acuerdan por escrito antes de empezar."
+    },
+    "s5": {
+      "title": "5. Cobros duplicados o errores",
+      "body": "Si pagaste y los créditos no se cargaron, o se te cobró dos veces, escríbenos dentro de los 14 días siguientes al pago con el comprobante de Mispidi.",
+      "i1": "Revisamos cada caso y, si el error se confirma, acreditamos los créditos que correspondan o te devolvemos el importe pagado en bolívares.",
+      "i2": "Antes de iniciar un reclamo con tu banco, contáctanos: así lo resolvemos más rápido."
+    },
+    "s6": {
+      "title": "6. Contacto",
+      "body": "Para consultas sobre cobros, facturas o reembolsos, escríbenos. La factura fiscal de cada compra la emite Fazzilito Venezuela (RIF J-408510308), nuestra empresa aliada en Venezuela; si la necesitas, pídela a este mismo correo:",
+      "emailLabel": "Correo electrónico:"
+    }
+  },
+  "mktPrivacyVe": {
+    "badge": "Documento legal",
+    "title": "Política de privacidad · Venezuela",
+    "updated": "Última actualización: 11 de diciembre de 2026",
+    "intro": "Esta Política de privacidad (la \"Política\") describe cómo Whasalia (\"nosotros\" o \"nuestro\") recopila, usa, conserva y divulga la información de los negocios con sede en Venezuela que usan nuestra Plataforma y de sus usuarios. Al acceder a la plataforma SaaS de Whasalia o usarla, aceptas las prácticas descritas en esta Política. Si no estás de acuerdo, te pedimos que no uses la Plataforma.",
+    "s1": {
+      "title": "1. Recopilación de datos de usuario",
+      "body": "Recopilamos los datos personales que nos proporcionas directamente durante el registro, la configuración y las consultas de soporte. Esto puede incluir:",
+      "i1": "Tu nombre, el nombre de tu empresa, tus datos de facturación (razón social y RIF o cédula) y los datos de tu cuenta.",
+      "i2": "Dirección de correo electrónico (p. ej., datos de soporte, registros de correspondencia).",
+      "i3": "Números de tu cuenta de WhatsApp Business (WABA) y tokens de integración."
+    },
+    "s2": {
+      "title": "2. Almacenamiento de datos del CRM",
+      "body": "Todos los datos de contacto, etiquetas, registros, campos personalizados e historiales de conversación que se cargan o generan en el panel del CRM se almacenan de forma segura en nuestra base de datos. Empleamos una arquitectura de alojamiento avanzada para garantizar el aislamiento de los datos, una alta disponibilidad y copias de seguridad cifradas periódicas. Los registros de tus clientes siguen siendo de tu propiedad, y actuamos estrictamente como encargados del tratamiento de esta información."
+    },
+    "s3": {
+      "title": "3. Comunicación por WhatsApp",
+      "body": "Para facilitar las comunicaciones a través de la API de WhatsApp Business, transmitimos el contenido de los mensajes (plantillas de texto, respuestas rápidas, variables dinámicas y archivos multimedia) directamente a los servidores de Meta. Estas comunicaciones cumplen plenamente con las políticas de WhatsApp Business Platform. No inspeccionamos el contenido de los mensajes, salvo en la medida técnicamente necesaria para prestar el servicio, activar flujos de trabajo o depurar el rendimiento de la API."
+    },
+    "s4": {
+      "title": "4. Cookies y tecnologías de seguimiento",
+      "body": "Utilizamos cookies persistentes y de sesión para reconocer las sesiones de usuarios autenticados, guardar las preferencias de configuración del panel y supervisar la estabilidad de la plataforma. Puedes desactivar las cookies en la configuración de tu navegador, aunque hacerlo podría afectar el rendimiento de la plataforma e impedir el acceso a ciertos servicios interactivos."
+    },
+    "s5": {
+      "title": "5. Analítica y métricas de uso",
+      "body": "Para mantener una alta disponibilidad del servicio y diagnosticar anomalías de rendimiento, registramos parámetros del sistema, tipos de navegador, eventos de registro e interacciones en pantalla. Esta analítica nos ayuda a optimizar los tiempos de carga, evaluar la eficacia de los flujos de usuario y auditar la seguridad de los inicios de sesión sospechosos."
+    },
+    "s6": {
+      "title": "6. Prácticas de seguridad",
+      "body": "La seguridad es fundamental en la arquitectura de Whasalia. Todas las transferencias de datos entre el navegador y nuestros servidores se cifran con TLS 1.3 (HTTPS). Las bases de datos principales están aisladas, y los pagos se delegan por completo a la pasarela Mispidi: Whasalia no recibe ni guarda tus datos bancarios, solo el estado de cada pago, su monto y la tasa BCV aplicada."
+    },
+    "s7": {
+      "title": "7. Derechos del usuario y portabilidad de datos",
+      "body": "Conforme a la Constitución de la República Bolivariana de Venezuela (artículo 28, hábeas data) y la normativa aplicable, conservas el derecho a acceder a la información personal almacenada en tu cuenta, conocer el uso que se le da y su finalidad, y solicitar su actualización, rectificación o eliminación, así como su exportación. Para ejercer estos derechos, escríbenos al correo indicado al final de esta política."
+    },
+    "s8": {
+      "title": "8. Solicitudes de eliminación de datos",
+      "before": "Puedes solicitar en cualquier momento la eliminación completa y permanente de tu perfil, de los registros de contactos del CRM y del historial de metadatos. Consulta nuestra página dinámica de ",
+      "link": "Instrucciones para eliminar datos",
+      "after": " o escribe por correo electrónico a nuestro equipo de soporte. Una vez validada la solicitud, la eliminación se procesa en un plazo de 7 días hábiles."
+    },
+    "s9": {
+      "title": "9. Integraciones de terceros",
+      "body": "Whasalia se integra con software de terceros (como sistemas de comercio electrónico, herramientas de hojas de cálculo y redes de mensajería). No somos responsables de las políticas de privacidad de estas plataformas externas. Te recomendamos revisar sus propios términos antes de configurar endpoints de webhook o permisos de sincronización. Para emitir las facturas fiscales en Venezuela compartimos con nuestra empresa aliada Fazzilito Venezuela (RIF J-408510308) solo los datos necesarios: razón social, RIF o cédula, correo, y el monto, la tasa BCV y la fecha de cada compra."
+    },
+    "authorities": {
+      "title": "11. Solicitudes de autoridades públicas",
+      "body": "Solo entregamos datos personales a una autoridad pública cuando la ley nos obliga a hacerlo. Cada solicitud la revisamos para comprobar que sea legal y válida; si la consideramos ilícita o excesiva, la impugnamos por las vías legales disponibles. Cuando debemos responder, entregamos solo la información mínima necesaria para cumplir con la solicitud. Dejamos constancia de cada solicitud, de nuestra respuesta, de la autoridad que la hizo y de su fundamento legal. Si la ley lo permite, avisamos al negocio afectado antes de entregar sus datos."
+    },
+    "s10": {
+      "title": "12. Contacto e información regulatoria",
+      "body": "Si tienes preguntas o solicitudes sobre tus datos, ponte en contacto con Whasalia:",
+      "emailLabel": "Correo electrónico:"
+    },
+    "google": {
+      "title": "10. Datos de usuario de Google (Google Calendar)",
+      "intro": "Whasalia ofrece una integración opcional con Google Calendar. Cada negocio decide si la activa desde Ajustes → Integraciones, conectando un calendario general del negocio o el de cada profesional, con su propia cuenta de Google.",
+      "access": "Datos a los que accedemos: la dirección de correo de la cuenta conectada (permisos openid y email), los eventos que Whasalia crea en ese calendario (permiso calendar.events) y los rangos de tiempo ocupado del calendario, solo inicio y fin (permiso calendar.freebusy). No leemos títulos, descripciones ni invitados de los eventos que no creó Whasalia.",
+      "use": "Para qué los usamos: crear un evento por cada cita agendada en Whasalia, actualizarlo o borrarlo cuando la cita cambia o se cancela, aplicar en la cita los cambios hechos a esos mismos eventos en Google Calendar, y no ofrecer a los clientes horarios que ya están ocupados. No usamos estos datos para ningún otro fin.",
+      "storage": "Cómo los guardamos: los tokens de acceso de Google se guardan cifrados (AES-256) y solo los usa el servidor de Whasalia para la sincronización. Guardamos el identificador de cada evento creado para poder actualizarlo; los horarios ocupados se consultan al momento y no se almacenan.",
+      "sharing": "Con quién los compartimos: con nadie. Los datos de Google no se venden, no se usan para publicidad, no se transfieren a terceros y no se usan para entrenar modelos de inteligencia artificial. Solo el personal autorizado puede acceder a ellos cuando sea necesario por seguridad o por obligación legal.",
+      "revoke": "Cómo desconectar y borrar: puedes desconectar Google Calendar en cualquier momento desde Ajustes → Integraciones; al hacerlo revocamos el acceso ante Google y borramos los tokens guardados. También puedes quitar el acceso desde https://myaccount.google.com/permissions o pedir la eliminación de tus datos escribiendo a support@whasalia.com.",
+      "limitedBefore": "El uso y la transferencia a cualquier otra aplicación de la información recibida de las API de Google por parte de Whasalia cumplirá con la ",
+      "limitedLink": "Política de datos del usuario de los servicios de las API de Google",
+      "limitedAfter": ", incluidos los requisitos de uso limitado (Limited Use)."
+    }
+  },
+  "mktLegalCountry": {
+    "label": "País",
+    "PE": "Perú",
+    "VE": "Venezuela"
   }
 }
