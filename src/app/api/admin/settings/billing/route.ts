@@ -4,7 +4,7 @@ import { isPlatformAdmin } from '@/lib/admin/guard'
 import { normalizeBilling, type BillingSettings } from '@/lib/billing/pricing'
 import { getBillingSettings, saveBillingSettings } from '@/lib/billing/settings'
 import { culqiConfig } from '@/lib/billing/culqi'
-import { mispidiConfig } from '@/lib/billing/mispidi'
+import { configFor } from '@/lib/billing/mispidi'
 
 // Platform admin: the plan's prices (Peru), Venezuela's credit price and the
 // credit rules. Culqi's and Mispidi's keys live in the environment (CULQI_*,
@@ -13,11 +13,13 @@ import { mispidiConfig } from '@/lib/billing/mispidi'
 async function view() {
   const culqi = culqiConfig()
   // Test keys (pk_test_) charge nothing: handy while Culqi reviews the site.
-  const mispidi = mispidiConfig()
+  const mispidi = configFor(false)
   return {
     billing: await getBillingSettings(),
     culqi: culqi ? (culqi.publicKey.startsWith('pk_live_') ? 'live' : 'test') : null,
     mispidi: mispidi ? (/sandbox|sim\./.test(mispidi.baseUrl) ? 'test' : 'live') : null,
+    /** MISPIDI_TEST_* set: ?test=true pays on Mispidi's sandbox. */
+    mispidi_test: !!configFor(true),
   }
 }
 

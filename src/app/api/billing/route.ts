@@ -9,7 +9,7 @@ import { workspacePlan } from '@/lib/billing/plan-store'
 import { getTokenSubscription } from '@/lib/billing/subscriptions'
 import { overageUsage, subscriptionInvoices } from '@/lib/billing/overage'
 import { culqiConfig } from '@/lib/billing/culqi'
-import { mispidiConfig } from '@/lib/billing/mispidi'
+import { configFor } from '@/lib/billing/mispidi'
 import { listPurchases } from '@/lib/billing/ve-purchases'
 import { hasActiveSubscription } from '@/lib/billing/subscriptions'
 import { marketOf } from '@/lib/workspace/countries'
@@ -65,7 +65,7 @@ export async function GET() {
     paid,
     /** Venezuela: paid plan bought with credits, until then. */
     paid_until: paidUntil ? new Date(paidUntil).toISOString() : null,
-    venezuela: market === 'VE' ? { pricing: settings.venezuela, ready: !!mispidiConfig(), purchases } : null,
+    venezuela: market === 'VE' ? { pricing: settings.venezuela, ready: !!configFor(false), test_ready: !!configFor(true), purchases } : null,
     plan: { id: plan.id, name: plan.name, price: plan.price },
     balance,
     next_expiry: nextExpiryView(next, subscription),

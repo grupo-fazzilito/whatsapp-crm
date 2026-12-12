@@ -204,7 +204,8 @@
       "mispidi": {
         "live": "Mispidi en producción",
         "test": "Mispidi de prueba",
-        "missing": "Mispidi sin configurar"
+        "missing": "Mispidi sin configurar",
+        "testMode": "Modo de prueba (?test=true) activo"
       }
     }
   },
@@ -374,7 +375,7 @@
     "planDaysLabel": "Plan pagado",
     "planDays": "+{n} días",
     "notes": "El monto se cobra en bolívares a la tasa BCV del día. Los créditos no vencen; si el plan pagado termina, conservas tus créditos y vuelves al plan gratis.",
-    "pay": "Pagar {price} con Mispidi",
+    "pay": "Pagar {price} con Bs y Cripto",
     "notReady": "Los pagos con Mispidi aún no están activos. Escríbenos a soporte para comprar créditos.",
     "history": "Tus compras",
     "empty": "Aún no has comprado créditos.",
@@ -389,7 +390,33 @@
       "failed": "El pago no se completó. Puedes intentarlo de nuevo."
     },
     "buyButton": "Comprar créditos · {price} cada 1,000",
-    "dialogTitle": "Comprar créditos"
+    "dialogTitle": "Comprar créditos",
+    "poweredBy": "Desarrollado por SPIDI",
+    "test": {
+      "banner": "Modo de prueba: el pago va al sandbox de Mispidi y no se cobra dinero real. Los créditos de prueba duran 24 horas y no suman días de plan.",
+      "off": "El modo de prueba de Mispidi no está activo.",
+      "badge": "Prueba"
+    },
+    "receipt": {
+      "show": "Ver comprobante",
+      "title": "Comprobante de pago",
+      "payer": "Pagó",
+      "document": "Cédula / RIF",
+      "method": "Método",
+      "bank": "Banco",
+      "reference": "Referencia bancaria",
+      "amountUsd": "Monto",
+      "amountVes": "Monto en bolívares",
+      "rate": "Tasa BCV",
+      "date": "Fecha",
+      "session": "Operación Mispidi",
+      "open": "Ver comprobante en SPIDI",
+      "methods": {
+        "immediate_debit": "Débito inmediato",
+        "mobile_payment": "Pago Móvil",
+        "crypto": "Cripto"
+      }
+    }
   },
   "vePurchasesAdmin": {
     "title": "Compras de Venezuela",

@@ -21,14 +21,16 @@ export function BillingCard() {
   const [billing, setBilling] = useState<BillingSettings | null>(null);
   const [culqi, setCulqi] = useState<Culqi>(null);
   const [mispidi, setMispidi] = useState<Mispidi>(null);
+  const [mispidiTest, setMispidiTest] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const apply = (d: { billing: BillingSettings; culqi: Culqi; mispidi?: Mispidi }) => {
+  const apply = (d: { billing: BillingSettings; culqi: Culqi; mispidi?: Mispidi; mispidi_test?: boolean }) => {
     setBilling(d.billing);
     setCulqi(d.culqi);
     setMispidi(d.mispidi ?? null);
+    setMispidiTest(d.mispidi_test === true);
   };
 
   useEffect(() => {
@@ -127,6 +129,11 @@ export function BillingCard() {
           >
             {t(`billingAdmin.ve.mispidi.${mispidi ?? "missing"}`)}
           </span>
+          {mispidiTest && (
+            <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-medium normal-case tracking-normal text-sky-300">
+              {t("billingAdmin.ve.mispidi.testMode")}
+            </span>
+          )}
         </legend>
         <p className="text-xs text-slate-400">{t("billingAdmin.ve.hint")}</p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -1034,6 +1034,10 @@ model credit_purchases {
   bcv_rate     Decimal?   @db.Decimal
   lot_id       String?    @db.Uuid
   last_error   String?
+  /// Made in test mode (Mispidi's sandbox): no invoice, credits last a day.
+  test         Boolean    @default(false)
+  /// Mispidi's receipt: payer, bank, reference, amount in Bs, link.
+  receipt      Json?
   created_by   String?    @db.Uuid
   created_at   DateTime   @default(now()) @db.Timestamptz(6)
   paid_at      DateTime?  @db.Timestamptz(6)
