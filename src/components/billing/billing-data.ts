@@ -48,12 +48,31 @@ export interface PurchaseRow {
   status: string;
   created_at: string;
   paid_at: string | null;
+  /** Made in test mode (Mispidi's sandbox). */
+  test: boolean;
+  /** Mispidi's receipt (paid purchases). */
+  receipt: PurchaseReceipt | null;
+}
+
+/** Proof of payment from Mispidi: who paid, how much in Bs, bank reference, link. */
+export interface PurchaseReceipt {
+  payer: string | null;
+  document: string | null;
+  method: string | null;
+  bank: string | null;
+  reference: string | null;
+  amount_ves: number | null;
+  bcv_rate: number | null;
+  date: string | null;
+  url: string | null;
 }
 
 export interface VenezuelaBilling {
   pricing: VenezuelaPricing;
   /** Mispidi's keys are set. */
   ready: boolean;
+  /** Mispidi's sandbox keys are set: ?test=true pays in test mode (certification). */
+  test_ready: boolean;
   purchases: PurchaseRow[];
 }
 

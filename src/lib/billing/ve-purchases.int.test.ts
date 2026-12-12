@@ -11,7 +11,7 @@ vi.mock('server-only', () => ({}))
 vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => undefined }) }))
 vi.mock('./mispidi', async (orig) => ({
   ...(await orig<typeof import('./mispidi')>()),
-  mispidiConfig: () => ({ baseUrl: 'https://sandbox.example', shortName: 's', password: 'p', agreementId: 'ag1', webhookSecret: 'whsec' }),
+  configFor: (test: boolean) => ({ baseUrl: test ? 'https://sandbox.example' : 'https://live.example', shortName: 's', password: 'p', agreementId: test ? 'ag-test' : 'ag1', webhookSecret: 'whsec' }),
   createPaymentSession: h.createPaymentSession,
   getPaymentStatus: h.getPaymentStatus,
 }))
@@ -117,5 +117,44 @@ describe.skipIf(!pg)('Venezuela credit purchases on PostgreSQL', async () => {
   it('another business cannot read a purchase', async () => {
     const r = await ve.startPurchase(vz.workspaceId, 1000, vz.userId, 'https://app.test')
     expect(await ve.refreshPurchase(pe.workspaceId, (r as { id: string }).id)).toBeNull()
+  })
+
+  it('test mode (?test=true): sandbox keys, credits for a day, no plan days, out of the allied company\'s list, with the receipt', async () => {
+    const { adminPurchases } = await import('./ve-purchases-admin')
+    const ws0 = await prisma.workspaces.findUniqueOrThrow({ where: { id: vz.workspaceId }, select: { paid_until: true } })
+    const before = await creditBalance(vz.workspaceId)
+    const r = await ve.startPurchase(vz.workspaceId, 1000, vz.userId, 'https://app.test', { test: true })
+    expect(r.ok).toBe(true)
+    const [cfg, input] = h.createPaymentSession.mock.calls.at(-1)!
+    expect(cfg).toMatchObject({ baseUrl: 'https://sandbox.example', agreementId: 'ag-test' })
+    expect(input).toMatchObject({ amountCents: 600, description: expect.stringContaining('[PRUEBA]'), successUrl: expect.stringContaining('&test=true') })
+    const id = (r as { id: string }).id
+    expect(await prisma.credit_purchases.findUniqueOrThrow({ where: { id } })).toMatchObject({ test: true, plan_days: 0 })
+
+    const receipt = { payer: 'Ana Pérez', document: '12345678', method: 'immediate_debit', bank: 'Banesco', reference: '1201|0.06', amount_ves: 6, bcv_rate: null, date: null, url: null }
+    h.getPaymentStatus.mockResolvedValue({ status: 'paid', bcvRate: null, receipt })
+    const v = await ve.refreshPurchase(vz.workspaceId, id)
+    expect(v).toMatchObject({ status: 'paid', test: true, receipt })
+    expect(await creditBalance(vz.workspaceId)).toBe(before + 1000)
+    const lot = await prisma.credit_lots.findFirstOrThrow({ where: { workspace_id: vz.workspaceId, source: 'purchase' }, orderBy: { created_at: 'desc' } })
+    const hours = (new Date(lot.expires_at).getTime() - Date.now()) / 3_600_000
+    expect(hours).toBeGreaterThan(23.9)
+    expect(hours).toBeLessThan(24.1)
+    const ws1 = await prisma.workspaces.findUniqueOrThrow({ where: { id: vz.workspaceId }, select: { paid_until: true } })
+    const ms = (d: Date | string | null) => (d ? new Date(d).getTime() : null)
+    expect(ms(ws1.paid_until)).toBe(ms(ws0.paid_until))
+
+    const now = new Date(Date.now() - 4 * 3_600_000)
+    const month = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`
+    expect((await adminPurchases(month)).some((p) => p.id === id)).toBe(false)
+  })
+
+  it('an accreditation that fails later is recorded, and the paid purchase keeps its credits', async () => {
+    const r = await ve.startPurchase(vz.workspaceId, 1000, vz.userId, 'https://app.test')
+    const row = await prisma.credit_purchases.findUniqueOrThrow({ where: { id: (r as { id: string }).id } })
+    h.getPaymentStatus.mockResolvedValue({ status: 'paid', bcvRate: null, receipt: null })
+    expect(await ve.handleSessionNotice(row.session_id!, 'payment_session.paid')).toBe('paid')
+    expect(await ve.handleSessionNotice(row.session_id!, 'payment_session.accreditation_to_recipient_failed')).toBe('paid')
+    expect(await prisma.credit_purchases.findUniqueOrThrow({ where: { id: row.id } })).toMatchObject({ status: 'paid', last_error: expect.stringContaining('acreditación') })
   })
 })

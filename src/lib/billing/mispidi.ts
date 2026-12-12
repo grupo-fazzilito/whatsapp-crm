@@ -19,16 +19,27 @@ export interface MispidiConfig {
   webhookSecret: string
 }
 
-/** From the environment (MISPIDI_*), or null when anything is missing. */
-export function mispidiConfig(env: Record<string, string | undefined> = process.env): MispidiConfig | null {
-  const baseUrl = (env.MISPIDI_BASE_URL?.trim() || 'https://sandbox.api.spidipagos.com').replace(/\/+$/, '')
-  const shortName = env.MISPIDI_SHORT_NAME?.trim()
-  const password = env.MISPIDI_PASSWORD?.trim()
-  const agreementId = env.MISPIDI_AGREEMENT_ID?.trim()
-  const webhookSecret = env.MISPIDI_WEBHOOK_SECRET?.trim()
+const SANDBOX_URL = 'https://sandbox.api.spidipagos.com'
+
+/**
+ * From the environment, or null when anything is missing. Live payments use
+ * MISPIDI_* and must name their host (MISPIDI_BASE_URL: Mispidi hands out the
+ * production URL with the production keys). Test mode (?test=true, for
+ * Mispidi's certification) uses MISPIDI_TEST_*, on the sandbox by default.
+ */
+export function mispidiConfig(env: Record<string, string | undefined> = process.env, test = false): MispidiConfig | null {
+  const p = test ? 'MISPIDI_TEST_' : 'MISPIDI_'
+  const baseUrl = (env[`${p}BASE_URL`]?.trim() || (test ? SANDBOX_URL : '')).replace(/\/+$/, '')
+  const shortName = env[`${p}SHORT_NAME`]?.trim()
+  const password = env[`${p}PASSWORD`]?.trim()
+  const agreementId = env[`${p}AGREEMENT_ID`]?.trim()
+  const webhookSecret = env[`${p}WEBHOOK_SECRET`]?.trim()
   if (!shortName || !password || !agreementId || !webhookSecret || !/^https:\/\//.test(baseUrl)) return null
   return { baseUrl, shortName, password, agreementId, webhookSecret }
 }
+
+/** Live keys, or the test ones for a test purchase. */
+export const configFor = (test: boolean): MispidiConfig | null => mispidiConfig(process.env, test)
 
 export class MispidiError extends Error {
   constructor(
@@ -106,22 +117,79 @@ export async function createPaymentSession(
 
 export type MispidiStatus = 'pending' | 'paid' | 'expired' | 'failed'
 
+/** What the payer sees as proof of payment (certification: who paid, how much, bank reference, receipt link). */
+export interface MispidiReceipt {
+  payer: string | null
+  document: string | null
+  method: string | null
+  bank: string | null
+  reference: string | null
+  amount_ves: number | null
+  bcv_rate: number | null
+  date: string | null
+  url: string | null
+}
+
 export interface MispidiSessionStatus {
   status: MispidiStatus
   bcvRate: number | null
+  receipt: MispidiReceipt | null
+}
+
+const BANKS: Record<string, string> = {
+  '0102': 'Banco de Venezuela', '0104': 'Venezolano de Crédito', '0105': 'Mercantil', '0108': 'Provincial', '0114': 'Bancaribe', '0115': 'Exterior', '0128': 'Banco Caroní',
+  '0134': 'Banesco', '0137': 'Sofitasa', '0138': 'Banco Plaza', '0151': 'BFC', '0156': '100% Banco', '0163': 'Banco del Tesoro', '0166': 'Banco Agrícola',
+  '0168': 'Bancrecer', '0169': 'Mi Banco', '0171': 'Banco Activo', '0172': 'Bancamiga', '0174': 'Banplus', '0175': 'Banco Bicentenario', '0177': 'Banfanb', '0191': 'BNC',
+}
+
+type Obj = Record<string, unknown>
+const obj = (v: unknown): Obj | null => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : null)
+const str = (...vs: unknown[]): string | null => {
+  for (const v of vs) if ((typeof v === 'string' && v.trim()) || typeof v === 'number') return String(v).trim()
+  return null
+}
+const num = (...vs: unknown[]): number | null => {
+  for (const v of vs) {
+    const n = typeof v === 'string' ? Number(v) : v
+    if (typeof n === 'number' && Number.isFinite(n) && n > 0) return n
+  }
+  return null
+}
+
+/**
+ * The receipt from a session's status. Field names differ between the
+ * simulator (nombre, cedula, banco) and the documented ones (bank_name,
+ * bank_reference_id, amount_ves, bcv_rate_usd_ves); both are read.
+ */
+export function receiptFrom(data: unknown): MispidiReceipt | null {
+  const d = obj(data)
+  const sp = obj(d?.session_payment)
+  if (!sp) return null
+  const pd = obj(sp.payment_details) ?? {}
+  const owner = obj(obj(sp.receiver_credits)?.owner) ?? {}
+  const summary = obj(sp.receiver_credits_summary) ?? {}
+  const credited = num(summary.total_amount_ves_credited, owner.amount_ves_credited)
+  const fees = num(summary.total_bank_commissions_ves, owner.bank_commissions_ves) ?? 0
+  const bankCode = str(pd.banco, pd.bank_code)
+  const r: MispidiReceipt = {
+    payer: str(pd.nombre, pd.payer_name, pd.name),
+    document: str(pd.cedula, pd.payer_id, pd.document, pd.rif),
+    method: str(sp.payment_method, pd.paid_via, pd.payment_method),
+    bank: str(pd.bank_name, bankCode ? (BANKS[bankCode] ?? bankCode) : null),
+    reference: str(pd.bank_reference_id, pd.reference, pd.referencia, owner.bank_reference_id, owner.spidi_credit_id),
+    amount_ves: num(pd.amount_ves, pd.monto_ves) ?? (credited ? Math.round((credited + fees) * 100) / 100 : null),
+    bcv_rate: num(pd.bcv_rate_usd_ves, d?.bcv_rate_usd_ves),
+    date: str(pd.action_date, owner.receive_date),
+    url: str(sp.spidi_transaction_url, obj(sp.spidi_transaction)?.url, d?.spidi_transaction_url),
+  }
+  return Object.values(r).some((v) => v !== null) ? r : null
 }
 
 /** Reads a payment back from Mispidi (the only proof it was paid: never trust the return URL). */
 export async function getPaymentStatus(cfg: MispidiConfig, sessionId: string): Promise<MispidiSessionStatus> {
-  type Rate = number | string | null | undefined
-  const data = await call<{ status?: string; bcv_rate_usd_ves?: Rate; session_payment?: { payment_details?: { bcv_rate_usd_ves?: Rate } | null } | null }>(
-    cfg,
-    'GET',
-    `/api/v1/ext/payment-sessions/status/${encodeURIComponent(sessionId)}`,
-  )
-  // The rate comes in session_payment.payment_details (the simulator leaves it null).
-  const rate = data.session_payment?.payment_details?.bcv_rate_usd_ves ?? data.bcv_rate_usd_ves
-  return { status: toStatus(data.status), bcvRate: rate == null ? null : Number(rate) || null }
+  const data = await call<{ status?: string }>(cfg, 'GET', `/api/v1/ext/payment-sessions/status/${encodeURIComponent(sessionId)}`)
+  const receipt = receiptFrom(data)
+  return { status: toStatus(data.status), bcvRate: receipt?.bcv_rate ?? null, receipt }
 }
 
 /** Mispidi's statuses → ours ('paid_pending' is crypto still confirming: not paid yet). */

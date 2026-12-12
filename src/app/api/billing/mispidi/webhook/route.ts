@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { mispidiConfig, noticeSessionId, verifyWebhook } from '@/lib/billing/mispidi'
+import { configFor, noticeSessionId, verifyWebhook } from '@/lib/billing/mispidi'
 import { handleSessionNotice } from '@/lib/billing/ve-purchases'
 
 /**
@@ -9,10 +9,13 @@ import { handleSessionNotice } from '@/lib/billing/ve-purchases'
  * retries the others with the same idempotency key; settling is idempotent).
  */
 export async function POST(request: Request) {
-  const cfg = mispidiConfig()
-  if (!cfg) return NextResponse.json({ error: 'not configured' }, { status: 503 })
+  // Live keys, and the sandbox's while test mode is on (certification).
+  const secrets = [configFor(false), configFor(true)].flatMap((c) => (c ? [c.webhookSecret] : []))
+  if (!secrets.length) return NextResponse.json({ error: 'not configured' }, { status: 503 })
   const raw = await request.text()
-  if (!verifyWebhook(cfg.webhookSecret, raw, request.headers.get('spidi-signature'), request.headers.get('spidi-timestamp'))) {
+  const sig = request.headers.get('spidi-signature')
+  const ts = request.headers.get('spidi-timestamp')
+  if (!secrets.some((secret) => verifyWebhook(secret, raw, sig, ts))) {
     return NextResponse.json({ error: 'invalid signature' }, { status: 401 })
   }
   let body: { event?: string; data?: unknown } | null = null
@@ -25,7 +28,7 @@ export async function POST(request: Request) {
   const sessionId = noticeSessionId(body)
   if (!sessionId || !String(body?.event ?? '').startsWith('payment_session.')) return NextResponse.json({ ok: true })
   try {
-    const status = await handleSessionNotice(sessionId)
+    const status = await handleSessionNotice(sessionId, String(body?.event))
     return NextResponse.json({ ok: true, status })
   } catch (err) {
     // Mispidi retries: reading the status back failed this time.

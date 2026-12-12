@@ -31,12 +31,12 @@ export function caracasMonth(month: string): { from: Date; to: Date } | null {
   return { from: new Date(Date.UTC(y, mo - 1, 1, 4)), to: new Date(Date.UTC(mo === 12 ? y + 1 : y, mo === 12 ? 0 : mo, 1, 4)) }
 }
 
-/** Purchases created in the month (all statuses), newest first. */
+/** Purchases created in the month (all statuses), newest first. Test-mode purchases (Mispidi's sandbox) are left out. */
 export async function adminPurchases(month: string): Promise<AdminPurchaseRow[]> {
   const range = caracasMonth(month)
   if (!range) return []
   const rows = await prisma.credit_purchases.findMany({
-    where: { created_at: { gte: range.from, lt: range.to } },
+    where: { created_at: { gte: range.from, lt: range.to }, test: false },
     orderBy: { created_at: 'desc' },
     take: 5000,
     include: { workspaces: { select: { name: true, billing_accounts: { select: { legal_name: true, doc_number: true, email: true } } } } },

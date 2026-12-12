@@ -204,7 +204,8 @@
       "mispidi": {
         "live": "Mispidi live",
         "test": "Mispidi test",
-        "missing": "Mispidi not set up"
+        "missing": "Mispidi not set up",
+        "testMode": "Test mode (?test=true) on"
       }
     }
   },
@@ -374,7 +375,7 @@
     "planDaysLabel": "Paid plan",
     "planDays": "+{n} days",
     "notes": "The amount is charged in bolívares at the day's BCV rate. Credits never expire; when the paid plan ends you keep your credits and go back to the free plan.",
-    "pay": "Pay {price} with Mispidi",
+    "pay": "Pay {price} in Bs or crypto",
     "notReady": "Mispidi payments are not active yet. Contact support to buy credits.",
     "history": "Your purchases",
     "empty": "You have not bought credits yet.",
@@ -389,7 +390,33 @@
       "failed": "The payment did not go through. You can try again."
     },
     "buyButton": "Buy credits · {price} per 1,000",
-    "dialogTitle": "Buy credits"
+    "dialogTitle": "Buy credits",
+    "poweredBy": "Powered by SPIDI",
+    "test": {
+      "banner": "Test mode: the payment goes to Mispidi's sandbox and no real money is charged. Test credits last 24 hours and add no plan days.",
+      "off": "Mispidi's test mode is not on.",
+      "badge": "Test"
+    },
+    "receipt": {
+      "show": "View receipt",
+      "title": "Payment receipt",
+      "payer": "Paid by",
+      "document": "ID / RIF",
+      "method": "Method",
+      "bank": "Bank",
+      "reference": "Bank reference",
+      "amountUsd": "Amount",
+      "amountVes": "Amount in bolívares",
+      "rate": "BCV rate",
+      "date": "Date",
+      "session": "Mispidi operation",
+      "open": "View receipt on SPIDI",
+      "methods": {
+        "immediate_debit": "Immediate debit",
+        "mobile_payment": "Pago Móvil",
+        "crypto": "Crypto"
+      }
+    }
   },
   "vePurchasesAdmin": {
     "title": "Venezuela purchases",

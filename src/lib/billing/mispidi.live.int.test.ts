@@ -4,6 +4,7 @@
 //   SIM_TOKEN=<key.token> SIM_CONSOLE=<console_token> SIM_ACCOUNT=<key.account_id>
 //   MISPIDI_BASE_URL=https://sim.mispidi.com MISPIDI_SHORT_NAME=… MISPIDI_PASSWORD=…
 //   MISPIDI_WEBHOOK_SECRET=<key.webhook_secret> MISPIDI_AGREEMENT_ID=agr_…
+//   and the same values as MISPIDI_TEST_* (test mode, ?test=true)
 //   TEST_DATABASE_URL=postgresql://crm:crm@127.0.0.1:5434/crm npx vitest run src/lib/billing/mispidi.live.int.test.ts
 // The simulator can't reach the fake host, so the webhook it signed is read
 // from its trace and replayed to our route.
@@ -50,7 +51,7 @@ describe.skipIf(!pg || !TOKEN)('Mispidi simulator, live', async () => {
   })
 
   it('config comes from the environment', () => {
-    expect(mp.mispidiConfig()).toMatchObject({ baseUrl: SIM })
+    expect(mp.configFor(false)).toMatchObject({ baseUrl: SIM })
   })
 
   it('pays: payment page, signed webhook to our route, credits and 30 days per 1,000', async () => {
@@ -62,9 +63,9 @@ describe.skipIf(!pg || !TOKEN)('Mispidi simulator, live', async () => {
     expect(row).toMatchObject({ status: 'pending', amount_cents: 600, plan_days: 30 })
     expect((await fetch((r as { payment_url: string }).payment_url)).status).toBe(200)
 
-    expect((await mp.getPaymentStatus(mp.mispidiConfig()!, row.session_id!)).status).toBe('pending')
+    expect((await mp.getPaymentStatus(mp.configFor(false)!, row.session_id!)).status).toBe('pending')
     expect((await control(row.session_id!, 'paid')).status).toBe(200)
-    const st = await mp.getPaymentStatus(mp.mispidiConfig()!, row.session_id!)
+    const st = await mp.getPaymentStatus(mp.configFor(false)!, row.session_id!)
     expect(st.status).toBe('paid')
 
     // The webhook Mispidi signed for this session (it could not reach our fake host): replay it to our route.
@@ -104,5 +105,17 @@ describe.skipIf(!pg || !TOKEN)('Mispidi simulator, live', async () => {
       expect(v?.status).toBe(outcome)
     }
     expect(await creditBalance(vz.workspaceId)).toBe(before)
+  })
+
+  it('test mode: paid on the simulator\'s own payment page, the receipt says who paid', async () => {
+    const r = await ve.startPurchase(vz.workspaceId, 1000, vz.userId, 'https://whasalia-sim.example', { test: true })
+    expect(r.ok).toBe(true)
+    const { id, payment_url } = r as { id: string; payment_url: string }
+    const form = new URLSearchParams({ metodo: 'immediate_debit', nombre: 'Ana Pérez', tipo: 'V', cedula: '12345678', telefono: '04121234567', banco: '0134', concepto: '', otp: '000000', acreditacion: 'accredited' })
+    const res = await fetch(payment_url, { method: 'POST', body: form, redirect: 'manual' })
+    expect(res.status).toBe(302)
+    expect(res.headers.get('location')).toContain(`purchase=${id}&test=true`)
+    const v = await ve.refreshPurchase(vz.workspaceId, id)
+    expect(v).toMatchObject({ status: 'paid', test: true, receipt: { payer: 'Ana Pérez', document: '12345678', bank: 'Banesco', method: 'immediate_debit' } })
   })
 })
