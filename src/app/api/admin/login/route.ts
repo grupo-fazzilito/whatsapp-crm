@@ -5,6 +5,17 @@ import { verifyPassword } from "@/lib/auth/password";
 import { prisma } from "@/lib/db/prisma";
 import { withAuthCookies } from "@/lib/auth/cookies";
 import { ADMIN_LOGIN_HEADER, adminLoginMark } from "@/lib/admin/platform-admins";
+import { checkRateLimit } from "@/lib/rate-limit";
+
+// Brute-force brake: this route checks the password itself, so Better Auth's
+// own sign-in limit never sees these attempts.
+const WINDOW_MS = 15 * 60_000;
+const PER_EMAIL = 5;
+const PER_IP = 20;
+
+function clientIp(req: NextRequest): string {
+  return req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+}
 
 // Platform admin sign-in: a normal account flagged as profiles.is_platform_admin
 // (or listed in PLATFORM_ADMIN_EMAILS, promoted on first sign-in).
@@ -14,6 +25,13 @@ export async function POST(req: NextRequest) {
   const password = String(body.password ?? "");
   if (!email || !password) {
     return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
+  }
+
+  const byIp = checkRateLimit(`admin-login:ip:${clientIp(req)}`, { limit: PER_IP, windowMs: WINDOW_MS });
+  const byEmail = checkRateLimit(`admin-login:email:${email}`, { limit: PER_EMAIL, windowMs: WINDOW_MS });
+  if (!byIp.success || !byEmail.success) {
+    const retry = Math.ceil((Math.max(byIp.success ? 0 : byIp.reset, byEmail.success ? 0 : byEmail.reset) - Date.now()) / 1000);
+    return NextResponse.json({ error: "too_many_attempts" }, { status: 429, headers: { "Retry-After": String(Math.max(retry, 1)) } });
   }
 
   // Check the password before revealing whether the account is an admin.
