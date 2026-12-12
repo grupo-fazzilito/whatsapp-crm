@@ -48,3 +48,6 @@ src/generated/
 
 # Local file storage (STORAGE_DRIVER=local)
 /.storage/
+
+# SPIDI agent credentials (simulator), never committed
+spidi.env

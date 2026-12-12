@@ -1022,6 +1022,14 @@ model credit_ledger {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 /// Venezuela: prepaid credits bought with Mispidi (US$, charged in bolívares at the BCV rate).
+/// Mispidi notices already handled (deduplicated by their idempotency-key).
+model mispidi_notices {
+  idempotency_key String   @id
+  session_id      String?
+  event           String?
+  received_at     DateTime @default(now()) @db.Timestamptz(6)
+}
+
 model credit_purchases {
   id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   workspace_id String     @db.Uuid

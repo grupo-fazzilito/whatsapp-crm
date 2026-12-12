@@ -131,7 +131,7 @@ describe.skipIf(!pg)('Venezuela credit purchases on PostgreSQL', async () => {
     const id = (r as { id: string }).id
     expect(await prisma.credit_purchases.findUniqueOrThrow({ where: { id } })).toMatchObject({ test: true, plan_days: 0 })
 
-    const receipt = { payer: 'Ana Pérez', document: '12345678', method: 'immediate_debit', bank: 'Banesco', reference: '1201|0.06', amount_ves: 6, bcv_rate: null, date: null, url: null }
+    const receipt = { transaction_id: null, payer: 'Ana Pérez', document: '12345678', method: 'immediate_debit', bank: 'Banesco', reference: '1201|0.06', amount_ves: 6, bcv_rate: null, date: null, url: null }
     h.getPaymentStatus.mockResolvedValue({ status: 'paid', bcvRate: null, receipt })
     const v = await ve.refreshPurchase(vz.workspaceId, id)
     expect(v).toMatchObject({ status: 'paid', test: true, receipt })

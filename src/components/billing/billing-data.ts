@@ -56,6 +56,7 @@ export interface PurchaseRow {
 
 /** Proof of payment from Mispidi: who paid, how much in Bs, bank reference, link. */
 export interface PurchaseReceipt {
+  transaction_id: string | null;
   payer: string | null;
   document: string | null;
   method: string | null;
