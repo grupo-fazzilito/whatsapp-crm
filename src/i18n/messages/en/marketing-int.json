@@ -51,7 +51,7 @@
       "q1": "Do I need a professional account?",
       "a1": "Yes, Instagram only offers the messaging API to professional (business or creator) accounts linked to a Facebook page.",
       "q2": "How much do comment replies cost?",
-      "a2": "Each automatic comment reply uses 1 credit, with or without a plan.",
+      "a2": "Each automatic comment reply uses half a credit, with or without a plan.",
       "q3": "Can I reply myself too?",
       "a3": "Yes, your team replies from the inbox and the AI pauses when a person steps in."
     },

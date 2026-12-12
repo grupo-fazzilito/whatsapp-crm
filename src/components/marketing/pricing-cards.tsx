@@ -61,6 +61,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
   // Peru: the monthly plan in soles (Culqi). Venezuela: prepaid credits in US$ (Mispidi).
   const plan = pricing.subscription;
   const ve = pricing.venezuela;
+  const commentCost = credits.costs.find((c) => c.action === "comment_reply")?.credits ?? 0;
   const [market, setMarket] = useState<Market>("PE");
   useEffect(() => {
     // ?pais=venezuela opens the Venezuelan prices (links from Venezuelan pages and ads).
@@ -150,7 +151,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-2">
                     <Check className="size-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{t(`mktPlans.features.${f}`)}</span>
+                    <span>{t(`mktPlans.features.${f}`, { cost: commentCost })}</span>
                   </li>
                 ))}
               </ul>

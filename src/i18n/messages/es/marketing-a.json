@@ -27,7 +27,7 @@
       },
       "comments": {
         "name": "Respuestas automáticas a comentarios",
-        "desc": "Cuando alguien comenta «precio» o «info» en tus publicaciones de Facebook o Instagram, Whasalia responde el comentario al instante y le escribe por privado; la conversación sigue en tu bandeja. 1 crédito por comentario respondido."
+        "desc": "Cuando alguien comenta «precio» o «info» en tus publicaciones de Facebook o Instagram, Whasalia responde el comentario al instante y le escribe por privado; la conversación sigue en tu bandeja. Cada comentario respondido usa medio crédito."
       },
       "broadcasts": {
         "name": "Difusiones con plantillas",
@@ -228,7 +228,7 @@
       "channels": "Bandeja compartida para WhatsApp, Instagram, Messenger, Telegram y chat web",
       "crm": "Contactos, embudos de venta, etiquetas y tareas",
       "automations": "Flujos, automatizaciones y difusiones con plantillas aprobadas por Meta",
-      "comments": "Respuestas automáticas a comentarios de Facebook e Instagram, 1 crédito por comentario",
+      "comments": "Respuestas automáticas a comentarios de Facebook e Instagram, {cost} crédito por comentario",
       "faqBot": "Bot de preguntas frecuentes con menús numerados, sin gastar créditos",
       "commerce": "Catálogo, pedidos y reservas",
       "calendars": "Google Calendar y Calendly para tus citas",

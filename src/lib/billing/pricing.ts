@@ -18,7 +18,7 @@ export interface BillingSettings {
   welcome_credits: number
   /** Notify admins when the balance drops to this many credits. */
   low_credit_threshold: number
-  /** Credits per action. */
+  /** Credits per action, in steps of 0.1 (fractions add up per workspace and are charged whole). */
   action_costs: Record<BillableAction, number>
   /** false = meter only, never pause the AI (e.g. while testing). */
   enforce: boolean
@@ -34,7 +34,7 @@ export const DEFAULT_BILLING: BillingSettings = {
   expiry_months: 6,
   welcome_credits: 100,
   low_credit_threshold: 50,
-  action_costs: { reply: 1, followup: 1, summary: 1, suggest: 1, transcription: 2, vision: 2, comment_reply: 1, reminder: 1, playground: 1, social_caption: 1, crm_action: 1, call_minute: 50, mcp_reply: 1, api_reply: 1, automation_message: 1, assistant: 1 },
+  action_costs: { reply: 1, followup: 1, summary: 1, suggest: 1, transcription: 2, vision: 2, comment_reply: 0.5, reminder: 1, playground: 1, social_caption: 1, crm_action: 1, call_minute: 50, mcp_reply: 1, api_reply: 1, automation_message: 1, assistant: 1 },
   enforce: true,
   subscription: DEFAULT_SUBSCRIPTION,
   setup_help_price: 250,
@@ -47,11 +47,14 @@ const num = (v: unknown, min: number, max: number, fallback: number, int = false
   return int ? Math.round(n) : n
 }
 
+/** Action costs go in steps of 0.1 credit. */
+export const roundCost = (n: number): number => Math.round(n * 10) / 10
+
 /** Merge stored values over the defaults, dropping anything out of range (and fields no longer used). */
 export function normalizeBilling(stored: Partial<BillingSettings> | null | undefined): BillingSettings {
   const s = stored ?? {}
   const costs = { ...DEFAULT_BILLING.action_costs }
-  for (const a of BILLABLE_ACTIONS) costs[a] = num(s.action_costs?.[a], 0, 1000, DEFAULT_BILLING.action_costs[a], true)
+  for (const a of BILLABLE_ACTIONS) costs[a] = roundCost(num(s.action_costs?.[a], 0, 1000, DEFAULT_BILLING.action_costs[a]))
   return {
     expiry_months: num(s.expiry_months, 1, 60, DEFAULT_BILLING.expiry_months, true),
     welcome_credits: num(s.welcome_credits, 0, 1_000_000, DEFAULT_BILLING.welcome_credits, true),

@@ -27,7 +27,7 @@
       },
       "comments": {
         "name": "Automatic comment replies",
-        "desc": "When someone comments “price” or “info” on your Facebook or Instagram posts, Whasalia replies to the comment instantly and messages them privately; the conversation continues in your inbox. 1 credit per answered comment."
+        "desc": "When someone comments “price” or “info” on your Facebook or Instagram posts, Whasalia replies to the comment instantly and messages them privately; the conversation continues in your inbox. Each answered comment uses half a credit."
       },
       "broadcasts": {
         "name": "Template broadcasts",
@@ -228,7 +228,7 @@
       "channels": "Shared inbox for WhatsApp, Instagram, Messenger, Telegram and web chat",
       "crm": "Contacts, sales pipelines, tags and tasks",
       "automations": "Flows, automations and broadcasts with Meta-approved templates",
-      "comments": "Automatic replies to Facebook and Instagram comments, 1 credit per comment",
+      "comments": "Automatic replies to Facebook and Instagram comments, {cost} credit per comment",
       "faqBot": "FAQ bot with numbered menus, no credits used",
       "commerce": "Catalog, orders and bookings",
       "calendars": "Google Calendar and Calendly for your appointments",

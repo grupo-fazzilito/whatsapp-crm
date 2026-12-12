@@ -59,6 +59,7 @@ export const resultCompat = Prisma.defineExtension({
     billing_accounts: {
       low_notified_at: { needs: { low_notified_at: true }, compute: (r) => r.low_notified_at === null ? null : r.low_notified_at.toISOString() },
       depleted_notified_at: { needs: { depleted_notified_at: true }, compute: (r) => r.depleted_notified_at === null ? null : r.depleted_notified_at.toISOString() },
+      credit_carry: { needs: { credit_carry: true }, compute: (r) => r.credit_carry.toNumber() },
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
       updated_at: { needs: { updated_at: true }, compute: (r) => r.updated_at.toISOString() },
     },

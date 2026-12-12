@@ -20,7 +20,7 @@ describe('special plans', () => {
   })
 
   it('keeps only known actions and puts them over the platform costs', () => {
-    expect(cleanCosts({ reply: 3, vision: -1, call_minute: 1.5, foo: 1 })).toEqual({ reply: 3 })
+    expect(cleanCosts({ reply: 3, vision: -1, call_minute: 1.55, foo: 1 })).toEqual({ reply: 3, call_minute: 1.6 })
     const merged = mergeCosts(DEFAULT_BILLING.action_costs, { comment_reply: 0 })
     expect(merged.comment_reply).toBe(0)
     expect(merged.reply).toBe(DEFAULT_BILLING.action_costs.reply)

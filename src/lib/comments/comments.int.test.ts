@@ -72,19 +72,25 @@ describe.skipIf(!pg)('comment auto-replies', async () => {
     expect(msg).toMatchObject({ sender_type: 'bot', message_id: 'mid-C1', status: 'sent' })
     expect(msg.metadata).toMatchObject({ source: 'comment_reply', comment_text: '¿Precio?' })
     expect((await ws.db.comment_rules.findFirstOrThrow({})).replies_count).toBe(1)
-    // One token per answered comment, tied to the conversation.
-    expect(await creditBalance(ws.workspaceId)).toBe(before - 1)
-    const ledger = await pg.prisma.credit_ledger.findFirstOrThrow({ where: { workspace_id: ws.workspaceId, action: 'comment_reply' } })
-    expect(ledger).toMatchObject({ credits: -1, conversation_id: conv.id })
+    // Half a credit per answered comment: nothing charged yet, the half waits.
+    expect(await creditBalance(ws.workspaceId)).toBe(before)
+    expect(await pg.prisma.credit_ledger.count({ where: { workspace_id: ws.workspaceId, action: 'comment_reply' } })).toBe(0)
+    expect(Number((await pg.prisma.billing_accounts.findUniqueOrThrow({ where: { workspace_id: ws.workspaceId } })).credit_carry)).toBe(0.5)
   })
 
   it('handles a webhook retry once, and the same person once per post', async () => {
     const before = calls.length
+    const credits = await creditBalance(ws.workspaceId)
     expect(await handleComment(await channel(), ev('C1', '¿Precio?'))).toBe('duplicate')
     expect(await handleComment(await channel(), ev('C2', 'precio por favor'))).toBe('skipped')
     expect(calls.length).toBe(before)
-    // Another post is a new chance.
+    // Another post is a new chance; with the first comment's half, one whole credit is charged.
     expect(await handleComment(await channel(), ev('C3', 'precio', 'U1', 'M2'))).toBe('replied')
+    expect(await creditBalance(ws.workspaceId)).toBe(credits - 1)
+    const log = await ws.db.comment_replies.findFirstOrThrow({ where: { comment_id: 'C3' } })
+    const ledger = await pg.prisma.credit_ledger.findFirstOrThrow({ where: { workspace_id: ws.workspaceId, action: 'comment_reply' } })
+    expect(ledger).toMatchObject({ credits: -1, conversation_id: log.conversation_id })
+    expect(Number((await pg.prisma.billing_accounts.findUniqueOrThrow({ where: { workspace_id: ws.workspaceId } })).credit_carry)).toBe(0)
   })
 
   it('leaves comments without a keyword alone, and its own replies too', async () => {
@@ -148,8 +154,9 @@ describe.skipIf(!pg)('comment auto-replies', async () => {
     expect((await ws.db.comment_replies.findFirstOrThrow({ where: { comment_id: 'C9' } })).status).toBe('no_tokens')
   })
 
-  it('with the plan, a comment still costs 1 credit, and extra credits keep it answering', async () => {
+  it('with the plan, a comment still costs half a credit, and extra credits keep it answering', async () => {
     expect(await creditBalance(ws.workspaceId)).toBe(0)
+    await prisma.billing_accounts.update({ where: { workspace_id: ws.workspaceId }, data: { credit_carry: 0 } })
     await prisma.token_subscriptions.create({
       data: {
         workspace_id: ws.workspaceId,
@@ -162,11 +169,11 @@ describe.skipIf(!pg)('comment auto-replies', async () => {
         overage_limit: 1000,
       },
     })
-    expect(await commentBilling(ws.workspaceId)).toMatchObject({ subscribed: true, credits: 0, cost: 1 })
+    expect(await commentBilling(ws.workspaceId)).toMatchObject({ subscribed: true, credits: 0, cost: 0.5 })
     expect(await handleComment(await channel(), ev('C10', 'precio', 'SUB-U6'))).toBe('replied')
     expect(await handleComment(await channel(), ev('C11', 'precio', 'SUB-U7'))).toBe('replied')
-    // 1,000 extra credits handed out, 2 used.
-    expect(await creditBalance(ws.workspaceId)).toBe(998)
+    // 1,000 extra credits handed out; two comments used 1.
+    expect(await creditBalance(ws.workspaceId)).toBe(999)
   })
 
   it('a canceled plan gets no extra credits', async () => {

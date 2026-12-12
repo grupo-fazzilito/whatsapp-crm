@@ -3,7 +3,7 @@
 // subscribes with a hidden link (card, Culqi) or the admin assigns the plan and
 // records the transfers (manual). The AI never stops on them: extra credits
 // have no limit and are billed with the next month. Pure — safe on the client.
-import { BILLABLE_ACTIONS, type BillableAction } from './pricing'
+import { BILLABLE_ACTIONS, roundCost, type BillableAction } from './pricing'
 import type { SubscriptionPricing } from './subscription-pricing'
 
 export type SpecialPayment = 'card' | 'manual'
@@ -34,7 +34,7 @@ export function specialPricing(p: Pick<SpecialPlan, 'price_cents' | 'credits' | 
   return { currency: 'PEN', plan_tokens: p.credits, step_tokens: p.step_tokens, base_price: p.price_cents / 100, step_price: p.step_price_cents / 100 }
 }
 
-/** Stored overrides → only known actions with whole, non-negative costs. */
+/** Stored overrides → only known actions with non-negative costs (steps of 0.1). */
 export function cleanCosts(raw: unknown): Partial<Record<BillableAction, number>> {
   const out: Partial<Record<BillableAction, number>> = {}
   if (!raw || typeof raw !== 'object') return out
@@ -42,7 +42,7 @@ export function cleanCosts(raw: unknown): Partial<Record<BillableAction, number>
     const v = (raw as Record<string, unknown>)[a]
     if (v === null || v === undefined || v === '') continue
     const n = typeof v === 'string' ? Number(v) : v
-    if (typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= 1000) out[a] = n
+    if (typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1000) out[a] = roundCost(n)
   }
   return out
 }

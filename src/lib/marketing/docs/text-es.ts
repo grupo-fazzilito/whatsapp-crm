@@ -362,7 +362,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "La unidad con que se paga el trabajo automático en Whasalia: acciones de la IA, comentarios respondidos, flujos, automatizaciones y recordatorios.",
     body: [
       "En Whasalia solo se paga lo automático, y se mide en créditos. Atender a mano nunca cuesta nada, sin importar cuántas personas tenga tu equipo.",
-      "Usan créditos: las respuestas y acciones de la IA (respuestas, seguimientos con IA, resúmenes, respuestas sugeridas, transcripción de audios, lectura de imágenes, datos guardados en el CRM), cada comentario respondido automáticamente (1 crédito, siempre), cada flujo recorrido por un cliente (1 crédito, sin importar los pasos), cada mensaje de una automatización (1 crédito) y cada recordatorio de cita (1 crédito). La lista completa con el costo de cada acción está en Ajustes → Créditos, en «Cuánto cuesta cada acción».",
+      "Usan créditos: las respuestas y acciones de la IA (respuestas, seguimientos con IA, resúmenes, respuestas sugeridas, transcripción de audios, lectura de imágenes, datos guardados en el CRM), cada comentario respondido automáticamente (medio crédito, siempre: cada dos comentarios se descuenta 1 crédito), cada flujo recorrido por un cliente (1 crédito, sin importar los pasos), cada mensaje de una automatización (1 crédito) y cada recordatorio de cita (1 crédito). La lista completa con el costo de cada acción está en Ajustes → Créditos, en «Cuánto cuesta cada acción».",
       "El plan gratis trae créditos de regalo para probar la IA y el plan mensual incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios). Si se acaban, la IA se pausa y los mensajes llegan a la bandeja para tu equipo.",
     ],
   },
@@ -718,7 +718,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "Muchas ventas empiezan con un «¿precio?» en un comentario. Responderlos a tiempo y llevarlos al privado es clave.",
       "En Whasalia se configuran en Automatizaciones → Comentarios con reglas: para cualquier comentario o uno con una palabra clave, en una publicación o en todas. Whasalia responde el comentario con uno de los textos que escribiste, elegido al azar, y le escribe por privado a la persona; la conversación sigue en la bandeja. Cada persona recibe respuesta una sola vez por publicación. También puedes ver los comentarios de tus publicaciones y responderlos a mano, sin costo.",
-      "Cada comentario respondido automáticamente usa 1 crédito, siempre, también en el plan mensual.",
+      "Cada comentario respondido automáticamente usa medio crédito, siempre, también en el plan mensual: cada dos comentarios se descuenta 1 crédito.",
     ],
   },
   // Reportes
@@ -1448,7 +1448,7 @@ export const HELP_ES: Record<string, HelpText> = {
           "Desde la bandeja envías texto, imágenes, videos, audios y PDF de hasta 16 MB, y puedes reaccionar a los mensajes. Instagram muestra el texto tal cual, sin negritas.",
           "Los mensajes con opciones, como el menú de bienvenida, se ven como respuestas rápidas (hasta 13); con más opciones, como un menú numerado.",
           "Si el cliente llega desde un anuncio o un enlace de campaña, Whasalia guarda ese origen en el contacto.",
-          "Comentarios: en Automatizaciones → Comentarios creas reglas que responden los comentarios de tus publicaciones y le escriben por privado a quien comentó. El mensaje privado se envía una sola vez por comentario, dentro de los 7 días (regla de Meta). Cada comentario respondido automáticamente usa 1 crédito.",
+          "Comentarios: en Automatizaciones → Comentarios creas reglas que responden los comentarios de tus publicaciones y le escriben por privado a quien comentó. El mensaje privado se envía una sola vez por comentario, dentro de los 7 días (regla de Meta). Cada comentario respondido automáticamente usa medio crédito.",
         ],
       },
       {
@@ -1519,7 +1519,7 @@ export const HELP_ES: Record<string, HelpText> = {
           "Desde la bandeja envías texto, imágenes, videos, audios y PDF de hasta 16 MB. Messenger muestra el texto tal cual, sin negritas. En Messenger no se puede reaccionar a los mensajes desde Whasalia.",
           "Los mensajes con opciones, como el menú de bienvenida, se ven como respuestas rápidas (hasta 13); con más opciones, como un menú numerado.",
           "Si el cliente llega desde un anuncio o un enlace de campaña, Whasalia guarda ese origen en el contacto.",
-          "Comentarios: en Automatizaciones → Comentarios creas reglas que responden los comentarios de tus publicaciones de Facebook y le escriben por privado a quien comentó. El mensaje privado se envía una sola vez por comentario, dentro de los 7 días (regla de Meta). Cada comentario respondido automáticamente usa 1 crédito.",
+          "Comentarios: en Automatizaciones → Comentarios creas reglas que responden los comentarios de tus publicaciones de Facebook y le escriben por privado a quien comentó. El mensaje privado se envía una sola vez por comentario, dentro de los 7 días (regla de Meta). Cada comentario respondido automáticamente usa medio crédito.",
         ],
       },
       {
@@ -2465,7 +2465,7 @@ export const HELP_ES: Record<string, HelpText> = {
         bullets: [
           "Cada mensaje enviado por una automatización: 1 crédito.",
           "Cada flujo recorrido por un cliente: 1 crédito, sin importar cuántos pasos tenga.",
-          "Cada comentario respondido automáticamente: 1 crédito, siempre.",
+          "Cada comentario respondido automáticamente: medio crédito, siempre.",
           "Los pasos con IA usan créditos de IA.",
         ],
       },
@@ -2557,7 +2557,7 @@ export const HELP_ES: Record<string, HelpText> = {
         paragraphs: ["Solo el trabajo automático. Las respuestas de las personas nunca cuestan nada. La lista completa, con lo que usaste este mes, está en Ajustes → Créditos."],
         bullets: [
           "Acciones de la IA: respuestas, seguimientos con IA, resúmenes, respuestas sugeridas, transcripción de audios, lectura de imágenes y datos guardados en el CRM.",
-          "Cada comentario respondido automáticamente: 1 crédito, siempre.",
+          "Cada comentario respondido automáticamente: medio crédito, siempre.",
           "Cada flujo recorrido por un cliente: 1 crédito.",
           "Cada mensaje de una automatización: 1 crédito.",
           "Cada recordatorio de cita: 1 crédito.",

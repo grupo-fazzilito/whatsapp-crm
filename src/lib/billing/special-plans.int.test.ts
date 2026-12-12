@@ -61,7 +61,7 @@ describe.skipIf(!pg)('special plans', async () => {
     expect(settings.action_costs.reply).toBe(2)
     expect(settings.subscription).toMatchObject({ plan_tokens: 2000, step_tokens: 1000, step_price: 2.5 })
     // Other businesses keep the platform's costs.
-    expect((await store.workspaceBillingSettings(other.workspaceId)).action_costs.comment_reply).toBe(1)
+    expect((await store.workspaceBillingSettings(other.workspaceId)).action_costs.comment_reply).toBe(0.5)
 
     // The plan's cost per action is what is charged.
     const left = await credits.spend(ws.workspaceId, 'reply')
@@ -124,6 +124,6 @@ describe.skipIf(!pg)('special plans', async () => {
     expect(await subs.hasActiveSubscription(other.workspaceId)).toBe(false)
     expect((await store.assignedSpecialPlan(other.workspaceId))?.id).toBe(plan.id)
     // Not billed with it yet: the platform's costs still apply.
-    expect((await store.workspaceBillingSettings(other.workspaceId)).action_costs.comment_reply).toBe(1)
+    expect((await store.workspaceBillingSettings(other.workspaceId)).action_costs.comment_reply).toBe(0.5)
   })
 })
