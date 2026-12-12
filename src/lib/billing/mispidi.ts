@@ -113,8 +113,15 @@ export interface MispidiSessionStatus {
 
 /** Reads a payment back from Mispidi (the only proof it was paid: never trust the return URL). */
 export async function getPaymentStatus(cfg: MispidiConfig, sessionId: string): Promise<MispidiSessionStatus> {
-  const data = await call<{ status?: string; bcv_rate_usd_ves?: number | string | null }>(cfg, 'GET', `/api/v1/ext/payment-sessions/status/${encodeURIComponent(sessionId)}`)
-  return { status: toStatus(data.status), bcvRate: data.bcv_rate_usd_ves == null ? null : Number(data.bcv_rate_usd_ves) || null }
+  type Rate = number | string | null | undefined
+  const data = await call<{ status?: string; bcv_rate_usd_ves?: Rate; session_payment?: { payment_details?: { bcv_rate_usd_ves?: Rate } | null } | null }>(
+    cfg,
+    'GET',
+    `/api/v1/ext/payment-sessions/status/${encodeURIComponent(sessionId)}`,
+  )
+  // The rate comes in session_payment.payment_details (the simulator leaves it null).
+  const rate = data.session_payment?.payment_details?.bcv_rate_usd_ves ?? data.bcv_rate_usd_ves
+  return { status: toStatus(data.status), bcvRate: rate == null ? null : Number(rate) || null }
 }
 
 /** Mispidi's statuses → ours ('paid_pending' is crypto still confirming: not paid yet). */
@@ -125,14 +132,20 @@ export function toStatus(raw: string | null | undefined): MispidiStatus {
 /** Notices older than this are refused (replays). */
 const MAX_SKEW_MS = 15 * 60_000
 
+/** The session a notice is about: `data.session_payment.id` (what Mispidi sends), or `data.session_id`. */
+export function noticeSessionId(body: unknown): string | null {
+  const data = (body as { data?: { session_payment?: { id?: unknown } | null; session_id?: unknown; id?: unknown } } | null)?.data
+  const id = data?.session_payment?.id ?? data?.session_id ?? data?.id
+  return typeof id === 'string' && id ? id : null
+}
+
 /** True when the notice comes from Mispidi: `spidi-signature` over `${timestamp}.${raw body}`. */
 export function verifyWebhook(secret: string, rawBody: string, signature: string | null, timestamp: string | null, now = Date.now()): boolean {
   if (!signature || !timestamp) return false
+  // Mispidi sends an ISO date ("2026-12-12T03:46:59.537Z"); epoch seconds/ms are accepted too.
   const ts = Number(timestamp)
-  if (Number.isFinite(ts)) {
-    const ms = ts < 1e12 ? ts * 1000 : ts
-    if (Math.abs(now - ms) > MAX_SKEW_MS) return false
-  }
+  const ms = Number.isFinite(ts) ? (ts < 1e12 ? ts * 1000 : ts) : Date.parse(timestamp)
+  if (Number.isFinite(ms) && Math.abs(now - ms) > MAX_SKEW_MS) return false
   const expected = createHmac('sha256', secret).update(`${timestamp}.${rawBody}`).digest('hex')
   const given = signature.trim().toLowerCase().replace(/^sha256=/, '')
   if (given.length !== expected.length) return false

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { mispidiConfig, verifyWebhook } from '@/lib/billing/mispidi'
+import { mispidiConfig, noticeSessionId, verifyWebhook } from '@/lib/billing/mispidi'
 import { handleSessionNotice } from '@/lib/billing/ve-purchases'
 
 /**
@@ -15,16 +15,17 @@ export async function POST(request: Request) {
   if (!verifyWebhook(cfg.webhookSecret, raw, request.headers.get('spidi-signature'), request.headers.get('spidi-timestamp'))) {
     return NextResponse.json({ error: 'invalid signature' }, { status: 401 })
   }
-  let body: { event?: string; data?: { session_id?: string; id?: string } } | null = null
+  let body: { event?: string; data?: unknown } | null = null
   try {
     body = JSON.parse(raw)
   } catch {
     return NextResponse.json({ ok: true })
   }
-  const sessionId = body?.data?.session_id ?? body?.data?.id
+  // Mispidi sends { event, data: { session_payment: { id } } }.
+  const sessionId = noticeSessionId(body)
   if (!sessionId || !String(body?.event ?? '').startsWith('payment_session.')) return NextResponse.json({ ok: true })
   try {
-    const status = await handleSessionNotice(String(sessionId))
+    const status = await handleSessionNotice(sessionId)
     return NextResponse.json({ ok: true, status })
   } catch (err) {
     // Mispidi retries: reading the status back failed this time.
