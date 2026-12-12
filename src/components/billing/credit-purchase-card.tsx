@@ -267,6 +267,7 @@ function Receipt({ receipt, purchase }: { receipt: PurchaseReceipt; purchase: Pu
     [t('vePurchase.receipt.method'), method && !method.startsWith('vePurchase.') ? method : receipt.method],
     [t('vePurchase.receipt.bank'), receipt.bank],
     [t('vePurchase.receipt.reference'), receipt.reference],
+    [t('vePurchase.receipt.transaction'), receipt.transaction_id],
     [t('vePurchase.receipt.date'), when ? new Intl.DateTimeFormat(tag, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(when)) : null],
   ];
   return (

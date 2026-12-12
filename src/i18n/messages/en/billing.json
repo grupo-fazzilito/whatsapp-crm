@@ -415,7 +415,8 @@
         "immediate_debit": "Immediate debit",
         "mobile_payment": "Pago Móvil",
         "crypto": "Crypto"
-      }
+      },
+      "transaction": "SPIDI transaction no."
     }
   },
   "vePurchasesAdmin": {

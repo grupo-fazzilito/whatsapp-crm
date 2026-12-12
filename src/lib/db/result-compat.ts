@@ -197,6 +197,9 @@ export const resultCompat = Prisma.defineExtension({
       id: { needs: { id: true }, compute: (r) => Number(r.id) },
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
     },
+    mispidi_notices: {
+      received_at: { needs: { received_at: true }, compute: (r) => r.received_at.toISOString() },
+    },
     credit_purchases: {
       bcv_rate: { needs: { bcv_rate: true }, compute: (r) => r.bcv_rate === null ? null : r.bcv_rate.toNumber() },
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },

@@ -58,16 +58,21 @@ describe('Mispidi', () => {
       },
     }
     expect(receiptFrom(sim)).toEqual({
-      payer: 'Ana Pérez', document: '12345678', method: 'immediate_debit', bank: 'Banesco', reference: '1201|0.06',
+      transaction_id: null, payer: 'Ana Pérez', document: '12345678', method: 'immediate_debit', bank: 'Banesco', reference: '1201',
       amount_ves: 6, bcv_rate: null, date: '2026-12-12T03:57:38.855Z', url: null,
     })
     const documented = {
       session_payment: {
-        payment_details: { bank_name: 'Mercantil', bank_reference_id: '998877', amount_ves: '2580.5', bcv_rate_usd_ves: '430.08', action_date: '2026-12-12T10:00:00Z', paid_via: 'mobile_payment' },
-        spidi_transaction: { id: 't1', url: 'https://spidi.example/t1' },
+        payment_method: 'mobile_payment',
+        payment_details: { payer_name: 'Luis Rojas', payer_identifier: 'V-87654321', bank_name: 'Mercantil', bank_reference_id: '998877|0.50', amount_ves: '2580.5', bcv_rate_usd_ves: '430.08', action_date: '2026-12-12T10:00:00Z' },
+        spidi_transaction_id: 1296,
+        spidi_transaction_url: 'https://spidi.example/t1',
       },
     }
-    expect(receiptFrom(documented)).toMatchObject({ bank: 'Mercantil', reference: '998877', amount_ves: 2580.5, bcv_rate: 430.08, method: 'mobile_payment', url: 'https://spidi.example/t1' })
+    expect(receiptFrom(documented)).toMatchObject({
+      transaction_id: '1296', payer: 'Luis Rojas', document: 'V-87654321', bank: 'Mercantil', reference: '998877',
+      amount_ves: 2580.5, bcv_rate: 430.08, method: 'mobile_payment', url: 'https://spidi.example/t1',
+    })
     expect(receiptFrom({ status: 'pending' })).toBeNull()
     expect(receiptFrom({ session_payment: { payment_details: null } })).toBeNull()
   })

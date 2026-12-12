@@ -828,6 +828,9 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
       "rel": "workspaces"
     }
   },
+  "mispidi_notices": {
+    "received_at": "timestamp"
+  },
   "credit_purchases": {
     "bcv_rate": "decimal",
     "created_at": "timestamp",

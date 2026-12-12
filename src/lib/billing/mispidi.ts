@@ -119,6 +119,8 @@ export type MispidiStatus = 'pending' | 'paid' | 'expired' | 'failed'
 
 /** What the payer sees as proof of payment (certification: who paid, how much, bank reference, receipt link). */
 export interface MispidiReceipt {
+  /** SPIDI's transaction number: the reference for any later query. */
+  transaction_id: string | null
   payer: string | null
   document: string | null
   method: string | null
@@ -171,16 +173,20 @@ export function receiptFrom(data: unknown): MispidiReceipt | null {
   const credited = num(summary.total_amount_ves_credited, owner.amount_ves_credited)
   const fees = num(summary.total_bank_commissions_ves, owner.bank_commissions_ves) ?? 0
   const bankCode = str(pd.banco, pd.bank_code)
+  const tx = obj(sp.spidi_transaction) ?? obj(d?.spidi_transaction) ?? {}
+  // bank_reference_id comes as "<reference>|<commission>": only the left part matches the bank.
+  const ref = str(pd.bank_reference_id, pd.referencePayment, pd.reference, pd.referencia, owner.bank_reference_id, owner.spidi_credit_id)
   const r: MispidiReceipt = {
-    payer: str(pd.nombre, pd.payer_name, pd.name),
-    document: str(pd.cedula, pd.payer_id, pd.document, pd.rif),
-    method: str(sp.payment_method, pd.paid_via, pd.payment_method),
+    transaction_id: str(sp.spidi_transaction_id, sp.transactionSpidi_id, d?.spidi_transaction_id, tx.id),
+    payer: str(pd.payer_name, pd.nombre, pd.name),
+    document: str(pd.payer_identifier, pd.cedula, pd.payer_id, pd.document, pd.rif),
+    method: str(sp.payment_method, pd.payment_method, pd.paid_via),
     bank: str(pd.bank_name, bankCode ? (BANKS[bankCode] ?? bankCode) : null),
-    reference: str(pd.bank_reference_id, pd.reference, pd.referencia, owner.bank_reference_id, owner.spidi_credit_id),
+    reference: ref ? ref.split('|')[0].trim() || null : null,
     amount_ves: num(pd.amount_ves, pd.monto_ves) ?? (credited ? Math.round((credited + fees) * 100) / 100 : null),
-    bcv_rate: num(pd.bcv_rate_usd_ves, d?.bcv_rate_usd_ves),
+    bcv_rate: num(pd.bcv_rate_usd_ves, sp.bcv_rate_usd_ves, d?.bcv_rate_usd_ves),
     date: str(pd.action_date, owner.receive_date),
-    url: str(sp.spidi_transaction_url, obj(sp.spidi_transaction)?.url, d?.spidi_transaction_url),
+    url: str(sp.spidi_transaction_url, sp.transactionSpidi_url, sp.receipt_url, d?.spidi_transaction_url, tx.url),
   }
   return Object.values(r).some((v) => v !== null) ? r : null
 }
