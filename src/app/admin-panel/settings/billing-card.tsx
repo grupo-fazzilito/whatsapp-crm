@@ -172,7 +172,7 @@ export function BillingCard() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {BILLABLE_ACTIONS.map((a) => (
               <div key={a} className="flex items-center gap-2">
-                <input id={`bill-cost-${a}`} type="number" min="0" step="1" value={billing.action_costs[a]} onChange={(e) => setCost(a, e.target.value)} className={inputCls + " w-20"} />
+                <input id={`bill-cost-${a}`} type="number" min="0" step="0.1" value={billing.action_costs[a]} onChange={(e) => setCost(a, e.target.value)} className={inputCls + " w-20"} />
                 <label htmlFor={`bill-cost-${a}`} className="text-xs text-slate-300">{t(`billing.costs.${a}`)}</label>
               </div>
             ))}

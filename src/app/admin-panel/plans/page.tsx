@@ -247,7 +247,7 @@ export default function AdminPlansPage() {
                           id={`sp-cost-${a}`}
                           type="number"
                           min="0"
-                          step="1"
+                          step="0.1"
                           className={inputCls + " w-20"}
                           value={form.costs[a] ?? ""}
                           placeholder="—"

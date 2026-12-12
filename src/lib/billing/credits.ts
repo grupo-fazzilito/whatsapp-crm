@@ -90,11 +90,14 @@ export async function canSpend(workspaceId: string, action: BillableAction): Pro
 export async function spend(workspaceId: string, action: BillableAction, opts: { conversationId?: string | null; times?: number; note?: string | null } = {}): Promise<number | null> {
   try {
     const settings = await workspaceBillingSettings(workspaceId)
-    const cost = actionCost(action, settings) * Math.max(1, Math.floor(opts.times ?? 1))
+    const cost = Math.round(actionCost(action, settings) * Math.max(1, Math.floor(opts.times ?? 1)) * 10_000) / 10_000
     if (cost <= 0) return null
+    // Fractional costs (0.5 per comment) add up; only whole credits are charged.
+    const amount = Number.isInteger(cost) ? cost : await wholeCredits(workspaceId, cost)
+    if (amount <= 0) return await creditBalance(workspaceId)
     // The action already happened: top up first so a subscriber's extra credits pay it whole.
-    if ((await creditBalance(workspaceId)) < cost) await addOverage(workspaceId, cost)
-    const left = await spendCredits({ workspaceId, amount: cost, action, conversationId: opts.conversationId ?? null, partial: true, note: opts.note ?? null })
+    if ((await creditBalance(workspaceId)) < amount) await addOverage(workspaceId, amount)
+    const left = await spendCredits({ workspaceId, amount, action, conversationId: opts.conversationId ?? null, partial: true, note: opts.note ?? null })
     const smallest = Math.max(1, Math.min(...Object.values(settings.action_costs).filter((c) => c > 0)))
     if (left < smallest) {
       // A subscriber under its extra limit gets more when an action needs them; anyone else is out.
@@ -105,6 +108,22 @@ export async function spend(workspaceId: string, action: BillableAction, opts: {
     console.error(`[billing] spend ${action} failed:`, err instanceof Error ? err.message : err)
     return null
   }
+}
+
+/**
+ * Adds a fractional cost to the workspace's carry (billing_accounts.credit_carry)
+ * and returns the whole credits to charge now; the rest stays for the next action.
+ */
+export async function wholeCredits(workspaceId: string, cost: number): Promise<number> {
+  await prisma.billing_accounts.createMany({ data: [{ workspace_id: workspaceId }], skipDuplicates: true })
+  const [row] = normalizeRaw(
+    await prisma.$queryRaw<{ v: number | null }[]>`UPDATE public.billing_accounts b
+      SET credit_carry = (o.carry + ${cost}::numeric) - floor(o.carry + ${cost}::numeric)
+      FROM (SELECT credit_carry AS carry FROM public.billing_accounts WHERE workspace_id = ${workspaceId}::uuid FOR UPDATE) o
+      WHERE b.workspace_id = ${workspaceId}::uuid
+      RETURNING floor(o.carry + ${cost}::numeric)::int AS v`,
+  )
+  return Number(row?.v ?? Math.ceil(cost))
 }
 
 /** Extra credits for a subscriber short of `needed`; tells the admins the first time a month. True when it now has enough. */

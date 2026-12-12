@@ -201,6 +201,7 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
   "billing_accounts": {
     "low_notified_at": "timestamp",
     "depleted_notified_at": "timestamp",
+    "credit_carry": "decimal",
     "created_at": "timestamp",
     "updated_at": "timestamp",
     "workspaces": {

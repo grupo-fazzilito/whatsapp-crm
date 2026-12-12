@@ -362,7 +362,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "The unit used to pay for automatic work in Whasalia: AI actions, auto-answered comments, flows, automations and reminders.",
     body: [
       "In Whasalia you only pay for what's automatic, and it's measured in credits. Answering by hand never costs anything, however many people are on your team.",
-      "Credits are used by: AI replies and actions (replies, AI follow-ups, summaries, suggested replies, audio transcription, image reading, data saved to the CRM), each automatically answered comment (1 credit, always), each flow run by a customer (1 credit, however many steps), each automation message (1 credit) and each appointment reminder (1 credit). The full list with each action's cost is in Settings → Credits, under “What each action costs”.",
+      "Credits are used by: AI replies and actions (replies, AI follow-ups, summaries, suggested replies, audio transcription, image reading, data saved to the CRM), each automatically answered comment (half a credit, always: every two comments take 1 credit), each flow run by a customer (1 credit, however many steps), each automation message (1 credit) and each appointment reminder (1 credit). The full list with each action's cost is in Settings → Credits, under “What each action costs”.",
       "The free plan includes welcome credits to try the AI and the monthly plan includes a bundle of credits each month (the current amount is on the Pricing page). If they run out, the AI pauses and messages reach the inbox for your team.",
     ],
   },
@@ -718,7 +718,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "Many sales start with a “price?” in a comment. Answering on time and moving it to a private chat is key.",
       "In Whasalia you set them up in Automations → Comments with rules: for any comment or one with a keyword, on one post or all of them. Whasalia replies to the comment with one of the texts you wrote, picked at random, and sends the person a private message; the conversation continues in the inbox. Each person gets a reply once per post. You can also see your posts' comments and answer them by hand at no cost.",
-      "Each automatically answered comment uses 1 credit, always, also on the monthly plan.",
+      "Each automatically answered comment uses half a credit, always, also on the monthly plan: every two comments take 1 credit.",
     ],
   },
   // Reports
@@ -1448,7 +1448,7 @@ export const HELP_EN: Record<string, HelpText> = {
           "From the inbox you send text, images, videos, audio and PDFs up to 16 MB, and you can react to messages. Instagram shows text as is, without bold.",
           "Messages with options, such as the welcome menu, show as quick replies (up to 13); with more options, as a numbered menu.",
           "If the customer comes from an ad or a campaign link, Whasalia saves that source on the contact.",
-          "Comments: in Automations → Comments you create rules that answer the comments on your posts and message the person who commented privately. The private message is sent only once per comment, within 7 days (a Meta rule). Each automatically answered comment uses 1 credit.",
+          "Comments: in Automations → Comments you create rules that answer the comments on your posts and message the person who commented privately. The private message is sent only once per comment, within 7 days (a Meta rule). Each automatically answered comment uses half a credit.",
         ],
       },
       {
@@ -1519,7 +1519,7 @@ export const HELP_EN: Record<string, HelpText> = {
           "From the inbox you send text, images, videos, audio and PDFs up to 16 MB. Messenger shows text as is, without bold. On Messenger you can't react to messages from Whasalia.",
           "Messages with options, such as the welcome menu, show as quick replies (up to 13); with more options, as a numbered menu.",
           "If the customer comes from an ad or a campaign link, Whasalia saves that source on the contact.",
-          "Comments: in Automations → Comments you create rules that answer the comments on your Facebook posts and message the person who commented privately. The private message is sent only once per comment, within 7 days (a Meta rule). Each automatically answered comment uses 1 credit.",
+          "Comments: in Automations → Comments you create rules that answer the comments on your Facebook posts and message the person who commented privately. The private message is sent only once per comment, within 7 days (a Meta rule). Each automatically answered comment uses half a credit.",
         ],
       },
       {
@@ -2465,7 +2465,7 @@ export const HELP_EN: Record<string, HelpText> = {
         bullets: [
           "Each message sent by an automation: 1 credit.",
           "Each flow run by a customer: 1 credit, however many steps it has.",
-          "Each automatically answered comment: 1 credit, always.",
+          "Each automatically answered comment: half a credit, always.",
           "Steps with AI use AI credits.",
         ],
       },
@@ -2557,7 +2557,7 @@ export const HELP_EN: Record<string, HelpText> = {
         paragraphs: ["Only automatic work. Replies from people never cost anything. The full list, with what you used this month, is in Settings → Credits."],
         bullets: [
           "AI actions: replies, AI follow-ups, summaries, suggested replies, audio transcription, image reading and data saved to the CRM.",
-          "Each automatically answered comment: 1 credit, always.",
+          "Each automatically answered comment: half a credit, always.",
           "Each flow run by a customer: 1 credit.",
           "Each automation message: 1 credit.",
           "Each appointment reminder: 1 credit.",
