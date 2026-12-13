@@ -103,7 +103,7 @@ export default function AutomationsPage() {
         prev?.map((x) => (x.id === a.id ? { ...x, is_active: !next } : x)) ?? prev,
       )
       const body = await res.json().catch(() => ({}))
-      toast.error(body?.error ?? t("automations.list.updateFailed"))
+      toast.error(body?.error === "automation_limit" ? t("billing.automationLimit") : body?.error ?? t("automations.list.updateFailed"))
       return
     }
     toast.success(next ? t("automations.list.activated") : t("automations.list.paused"))

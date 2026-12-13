@@ -507,6 +507,7 @@ model comment_rules {
   keywords              String[]          @default([])
   public_replies        String[]          @default([])
   private_message       String?
+  ai_reply              Boolean           @default(false)
   enabled               Boolean           @default(true)
   position              Int               @default(0)
   replies_count         Int               @default(0)

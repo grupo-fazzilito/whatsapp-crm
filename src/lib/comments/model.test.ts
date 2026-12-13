@@ -98,6 +98,8 @@ describe('rules', () => {
     expect(parseRuleInput({ name: '', public_replies: ['x'] })).toEqual({ ok: false, error: 'name' })
     expect(parseRuleInput({ name: 'Precio', keywords: ['precio'] })).toEqual({ ok: false, error: 'reply' })
     const ok = parseRuleInput({ name: ' Precio ', keywords: ['precio', 'precio', ' '], public_replies: ['Te escribimos'], private_message: 'Cuesta S/ 50', channel_id: '' })
-    expect(ok).toEqual({ ok: true, rule: { name: 'Precio', channel_id: null, post_id: null, post_label: null, keywords: ['precio'], public_replies: ['Te escribimos'], private_message: 'Cuesta S/ 50', enabled: true } })
+    expect(ok).toEqual({ ok: true, rule: { name: 'Precio', channel_id: null, post_id: null, post_label: null, keywords: ['precio'], public_replies: ['Te escribimos'], private_message: 'Cuesta S/ 50', ai_reply: false, enabled: true } })
+    // The AI alone is a valid reply.
+    expect(parseRuleInput({ name: 'IA', ai_reply: true })).toMatchObject({ ok: true, rule: { ai_reply: true, public_replies: [], private_message: null } })
   })
 })

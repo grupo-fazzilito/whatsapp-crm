@@ -645,7 +645,7 @@ export function FlowBuilder({ initialFlow, initialNodes }: FlowBuilderProps) {
         });
         if (!res.ok) {
           const json = await res.json().catch(() => ({}));
-          throw new Error(json.error ?? t("flows.builder.toast.statusError"));
+          throw new Error(json.error === "automation_limit" ? t("billing.automationLimit") : json.error ?? t("flows.builder.toast.statusError"));
         }
         setState((s) => ({ ...s, status: next }));
         toast.success(

@@ -142,7 +142,7 @@ export function pickPublicReply(replies: string[], random: () => number = Math.r
 
 /** Clean a rule from the editor. Returns an error key instead of throwing. */
 export function parseRuleInput(body: unknown):
-  | { ok: true; rule: { name: string; channel_id: string | null; post_id: string | null; post_label: string | null; keywords: string[]; public_replies: string[]; private_message: string | null; enabled: boolean } }
+  | { ok: true; rule: { name: string; channel_id: string | null; post_id: string | null; post_label: string | null; keywords: string[]; public_replies: string[]; private_message: string | null; ai_reply: boolean; enabled: boolean } }
   | { ok: false; error: 'name' | 'reply' | 'too_long' } {
   const b = (body ?? {}) as Record<string, unknown>
   const text = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
@@ -153,7 +153,8 @@ export function parseRuleInput(body: unknown):
   const keywords = list(b.keywords, 30, 60)
   const public_replies = list(b.public_replies, 10, 2200)
   const private_message = text(b.private_message, 2000) || null
-  if (public_replies.length === 0 && !private_message) return { ok: false, error: 'reply' }
+  const ai_reply = b.ai_reply === true
+  if (public_replies.length === 0 && !private_message && !ai_reply) return { ok: false, error: 'reply' }
   // Instagram caps comment text at 2,200 characters and Messenger texts at 2,000.
   if ((typeof b.private_message === 'string' && b.private_message.trim().length > 2000)) return { ok: false, error: 'too_long' }
   return {
@@ -166,6 +167,7 @@ export function parseRuleInput(body: unknown):
       keywords,
       public_replies,
       private_message,
+      ai_reply,
       enabled: b.enabled !== false,
     },
   }

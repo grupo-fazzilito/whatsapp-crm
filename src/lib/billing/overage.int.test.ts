@@ -52,7 +52,7 @@ describe.skipIf(!pg)('extra credits (prorated overage)', async () => {
     // Use 1,150 extra credits in all: the second lot is only the 1,000 left under the 2,000 limit.
     await credits.spendCredits({ workspaceId: ws.workspaceId, amount: 1000, action: 'reply' })
     expect(await credits.spend(ws.workspaceId, 'reply', { times: 150 })).toBe(850)
-    expect(await overage.overageUsage(ws.workspaceId)).toMatchObject({ limit: 2000, credits: 1150, cents: 1714 }) // 1,150 × S/ 14.90 / 1,000
+    expect(await overage.overageUsage(ws.workspaceId)).toMatchObject({ limit: 2000, credits: 1150, cents: 1724 }) // 1,150 × S/ 14.99 / 1,000
 
     await credits.spendCredits({ workspaceId: ws.workspaceId, amount: 850, action: 'reply' })
     expect(await credits.canSpend(ws.workspaceId, 'reply')).toBe(false) // at the 2,000 limit: paused
@@ -64,17 +64,17 @@ describe.skipIf(!pg)('extra credits (prorated overage)', async () => {
     await prisma.token_subscriptions.update({ where: { workspace_id: ws.workspaceId }, data: { overage_limit: 3000 } })
     expect(await credits.canSpend(ws.workspaceId, 'reply')).toBe(true)
     await credits.spendCredits({ workspaceId: ws.workspaceId, amount: 100, action: 'reply' })
-    expect(await overage.overageUsage(ws.workspaceId)).toMatchObject({ credits: 2100, cents: 3129 })
+    expect(await overage.overageUsage(ws.workspaceId)).toMatchObject({ credits: 2100, cents: 3148 })
   })
 
   it('closing the month records only what was used, prorated, once; the rest expires', async () => {
     const now = new Date(periodEnd.getTime() + 60_000)
-    expect(await overage.closeOverage(ws.workspaceId, { now })).toBe(3129)
+    expect(await overage.closeOverage(ws.workspaceId, { now })).toBe(3148)
     expect(await overage.closeOverage(ws.workspaceId, { now })).toBe(0) // already closed
     // The 900 unused extra credits are gone, not billed; the Culqi renewal collects the rest.
     expect(await credits.creditBalance(ws.workspaceId)).toBe(0)
     const period = await prisma.subscription_overage_periods.findFirstOrThrow({ where: { workspace_id: ws.workspaceId } })
-    expect(period).toMatchObject({ credits_used: 2100, amount_cents: 3129 })
+    expect(period).toMatchObject({ credits_used: 2100, amount_cents: 3148 })
   })
 
   it('without a subscription there are no extra credits', async () => {

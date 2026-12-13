@@ -308,7 +308,7 @@
       "error": {
         "off": "There are no active reminders.",
         "no_contact": "The booking has no contact.",
-        "no_credits": "Not enough credits: reminders cost 1 credit.",
+        "no_credits": "Not enough credits to send the reminder.",
         "no_channel": "The contact has no connected channel to message.",
         "window_closed": "More than 24 hours since the customer's last message and this channel doesn't support templates.",
         "template_missing": "More than 24 hours since the customer's last message and the reminder template isn't created in Meta yet.",
@@ -321,7 +321,7 @@
         "tab": "Reminders",
         "title": "{bookings} reminders",
         "description": "Sent on their own before every {booking} (confirmed or pending) with two buttons: “I confirm”, which marks attendance as confirmed, and “Change date”, which shows the customer the free times to pick another; once picked, the previous time is cancelled on its own.",
-        "cost": "Each reminder sent costs 1 credit.",
+        "cost": "Reminders are free: they use no credits.",
         "kindHelp": "Choose how long before each reminder goes out, from 30 minutes to 48 hours. If a booking is made at short notice, only the closest reminder goes out.",
         "customText": "Your own text (optional)",
         "defaultText": "Empty = default text:",

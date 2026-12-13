@@ -10,7 +10,7 @@
         "read": "Read what you see: inbox, contacts, catalog, bookings, orders and reports.",
         "configure": "Create and change what your role allows: contacts, tasks and deals; and, if you are an admin, AI agents, FAQs, rules, automations and flows.",
         "reply": "Reply to your customers: each message uses 1 credit.",
-        "credits": "Whatever already uses credits in Whasalia (AI, follow-ups, reminders) keeps using them."
+        "credits": "Whatever already uses credits in Whasalia (the AI) keeps using them."
       },
       "cannot": "It can't see or change your billing, members or channels, or send broadcasts.",
       "log": "Everything it does is listed in Settings → MCP connector, where you can undo changes or disconnect it.",

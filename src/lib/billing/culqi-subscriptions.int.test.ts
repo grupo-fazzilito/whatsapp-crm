@@ -68,25 +68,25 @@ describe.skipIf(!pg)('Culqi plan (soles)', async () => {
     expect(culqi).toHaveLength(0)
   })
 
-  it('subscribing saves the card, charges S/ 39.90 and gives 2,000 credits', async () => {
+  it('subscribing saves the card, charges S/ 39.99 and gives 2,000 credits', async () => {
     const details = { doc_type: 1, doc_number: '12345678', legal_name: 'Ana Pérez', email: 'ana@example.com', address: 'Av. Larco 123', city: 'Lima', phone: '987654321' }
     await prisma.billing_accounts.upsert({ where: { workspace_id: ws.workspaceId }, create: { workspace_id: ws.workspaceId, ...details }, update: details })
     expect(await subs.subscribeCulqi({ workspaceId: ws.workspaceId, tokenId: 'tkn_test_abc', overageLimit: 2000 })).toEqual({ ok: true })
     // Customer (looked up by email, then created), the token charged, then saved as the card.
     expect(culqi.map((c) => c.path)).toEqual(['/v2/customers', '/v2/customers', '/v2/charges', '/v2/cards'])
     expect(culqi[1].body).toMatchObject({ first_name: 'Ana', last_name: 'Pérez', country_code: 'PE', phone_number: '987654321' })
-    expect(charges()[0].body).toMatchObject({ amount: 3990, currency_code: 'PEN', source_id: 'tkn_test_abc', email: 'ana@example.com', antifraud_details: { first_name: 'Ana', phone_number: '987654321' } })
+    expect(charges()[0].body).toMatchObject({ amount: 3999, currency_code: 'PEN', source_id: 'tkn_test_abc', email: 'ana@example.com', antifraud_details: { first_name: 'Ana', phone_number: '987654321' } })
     expect(culqi[3].body).toMatchObject({ token_id: 'tkn_test_abc' })
-    expect(await row()).toMatchObject({ provider: 'culqi', status: 'active', currency: 'PEN', price_cents: 3990, overage_limit: 2000, card_label: 'Visa •••• 1111' })
+    expect(await row()).toMatchObject({ provider: 'culqi', status: 'active', currency: 'PEN', price_cents: 3999, overage_limit: 2000, card_label: 'Visa •••• 1111' })
     expect(await credits.creditBalance(ws.workspaceId)).toBe(2000)
     expect(await hasActiveSubscription(ws.workspaceId)).toBe(true)
     expect(await subs.subscribeCulqi({ workspaceId: ws.workspaceId, tokenId: 'tkn_test_abc' })).toMatchObject({ ok: false, error: 'already_subscribed' })
   })
 
-  it('the month after: plan + extra credits used (S/ 14.90 per 1,000, prorated) in one charge', async () => {
+  it('the month after: plan + extra credits used (S/ 14.99 per 1,000, prorated) in one charge', async () => {
     await credits.spendCredits({ workspaceId: ws.workspaceId, amount: 2000, action: 'reply' })
     expect(await credits.spend(ws.workspaceId, 'reply', { times: 100 })).toBe(900) // extra credits handed out
-    expect(await overageUsage(ws.workspaceId)).toMatchObject({ credits: 100, cents: 149 })
+    expect(await overageUsage(ws.workspaceId)).toMatchObject({ credits: 100, cents: 150 })
     const end = new Date((await row()).current_period_end!)
 
     // Nothing to do before the month ends.
@@ -95,7 +95,7 @@ describe.skipIf(!pg)('Culqi plan (soles)', async () => {
     expect(await subs.renewCulqiSubscriptions(after)).toMatchObject({ renewed: 1 })
     expect(await subs.renewCulqiSubscriptions(after)).toMatchObject({ renewed: 0 }) // once
     expect(charges()).toHaveLength(1)
-    expect(charges()[0].body).toMatchObject({ amount: 3990 + 149, currency_code: 'PEN' })
+    expect(charges()[0].body).toMatchObject({ amount: 3999 + 150, currency_code: 'PEN' })
     expect(String(charges()[0].body?.description)).toContain('100 creditos adicionales')
     const r = await row()
     expect(r.status).toBe('active')
@@ -103,7 +103,7 @@ describe.skipIf(!pg)('Culqi plan (soles)', async () => {
     // The new month: 2,000 fresh credits, last month's leftovers gone.
     expect(await credits.creditBalance(ws.workspaceId)).toBe(2000)
     const invoices = await subscriptionInvoices(ws.workspaceId)
-    expect(invoices[0]).toMatchObject({ amount_cents: 4139, currency: 'PEN', credits: 2000, overage_credits: 100, overage_cents: 149 })
+    expect(invoices[0]).toMatchObject({ amount_cents: 4149, currency: 'PEN', credits: 2000, overage_credits: 100, overage_cents: 150 })
   })
 
   it('a declined renewal: past due, retried daily, a new card charges it; after the grace days the plan ends', async () => {
@@ -146,7 +146,7 @@ describe.skipIf(!pg)('Culqi plan (soles)', async () => {
     const end = new Date((await row()).current_period_end!)
     expect(await subs.renewCulqiSubscriptions(new Date(end.getTime() + 60_000))).toMatchObject({ ended: 1 })
     expect(charges()).toHaveLength(1)
-    expect(charges()[0].body).toMatchObject({ amount: 15, currency_code: 'PEN' }) // 10 × S/ 14.90 / 1,000 = S/ 0.149 → 15 céntimos
+    expect(charges()[0].body).toMatchObject({ amount: 15, currency_code: 'PEN' }) // 10 × S/ 14.99 / 1,000 = S/ 0.1499 → 15 céntimos
     expect((await row()).status).toBe('canceled')
   })
 
@@ -154,7 +154,7 @@ describe.skipIf(!pg)('Culqi plan (soles)', async () => {
     await prisma.token_subscriptions.update({ where: { workspace_id: ws.workspaceId }, data: { status: 'canceled' } })
     fake.review = true
     const first = await subs.subscribeCulqi({ workspaceId: ws.workspaceId, tokenId: 'tkn_test_3ds', deviceId: 'b7c1a9e2-1111-4222-8333-444455556666' })
-    expect(first).toEqual({ ok: false, error: 'needs_3ds', amountCents: 3990 })
+    expect(first).toEqual({ ok: false, error: 'needs_3ds', amountCents: 3999 })
     expect(culqi.filter((c) => c.path === '/v2/cards')).toHaveLength(0) // nothing saved yet
     expect((await row()).status).toBe('canceled')
 
@@ -173,7 +173,7 @@ describe.skipIf(!pg)('Culqi plan (soles)', async () => {
     expect((await row()).last_error).toContain('3D Secure')
 
     const at = new Date(end.getTime() + 3_600_000)
-    expect(await subs.updateCulqiCard(ws.workspaceId, 'tkn_test_pay', at)).toMatchObject({ ok: false, error: 'needs_3ds', amountCents: 3990 })
+    expect(await subs.updateCulqiCard(ws.workspaceId, 'tkn_test_pay', at)).toMatchObject({ ok: false, error: 'needs_3ds', amountCents: 3999 })
     expect((await row()).status).toBe('past_due') // nothing changed meanwhile
     const auth = { eci: '05', cavv: 'Y2F2dg==', protocolVersion: '2.1.0' }
     expect(await subs.updateCulqiCard(ws.workspaceId, 'tkn_test_pay', at, { authentication3DS: auth })).toEqual({ ok: true, renewed: true })

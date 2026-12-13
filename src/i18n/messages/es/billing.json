@@ -23,7 +23,7 @@
     },
     "tab": "Créditos",
     "title": "Créditos de IA",
-    "subtitle": "Tus agentes de IA y las respuestas a comentarios gastan créditos. El plan mensual te da créditos nuevos cada mes.",
+    "subtitle": "Solo lo que hace la IA gasta créditos: respuestas de tus agentes, comentarios respondidos con IA y lectura de audios, imágenes y PDF. Flujos, automatizaciones y respuestas fijas son gratis.",
     "balance": "Créditos disponibles",
     "approxReplies": "≈ {n} respuestas de IA",
     "nextExpiry": "{credits} créditos vencen el {date}",
@@ -37,9 +37,9 @@
       "followup": "Seguimiento con IA",
       "summary": "Resumen de conversación",
       "suggest": "Respuesta sugerida",
-      "transcription": "Transcripción de audio",
-      "vision": "Lectura de imagen o PDF",
-      "comment_reply": "Comentario respondido automáticamente",
+      "transcription": "Lectura de audio con IA (por cada minuto o fracción)",
+      "vision": "Lectura de imagen con IA (por imagen) o de PDF (por página)",
+      "comment_reply": "Comentario respondido con IA",
       "unit": "{n} crédito(s)",
       "playground": "Mensaje de prueba de un agente",
       "reminder": "Recordatorio de cita enviado",
@@ -48,10 +48,11 @@
       "call_minute": "Minuto de llamada atendida por la IA",
       "mcp_reply": "Mensaje enviado desde el conector MCP (Claude, ChatGPT…)",
       "api_reply": "Mensaje enviado por la API",
-      "automation_message": "Flujo recorrido por un cliente (1 vez, sin importar cuántos pasos tenga) o mensaje enviado por una automatización",
+      "automation_message": "Mensaje de flujo o automatización sin IA",
       "assistant": "Pregunta a Marian, tu asistente (gratis con plan)",
       "usedThisMonth": "{n} usados este mes",
-      "freeOnPlan": "Gratis con tu plan"
+      "freeOnPlan": "Gratis con tu plan",
+      "free": "Gratis"
     },
     "account": {
       "title": "Datos de facturación",
@@ -138,7 +139,8 @@
       "next": "Puedes seguir usando la plataforma. Con el plan pago recibes tus créditos cada mes y no se retira nada.",
       "ok": "Entendido",
       "subscribe": "Ver el plan"
-    }
+    },
+    "automationLimit": "El plan gratis permite 2 automatizaciones activas en total, entre automatizaciones, flujos y reglas de comentarios. Pausa una o pasa al plan pagado para tener todas las que quieras."
   },
   "billingAdmin": {
     "title": "Plan y créditos",

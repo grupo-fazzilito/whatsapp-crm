@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { AUTOMATION_LIMIT, canActivateAutomation } from '@/lib/billing/automation-limit'
 import { requireWorkspace } from '@/lib/workspace/context'
 import {
   loadStepsTree,
@@ -58,6 +59,8 @@ export async function PATCH(
   if (!existing) {
     return NextResponse.json({ error: 'Not found' }, { status: 404 })
   }
+  // Free plan: at most 2 active automations in total (turning this one on).
+  if (body.is_active === true && !existing.is_active && !(await canActivateAutomation(workspace.id, { kind: 'automation', id }))) return NextResponse.json({ error: AUTOMATION_LIMIT }, { status: 402 })
 
   const update: Record<string, unknown> = {}
   for (const k of [

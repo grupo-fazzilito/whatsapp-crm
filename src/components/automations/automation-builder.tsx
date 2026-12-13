@@ -291,7 +291,7 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
             description: firstIssue.path ? t("automations.builder.issueAt", { path: firstIssue.path }) : undefined,
           })
         } else {
-          toast.error(body?.error ?? t("automations.builder.saveFailed"))
+          toast.error(body?.error === "automation_limit" ? t("billing.automationLimit") : body?.error ?? t("automations.builder.saveFailed"))
         }
         return
       }

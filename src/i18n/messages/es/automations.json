@@ -268,7 +268,7 @@
       "timeZoneHint": "Usamos la zona horaria de tu negocio.",
       "audience": "¿Para quiénes?",
       "noAudience": "Para nadie en particular (solo acciones del negocio)",
-      "audienceHint": "Se ejecuta para cada contacto con esta etiqueta (hasta 200 por vez). Cada mensaje enviado usa créditos.",
+      "audienceHint": "Se ejecuta para cada contacto con esta etiqueta (hasta 200 por vez). Los mensajes fijos no usan créditos; los pasos con IA sí.",
       "noAudienceHint": "Se ejecuta una vez, sin contacto: sirve para webhooks o para crear negocios. Para escribirle a tus clientes, elige una etiqueta.",
       "legacyUnreadable": "No pudimos leer el horario anterior («{value}»). Elige uno nuevo y guarda.",
       "notSet": "Sin horario",

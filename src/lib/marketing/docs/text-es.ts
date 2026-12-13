@@ -359,10 +359,10 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
   // Facturación
   credito: {
     term: "Crédito",
-    short: "La unidad con que se paga el trabajo automático en Whasalia: acciones de la IA, comentarios respondidos, flujos, automatizaciones y recordatorios.",
+    short: "La unidad con que se paga el trabajo de la inteligencia artificial en Whasalia. Flujos, automatizaciones, recordatorios y respuestas fijas a comentarios son gratis.",
     body: [
       "En Whasalia solo se paga lo automático, y se mide en créditos. Atender a mano nunca cuesta nada, sin importar cuántas personas tenga tu equipo.",
-      "Usan créditos: las respuestas y acciones de la IA (respuestas, seguimientos con IA, resúmenes, respuestas sugeridas, transcripción de audios, lectura de imágenes, datos guardados en el CRM), cada comentario respondido automáticamente (medio crédito, siempre: cada dos comentarios se descuenta 1 crédito), cada flujo recorrido por un cliente (1 crédito, sin importar los pasos), cada mensaje de una automatización (1 crédito) y cada recordatorio de cita (1 crédito). La lista completa con el costo de cada acción está en Ajustes → Créditos, en «Cuánto cuesta cada acción».",
+      "Solo usa créditos lo que hace la IA: respuestas y acciones de la IA (respuestas, seguimientos con IA, resúmenes, respuestas sugeridas, datos guardados en el CRM), los comentarios respondidos con IA, la lectura de audios (por cada minuto o fracción), de imágenes (por imagen) y de PDF (por página), las llamadas atendidas por la IA y los mensajes enviados desde el conector MCP o la API. Detectar comentarios, responderlos con texto fijo, los flujos, las automatizaciones y los recordatorios de citas son gratis y siguen funcionando aunque no te queden créditos. La lista completa con el costo de cada acción está en Ajustes → Créditos, en «Cuánto cuesta cada acción».",
       "El plan gratis trae créditos de regalo para probar la IA y el plan mensual incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios). Si se acaban, la IA se pausa y los mensajes llegan a la bandeja para tu equipo.",
     ],
   },
@@ -388,7 +388,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     term: "Plan gratis",
     short: "El plan gratis para siempre de Whasalia: todo el CRM, bandeja compartida y usuarios ilimitados, con 1 cuenta conectada por servicio.",
     body: [
-      "Whasalia tiene un plan gratis sin fecha de fin. Incluye todo el CRM, la bandeja compartida, usuarios ilimitados, reportes, automatizaciones y flujos, y créditos de regalo para probar la IA.",
+      "Whasalia tiene un plan gratis sin fecha de fin. Incluye todo el CRM, la bandeja compartida, usuarios ilimitados, reportes, hasta 2 automatizaciones activas (entre automatizaciones, flujos y reglas de comentarios), que no usan créditos, y créditos de regalo para probar la IA.",
       "Permite 1 cuenta conectada por servicio: 1 WhatsApp, 1 Instagram, 1 página de Facebook, y así con cada canal. Los reportes en PDF también son gratis. Probar tus agentes de IA usa créditos, las difusiones tienen un límite de envíos al mes y el catálogo en PDF lleva la marca de Whasalia. Exportar a CSV, descargar respaldos y el catálogo de WhatsApp son solo del plan pago.",
       "Si los mismos canales se conectan en varias cuentas para recibir más créditos gratis, Whasalia puede retirar los créditos de esas cuentas. Lo ves en el aviso «Créditos retirados».",
       "Es ideal para empezar. Cuando necesites más cuentas o más créditos de IA, te pasas al plan mensual.",
@@ -636,7 +636,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "Los recordatorios reducen las inasistencias.",
       "En Whasalia se configuran en Automatizaciones → Recordatorios: agregas los que quieras (hasta 10) y eliges cuánto antes sale cada uno, de 30 minutos a 48 horas, de media hora en media hora; puedes eliminar cualquiera y escribir su propio texto. Al empezar vienen «24 horas antes», «4 horas antes» y «2 horas antes». Se envían solos antes de cada cita confirmada o pendiente; si se agenda con poca anticipación, solo sale el más cercano. «Confirmo» marca la asistencia y «Cambiar fecha» le deja al cliente elegir otro horario. Si el cliente no escribió en las últimas 24 horas, sale con una plantilla aprobada de WhatsApp.",
-      "Cada recordatorio enviado usa 1 crédito.",
+      "Los recordatorios son gratis: no usan créditos.",
     ],
   },
   "google-calendar": {
@@ -709,7 +709,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "Un flujo (o chatbot de botones) lleva al cliente por opciones predefinidas.",
       "En Whasalia se crean en Automatizaciones → Flujos, desde una plantilla o desde cero, en un editor visual de pasos; la sección está en Beta. Funcionan en WhatsApp, Instagram, Messenger, Telegram y el chat web, con botones, listas o un menú de texto numerado. Se activa con una palabra clave, con el primer mensaje del cliente o solo de forma manual. Puedes ver las últimas ejecuciones con el registro de cada paso.",
-      "Cada flujo recorrido por un cliente usa 1 crédito, sin importar cuántos pasos tenga.",
+      "Los flujos son gratis: no usan créditos, salvo los pasos que usan IA.",
     ],
   },
   "respuesta-automatica-a-comentarios": {
@@ -718,7 +718,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "Muchas ventas empiezan con un «¿precio?» en un comentario. Responderlos a tiempo y llevarlos al privado es clave.",
       "En Whasalia se configuran en Automatizaciones → Comentarios con reglas: para cualquier comentario o uno con una palabra clave, en una publicación o en todas. Whasalia responde el comentario con uno de los textos que escribiste, elegido al azar, y le escribe por privado a la persona; la conversación sigue en la bandeja. Cada persona recibe respuesta una sola vez por publicación. También puedes ver los comentarios de tus publicaciones y responderlos a mano, sin costo.",
-      "Cada comentario respondido automáticamente usa medio crédito, siempre, también en el plan mensual: cada dos comentarios se descuenta 1 crédito.",
+      "Responder con texto fijo es gratis, con o sin plan. Si activas «Responder con IA», la IA escribe cada respuesta según el comentario y usa créditos por comentario; sin créditos se envía tu texto fijo.",
     ],
   },
   // Reportes
@@ -920,7 +920,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "Muchos clientes prefieren mandar audios. Transcribirlos permite leerlos rápido y que la IA los entienda.",
       "En Whasalia, la opción «Transcribir audios entrantes automáticamente» viene activada: cada nota de voz que llega se convierte en texto. También puedes pulsar «Transcribir» en un audio y luego «Ver transcripción». Solo los administradores cambian la opción, en «Ajustes del asistente IA», dentro de «Resumir» en cualquier chat.",
-      "Cada audio transcrito usa créditos. Ver de nuevo una transcripción ya hecha no vuelve a usarlos.",
+      "Cada audio transcrito usa créditos por cada minuto o fracción. Ver de nuevo una transcripción ya hecha no vuelve a usarlos.",
     ],
   },
   "pausa-de-la-ia": {
@@ -1302,7 +1302,7 @@ export const HELP_ES: Record<string, HelpText> = {
       {
         heading: "Qué incluye la cuenta gratis",
         paragraphs: [
-          "El plan gratis no vence. Incluye todo el CRM, la bandeja compartida, usuarios ilimitados, reportes, automatizaciones y flujos, 1 cuenta conectada por servicio y créditos de regalo para probar la IA.",
+          "El plan gratis no vence. Incluye todo el CRM, la bandeja compartida, usuarios ilimitados, reportes, hasta 2 automatizaciones activas (entre automatizaciones, flujos y reglas de comentarios), que no usan créditos, 1 cuenta conectada por servicio y créditos de regalo para probar la IA.",
         ],
       },
       {
@@ -1448,7 +1448,7 @@ export const HELP_ES: Record<string, HelpText> = {
           "Desde la bandeja envías texto, imágenes, videos, audios y PDF de hasta 16 MB, y puedes reaccionar a los mensajes. Instagram muestra el texto tal cual, sin negritas.",
           "Los mensajes con opciones, como el menú de bienvenida, se ven como respuestas rápidas (hasta 13); con más opciones, como un menú numerado.",
           "Si el cliente llega desde un anuncio o un enlace de campaña, Whasalia guarda ese origen en el contacto.",
-          "Comentarios: en Automatizaciones → Comentarios creas reglas que responden los comentarios de tus publicaciones y le escriben por privado a quien comentó. El mensaje privado se envía una sola vez por comentario, dentro de los 7 días (regla de Meta). Cada comentario respondido automáticamente usa medio crédito.",
+          "Comentarios: en Automatizaciones → Comentarios creas reglas que responden los comentarios de tus publicaciones y le escriben por privado a quien comentó. El mensaje privado se envía una sola vez por comentario, dentro de los 7 días (regla de Meta). Responder con texto fijo es gratis; con «Responder con IA», cada comentario respondido usa créditos.",
         ],
       },
       {
@@ -1519,7 +1519,7 @@ export const HELP_ES: Record<string, HelpText> = {
           "Desde la bandeja envías texto, imágenes, videos, audios y PDF de hasta 16 MB. Messenger muestra el texto tal cual, sin negritas. En Messenger no se puede reaccionar a los mensajes desde Whasalia.",
           "Los mensajes con opciones, como el menú de bienvenida, se ven como respuestas rápidas (hasta 13); con más opciones, como un menú numerado.",
           "Si el cliente llega desde un anuncio o un enlace de campaña, Whasalia guarda ese origen en el contacto.",
-          "Comentarios: en Automatizaciones → Comentarios creas reglas que responden los comentarios de tus publicaciones de Facebook y le escriben por privado a quien comentó. El mensaje privado se envía una sola vez por comentario, dentro de los 7 días (regla de Meta). Cada comentario respondido automáticamente usa medio crédito.",
+          "Comentarios: en Automatizaciones → Comentarios creas reglas que responden los comentarios de tus publicaciones de Facebook y le escriben por privado a quien comentó. El mensaje privado se envía una sola vez por comentario, dentro de los 7 días (regla de Meta). Responder con texto fijo es gratis; con «Responder con IA», cada comentario respondido usa créditos.",
         ],
       },
       {
@@ -2463,9 +2463,9 @@ export const HELP_ES: Record<string, HelpText> = {
       {
         heading: "Cuánto cuesta",
         bullets: [
-          "Cada mensaje enviado por una automatización: 1 crédito.",
-          "Cada flujo recorrido por un cliente: 1 crédito, sin importar cuántos pasos tenga.",
-          "Cada comentario respondido automáticamente: medio crédito, siempre.",
+          "Los mensajes de las automatizaciones son gratis.",
+          "Los flujos son gratis, sin importar cuántos clientes los recorran ni cuántos pasos tengan.",
+          "Responder comentarios con texto fijo es gratis; con IA, cada comentario respondido usa créditos.",
           "Los pasos con IA usan créditos de IA.",
         ],
       },
@@ -2556,11 +2556,11 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Qué gasta créditos",
         paragraphs: ["Solo el trabajo automático. Las respuestas de las personas nunca cuestan nada. La lista completa, con lo que usaste este mes, está en Ajustes → Créditos."],
         bullets: [
-          "Acciones de la IA: respuestas, seguimientos con IA, resúmenes, respuestas sugeridas, transcripción de audios, lectura de imágenes y datos guardados en el CRM.",
-          "Cada comentario respondido automáticamente: medio crédito, siempre.",
-          "Cada flujo recorrido por un cliente: 1 crédito.",
-          "Cada mensaje de una automatización: 1 crédito.",
-          "Cada recordatorio de cita: 1 crédito.",
+          "Acciones de la IA: respuestas, seguimientos con IA, resúmenes, respuestas sugeridas y datos guardados en el CRM.",
+          "Responder comentarios con texto fijo es gratis; con IA, cada comentario respondido usa créditos.",
+          "Lectura de audios con IA: por cada minuto o fracción. Lectura de imágenes: por imagen. Lectura de PDF: por página.",
+          "Comentarios respondidos con IA (con texto fijo son gratis).",
+          "Flujos, automatizaciones y recordatorios de citas: gratis.",
           "En el plan gratis, cada pregunta a Marian: 1 crédito.",
         ],
       },
@@ -3798,7 +3798,7 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Plantilla y créditos",
         paragraphs: [
           "Si el cliente no escribió en las últimas 24 horas, el recordatorio sale con una plantilla de WhatsApp aprobada por Meta, con los mismos dos botones. Whasalia la crea y la envía a revisión sola; ves su estado en la misma página.",
-          "Cada recordatorio enviado cuesta 1 crédito. Si uno no sale, la cita muestra el motivo.",
+          "Los recordatorios son gratis. Si uno no sale, la cita muestra el motivo.",
         ],
       },
     ],
@@ -4077,7 +4077,7 @@ export const HELP_ES: Record<string, HelpText> = {
       {
         heading: "Créditos",
         paragraphs: [
-          "Cada vez que un cliente recorre un flujo se cobran créditos una sola vez, sin importar cuántos pasos tenga.",
+          "Los flujos son gratis: recorrerlos no usa créditos. Solo los pasos con IA usan créditos.",
         ],
       },
     ],
@@ -4317,7 +4317,7 @@ export const HELP_ES: Record<string, HelpText> = {
         bullets: [
           "Respuestas y seguimientos de la IA, y sus acciones en el CRM: datos guardados, negocios, etiquetas, tareas o notas.",
           "Herramientas de la bandeja: resumen de conversación, respuesta sugerida, transcripción de audio y lectura de imagen o PDF.",
-          "Comentarios respondidos automáticamente, recordatorios de citas, mensajes de automatizaciones y cada flujo recorrido por un cliente (1 vez, sin importar cuántos pasos tenga).",
+          "Comentarios respondidos con IA. Los flujos, las automatizaciones, los recordatorios y las respuestas fijas a comentarios son gratis.",
           "Textos de publicaciones escritos con IA y mensajes enviados desde el Conector MCP o por la API.",
           "Mensajes de prueba de un agente y preguntas a Marian: con el plan mensual dicen «Gratis con tu plan».",
         ],

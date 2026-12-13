@@ -359,10 +359,10 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
   // Billing
   credito: {
     term: "Credit",
-    short: "The unit used to pay for automatic work in Whasalia: AI actions, auto-answered comments, flows, automations and reminders.",
+    short: "The unit used to pay for artificial intelligence work in Whasalia. Flows, automations, reminders and fixed comment replies are free.",
     body: [
       "In Whasalia you only pay for what's automatic, and it's measured in credits. Answering by hand never costs anything, however many people are on your team.",
-      "Credits are used by: AI replies and actions (replies, AI follow-ups, summaries, suggested replies, audio transcription, image reading, data saved to the CRM), each automatically answered comment (half a credit, always: every two comments take 1 credit), each flow run by a customer (1 credit, however many steps), each automation message (1 credit) and each appointment reminder (1 credit). The full list with each action's cost is in Settings → Credits, under “What each action costs”.",
+      "Only what the AI does uses credits: AI replies and actions (replies, AI follow-ups, summaries, suggested replies, data saved to the CRM), comments answered with AI, reading audio (per minute or part of one), images (per image) and PDFs (per page), calls answered by the AI and messages sent from the MCP connector or the API. Detecting comments, answering them with a fixed text, flows, automations and appointment reminders are free and keep working even with no credits left. The full list with each action's cost is in Settings → Credits, under “What each action costs”.",
       "The free plan includes welcome credits to try the AI and the monthly plan includes a bundle of credits each month (the current amount is on the Pricing page). If they run out, the AI pauses and messages reach the inbox for your team.",
     ],
   },
@@ -388,7 +388,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     term: "Free plan",
     short: "Whasalia's free-forever plan: the whole CRM, shared inbox and unlimited users, with 1 connected account per service.",
     body: [
-      "Whasalia has a free plan with no end date. It includes the whole CRM, the shared inbox, unlimited users, reports, automations and flows, plus welcome credits to try the AI.",
+      "Whasalia has a free plan with no end date. It includes the whole CRM, the shared inbox, unlimited users, reports, up to 2 active automations (across automations, flows and comment rules), which use no credits, plus welcome credits to try the AI.",
       "It allows 1 connected account per service: 1 WhatsApp, 1 Instagram, 1 Facebook page, and so on for each channel. PDF reports are free too. Testing your AI agents uses credits, broadcasts have a monthly sending limit and the PDF catalog carries the Whasalia mark. CSV exports, backups and the WhatsApp catalog are for the paid plan only.",
       "If the same channels are connected in several accounts to get more free credits, Whasalia may remove those accounts' credits. You see it in the “Credits removed” notice.",
       "It's ideal to get started. When you need more accounts or more AI credits, you move to the monthly plan.",
@@ -636,7 +636,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "Reminders reduce no-shows.",
       "In Whasalia they're set up in Automations → Reminders: add the ones you want (up to 10) and choose how long before each goes out, from 30 minutes to 48 hours, in half-hour steps; you can remove any and write its own text. You start with “24 hours before”, “4 hours before” and “2 hours before”. They're sent by themselves before each confirmed or pending appointment; when booked at short notice, only the closest one goes out. “I confirm” confirms attendance and “Change date” lets the customer pick another time. If the customer hasn't written in the last 24 hours, it goes out as an approved WhatsApp template.",
-      "Each reminder sent uses 1 credit.",
+      "Reminders are free: they use no credits.",
     ],
   },
   "google-calendar": {
@@ -709,7 +709,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "A flow (or button chatbot) takes the customer through predefined options.",
       "In Whasalia you create them in Automations → Flows, from a template or from scratch, in a visual step editor; the section is in Beta. They work on WhatsApp, Instagram, Messenger, Telegram and the web chat, with buttons, lists or a numbered text menu. It starts with a keyword, with the customer's first message, or only manually. You can see the latest runs with a log of each step.",
-      "Each flow run by a customer uses 1 credit, however many steps it has.",
+      "Flows are free: they use no credits, except for steps that use AI.",
     ],
   },
   "respuesta-automatica-a-comentarios": {
@@ -718,7 +718,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "Many sales start with a “price?” in a comment. Answering on time and moving it to a private chat is key.",
       "In Whasalia you set them up in Automations → Comments with rules: for any comment or one with a keyword, on one post or all of them. Whasalia replies to the comment with one of the texts you wrote, picked at random, and sends the person a private message; the conversation continues in the inbox. Each person gets a reply once per post. You can also see your posts' comments and answer them by hand at no cost.",
-      "Each automatically answered comment uses half a credit, always, also on the monthly plan: every two comments take 1 credit.",
+      "Replying with a fixed text is free, with or without a plan. If you turn on “Reply with AI”, the AI writes each reply from the comment and uses credits per comment; without credits your fixed text is sent.",
     ],
   },
   // Reports
@@ -920,7 +920,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "Many customers prefer sending voice notes. Transcribing them lets you read them quickly and lets the AI understand them.",
       "In Whasalia, “Transcribe incoming voice notes automatically” is on by default: every incoming voice note becomes text. You can also press “Transcribe” on an audio and then “Show transcript”. Only admins change the option, in “AI assistant settings”, inside “Summarize” in any chat.",
-      "Each transcribed audio uses credits. Viewing a transcript that already exists doesn't use them again.",
+      "Each transcribed audio uses credits per minute or part of one. Viewing a transcript that already exists doesn't use them again.",
     ],
   },
   "pausa-de-la-ia": {
@@ -1302,7 +1302,7 @@ export const HELP_EN: Record<string, HelpText> = {
       {
         heading: "What the free account includes",
         paragraphs: [
-          "The free plan doesn't expire. It includes the whole CRM, the shared inbox, unlimited users, reports, automations and flows, 1 connected account per service and welcome credits to try the AI.",
+          "The free plan doesn't expire. It includes the whole CRM, the shared inbox, unlimited users, reports, up to 2 active automations (across automations, flows and comment rules), which use no credits, 1 connected account per service and welcome credits to try the AI.",
         ],
       },
       {
@@ -1448,7 +1448,7 @@ export const HELP_EN: Record<string, HelpText> = {
           "From the inbox you send text, images, videos, audio and PDFs up to 16 MB, and you can react to messages. Instagram shows text as is, without bold.",
           "Messages with options, such as the welcome menu, show as quick replies (up to 13); with more options, as a numbered menu.",
           "If the customer comes from an ad or a campaign link, Whasalia saves that source on the contact.",
-          "Comments: in Automations → Comments you create rules that answer the comments on your posts and message the person who commented privately. The private message is sent only once per comment, within 7 days (a Meta rule). Each automatically answered comment uses half a credit.",
+          "Comments: in Automations → Comments you create rules that answer the comments on your posts and message the person who commented privately. The private message is sent only once per comment, within 7 days (a Meta rule). Replying with a fixed text is free; with “Reply with AI”, each answered comment uses credits.",
         ],
       },
       {
@@ -1519,7 +1519,7 @@ export const HELP_EN: Record<string, HelpText> = {
           "From the inbox you send text, images, videos, audio and PDFs up to 16 MB. Messenger shows text as is, without bold. On Messenger you can't react to messages from Whasalia.",
           "Messages with options, such as the welcome menu, show as quick replies (up to 13); with more options, as a numbered menu.",
           "If the customer comes from an ad or a campaign link, Whasalia saves that source on the contact.",
-          "Comments: in Automations → Comments you create rules that answer the comments on your Facebook posts and message the person who commented privately. The private message is sent only once per comment, within 7 days (a Meta rule). Each automatically answered comment uses half a credit.",
+          "Comments: in Automations → Comments you create rules that answer the comments on your Facebook posts and message the person who commented privately. The private message is sent only once per comment, within 7 days (a Meta rule). Replying with a fixed text is free; with “Reply with AI”, each answered comment uses credits.",
         ],
       },
       {
@@ -2463,9 +2463,9 @@ export const HELP_EN: Record<string, HelpText> = {
       {
         heading: "What it costs",
         bullets: [
-          "Each message sent by an automation: 1 credit.",
-          "Each flow run by a customer: 1 credit, however many steps it has.",
-          "Each automatically answered comment: half a credit, always.",
+          "Automation messages are free.",
+          "Flows are free, however many customers go through them and however many steps they have.",
+          "Answering comments with a fixed text is free; with AI, each answered comment uses credits.",
           "Steps with AI use AI credits.",
         ],
       },
@@ -2556,11 +2556,11 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "What uses credits",
         paragraphs: ["Only automatic work. Replies from people never cost anything. The full list, with what you used this month, is in Settings → Credits."],
         bullets: [
-          "AI actions: replies, AI follow-ups, summaries, suggested replies, audio transcription, image reading and data saved to the CRM.",
-          "Each automatically answered comment: half a credit, always.",
-          "Each flow run by a customer: 1 credit.",
-          "Each automation message: 1 credit.",
-          "Each appointment reminder: 1 credit.",
+          "AI actions: replies, AI follow-ups, summaries, suggested replies and data saved to the CRM.",
+          "Answering comments with a fixed text is free; with AI, each answered comment uses credits.",
+          "Audio read by the AI: per minute or part of one. Images: per image. PDFs: per page.",
+          "Comments answered with AI (with a fixed text they are free).",
+          "Flows, automations and appointment reminders: free.",
           "On the free plan, each question to Marian: 1 credit.",
         ],
       },
@@ -3798,7 +3798,7 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Template and credits",
         paragraphs: [
           "If the customer hasn't written in the last 24 hours, the reminder goes out with a Meta-approved WhatsApp template, with the same two buttons. Whasalia creates it and sends it for review by itself; you see its status on the same page.",
-          "Each reminder sent costs 1 credit. If one doesn't go out, the appointment shows the reason.",
+          "Reminders are free. If one doesn't go out, the appointment shows the reason.",
         ],
       },
     ],
@@ -4077,7 +4077,7 @@ export const HELP_EN: Record<string, HelpText> = {
       {
         heading: "Credits",
         paragraphs: [
-          "Each time a customer goes through a flow, credits are charged once, however many steps it has.",
+          "Flows are free: going through them uses no credits. Only steps with AI use credits.",
         ],
       },
     ],
@@ -4317,7 +4317,7 @@ export const HELP_EN: Record<string, HelpText> = {
         bullets: [
           "AI replies and follow-ups, and its actions in the CRM: saved data, deals, tags, tasks or notes.",
           "Inbox tools: conversation summary, suggested reply, audio transcription and image or PDF reading.",
-          "Automatically answered comments, appointment reminders, automation messages and each flow a customer goes through (once, however many steps it has).",
+          "Comments answered with AI. Flows, automations, reminders and fixed comment replies are free.",
           "Post captions written by AI and messages sent from the MCP connector or through the API.",
           "Agent test messages and questions to Marian: on the monthly plan they say “Free with your plan”.",
         ],

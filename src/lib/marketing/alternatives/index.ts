@@ -39,7 +39,7 @@ export const WHASALIA: Record<FeatureKey, Cell> = {
   messenger: yes(),
   telegram: yes('Bot y cuenta de Telegram Business', 'Bot and Telegram Business account'),
   webchat: yes(),
-  comment_autoreply: yes(),
+  comment_autoreply: yes('Gratis con texto fijo; con IA usa créditos', 'Free with a fixed text; with AI it uses credits'),
   shared_inbox: yes(),
   ai_agent: yes('Se paga con créditos', 'Paid with credits'),
   crm_pipeline: yes(),
@@ -47,7 +47,7 @@ export const WHASALIA: Record<FeatureKey, Cell> = {
   bookings: yes(),
   store: yes('Tienda en línea y catálogo en PDF', 'Online store and PDF catalog'),
   api: yes('API REST y conector MCP', 'REST API and MCP connector'),
-  free_plan: yes('1 cuenta por servicio', '1 account per service'),
+  free_plan: yes('1 cuenta por servicio y 2 automatizaciones activas', '1 account per service and 2 active automations'),
   local_currency_pen: yes('Pago con tarjeta vía Culqi', 'Card payments via Culqi'),
   spanish: yes(),
 }
@@ -99,7 +99,7 @@ export const ALT_UI = {
       },
       {
         q: '¿Whasalia es gratis?',
-        a: 'Sí, hay un plan gratis para siempre con 1 cuenta por servicio. El plan pagado da cuentas ilimitadas y créditos para la IA y las respuestas automáticas, y se paga en soles con tarjeta en Perú, o con créditos prepagados en dólares (pagados en bolívares con Mispidi) en Venezuela.',
+        a: 'Sí, hay un plan gratis para siempre con 1 cuenta por servicio y 2 automatizaciones activas; las automatizaciones tradicionales no usan créditos. El plan pagado da cuentas y automatizaciones ilimitadas y créditos para la IA, y se paga en soles con tarjeta en Perú, o con créditos prepagados en dólares (pagados en bolívares con Mispidi) en Venezuela.',
       },
       {
         q: '¿Necesito saber programar?',
@@ -146,7 +146,7 @@ export const ALT_UI = {
       },
       {
         q: 'Is Whasalia free?',
-        a: 'Yes, there is a free-forever plan with 1 account per service. The paid plan gives unlimited accounts and credits for AI and automatic replies, and is paid in soles by card in Peru, or with prepaid credits in dollars (paid in bolívares through Mispidi) in Venezuela.',
+        a: 'Yes, there is a free-forever plan with 1 account per service and 2 active automations; traditional automations use no credits. The paid plan gives unlimited accounts and automations and credits for the AI, and is paid in soles by card in Peru, or with prepaid credits in dollars (paid in bolívares through Mispidi) in Venezuela.',
       },
       {
         q: 'Do I need to know how to code?',

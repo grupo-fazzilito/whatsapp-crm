@@ -27,7 +27,7 @@
       },
       "comments": {
         "name": "Respuestas automáticas a comentarios",
-        "desc": "Cuando alguien comenta «precio» o «info» en tus publicaciones de Facebook o Instagram, Whasalia responde el comentario al instante y le escribe por privado; la conversación sigue en tu bandeja. Cada comentario respondido usa medio crédito."
+        "desc": "Cuando alguien comenta «precio» o «info» en tus publicaciones de Facebook, Instagram o TikTok, Whasalia responde el comentario al instante y le escribe por privado; la conversación sigue en tu bandeja. Con texto fijo es gratis; si prefieres que la IA escriba cada respuesta, usa créditos."
       },
       "broadcasts": {
         "name": "Difusiones con plantillas",
@@ -222,13 +222,14 @@
       "mcp": "Conector MCP para Claude, ChatGPT y Cursor, con los permisos de cada persona: leer y configurar es gratis; cada mensaje enviado desde el conector usa 1 crédito",
       "store": "Tienda en línea y catálogo en PDF para descargar y compartir. El PDF lleva la marca «Generado por Whasalia.com»",
       "integrations": "Integraciones incluidas:",
-      "description": "Para empezar a atender y vender por WhatsApp, Instagram, Messenger, Telegram y chat web desde una sola bandeja, con CRM, tienda en línea y catálogo. Sin tarjeta y sin vencimiento."
+      "description": "Para empezar a atender y vender por WhatsApp, Instagram, Messenger, Telegram y chat web desde una sola bandeja, con CRM, tienda en línea y catálogo. Sin tarjeta y sin vencimiento.",
+      "automationsLimit": "Hasta {n} automatizaciones activas (entre automatizaciones, flujos y reglas de comentarios), sin gastar créditos"
     },
     "features": {
       "channels": "Bandeja compartida para WhatsApp, Instagram, Messenger, Telegram y chat web",
       "crm": "Contactos, embudos de venta, etiquetas y tareas",
-      "automations": "Flujos, automatizaciones y difusiones con plantillas aprobadas por Meta",
-      "comments": "Respuestas automáticas a comentarios de Facebook e Instagram, {cost} crédito por comentario",
+      "automations": "Flujos, automatizaciones y difusiones con plantillas aprobadas por Meta, sin gastar créditos",
+      "comments": "Respuestas automáticas a comentarios de Facebook, Instagram y TikTok: gratis con texto fijo; con IA, {cost} crédito por comentario",
       "faqBot": "Bot de preguntas frecuentes con menús numerados, sin gastar créditos",
       "commerce": "Catálogo, pedidos y reservas",
       "calendars": "Google Calendar y Calendly para tus citas",
@@ -243,10 +244,19 @@
     },
     "costs": {
       "title": "¿Qué consume créditos?",
-      "subtitle": "Solo las acciones de IA, los comentarios respondidos automáticamente, cada cliente que recorre un flujo (1 vez por recorrido, sin importar sus pasos), los mensajes de tus automatizaciones y los enviados desde el conector MCP o la API. Todo lo demás es gratis.",
+      "subtitle": "Solo la inteligencia artificial: respuestas de tus agentes, comentarios respondidos con IA, lectura de audios, imágenes y PDF, llamadas atendidas por la IA y mensajes enviados desde el conector MCP o la API. Las automatizaciones tradicionales y las respuestas fijas son gratis.",
       "action": "Acción",
       "cost": "Costo",
-      "free": "Si te quedas sin créditos, tus agentes de IA, las respuestas a comentarios, los flujos y las automatizaciones se pausan, y los mensajes llegan a la bandeja para que tu equipo responda. Nada más se detiene."
+      "free": "Si te quedas sin créditos solo se pausa la IA: los flujos, las automatizaciones y las respuestas fijas a comentarios siguen funcionando, y los mensajes llegan a la bandeja para que tu equipo responda. Los cargos de Meta (plantillas de WhatsApp) son aparte.",
+      "freeTitle": "Gratis, con o sin créditos",
+      "freeRows": {
+        "r1": "Detectar comentarios y palabras clave en Instagram, Facebook y TikTok",
+        "r2": "Responder comentarios con texto fijo y enviar el mensaje privado",
+        "r3": "Lanzar y recorrer flujos, con sus reglas y condiciones",
+        "r4": "Automatizaciones, secuencias y mensajes directos automáticos sin IA",
+        "r5": "Recordatorios de citas",
+        "r6": "Recibir mensajes y atender conversaciones en el CRM"
+      }
     },
     "metaFees": "Los mensajes de plantilla de WhatsApp los cobra Meta directamente a tu cuenta de WhatsApp Business, según sus tarifas oficiales. Whasalia no añade recargo.",
     "region": {
@@ -256,7 +266,7 @@
     },
     "sub": {
       "perMonth": "/ mes por {n} créditos · incluye IGV",
-      "credits": "{n} créditos al mes para la IA y las respuestas a comentarios",
+      "credits": "{n} créditos al mes para la IA",
       "accounts": "Cuentas ilimitadas de cada servicio",
       "extra": "Si se acaban, la IA sigue: {price} por cada {n} créditos adicionales (incluye IGV), solo lo que uses",
       "limit": "Tú eliges el límite de consumo extra; se cobra en la factura del mes siguiente",
@@ -266,10 +276,11 @@
       "mcp": "Conector MCP para Claude, ChatGPT y Cursor para todo el equipo: cada mensaje enviado desde el conector o la API usa 1 crédito",
       "store": "Tienda en línea y catálogo en PDF sin marca de agua",
       "integrations": "Todas las integraciones:",
-      "description": "Suscripción mensual para negocios que quieren crecer: incluye {n} créditos de IA cada mes para tus agentes y respuestas automáticas, cuentas ilimitadas de cada servicio, difusiones ilimitadas y catálogo en PDF sin marca de agua.",
+      "description": "Suscripción mensual para negocios que quieren crecer: incluye {n} créditos de IA cada mes para tus agentes, cuentas ilimitadas de cada servicio, automatizaciones ilimitadas, difusiones ilimitadas y catálogo en PDF sin marca de agua.",
       "breakdown": "{base} + IGV {igv}",
       "cta": "Suscribirme · {price}/mes",
-      "playground": "Prueba tus agentes de IA gratis y sin límite, sin gastar créditos"
+      "playground": "Prueba tus agentes de IA gratis y sin límite, sin gastar créditos",
+      "automations": "Automatizaciones, flujos y reglas de comentarios ilimitados, sin gastar créditos"
     },
     "country": {
       "label": "Precios para",

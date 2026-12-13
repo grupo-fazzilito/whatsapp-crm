@@ -1,4 +1,5 @@
 import { tiktokSandbox } from '@/lib/tiktok/config'
+import { AUTOMATION_LIMIT, canActivateAutomation } from '@/lib/billing/automation-limit'
 import { NextResponse } from 'next/server'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { isUuid } from '@/lib/workspace/constants'
@@ -25,6 +26,7 @@ export async function POST(request: Request) {
   const fitted = await fitRuleToChannel(workspace.id, parsed.rule)
   if (!fitted.ok) return NextResponse.json({ error: fitted.error }, { status: 400 })
   const { rule } = fitted
+  if (rule.enabled && !(await canActivateAutomation(workspace.id))) return NextResponse.json({ error: AUTOMATION_LIMIT }, { status: 402 })
   const last = await db.comment_rules.findFirst({ orderBy: { position: 'desc' }, select: { position: true } })
   const created = await db.comment_rules.create({
     data: { ...rule, post_id: rule.channel_id ? rule.post_id : null, workspace_id: workspace.id, position: (last?.position ?? -1) + 1, created_by: user.id },

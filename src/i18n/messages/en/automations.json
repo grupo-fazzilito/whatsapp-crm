@@ -268,7 +268,7 @@
       "timeZoneHint": "We use your business time zone.",
       "audience": "For whom?",
       "noAudience": "No one in particular (business actions only)",
-      "audienceHint": "Runs for each contact with this tag (up to 200 each time). Every message sent uses credits.",
+      "audienceHint": "Runs for each contact with this tag (up to 200 each time). Fixed messages use no credits; AI steps do.",
       "noAudienceHint": "Runs once, without a contact: good for webhooks or creating deals. To message your customers, choose a tag.",
       "legacyUnreadable": "We could not read the previous schedule (\"{value}\"). Choose a new one and save.",
       "notSet": "No schedule",

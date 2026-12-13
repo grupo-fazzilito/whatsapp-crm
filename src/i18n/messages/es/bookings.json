@@ -308,7 +308,7 @@
       "error": {
         "off": "No hay recordatorios activos.",
         "no_contact": "La cita no tiene un contacto.",
-        "no_credits": "No hay créditos suficientes: los recordatorios cuestan 1 crédito.",
+        "no_credits": "No hay créditos suficientes para enviar el recordatorio.",
         "no_channel": "El contacto no tiene un canal conectado para escribirle.",
         "window_closed": "Pasaron más de 24 horas desde el último mensaje del cliente y este canal no admite plantillas.",
         "template_missing": "Pasaron más de 24 horas desde el último mensaje del cliente y la plantilla de recordatorio todavía no se creó en Meta.",
@@ -321,7 +321,7 @@
         "tab": "Recordatorios",
         "title": "Recordatorios de {bookings}",
         "description": "Se envían solos antes de cada {booking} (confirmados o pendientes) con dos botones: «Confirmo», que marca la asistencia como confirmada, y «Cambiar fecha», que le muestra al cliente los horarios libres para elegir otro; al elegirlo, el horario anterior se cancela solo.",
-        "cost": "Cada recordatorio enviado cuesta 1 crédito.",
+        "cost": "Los recordatorios son gratis: no usan créditos.",
         "kindHelp": "Elige cuánto antes sale cada recordatorio, de 30 minutos a 48 horas. Si se agenda con poca anticipación, solo sale el recordatorio más cercano.",
         "customText": "Texto propio (opcional)",
         "defaultText": "Vacío = texto predeterminado:",

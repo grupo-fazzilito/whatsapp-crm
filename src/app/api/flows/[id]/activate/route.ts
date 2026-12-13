@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { AUTOMATION_LIMIT, canActivateAutomation } from '@/lib/billing/automation-limit'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { validateFlowForActivation } from '@/lib/flows/validate'
 
@@ -45,6 +46,8 @@ export async function POST(
     return NextResponse.json({ error: 'Not found' }, { status: 404 })
   }
 
+  // Free plan: at most 2 active automations in total.
+  if (status === 'active' && !(await canActivateAutomation(workspace.id, { kind: 'flow', id }))) return NextResponse.json({ error: AUTOMATION_LIMIT }, { status: 402 })
   if (status === 'active') {
     // Re-load with the full payload the validator needs.
     const [flow, nodes, agents] = await Promise.all([

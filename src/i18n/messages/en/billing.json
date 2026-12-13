@@ -23,7 +23,7 @@
     },
     "tab": "Credits",
     "title": "AI credits",
-    "subtitle": "Your AI agents and comment replies spend credits. The monthly plan gives you new credits every month.",
+    "subtitle": "Only what the AI does spends credits: your agents' replies, comments answered with AI and reading audio, images and PDFs. Flows, automations and fixed replies are free.",
     "balance": "Available credits",
     "approxReplies": "≈ {n} AI replies",
     "nextExpiry": "{credits} credits expire on {date}",
@@ -37,9 +37,9 @@
       "followup": "AI follow-up",
       "summary": "Conversation summary",
       "suggest": "Suggested reply",
-      "transcription": "Audio transcription",
-      "vision": "Image or PDF reading",
-      "comment_reply": "Automatically answered comment",
+      "transcription": "Audio read by the AI (per minute or part of one)",
+      "vision": "Image read by the AI (per image) or PDF (per page)",
+      "comment_reply": "Comment answered with AI",
       "unit": "{n} credit(s)",
       "playground": "Agent test message",
       "reminder": "Appointment reminder sent",
@@ -48,10 +48,11 @@
       "call_minute": "Minute of a call answered by the AI",
       "mcp_reply": "Message sent from the MCP connector (Claude, ChatGPT…)",
       "api_reply": "Message sent through the API",
-      "automation_message": "Flow a customer goes through (once, however many steps it has) or message sent by an automation",
+      "automation_message": "Flow or automation message without AI",
       "assistant": "Question to Marian, your assistant (free with a plan)",
       "usedThisMonth": "{n} used this month",
-      "freeOnPlan": "Free with your plan"
+      "freeOnPlan": "Free with your plan",
+      "free": "Free"
     },
     "account": {
       "title": "Billing details",
@@ -138,7 +139,8 @@
       "next": "You can keep using the platform. With the paid plan you get your credits every month and nothing is removed.",
       "ok": "Got it",
       "subscribe": "See the plan"
-    }
+    },
+    "automationLimit": "The free plan allows 2 active automations in total, across automations, flows and comment rules. Pause one or move to the paid plan to have as many as you want."
   },
   "billingAdmin": {
     "title": "Plan and credits",

@@ -2,7 +2,7 @@
   "comments": {
     "tab": "Comments",
     "title": "Comment replies",
-    "subtitle": "When someone comments on your Instagram or Facebook posts (any comment, or one with a keyword), Whasalia replies to the comment and messages them privately. The conversation continues in the inbox. Each answered comment uses credits.",
+    "subtitle": "When someone comments on your Instagram or Facebook posts (any comment, or one with a keyword), Whasalia replies to the comment and messages them privately. The conversation continues in the inbox. Replying with a fixed text is free; replying with AI uses credits.",
     "newRule": "New rule",
     "noChannels": "Connect your Instagram account or Facebook page in Channels to use comment replies.",
     "goChannels": "Go to Channels",
@@ -64,17 +64,21 @@
       "onePerPerson": "Each person gets a reply once per post.",
       "errors": {
         "name": "Give the rule a name.",
-        "reply": "Write a public reply or a private message.",
+        "reply": "Write a public reply or a private message, or turn on \"Reply with AI\".",
         "too_long": "The private message is too long (max 2,000 characters).",
         "channel": "That account is no longer connected.",
         "generic": "Couldn't save. Try again.",
         "keywords": "Enter at least one keyword, or choose \"All comments\".",
-        "reply_tiktok": "On TikTok, write at least one public reply.",
+        "reply_tiktok": "On TikTok write at least one public reply or turn on \"Reply with AI\".",
         "too_long_tiktok": "On TikTok, each public reply can be up to 1,200 characters."
       },
       "publicPlaceholderTiktok": "Hi {name}! It's $59. Message us on WhatsApp to book 😊",
       "tiktokNoPrivate": "On TikTok, replies are public only, under the comment (up to 1,200 characters). TikTok doesn't allow private messages from a comment.",
-      "privateHelpAll": "Sent once per comment, within 7 days (Meta's rule)."
+      "privateHelpAll": "Sent once per comment, within 7 days (Meta's rule).",
+      "ai": "Reply with AI",
+      "aiHelp": "The AI writes the public reply from the comment and your business information. It uses {cost} credit per answered comment; without credits your fixed reply is used.",
+      "publicAi": "Reference replies (optional)",
+      "publicAiHelp": "The AI uses them as a guide, and one of them is sent if there are no credits left or the AI fails. Use {nombre} for the person's name."
     },
     "activity": {
       "title": "Latest replied comments",
@@ -137,10 +141,10 @@
       "hiddenHint": "Only you and the person who wrote it can see it."
     },
     "plan": {
-      "subscribed": "Each answered comment uses {cost} credit from your plan. If they run out, it keeps going with extra credits up to your extra usage limit.",
-      "metered": "Each answered comment uses {cost} credit. You have {credits} left. With the plan, it keeps going with extra credits instead of pausing.",
-      "out": "You're out of credits and comment replies are paused. Subscribe to the plan to keep answering.",
+      "free": "Replying with a fixed text is free and uses no credits. Only rules with \"Reply with AI\" use {cost} credit per answered comment.",
+      "out": "You ran out of credits: AI rules reply with your fixed text (free) until you have credits again.",
       "subscribe": "See plan"
-    }
+    },
+    "aiBadge": "Replies with AI"
   }
 }

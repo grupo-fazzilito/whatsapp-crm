@@ -354,6 +354,8 @@ export interface MediaResult {
   text: string
   provider: AiProvider
   model: string
+  /** Audio length the provider reported (OpenAI's billed seconds, or Gemini's audio tokens at 32 per second). */
+  audioSeconds?: number
 }
 
 /** Max media we hand to a model (also the download cap). */
@@ -651,7 +653,9 @@ export async function transcribeAudio(input: TranscribeInput, cfg?: AiConfig): P
           ? await geminiMediaWithBackup(config, { bytes: input.bytes, mimeType: mime, prompt, maxOutputTokens: 2048, timeoutMs })
           : await openaiTranscribe(config.keys.openai!, { bytes: input.bytes, mimeType: mime, language: input.language, timeoutMs })
       await recordUsage(input.meter, provider, result, Date.now() - started)
-      return { text: result.text, provider, model: result.model }
+      const u = result.usage
+      const audioSeconds = u.audioSeconds || (provider === 'gemini' && u.audioInput ? u.audioInput / 32 : undefined)
+      return { text: result.text, provider, model: result.model, ...(audioSeconds ? { audioSeconds } : {}) }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err)
       errors.push(`${provider}: ${msg.slice(0, 200)}`)
