@@ -64,7 +64,6 @@ export async function writeCommentReply(i: CommentReplyInput): Promise<string | 
       system: p.system,
       turns: [{ role: 'user', content: p.user }],
       schema: SCHEMA,
-      model: agent?.model ?? null,
       temperature: 0.5,
       timeoutMs: 20_000,
       meter: { workspaceId: i.workspaceId, purpose: 'comment_reply', aiAgentId: agent?.id ?? null },
