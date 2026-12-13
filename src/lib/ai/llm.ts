@@ -205,20 +205,17 @@ async function deepseek(req: LlmRequest, key: string, base: string, defaultModel
   }
 }
 
-function providerForModel(model: string | null | undefined): AiProvider | null {
-  if (!model) return null
-  if (model.startsWith('gemini')) return 'gemini'
-  if (model.startsWith('deepseek')) return 'deepseek'
-  if (/^(gpt|o\d)/.test(model)) return 'openai'
-  return null
-}
+/**
+ * Fixed routing, no per-agent model: text goes to DeepSeek (OpenAI, then
+ * Gemini, only if it fails); audio, images and PDFs go to OpenAI (Gemini if
+ * it fails). A provider without a key is skipped.
+ */
+export const TEXT_ORDER: readonly AiProvider[] = ['deepseek', 'openai', 'gemini']
+export const MEDIA_ORDER: readonly AiProvider[] = ['openai', 'gemini']
 
-/** Providers with a key, in the order they'll be tried. */
-export function providerOrder(cfg: AiConfig, model?: string | null): AiProvider[] {
-  const order = [...cfg.order]
-  const preferred = providerForModel(model)
-  if (preferred) order.sort((a, b) => (a === preferred ? -1 : b === preferred ? 1 : 0))
-  return order.filter((p) => !!cfg.keys[p])
+/** Providers with a key, in the order they'll be tried for text. */
+export function providerOrder(cfg: AiConfig): AiProvider[] {
+  return TEXT_ORDER.filter((p) => !!cfg.keys[p])
 }
 
 export async function llmConfigured(): Promise<boolean> {
@@ -235,7 +232,7 @@ export async function pingProvider(provider: AiProvider, cfg?: AiConfig): Promis
       schema: { type: 'OBJECT', properties: { ok: { type: 'BOOLEAN' } }, required: ['ok'] },
       timeoutMs: 15_000,
     },
-    { ...config, order: [provider] },
+    { ...config, order: [provider], keys: { [provider]: config.keys[provider] } },
   )
 }
 
@@ -270,7 +267,7 @@ export async function recordUsage(meter: UsageMeter, provider: AiProvider, resul
 export async function completeJson(req: LlmRequest, cfg?: AiConfig): Promise<string> {
   const config = cfg ?? (await getAiConfig())
   const errors: string[] = []
-  for (const provider of providerOrder(config, req.model)) {
+  for (const provider of providerOrder(config)) {
     const key = config.keys[provider]!
     const started = Date.now()
     try {
@@ -366,9 +363,9 @@ const DEFAULT_OPENAI_TRANSCRIBE = 'gpt-4o-mini-transcribe'
 
 const isOpenRouterKey = (key: string | undefined) => !!key && key.startsWith('sk-or-')
 
-/** Providers able to handle a modality, in the configured order. */
+/** Providers able to handle a modality: OpenAI first, Gemini as backup. */
 export function mediaProviders(cfg: AiConfig, modality: MediaModality): AiProvider[] {
-  return cfg.order.filter((p) => {
+  return MEDIA_ORDER.filter((p) => {
     const key = cfg.keys[p]
     if (!key) return false
     if (p === 'gemini') return true

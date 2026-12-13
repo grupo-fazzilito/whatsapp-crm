@@ -12,7 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { TagsInput } from './tags-input';
-import { AGENT_MODELS, AGENT_SKILLS, AGENT_TONES, EMPTY_AGENT, type AgentDraft, type AgentSkill, type AiAgent } from './types';
+import { AGENT_SKILLS, AGENT_TONES, EMPTY_AGENT, type AgentDraft, type AgentSkill, type AiAgent } from './types';
 
 const selectClass =
   'h-9 w-full rounded-md border border-input bg-background px-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60';
@@ -102,7 +102,8 @@ export function AgentEditor({ agent, allAgents, readOnly, onClose, onSaved }: Pr
       business_hours_only: draft.business_hours_only,
       crm_actions: draft.crm_actions,
       enabled: draft.enabled,
-      model: draft.model || null,
+      // The model is chosen by the system (DeepSeek for text, OpenAI for media).
+      model: null,
       // Drop ids of agents deleted meanwhile.
       transfer_agent_ids: draft.transfer_agent_ids.filter((id) => others.some((a) => a.id === id)),
       handover_mode: draft.handover_mode,
@@ -195,20 +196,6 @@ export function AgentEditor({ agent, allAgents, readOnly, onClose, onSaved }: Pr
                 </select>
                 {draft.language === 'auto' && <p className="text-xs text-muted-foreground">{t('agents.field.languageHelp')}</p>}
               </div>
-            </div>
-
-            <div className="grid gap-1.5">
-              <Label htmlFor="ag-model">{t('routing.agent.model')}</Label>
-              <select id="ag-model" className={selectClass} value={draft.model ?? ''} onChange={(e) => set('model', e.target.value || null)}>
-                <option value="">{t('routing.agent.modelAuto')}</option>
-                {AGENT_MODELS.map((m) => (
-                  <option key={m.value} value={m.value}>
-                    {m.label}
-                  </option>
-                ))}
-                {draft.model && !AGENT_MODELS.some((m) => m.value === draft.model) && <option value={draft.model}>{draft.model}</option>}
-              </select>
-              <p className="text-xs text-muted-foreground">{t('routing.agent.modelHelp')}</p>
             </div>
 
             <div className="grid gap-1.5">

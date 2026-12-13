@@ -388,7 +388,6 @@ export async function runAgent(input: RunAgentInput): Promise<boolean> {
       system: buildSystemPrompt({ ...promptInput, catalogResults }),
       turns,
       schema: agentOutputSchema(ctx.workspace.industry, agent.skills, !!crm),
-      model: agent.model,
       meter: catalogResults ? { ...meter, purpose: 'catalog' } : meter,
     })
     const parsed = parseJsonLoose<AgentOutput>(raw)
@@ -836,7 +835,6 @@ export async function previewAgentTurn(input: PreviewTurnInput): Promise<Preview
         system: catalogResults ? buildSystemPrompt({ ...promptBase, catalogResults }) : system,
         turns: asJsonHistory(input.turns),
         schema: agentOutputSchema(ctx.workspace.industry, input.agent.skills),
-        model: input.agent.model,
         meter: { workspaceId: input.workspaceId, purpose: 'playground', aiAgentId: input.agent.id },
       }),
     )

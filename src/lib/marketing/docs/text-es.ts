@@ -1956,7 +1956,7 @@ export const HELP_ES: Record<string, HelpText> = {
           "Tono: Amigable, Profesional, Formal, Divertido, Empático o Conciso.",
           "Idioma: «Automático (el del cliente)», Español o Inglés.",
           "«Activo»: apagado, el agente no responde a clientes, pero puedes seguir probándolo.",
-          "«Modelo de IA»: deja «Automático (recomendado)». Si el proveedor elegido no está configurado o falla, se usa otro disponible.",
+          "No eliges el modelo de IA: Whasalia usa el más adecuado para cada tarea (uno para responder textos y otro para leer audios, imágenes y PDF) y, si uno falla, pasa a otro.",
         ],
         paragraphs: [
           "Solo los administradores pueden crear o modificar agentes; el resto del equipo los ve. Si eliminas un agente que usan tus canales, esos canales quedan sin agente y los atienden solo personas.",

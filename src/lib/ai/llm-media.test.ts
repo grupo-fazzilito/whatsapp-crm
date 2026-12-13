@@ -32,9 +32,9 @@ const geminiOk = (text: string, audioTokens = 0) =>
   )
 
 describe('provider selection', () => {
-  it('Gemini → OpenAI; DeepSeek never handles media; OpenRouter only vision', () => {
+  it('OpenAI → Gemini; DeepSeek never handles media; OpenRouter only vision', () => {
     const all = buildAiConfig(null, { GEMINI_API_KEY: 'g', DEEPSEEK_API_KEY: 'd', OPENAI_API_KEY: 'o' })
-    expect(mediaProviders(all, 'audio')).toEqual(['gemini', 'openai'])
+    expect(mediaProviders(all, 'audio')).toEqual(['openai', 'gemini'])
     expect(mediaProviders(buildAiConfig(null, { DEEPSEEK_API_KEY: 'd' }), 'audio')).toEqual([])
     const or = buildAiConfig(null, { OPENAI_API_KEY: 'sk-or-x' })
     expect(mediaProviders(or, 'audio')).toEqual([])
@@ -79,17 +79,16 @@ describe('transcribeAudio', () => {
     expect(Number(inserted[0].cost_usd)).toBeCloseTo((100 * 1 + 10 * 2.5) / 1e6, 10)
   })
 
-  it('OpenAI: multipart /audio/transcriptions with file, model and language; falls back after Gemini fails', async () => {
+  it('OpenAI first: multipart /audio/transcriptions with file, model and language', async () => {
     const fetchMock = vi
       .fn()
-      .mockResolvedValueOnce(new Response('{"error":{"code":400}}', { status: 400 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ text: 'Buenas tardes', usage: { type: 'duration', seconds: 30 } }), { status: 200 }))
     vi.stubGlobal('fetch', fetchMock)
     const cfg = buildAiConfig(null, { GEMINI_API_KEY: 'g', OPENAI_API_KEY: 'okey' })
     const r = await transcribeAudio({ bytes: OGG, mimeType: 'audio/ogg', language: 'es', meter }, cfg)
     expect(r.provider).toBe('openai')
     expect(r.text).toBe('Buenas tardes')
-    const [url, init] = fetchMock.mock.calls[1]
+    const [url, init] = fetchMock.mock.calls[0]
     expect(url).toBe('https://api.openai.com/v1/audio/transcriptions')
     expect(init.headers.Authorization).toBe('Bearer okey')
     const form = init.body as FormData

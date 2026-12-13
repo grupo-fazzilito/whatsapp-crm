@@ -128,8 +128,7 @@
     "ai": {
       "title": "AI providers",
       "subtitle": "Keys are stored encrypted and never shown again. What you set here takes precedence over environment variables (.env).",
-      "orderTitle": "Order of use",
-      "orderHelp": "The first provider with a key is tried; if it fails, the next one. An agent with its own model uses that provider first.",
+      "orderTitle": "Which provider is used",
       "moveUp": "Move up",
       "moveDown": "Move down",
       "statusPanel": "Set in the panel",
@@ -148,7 +147,9 @@
       "remove": "Remove panel key",
       "removeConfirm": "Remove the {provider} key stored in the panel? If .env has one, that will be used.",
       "getKey": "Get a key",
-      "noneConfigured": "No provider is configured: AI agents can't reply."
+      "noneConfigured": "No provider is configured: AI agents can't reply.",
+      "routeText": "Text (replies, follow-ups, summaries, suggestions): DeepSeek. If it fails, OpenAI, then Gemini.",
+      "routeMedia": "Audio, images and PDFs: OpenAI. If it fails, Gemini."
     },
     "impersonation": {
       "viewing": "You are viewing {name}'s account as a Whasalia admin",

@@ -128,8 +128,7 @@
     "ai": {
       "title": "Proveedores de IA",
       "subtitle": "Las claves se guardan cifradas y nunca se vuelven a mostrar. Lo que configures aquí tiene prioridad sobre las variables de entorno (.env).",
-      "orderTitle": "Orden de uso",
-      "orderHelp": "Se intenta el primero con clave; si falla, el siguiente. Un agente con modelo propio usa primero ese proveedor.",
+      "orderTitle": "Qué proveedor se usa",
       "moveUp": "Subir",
       "moveDown": "Bajar",
       "statusPanel": "Configurado en el panel",
@@ -148,7 +147,9 @@
       "remove": "Quitar clave del panel",
       "removeConfirm": "¿Quitar la clave de {provider} guardada en el panel? Si hay una en .env se usará esa.",
       "getKey": "Obtener clave",
-      "noneConfigured": "No hay ningún proveedor configurado: los agentes de IA no pueden responder."
+      "noneConfigured": "No hay ningún proveedor configurado: los agentes de IA no pueden responder.",
+      "routeText": "Textos (respuestas, seguimientos, resúmenes, sugerencias): DeepSeek. Si falla, OpenAI y luego Gemini.",
+      "routeMedia": "Audios, imágenes y PDF: OpenAI. Si falla, Gemini."
     },
     "impersonation": {
       "viewing": "Estás viendo la cuenta de {name} como administrador de Whasalia",
