@@ -323,6 +323,7 @@
       "hidePassword": "Ocultar contraseña",
       "invalid": "Credenciales incorrectas",
       "network": "Error de conexión. Inténtalo de nuevo.",
+      "tooMany": "Demasiados intentos. Espera 15 minutos e inténtalo de nuevo.",
       "submitting": "Verificando...",
       "submit": "Entrar al panel",
       "footer": "Acceso restringido · Solo para uso de la agencia",

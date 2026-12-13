@@ -29,6 +29,7 @@ export default function AdminLoginPage() {
         setError(
           res.status === 401 ? t("admin.login.invalid")
           : res.status === 403 ? t("admin.login.notAdmin")
+          : res.status === 429 ? t("admin.login.tooMany")
           : d.error ?? t("admin.login.invalid"),
         );
       } else {
