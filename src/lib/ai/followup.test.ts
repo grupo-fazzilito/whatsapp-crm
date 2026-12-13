@@ -71,13 +71,13 @@ describe('transcript + request', () => {
     )
   })
 
-  it('one user turn, JSON schema, agent model and usage meter', () => {
+  it('one user turn, JSON schema, no per-agent model and usage meter', () => {
     const req = buildFollowupRequest(input())
     expect(req.turns).toHaveLength(1)
     expect(req.turns[0].role).toBe('user')
     expect(req.turns[0].content).toContain('Customer: ¿Cuánto cuesta')
     expect(req.schema).toMatchObject({ required: ['message'] })
-    expect(req.model).toBe('gemini-2.5-flash')
+    expect(req.model).toBeUndefined() // the system picks the provider
     expect(req.meter).toEqual({ workspaceId: 'ws1', purpose: 'followup', aiAgentId: 'ag1', conversationId: 'cv1', channelId: 'ch1' })
   })
 })

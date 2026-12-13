@@ -40,12 +40,6 @@ export interface AiAgent {
 export type AgentDraft = Omit<AiAgent, 'id' | 'workspace_id' | 'avatar_url' | 'created_at' | 'updated_at' | 'training_context'>;
 
 /** Model override per agent (null = automatic provider order). The prefix picks the provider in src/lib/ai/llm.ts. */
-export const AGENT_MODELS = [
-  { value: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash' },
-  { value: 'deepseek-flash', label: 'DeepSeek Flash' },
-  { value: 'gpt-4o-mini', label: 'GPT-4o mini' },
-] as const;
-
 export const EMPTY_AGENT: AgentDraft = {
   name: '',
   description: '',

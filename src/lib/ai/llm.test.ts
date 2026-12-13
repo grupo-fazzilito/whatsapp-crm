@@ -46,9 +46,8 @@ describe('providerOrder', () => {
   it('keeps only providers with a key', () => {
     expect(providerOrder(buildAiConfig(null, { DEEPSEEK_API_KEY: 'd' }))).toEqual(['deepseek'])
   })
-  it("moves the agent model's provider first", () => {
-    expect(providerOrder(cfg)).toEqual(['openai', 'deepseek', 'gemini'])
-    expect(providerOrder(cfg, 'deepseek-flash')).toEqual(['deepseek', 'openai', 'gemini'])
+  it('text always goes to DeepSeek first, whatever the stored order', () => {
+    expect(providerOrder(cfg)).toEqual(['deepseek', 'openai', 'gemini'])
   })
 })
 

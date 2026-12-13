@@ -347,7 +347,6 @@ export async function suggestReply(input: { workspaceId: string; conversationId:
     system: prompt.system,
     turns: [{ role: 'user', content: prompt.user }],
     schema: SUGGEST_SCHEMA,
-    model: agent?.model ?? null,
     temperature: 0.4,
     timeoutMs: 25_000,
     meter: { workspaceId: input.workspaceId, purpose: 'suggest', conversationId: conv.id, channelId: conv.channelId, aiAgentId: agent?.id ?? null },

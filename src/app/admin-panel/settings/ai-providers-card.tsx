@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUp, Bot, CheckCircle2, ExternalLink, Eye, EyeOff, Loader2, Trash2, XCircle } from "lucide-react";
+import { Bot, CheckCircle2, ExternalLink, Eye, EyeOff, Loader2, Trash2, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/client";
 
@@ -81,15 +81,6 @@ export function AiProvidersCard() {
     return true;
   };
 
-  const move = (i: number, dir: -1 | 1) => {
-    if (!settings) return;
-    const order = [...settings.provider_order];
-    const j = i + dir;
-    if (j < 0 || j >= order.length) return;
-    [order[i], order[j]] = [order[j], order[i]];
-    save({ provider_order: order });
-  };
-
   if (!settings) {
     return (
       <div className="rounded-xl border border-slate-800 bg-slate-900 p-6">
@@ -122,24 +113,10 @@ export function AiProvidersCard() {
 
       <div>
         <p className={labelCls}>{t("admin.ai.orderTitle")}</p>
-        <p className="mb-2 text-xs text-slate-500">{t("admin.ai.orderHelp")}</p>
-        <ol className="space-y-1.5">
-          {settings.provider_order.map((p, i) => {
-            const status = settings.providers.find((s) => s.id === p);
-            return (
-              <li key={p} className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2">
-                <span className="w-5 text-xs font-bold text-slate-500">{i + 1}.</span>
-                <span className={cn("flex-1 text-sm", status?.configured ? "text-white" : "text-slate-500")}>{META[p].name}</span>
-                <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`${t("admin.ai.moveUp")} ${META[p].name}`} className={cn(btnCls, "text-slate-400 hover:text-white")}>
-                  <ArrowUp className="size-4" />
-                </button>
-                <button type="button" onClick={() => move(i, 1)} disabled={i === settings.provider_order.length - 1} aria-label={`${t("admin.ai.moveDown")} ${META[p].name}`} className={cn(btnCls, "text-slate-400 hover:text-white")}>
-                  <ArrowDown className="size-4" />
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+        <ul className="space-y-1 text-xs text-slate-400">
+          <li>{t("admin.ai.routeText")}</li>
+          <li>{t("admin.ai.routeMedia")}</li>
+        </ul>
       </div>
 
       <div className="space-y-4">

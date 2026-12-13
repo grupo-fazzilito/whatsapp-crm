@@ -112,7 +112,6 @@ export function buildFollowupRequest(input: FollowupPromptInput): LlmRequest {
       },
     ],
     schema: FOLLOWUP_SCHEMA as unknown as Record<string, unknown>,
-    model: input.agent.model,
     temperature: 0.6,
     meter: {
       workspaceId: input.workspaceId,

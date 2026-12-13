@@ -1956,7 +1956,7 @@ export const HELP_EN: Record<string, HelpText> = {
           "Tone: Friendly, Professional, Formal, Playful, Empathetic or Concise.",
           "Language: “Automatic (customer's language)”, Spanish or English.",
           "“Enabled”: when off, the agent doesn't answer customers, but you can keep testing it.",
-          "“AI model”: leave “Automatic (recommended)”. If the chosen provider isn't configured or fails, another available one is used.",
+          "You don't pick the AI model: Whasalia uses the right one for each task (one for text replies and another for reading audio, images and PDFs) and, if one fails, switches to another.",
         ],
         paragraphs: [
           "Only admins can create or change agents; the rest of the team can view them. If you delete an agent your channels use, those channels are left without an agent and handled by people only.",
