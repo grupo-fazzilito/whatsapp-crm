@@ -173,7 +173,7 @@
       "markAll": "Mark all as read",
       "unread": "{n} unread",
       "settingsTitle": "Notifications",
-      "settingsBody": "Choose what you want to hear about. They arrive in the panel's bell (with sound and desktop alerts if you turn them on).",
+      "settingsBody": "Choose what you want to hear about. They arrive in the panel's bell (with sound and desktop alerts if you turn them on), and by email if you turn it on.",
       "saved": "Notifications saved",
       "types": {
         "user_signed_up": {
@@ -226,6 +226,17 @@
           "body": "{business} connected {channel}",
           "label": "A business connected a channel"
         }
+      },
+      "emailToggle": "Also send by email",
+      "emailHelp": "Enabled notifications also arrive by email, grouped in one message every few minutes.",
+      "emailTo": "Send to",
+      "emailSave": "Save email",
+      "emailInvalid": "Enter a valid email.",
+      "email": {
+        "subject": "Whasalia · {n} new notifications",
+        "heading": "Notifications",
+        "open": "Open in the panel",
+        "footer": "You can change what arrives by email in the admin panel → Settings → Notifications."
       }
     },
     "clients": {

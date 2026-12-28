@@ -415,6 +415,7 @@ export const SCHEMA_META: Record<string, Record<string, FieldKind>> = {
   },
   "platform_notifications": {
     "created_at": "timestamp",
+    "emailed_at": "timestamp",
     "workspaces": {
       "rel": "workspaces"
     }

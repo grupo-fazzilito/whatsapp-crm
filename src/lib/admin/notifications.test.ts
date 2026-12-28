@@ -24,3 +24,12 @@ describe('admin notifications', () => {
     expect(notificationVars('user.signed_up', { user: { email: 'a@b.com', name: '' } }, null)).toMatchObject({ name: 'a@b.com', email: 'a@b.com', business: '—' })
   })
 })
+
+describe('emailSettings', () => {
+  it('on by default, to the company address; a bad address falls back', async () => {
+    const { emailSettings } = await import('./notifications')
+    expect(emailSettings(null, 'support@whasalia.com')).toEqual({ email: true, emailTo: 'support@whasalia.com' })
+    expect(emailSettings({ email: false, email_to: ' a@b.pe ' }, 's@w.com')).toEqual({ email: false, emailTo: 'a@b.pe' })
+    expect(emailSettings({ email_to: 'no-es-correo' }, 's@w.com').emailTo).toBe('s@w.com')
+  })
+})

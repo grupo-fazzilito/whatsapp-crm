@@ -173,7 +173,7 @@
       "markAll": "Marcar todo como leído",
       "unread": "{n} sin leer",
       "settingsTitle": "Notificaciones",
-      "settingsBody": "Elige de qué quieres enterarte. Llegan a la campanita del panel (con sonido y aviso del escritorio si los activas).",
+      "settingsBody": "Elige de qué quieres enterarte. Llegan a la campanita del panel (con sonido y aviso del escritorio si los activas) y, si lo activas, también por correo.",
       "saved": "Notificaciones guardadas",
       "types": {
         "user_signed_up": {
@@ -226,6 +226,17 @@
           "body": "{business} conectó {channel}",
           "label": "Un negocio conectó un canal"
         }
+      },
+      "emailToggle": "Enviar también por correo",
+      "emailHelp": "Las notificaciones activadas llegan además por correo, juntas en un solo mensaje cada pocos minutos.",
+      "emailTo": "Correo de destino",
+      "emailSave": "Guardar correo",
+      "emailInvalid": "Escribe un correo válido.",
+      "email": {
+        "subject": "Whasalia · {n} notificaciones nuevas",
+        "heading": "Notificaciones",
+        "open": "Abrir en el panel",
+        "footer": "Puedes cambiar qué llega por correo en el panel de administración → Configuración → Notificaciones."
       }
     },
     "clients": {

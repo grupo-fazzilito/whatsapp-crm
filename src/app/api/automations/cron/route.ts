@@ -23,6 +23,7 @@ import { runTelegramBroadcasts } from '@/lib/broadcasts/telegram'
 import { runCommerceCron } from '@/lib/commerce/sync'
 import { wakeDueSnoozes } from '@/lib/inbox/snooze'
 import { closeInactiveConversations } from '@/lib/inbox/auto-close'
+import { sendAdminEmailAlerts } from '@/lib/admin/email-alerts'
 
 /**
  * Drain due `automation_pending_executions` rows, then fire due
@@ -232,5 +233,13 @@ export async function GET(request: Request) {
     autoClosed = { error: err instanceof Error ? err.message : String(err) }
   }
 
-  return NextResponse.json({ processed, followups, scheduled, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, telegramBroadcasts, commerce, snoozes, autoClosed, assistantChats, accountDeletions })
+  // Super admin notifications by email (support@ by default).
+  let adminEmails: Awaited<ReturnType<typeof sendAdminEmailAlerts>> | { error: string }
+  try {
+    adminEmails = await sendAdminEmailAlerts()
+  } catch (err) {
+    adminEmails = { error: err instanceof Error ? err.message : String(err) }
+  }
+
+  return NextResponse.json({ processed, followups, scheduled, abandonedCarts, taskReminders, googleCalendar, calendly, zoho, realEstate, webhooks, platformWebhooks, billing, whatsappCatalog, social, messengerBroadcasts, telegramBroadcasts, commerce, snoozes, autoClosed, assistantChats, accountDeletions, adminEmails })
 }
