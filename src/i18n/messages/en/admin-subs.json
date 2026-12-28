@@ -118,8 +118,6 @@
     "enable": "Turn receipts on",
     "disable": "Turn receipts off",
     "receipts": "Issued receipts",
-    "attempts": "{n} attempts",
-    "retry": "Retry",
     "status": {
       "accepted": "Accepted by SUNAT",
       "issued": "Sent, waiting for SUNAT",
@@ -171,7 +169,62 @@
         "distrito": "District",
         "provincia": "Province",
         "departamento": "Department"
-      }
+      },
+      "edit": "Company details"
+    },
+    "connection": "api-sunat connection",
+    "notSet": "Not set",
+    "series": "Series (boleta · factura)",
+    "configure": "Set up connection",
+    "seeReceipts": "See receipts",
+    "connectionTitle": "api-sunat connection",
+    "connectionHelp": "The service that signs and sends the receipts to SUNAT, and the user Whasalia signs in with.",
+    "testSaved": "Test what is saved"
+  },
+  "peInvoicesAdmin": {
+    "title": "Peru invoicing",
+    "subtitle": "The month's charges in Peru (plan with Culqi and special plans) with their SUNAT electronic boleta or factura.",
+    "month": "Month",
+    "download": "Download CSV",
+    "settings": "SUNAT settings",
+    "off": "SUNAT receipts are off: charges get no boleta or factura.",
+    "turnOn": "Turn them on",
+    "filter": "Filter by status",
+    "empty": "No charges this month.",
+    "noBillingData": "No billing details",
+    "attempts": "{n} attempts",
+    "nextTry": "next try {date}",
+    "issue": "Issue",
+    "retry": "Retry",
+    "beforeSince": "Charged before SUNAT was on",
+    "offShort": "SUNAT off",
+    "totals": {
+      "charges": "Charges",
+      "charged": "Total charged",
+      "accepted": "Accepted by SUNAT",
+      "acceptedAmount": "Total with receipt"
+    },
+    "col": {
+      "date": "Date",
+      "business": "Business",
+      "customer": "Customer",
+      "receipt": "Receipt",
+      "total": "Total",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "kind": {
+      "boleta": "Boleta",
+      "factura": "Factura"
+    },
+    "status": {
+      "all": "All",
+      "accepted": "Accepted",
+      "issued": "Sent, waiting for SUNAT",
+      "pending": "To issue",
+      "error": "Error",
+      "rejected": "Rejected",
+      "none": "No receipt"
     }
   }
 }

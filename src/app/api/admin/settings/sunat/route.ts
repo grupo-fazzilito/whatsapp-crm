@@ -3,30 +3,21 @@ import { isPlatformAdmin } from '@/lib/admin/guard'
 import { getSessionUser } from '@/lib/auth/session'
 import { prisma } from '@/lib/db/prisma'
 import { maskedSunatSettings, updateSunatSettings, type SunatSettingsUpdate } from '@/lib/billing/sunat/config'
-import { checkSunatConnection, retryReceipt } from '@/lib/billing/sunat/receipts'
+import { checkSunatConnection } from '@/lib/billing/sunat/receipts'
 
 /**
- * SUNAT receipts (Superadmin → Settings → Billing). The password is write-only.
- * GET → settings + receipts by status + the latest ones that need a look
+ * SUNAT receipts (Superadmin → Settings → Comprobantes SUNAT). The password is write-only.
+ * The receipts themselves are listed in Superadmin → Facturación Perú (/api/admin/pe-invoices).
+ * GET → settings + receipts by status
  * PUT { enabled, url, email, password, company_id, branch_id, serie_boleta, serie_factura }
- * POST { action: 'test' } → checks the connection; { action: 'retry', invoice_id } → tries again now
+ * POST { action: 'test' } → checks the connection
  */
 async function view() {
-  const [settings, counts, failing] = await Promise.all([
+  const [settings, counts] = await Promise.all([
     maskedSunatSettings(),
     prisma.sunat_receipts.groupBy({ by: ['status'], _count: { _all: true } }),
-    prisma.sunat_receipts.findMany({
-      where: { status: { in: ['error', 'rejected', 'pending', 'issued'] } },
-      orderBy: { created_at: 'desc' },
-      take: 20,
-      select: { invoice_id: true, kind: true, serie: true, numero: true, status: true, total_cents: true, last_error: true, sunat_description: true, attempts: true, created_at: true, workspaces: { select: { name: true } } },
-    }),
   ])
-  return {
-    ...settings,
-    counts: Object.fromEntries(counts.map((c) => [c.status, c._count._all])),
-    pending: failing.map(({ workspaces, ...r }) => ({ ...r, workspace: workspaces.name })),
-  }
+  return { ...settings, counts: Object.fromEntries(counts.map((c) => [c.status, c._count._all])) }
 }
 
 export async function GET() {
@@ -53,11 +44,7 @@ export async function PUT(request: Request) {
 
 export async function POST(request: Request) {
   if (!(await isPlatformAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  const body = (await request.json().catch(() => null)) as { action?: unknown; invoice_id?: unknown } | null
+  const body = (await request.json().catch(() => null)) as { action?: unknown } | null
   if (body?.action === 'test') return NextResponse.json(await checkSunatConnection())
-  if (body?.action === 'retry' && typeof body.invoice_id === 'string') {
-    await retryReceipt(body.invoice_id)
-    return NextResponse.json(await view())
-  }
   return NextResponse.json({ error: 'Invalid action' }, { status: 400 })
 }

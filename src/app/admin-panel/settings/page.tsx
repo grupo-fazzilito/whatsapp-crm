@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Settings, Shield, Users, Save, Loader2, Sparkles, Coins, MessageCircle, CalendarDays, LifeBuoy } from "lucide-react";
+import { Settings, Shield, Users, Save, Loader2, Sparkles, Coins, MessageCircle, CalendarDays, LifeBuoy, FileCheck2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AdminShell } from "../admin-shell";
 import { AiProvidersCard } from "./ai-providers-card";
@@ -13,8 +13,7 @@ import { MetaWhatsAppCard } from "./meta-whatsapp-card";
 import { MetaPublishingCard } from "./meta-publishing-card";
 import { BillingCard } from "./billing-card";
 import { PlanImagesCard } from "./plan-images-card";
-import { SunatCard } from "./sunat-card";
-import { SunatCompanyCard } from "./sunat-company-card";
+import { SunatPanel } from "./sunat-card";
 import { SupportCard } from "./support-card";
 import { AdminNotificationsCard } from "./notifications-card";
 import { useI18n } from "@/i18n/client";
@@ -26,6 +25,7 @@ const TABS = [
   { id: "general", icon: Shield },
   { id: "ai", icon: Sparkles },
   { id: "billing", icon: Coins },
+  { id: "sunat", icon: FileCheck2 },
   { id: "meta", icon: MessageCircle },
   { id: "integrations", icon: CalendarDays },
   { id: "support", icon: LifeBuoy },
@@ -114,10 +114,9 @@ export default function AdminSettingsPage() {
             <>
               <PlanImagesCard />
               <BillingCard />
-              <SunatCard />
-              <SunatCompanyCard />
             </>
           )}
+          {tab === "sunat" && <SunatPanel />}
           {tab === "meta" && (
             <>
               <MetaWhatsAppCard />
