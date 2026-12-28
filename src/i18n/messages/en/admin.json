@@ -122,7 +122,8 @@
         "billing": "Credits & payments",
         "meta": "Meta / WhatsApp",
         "integrations": "Calendars",
-        "support": "Support"
+        "support": "Support",
+        "sunat": "SUNAT receipts"
       }
     },
     "ai": {
@@ -318,7 +319,8 @@
       "settings": "Settings",
       "profile": "Profile",
       "access": "Access log",
-      "vePurchases": "Venezuela purchases"
+      "vePurchases": "Venezuela purchases",
+      "peInvoices": "Peru invoicing"
     },
     "shell": {
       "agency": "Agency",

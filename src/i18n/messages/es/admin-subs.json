@@ -118,8 +118,6 @@
     "enable": "Activar comprobantes",
     "disable": "Apagar comprobantes",
     "receipts": "Comprobantes emitidos",
-    "attempts": "{n} intentos",
-    "retry": "Reintentar",
     "status": {
       "accepted": "Aceptados por SUNAT",
       "issued": "Enviados, esperando a SUNAT",
@@ -171,7 +169,62 @@
         "distrito": "Distrito",
         "provincia": "Provincia",
         "departamento": "Departamento"
-      }
+      },
+      "edit": "Datos de la empresa"
+    },
+    "connection": "Conexión con api-sunat",
+    "notSet": "Sin configurar",
+    "series": "Series (boleta · factura)",
+    "configure": "Configurar conexión",
+    "seeReceipts": "Ver comprobantes",
+    "connectionTitle": "Conexión con api-sunat",
+    "connectionHelp": "El servicio que firma y envía los comprobantes a SUNAT, y el usuario con el que Whasalia entra en él.",
+    "testSaved": "Probar lo guardado"
+  },
+  "peInvoicesAdmin": {
+    "title": "Facturación Perú",
+    "subtitle": "Los cobros del mes en Perú (plan con Culqi y planes especiales) con su boleta o factura electrónica de SUNAT.",
+    "month": "Mes",
+    "download": "Descargar CSV",
+    "settings": "Configurar SUNAT",
+    "off": "Los comprobantes SUNAT están apagados: los cobros no reciben boleta ni factura.",
+    "turnOn": "Activarlos",
+    "filter": "Filtrar por estado",
+    "empty": "No hay cobros en este mes.",
+    "noBillingData": "Sin datos de facturación",
+    "attempts": "{n} intentos",
+    "nextTry": "próximo intento {date}",
+    "issue": "Emitir",
+    "retry": "Reintentar",
+    "beforeSince": "Cobrado antes de activar SUNAT",
+    "offShort": "SUNAT apagado",
+    "totals": {
+      "charges": "Cobros",
+      "charged": "Total cobrado",
+      "accepted": "Aceptados por SUNAT",
+      "acceptedAmount": "Total con comprobante"
+    },
+    "col": {
+      "date": "Fecha",
+      "business": "Negocio",
+      "customer": "Cliente",
+      "receipt": "Comprobante",
+      "total": "Total",
+      "status": "Estado",
+      "actions": "Acciones"
+    },
+    "kind": {
+      "boleta": "Boleta",
+      "factura": "Factura"
+    },
+    "status": {
+      "all": "Todos",
+      "accepted": "Aceptado",
+      "issued": "Enviado, esperando a SUNAT",
+      "pending": "Por emitir",
+      "error": "Con error",
+      "rejected": "Rechazado",
+      "none": "Sin comprobante"
     }
   }
 }

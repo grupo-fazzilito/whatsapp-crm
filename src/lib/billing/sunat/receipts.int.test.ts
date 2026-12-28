@@ -139,4 +139,15 @@ describe.skipIf(!pg)('SUNAT receipts on PostgreSQL', async () => {
     await receipts.queueReceipt('chr_sunat_old')
     expect(await prisma.sunat_receipts.findUnique({ where: { invoice_id: 'chr_sunat_old' } })).toBeNull()
   })
+
+  it('Facturación Perú lists the month\'s charges with their receipt, and «Emitir» only after SUNAT was on', async () => {
+    const { peruInvoices } = await import('./admin-list')
+    const month = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima', year: 'numeric', month: '2-digit' }).format(new Date()).slice(0, 7)
+    const { rows, enabled } = await peruInvoices(month)
+    expect(enabled).toBe(true)
+    const mine = new Map(rows.filter((r) => r.workspace_id === a.workspaceId).map((r) => [r.invoice_id, r]))
+    expect(mine.get('chr_sunat_ok')).toMatchObject({ status: 'accepted', kind: 'boleta', business: 'Sunat Biz', amount_cents: 3990, can_retry: false, customer: { doc_number: '12345678', name: 'Ana Pérez' } })
+    expect(mine.get('chr_sunat_ok')?.number).toMatch(/^B001-\d+$/)
+    expect(mine.get('chr_sunat_noacct')).toMatchObject({ status: 'error', can_retry: true })
+  })
 })

@@ -8,7 +8,7 @@ const inputCls = "w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 
 const labelCls = "block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5";
 const TEXT = ["razon_social", "nombre_comercial", "direccion", "ubigeo", "distrito", "provincia", "departamento"] as const;
 
-interface Company {
+export interface SunatCompany {
   ruc: string;
   razon_social: string | null;
   nombre_comercial: string | null;
@@ -30,9 +30,9 @@ type Errors = Record<string, string[]>;
  * secondary SOL user, fiscal address and beta / production. Sent straight to
  * api-sunat; Whasalia keeps none of it.
  */
-export function SunatCompanyCard() {
+export function SunatCompanyCard({ embedded = false, onSaved }: { embedded?: boolean; onSaved?: (d: SunatCompany) => void } = {}) {
   const { t, locale } = useI18n();
-  const [c, setC] = useState<Company | null>(null);
+  const [c, setC] = useState<SunatCompany | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [text, setText] = useState<Record<(typeof TEXT)[number], string>>({ razon_social: "", nombre_comercial: "", direccion: "", ubigeo: "", distrito: "", provincia: "", departamento: "" });
   const [sol, setSol] = useState({ usuario_sol: "", clave_sol: "", certificado_password: "" });
@@ -42,7 +42,7 @@ export function SunatCompanyCard() {
   const [errors, setErrors] = useState<Errors>({});
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const apply = useCallback((d: Company) => {
+  const apply = useCallback((d: SunatCompany) => {
     setC(d);
     setText({ razon_social: d.razon_social ?? "", nombre_comercial: d.nombre_comercial ?? "", direccion: d.direccion ?? "", ubigeo: d.ubigeo ?? "", distrito: d.distrito ?? "", provincia: d.provincia ?? "", departamento: d.departamento ?? "" });
     setSol({ usuario_sol: d.usuario_sol ?? "", clave_sol: "", certificado_password: "" });
@@ -80,23 +80,26 @@ export function SunatCompanyCard() {
     apply(d);
     setLoadError(null);
     setMsg({ ok: true, text: t("adminSunat.company.saved") });
+    onSaved?.(d);
   };
 
   const date = (iso: string) => new Intl.DateTimeFormat(locale === "en" ? "en-US" : "es-PE", { dateStyle: "medium" }).format(new Date(iso));
   const err = (k: string) => errors[k]?.length ? <p id={`sc-${k}-err`} className="mt-1 text-xs text-red-300">{errors[k].join(" ")}</p> : null;
   const aria = (k: string) => (errors[k]?.length ? { "aria-invalid": true, "aria-describedby": `sc-${k}-err` } : {});
 
-  if (!c && !loadError) return <div className="rounded-xl border border-slate-800 bg-slate-900 p-6"><Loader2 className="size-5 animate-spin text-slate-400" aria-label={t("common.loading")} /></div>;
+  if (!c && !loadError) return <div className={embedded ? "py-4" : "rounded-xl border border-slate-800 bg-slate-900 p-6"}><Loader2 className="size-5 animate-spin text-slate-400" aria-label={t("common.loading")} /></div>;
 
   const cert = c?.certificate;
   return (
-    <section className="space-y-5 rounded-xl border border-slate-800 bg-slate-900 p-6" aria-labelledby="sunat-company-title">
-      <div>
-        <h2 id="sunat-company-title" className="flex items-center gap-2 text-sm font-bold text-white">
-          <Building2 className="size-4 text-emerald-400" aria-hidden /> {t("adminSunat.company.title")}
-        </h2>
-        <p className="mt-1 max-w-xl text-xs text-slate-400">{t("adminSunat.company.subtitle")}</p>
-      </div>
+    <section className={embedded ? "space-y-5" : "space-y-5 rounded-xl border border-slate-800 bg-slate-900 p-6"} aria-labelledby={embedded ? undefined : "sunat-company-title"} aria-label={embedded ? t("adminSunat.company.title") : undefined}>
+      {!embedded && (
+        <div>
+          <h2 id="sunat-company-title" className="flex items-center gap-2 text-sm font-bold text-white">
+            <Building2 className="size-4 text-emerald-400" aria-hidden /> {t("adminSunat.company.title")}
+          </h2>
+          <p className="mt-1 max-w-xl text-xs text-slate-400">{t("adminSunat.company.subtitle")}</p>
+        </div>
+      )}
 
       {loadError && !c ? (
         <p role="alert" className="text-xs text-amber-300">{loadError}</p>
