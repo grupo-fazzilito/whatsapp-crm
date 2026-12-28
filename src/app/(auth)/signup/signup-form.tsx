@@ -511,23 +511,26 @@ export function SignupForm({ providers, socialError, next = null, initialCountry
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="country" className="text-xs font-bold text-[var(--m-text-secondary)]">
-                      {t("authPages.signup.country")}
-                    </Label>
-                    <select
-                      id="country"
-                      value={country}
-                      onChange={(e) => setCountry(e.target.value)}
-                      className="h-9.5 w-full border border-[var(--m-input-border)] bg-[var(--m-input-bg)] text-xs text-[var(--m-text-primary)] rounded-lg px-3 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
-                    >
-                      {SALES_COUNTRIES.map((c) => (
-                        <option key={c.code} value={c.code}>
-                          {c.name[locale]} ({c.currency})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  {/* One open market: nothing to choose (Venezuela paused). */}
+                  {SALES_COUNTRIES.length > 1 && (
+                    <div className="flex flex-col gap-1.5">
+                      <Label htmlFor="country" className="text-xs font-bold text-[var(--m-text-secondary)]">
+                        {t("authPages.signup.country")}
+                      </Label>
+                      <select
+                        id="country"
+                        value={country}
+                        onChange={(e) => setCountry(e.target.value)}
+                        className="h-9.5 w-full border border-[var(--m-input-border)] bg-[var(--m-input-bg)] text-xs text-[var(--m-text-primary)] rounded-lg px-3 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                      >
+                        {SALES_COUNTRIES.map((c) => (
+                          <option key={c.code} value={c.code}>
+                            {c.name[locale]} ({c.currency})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
 
                   </>
                   )}

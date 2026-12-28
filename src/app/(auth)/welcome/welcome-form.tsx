@@ -112,18 +112,21 @@ export function WelcomeForm({ next = null }: { next?: string | null }) {
                 ))}
               </select>
             </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="welcome-country" className="text-xs font-bold text-[var(--m-text-secondary)]">
-                {t("authPages.welcome.country")}
-              </Label>
-              <select id="welcome-country" value={country} onChange={(e) => setCountry(e.target.value)} className={fieldCls}>
-                {SALES_COUNTRIES.map((c) => (
-                  <option key={c.code} value={c.code}>
-                    {c.name[locale]} ({c.currency})
-                  </option>
-                ))}
-              </select>
-            </div>
+            {/* One open market: nothing to choose (Venezuela paused). */}
+            {SALES_COUNTRIES.length > 1 && (
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="welcome-country" className="text-xs font-bold text-[var(--m-text-secondary)]">
+                  {t("authPages.welcome.country")}
+                </Label>
+                <select id="welcome-country" value={country} onChange={(e) => setCountry(e.target.value)} className={fieldCls}>
+                  {SALES_COUNTRIES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.name[locale]} ({c.currency})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <Button
               type="submit"
               disabled={loading || !name.trim()}

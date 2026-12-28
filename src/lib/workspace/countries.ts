@@ -50,8 +50,22 @@ export const MARKETS: readonly Market[] = ['PE', 'VE']
 export function marketOf(country: string | null | undefined): Market {
   return country?.toUpperCase() === 'VE' ? 'VE' : 'PE'
 }
-/** The countries a new business can pick (the markets). */
-export const SALES_COUNTRIES: CountryInfo[] = MARKETS.map((m) => COUNTRIES.find((c) => c.code === m)!)
+/**
+ * The markets a NEW business can join. Venezuela is paused (2026-12-28) until
+ * Mispidi answers: add 'VE' back here to reopen signups, prices and legal links.
+ * Businesses already in Venezuela keep working as before.
+ */
+export const OPEN_MARKETS: readonly Market[] = ['PE']
+export function isOpenMarket(m: Market): boolean {
+  return OPEN_MARKETS.includes(m)
+}
+/** The market a new business gets: its country's, or Peru if that one is paused. */
+export function newMarketOf(country: string | null | undefined): Market {
+  const m = marketOf(country)
+  return isOpenMarket(m) ? m : 'PE'
+}
+/** The countries a new business can pick (the open markets). */
+export const SALES_COUNTRIES: CountryInfo[] = OPEN_MARKETS.map((m) => COUNTRIES.find((c) => c.code === m)!)
 
 export function countryDefaults(code: string | null | undefined): CountryInfo {
   return COUNTRIES.find((c) => c.code === code) ?? COUNTRIES.find((c) => c.code === 'US')!

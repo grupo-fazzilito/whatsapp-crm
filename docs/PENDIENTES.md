@@ -123,6 +123,10 @@ Lista viva: se actualiza con cada avance. Marca `[x]` lo terminado y anota la fe
 
 ## 5d. Venezuela (misma app, créditos prepagados con Mispidi)
 
+> **En pausa desde 2026-12-28** (Mispidi no responde). No se ofrece Venezuela al registrarse ni en la web (selector de precios, enlaces legales, textos); la integración sigue en el código y los negocios que ya sean de Venezuela siguen igual. Para reabrir: añadir `'VE'` a `OPEN_MARKETS` en `src/lib/workspace/countries.ts` y devolver las menciones a Venezuela en llms.txt, preguntas frecuentes, descripción de precios y comparativas.
+
+- [ ] **Reabrir Venezuela** cuando Mispidi responda y certifique — 🧑→🤖
+
 Decidido 2026-12-11: el mismo Whasalia vende en Perú y Venezuela. Perú sigue con el plan mensual (Culqi, soles, IGV, SUNAT). Venezuela compra **créditos prepagados**: **US$ 6 por cada 1,000** (mínimo 1,000, de 1,000 en 1,000), no vencen, y **cada 1,000 créditos suman 30 días de plan pagado**. Mispidi cobra en bolívares a la tasa BCV. La factura venezolana la emite la empresa aliada **Fazzilito Venezuela (RIF J-408510308)**.
 
 - [x] **País del negocio = mercado**: al registrarse solo se elige Perú o Venezuela (con su moneda y zona horaria); el negocio no puede cambiar de país por su cuenta (lo cambia el admin en Clientes). Admin → Clientes muestra el país, filtra por país y cuenta cuántos hay de cada uno — 🤖 2026-12-11, rama `feat/venezuela-country`

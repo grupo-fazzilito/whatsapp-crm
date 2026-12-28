@@ -10,7 +10,7 @@ import { formatSoles } from "@/lib/billing/plans";
 import { formatPlanCents, igvBreakdown, planCents } from "@/lib/billing/subscription-pricing";
 import { PACK_STEP, formatUsd } from "@/lib/billing/credit-packs";
 import { FREE_ACTIVE_AUTOMATIONS } from "@/lib/billing/accounts-model";
-import type { Market } from "@/lib/workspace/countries";
+import { OPEN_MARKETS, isOpenMarket, type Market } from "@/lib/workspace/countries";
 import { cn } from "@/lib/utils";
 
 /** Integrations included in every plan (each links to its page). */
@@ -68,7 +68,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
   useEffect(() => {
     // ?pais=venezuela opens the Venezuelan prices (links from Venezuelan pages and ads).
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the URL
-    if (new URLSearchParams(window.location.search).get("pais") === "venezuela") setMarket("VE");
+    if (isOpenMarket("VE") && new URLSearchParams(window.location.search).get("pais") === "venezuela") setMarket("VE");
   }, []);
   const isVe = market === "VE";
   // The two buttons float at the bottom of the screen while the plans are in view.
@@ -84,8 +84,10 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
 
   return (
     <div ref={ref} className="space-y-6 pb-20">
+    {/* Only with more than one open market (Venezuela is paused). */}
+    {OPEN_MARKETS.length > 1 && (
     <div role="radiogroup" aria-label={t("mktPlans.country.label")} className="mx-auto flex w-fit items-center gap-1 rounded-full border border-[var(--m-border-primary)] p-1">
-      {(["PE", "VE"] as const).map((m) => (
+      {OPEN_MARKETS.map((m) => (
         <button
           key={m}
           type="button"
@@ -101,6 +103,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
         </button>
       ))}
     </div>
+    )}
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
       {pricing.plans.map((plan) => (
         <SpotlightCard

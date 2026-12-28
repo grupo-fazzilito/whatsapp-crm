@@ -75,7 +75,7 @@ export const ALT_UI = {
     tableTitle: (name: string) => `Whasalia vs ${name}: funciones`,
     feature: 'Función',
     pricingTitle: 'Precios',
-    whasaliaPricing: 'Plan gratis para siempre (1 cuenta por servicio) y plan pagado con créditos incluidos: mensual en soles en Perú, o créditos prepagados en dólares en Venezuela.',
+    whasaliaPricing: 'Plan gratis para siempre (1 cuenta por servicio) y plan pagado con créditos incluidos: mensual en soles.',
     seePricing: 'Ver precios de Whasalia',
     whyTitle: (name: string) => `Por qué elegir Whasalia en vez de ${name}`,
     faqTitle: 'Preguntas frecuentes',
@@ -91,7 +91,7 @@ export const ALT_UI = {
     faq: (name: string) => [
       {
         q: `¿Cuál es la mejor alternativa a ${name} en Perú?`,
-        a: `Whasalia es un CRM de mensajería hecho para negocios en Perú y Venezuela: une WhatsApp (API oficial y coexistencia), Instagram, Messenger, Telegram y chat web en una sola bandeja, con agente de IA, CRM con embudo, difusiones, reservas y tienda. Tiene plan gratis para siempre y el plan pagado se cobra en soles.`,
+        a: `Whasalia es un CRM de mensajería hecho para negocios en Perú: une WhatsApp (API oficial y coexistencia), Instagram, Messenger, Telegram y chat web en una sola bandeja, con agente de IA, CRM con embudo, difusiones, reservas y tienda. Tiene plan gratis para siempre y el plan pagado se cobra en soles.`,
       },
       {
         q: `¿Puedo pasarme de ${name} a Whasalia sin perder mis contactos?`,
@@ -99,7 +99,7 @@ export const ALT_UI = {
       },
       {
         q: '¿Whasalia es gratis?',
-        a: 'Sí, hay un plan gratis para siempre con 1 cuenta por servicio y 2 automatizaciones activas; las automatizaciones tradicionales no usan créditos. El plan pagado da cuentas y automatizaciones ilimitadas y créditos para la IA, y se paga en soles con tarjeta en Perú, o con créditos prepagados en dólares (pagados en bolívares con Mispidi) en Venezuela.',
+        a: 'Sí, hay un plan gratis para siempre con 1 cuenta por servicio y 2 automatizaciones activas; las automatizaciones tradicionales no usan créditos. El plan pagado da cuentas y automatizaciones ilimitadas y créditos para la IA, y se paga en soles con tarjeta.',
       },
       {
         q: '¿Necesito saber programar?',
@@ -122,7 +122,7 @@ export const ALT_UI = {
     tableTitle: (name: string) => `Whasalia vs ${name}: features`,
     feature: 'Feature',
     pricingTitle: 'Pricing',
-    whasaliaPricing: 'Free-forever plan (1 account per service) and a paid plan with credits included: monthly in soles in Peru, or prepaid credits in dollars in Venezuela.',
+    whasaliaPricing: 'Free-forever plan (1 account per service) and a paid plan with credits included: monthly in soles.',
     seePricing: 'See Whasalia pricing',
     whyTitle: (name: string) => `Why choose Whasalia over ${name}`,
     faqTitle: 'Frequently asked questions',
@@ -138,7 +138,7 @@ export const ALT_UI = {
     faq: (name: string) => [
       {
         q: `What is the best ${name} alternative in Peru?`,
-        a: 'Whasalia is a messaging CRM built for businesses in Peru and Venezuela: WhatsApp (official API and coexistence), Instagram, Messenger, Telegram and web chat in one inbox, with an AI agent, CRM pipeline, broadcasts, bookings and an online store. It has a free-forever plan and the paid plan is billed in soles.',
+        a: 'Whasalia is a messaging CRM built for businesses in Peru: WhatsApp (official API and coexistence), Instagram, Messenger, Telegram and web chat in one inbox, with an AI agent, CRM pipeline, broadcasts, bookings and an online store. It has a free-forever plan and the paid plan is billed in soles.',
       },
       {
         q: `Can I move from ${name} to Whasalia without losing my contacts?`,
@@ -146,7 +146,7 @@ export const ALT_UI = {
       },
       {
         q: 'Is Whasalia free?',
-        a: 'Yes, there is a free-forever plan with 1 account per service and 2 active automations; traditional automations use no credits. The paid plan gives unlimited accounts and automations and credits for the AI, and is paid in soles by card in Peru, or with prepaid credits in dollars (paid in bolívares through Mispidi) in Venezuela.',
+        a: 'Yes, there is a free-forever plan with 1 account per service and 2 active automations; traditional automations use no credits. The paid plan gives unlimited accounts and automations and credits for the AI, and is paid in soles by card.',
       },
       {
         q: 'Do I need to know how to code?',
