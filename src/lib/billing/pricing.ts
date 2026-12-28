@@ -4,7 +4,13 @@
 import { DEFAULT_SUBSCRIPTION, normalizeSubscription, type SubscriptionPricing } from './subscription-pricing'
 import { DEFAULT_VENEZUELA, normalizeVenezuela, type VenezuelaPricing } from './credit-packs'
 
-/** Billable actions (AI, and automatic comment replies) and what each one costs in credits. */
+/**
+ * Billable actions and what each one costs in credits. Only AI work is
+ * charged: 'comment_reply' is a comment answered by the AI (a rule's fixed
+ * reply is free); 'automation_message' (flows, automations) and 'reminder'
+ * stay at 0 and are kept only so an admin could price them. 'transcription'
+ * is per started minute of audio and 'vision' per image or PDF page.
+ */
 export const BILLABLE_ACTIONS = ['reply', 'followup', 'summary', 'suggest', 'transcription', 'vision', 'comment_reply', 'reminder', 'playground', 'social_caption', 'crm_action', 'call_minute', 'mcp_reply', 'api_reply', 'automation_message', 'assistant'] as const
 export type BillableAction = (typeof BILLABLE_ACTIONS)[number]
 
@@ -34,7 +40,7 @@ export const DEFAULT_BILLING: BillingSettings = {
   expiry_months: 6,
   welcome_credits: 100,
   low_credit_threshold: 50,
-  action_costs: { reply: 1, followup: 1, summary: 1, suggest: 1, transcription: 2, vision: 2, comment_reply: 0.5, reminder: 1, playground: 1, social_caption: 1, crm_action: 1, call_minute: 50, mcp_reply: 1, api_reply: 1, automation_message: 1, assistant: 1 },
+  action_costs: { reply: 1, followup: 1, summary: 1, suggest: 1, transcription: 2, vision: 2, comment_reply: 1, reminder: 0, playground: 1, social_caption: 1, crm_action: 1, call_minute: 50, mcp_reply: 1, api_reply: 1, automation_message: 0, assistant: 1 },
   enforce: true,
   subscription: DEFAULT_SUBSCRIPTION,
   setup_help_price: 250,

@@ -12,9 +12,9 @@ const R = {
   free: L('Plan gratis para siempre, sin tarjeta y sin periodo de prueba que vence.', 'Free-forever plan, no card and no trial that runs out.'),
   soles: L('Pagas en soles con tarjeta (Culqi), mes a mes: sin tipo de cambio ni pagos en dólares.', 'You pay in soles by card (Culqi), month to month: no exchange rate, no dollar charges.'),
   allChannels: L('WhatsApp, Instagram, Messenger, Telegram y chat web en una sola bandeja, desde el plan gratis.', 'WhatsApp, Instagram, Messenger, Telegram and web chat in one inbox, from the free plan.'),
-  credits: L('La IA y las automatizaciones no se esconden en planes caros: pagas solo los créditos que usas.', "AI and automations aren't locked behind expensive plans: you pay only for the credits you use."),
+  credits: L('Las automatizaciones tradicionales (flujos, reglas, respuestas fijas) son gratis y la IA no se esconde en planes caros: pagas créditos solo por lo que hace la IA.', "Traditional automations (flows, rules, fixed replies) are free and AI isn't locked behind expensive plans: you pay credits only for what the AI does."),
   builtIn: L('Reservas, tienda en línea y catálogo vienen incluidos, sin integraciones extra.', 'Bookings, an online store and a catalog are built in, with no extra integrations.'),
-  comments: L('Responde solo los comentarios de Instagram y Facebook y lleva la conversación al DM.', 'Auto-answers Instagram and Facebook comments and moves the chat to DMs.'),
+  comments: L('Responde solo los comentarios de Instagram, Facebook y TikTok y lleva la conversación al DM: gratis con texto fijo, o con IA usando créditos.', 'Auto-answers Instagram, Facebook and TikTok comments and moves the chat to DMs: free with a fixed text, or with AI using credits.'),
 }
 
 const NO_FREE = c('no', 'Solo planes pagados y prueba gratis', 'Paid plans and a free trial only')
@@ -249,8 +249,8 @@ export const COMPETITORS: Competitor[] = [
     website: 'https://manychat.com',
     sources: ['https://manychat.com/pricing', 'https://manychat.com/es', 'https://api.manychat.com/swagger'],
     positioning: L(
-      'ManyChat es una plataforma de automatización centrada en Instagram. Whasalia automatiza Instagram y además trae WhatsApp desde el plan gratis, bandeja de equipo, CRM con embudo, reservas y tienda.',
-      'ManyChat is an automation platform focused on Instagram. Whasalia automates Instagram and also brings WhatsApp from the free plan, a team inbox, a CRM pipeline, bookings and a store.',
+      'ManyChat es una plataforma de automatización centrada en Instagram. Whasalia automatiza Instagram y TikTok gratis (comentarios, palabras clave, respuestas fijas y mensajes directos, sin límite de contactos) y además trae WhatsApp desde el plan gratis, bandeja de equipo, CRM con embudo, reservas y tienda. Solo la IA usa créditos.',
+      'ManyChat is an automation platform focused on Instagram. Whasalia automates Instagram and TikTok for free (comments, keywords, fixed replies and direct messages, with no contact limit) and also brings WhatsApp from the free plan, a team inbox, a CRM pipeline, bookings and a store. Only the AI uses credits.',
     ),
     pricing: L(
       'Plan gratis de 25 contactos activos al mes, sin WhatsApp. Essential desde USD 14 al mes con pago anual; WhatsApp, IA y difusiones desde Pro; el precio sube con los contactos activos.',
@@ -276,8 +276,8 @@ export const COMPETITORS: Competitor[] = [
       spanish: c('yes'),
     },
     reasons: L(
-      ['El plan gratis de Whasalia incluye WhatsApp y no limita tus contactos.', 'Bandeja compartida para todo tu equipo sin subir de plan.', R.credits.es, R.builtIn.es],
-      ["Whasalia's free plan includes WhatsApp and doesn't cap your contacts.", 'A shared inbox for your whole team without upgrading.', R.credits.en, R.builtIn.en],
+      ['El plan gratis de Whasalia incluye WhatsApp y no limita tus contactos.', 'Responder comentarios con texto fijo y enviar el DM es gratis: no pagas por cada contacto que comenta.', 'Bandeja compartida para todo tu equipo sin subir de plan.', R.credits.es, R.builtIn.es],
+      ["Whasalia's free plan includes WhatsApp and doesn't cap your contacts.", "Answering comments with a fixed text and sending the DM is free: you don't pay per contact who comments.", 'A shared inbox for your whole team without upgrading.', R.credits.en, R.builtIn.en],
     ),
   },
   {

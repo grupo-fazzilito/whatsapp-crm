@@ -39,3 +39,6 @@ export function disconnectDate(since: string | Date | null): Date | null {
   if (!since) return null
   return new Date(new Date(since).getTime() + EXTRA_ACCOUNTS_GRACE_DAYS * 86_400_000)
 }
+
+/** Free plan: at most this many active automations in total (automations, flows and comment rules). */
+export const FREE_ACTIVE_AUTOMATIONS = 2

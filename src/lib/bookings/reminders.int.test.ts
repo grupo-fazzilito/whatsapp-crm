@@ -60,7 +60,7 @@ describe.skipIf(!pg)('booking reminders', async () => {
     await pg.cleanup(ws)
   })
 
-  it('inside the 24 h window: text with Confirm / Change buttons, one credit, once', async () => {
+  it('inside the 24 h window: text with Confirm / Change buttons, free, once', async () => {
     const b = await book(20)
     const before = await reminderDebits()
     await run()
@@ -69,7 +69,7 @@ describe.skipIf(!pg)('booking reminders', async () => {
     expect(mine()[0].content.text).toContain('Corte clásico')
     expect(mine()[0].content.options?.map((o) => o.id)).toEqual([`rem:confirm:${b.id}`, `rem:change:${b.id}`])
     expect(await p.bookings.findUniqueOrThrow({ where: { id: b.id } })).toMatchObject({ reminder_sent_minutes: 1440, reminder_error: null })
-    expect(await reminderDebits()).toBe(before + 1)
+    expect(await reminderDebits()).toBe(before) // reminders are free
     await run()
     expect(mine()).toHaveLength(1)
   })
@@ -120,7 +120,7 @@ describe.skipIf(!pg)('booking reminders', async () => {
     expect(c).toMatchObject({ type: 'template', templateName: REMINDER_TEMPLATE_NAME, category: 'UTILITY' })
     expect(JSON.stringify(c.components)).toContain(`rem:change:${ok.id}`)
     expect(JSON.stringify(c.components)).toContain('turno de Corte clásico')
-    expect(await reminderDebits()).toBe(before + 1)
+    expect(await reminderDebits()).toBe(before) // reminders are free
     await p.conversations.update({ where: { id: conv.id }, data: { last_customer_message_at: new Date() } })
   })
 

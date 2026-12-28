@@ -5,6 +5,9 @@ import { pgTest } from '@/lib/test-utils/pg'
 import type { CommentEvent } from './model'
 
 vi.mock('server-only', () => ({}))
+// The AI writer is faked: null = the AI couldn't write (falls back to the fixed reply).
+const ai = { reply: 'Hola ana.pe, el precio está en tu DM 😊' as string | null, calls: 0 }
+vi.mock('./ai', () => ({ writeCommentReply: async () => { ai.calls++; return ai.reply } }))
 const pg = await pgTest()
 
 const calls: { url: string; body: Record<string, unknown> | null }[] = []
@@ -72,10 +75,10 @@ describe.skipIf(!pg)('comment auto-replies', async () => {
     expect(msg).toMatchObject({ sender_type: 'bot', message_id: 'mid-C1', status: 'sent' })
     expect(msg.metadata).toMatchObject({ source: 'comment_reply', comment_text: '¿Precio?' })
     expect((await ws.db.comment_rules.findFirstOrThrow({})).replies_count).toBe(1)
-    // Half a credit per answered comment: nothing charged yet, the half waits.
+    // A fixed reply is free.
     expect(await creditBalance(ws.workspaceId)).toBe(before)
     expect(await pg.prisma.credit_ledger.count({ where: { workspace_id: ws.workspaceId, action: 'comment_reply' } })).toBe(0)
-    expect(Number((await pg.prisma.billing_accounts.findUniqueOrThrow({ where: { workspace_id: ws.workspaceId } })).credit_carry)).toBe(0.5)
+    expect(ai.calls).toBe(0)
   })
 
   it('handles a webhook retry once, and the same person once per post', async () => {
@@ -84,13 +87,9 @@ describe.skipIf(!pg)('comment auto-replies', async () => {
     expect(await handleComment(await channel(), ev('C1', '¿Precio?'))).toBe('duplicate')
     expect(await handleComment(await channel(), ev('C2', 'precio por favor'))).toBe('skipped')
     expect(calls.length).toBe(before)
-    // Another post is a new chance; with the first comment's half, one whole credit is charged.
+    // Another post is a new chance, still free.
     expect(await handleComment(await channel(), ev('C3', 'precio', 'U1', 'M2'))).toBe('replied')
-    expect(await creditBalance(ws.workspaceId)).toBe(credits - 1)
-    const log = await ws.db.comment_replies.findFirstOrThrow({ where: { comment_id: 'C3' } })
-    const ledger = await pg.prisma.credit_ledger.findFirstOrThrow({ where: { workspace_id: ws.workspaceId, action: 'comment_reply' } })
-    expect(ledger).toMatchObject({ credits: -1, conversation_id: log.conversation_id })
-    expect(Number((await pg.prisma.billing_accounts.findUniqueOrThrow({ where: { workspace_id: ws.workspaceId } })).credit_carry)).toBe(0)
+    expect(await creditBalance(ws.workspaceId)).toBe(credits)
   })
 
   it('leaves comments without a keyword alone, and its own replies too', async () => {
@@ -146,17 +145,40 @@ describe.skipIf(!pg)('comment auto-replies', async () => {
     expect(calls.find((c) => c.url.endsWith('/O1/replies'))).toBeTruthy()
   })
 
-  it('stops answering when the tokens run out, and logs the comment', async () => {
-    await spendCredits({ workspaceId: ws.workspaceId, amount: await creditBalance(ws.workspaceId), action: 'test' })
-    const before = calls.length
-    expect(await handleComment(await channel(), ev('C9', 'precio', 'U5'))).toBe('no_tokens')
-    expect(calls.length).toBe(before)
-    expect((await ws.db.comment_replies.findFirstOrThrow({ where: { comment_id: 'C9' } })).status).toBe('no_tokens')
+  it('with the AI: the AI writes the public reply and it costs 1 credit', async () => {
+    await ws.db.comment_rules.updateMany({ data: { ai_reply: true } })
+    const credits = await creditBalance(ws.workspaceId)
+    expect(await handleComment(await channel(), ev('A1', 'precio?', 'AI-U1'))).toBe('replied')
+    expect(calls.find((c) => c.url.endsWith('/A1/replies'))?.body).toEqual({ message: ai.reply })
+    expect(await creditBalance(ws.workspaceId)).toBe(credits - 1)
+    expect(await pg.prisma.credit_ledger.count({ where: { workspace_id: ws.workspaceId, action: 'comment_reply' } })).toBe(1)
   })
 
-  it('with the plan, a comment still costs half a credit, and extra credits keep it answering', async () => {
+  it('with the AI failing, the fixed reply goes out for free', async () => {
+    ai.reply = null
+    const credits = await creditBalance(ws.workspaceId)
+    expect(await handleComment(await channel(), ev('A2', 'precio', 'AI-U2'))).toBe('replied')
+    expect(calls.find((c) => c.url.endsWith('/A2/replies'))?.body).toEqual({ message: '¡Te escribimos ana.pe! 📩' })
+    expect(await creditBalance(ws.workspaceId)).toBe(credits)
+    ai.reply = 'Hola ana.pe, el precio está en tu DM 😊'
+  })
+
+  it('out of credits: an AI rule answers with the fixed text; an AI-only rule waits and logs it', async () => {
+    await spendCredits({ workspaceId: ws.workspaceId, amount: await creditBalance(ws.workspaceId), action: 'test' })
+    const aiCalls = ai.calls
+    expect(await handleComment(await channel(), ev('C9', 'precio', 'U5'))).toBe('replied')
+    expect(calls.find((c) => c.url.endsWith('/C9/replies'))?.body).toEqual({ message: '¡Te escribimos ana.pe! 📩' })
+    expect(ai.calls).toBe(aiCalls)
+    // Nothing fixed to fall back on.
+    await ws.db.comment_rules.updateMany({ data: { public_replies: [], private_message: null } })
+    const before = calls.length
+    expect(await handleComment(await channel(), ev('C9b', 'precio', 'U5b'))).toBe('no_tokens')
+    expect(calls.length).toBe(before)
+    expect((await ws.db.comment_replies.findFirstOrThrow({ where: { comment_id: 'C9b' } })).status).toBe('no_tokens')
+  })
+
+  it('with the plan, an AI reply keeps going with extra credits', async () => {
     expect(await creditBalance(ws.workspaceId)).toBe(0)
-    await prisma.billing_accounts.update({ where: { workspace_id: ws.workspaceId }, data: { credit_carry: 0 } })
     await prisma.token_subscriptions.create({
       data: {
         workspace_id: ws.workspaceId,
@@ -169,11 +191,11 @@ describe.skipIf(!pg)('comment auto-replies', async () => {
         overage_limit: 1000,
       },
     })
-    expect(await commentBilling(ws.workspaceId)).toMatchObject({ subscribed: true, credits: 0, cost: 0.5 })
+    expect(await commentBilling(ws.workspaceId)).toMatchObject({ subscribed: true, credits: 0, cost: 1 })
     expect(await handleComment(await channel(), ev('C10', 'precio', 'SUB-U6'))).toBe('replied')
     expect(await handleComment(await channel(), ev('C11', 'precio', 'SUB-U7'))).toBe('replied')
-    // 1,000 extra credits handed out; two comments used 1.
-    expect(await creditBalance(ws.workspaceId)).toBe(999)
+    // 1,000 extra credits handed out; two AI replies used 2.
+    expect(await creditBalance(ws.workspaceId)).toBe(998)
   })
 
   it('a canceled plan gets no extra credits', async () => {

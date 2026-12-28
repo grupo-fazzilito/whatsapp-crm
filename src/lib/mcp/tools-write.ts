@@ -364,9 +364,9 @@ export function registerWriteTools(server: McpServer, p: McpPrincipal) {
     'create_comment_rule',
     {
       title: 'Create a comment rule',
-      description: 'Automatic reply to Instagram / Facebook comments (public reply and/or private message). Each automatic reply costs half a credit (every two replies take 1 credit), as in the app.',
+      description: 'Automatic reply to Instagram / Facebook comments (public reply and/or private message). A fixed reply is free; with ai_reply the AI writes the public reply from the comment and business info and costs credits per answered comment (fixed replies are its guide and fallback). On the free plan at most 2 automations, flows and comment rules can be active in total.',
       write: true, role: 'admin',
-      input: z.object({ name: z.string().min(1).max(80), channel_id: id.optional(), post_id: z.string().max(128).optional(), keywords: z.array(z.string().max(60)).max(30).optional(), public_replies: z.array(z.string().max(2200)).max(10).optional(), private_message: z.string().max(2000).optional(), enabled: z.boolean().optional() }),
+      input: z.object({ name: z.string().min(1).max(80), channel_id: id.optional(), post_id: z.string().max(128).optional(), keywords: z.array(z.string().max(60)).max(30).optional(), public_replies: z.array(z.string().max(2200)).max(10).optional(), private_message: z.string().max(2000).optional(), ai_reply: z.boolean().optional(), enabled: z.boolean().optional() }),
     },
     async (a) => {
       const { rule } = must(await callRoute<{ rule: { id: string } }>(commentRulesPOST, { method: 'POST', path: '/api/comment-rules', body: a }))

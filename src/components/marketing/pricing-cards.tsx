@@ -9,6 +9,7 @@ import type { PublicPricing } from "@/lib/billing/plans";
 import { formatSoles } from "@/lib/billing/plans";
 import { formatPlanCents, igvBreakdown, planCents } from "@/lib/billing/subscription-pricing";
 import { PACK_STEP, formatUsd } from "@/lib/billing/credit-packs";
+import { FREE_ACTIVE_AUTOMATIONS } from "@/lib/billing/accounts-model";
 import type { Market } from "@/lib/workspace/countries";
 import { cn } from "@/lib/utils";
 
@@ -137,6 +138,10 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="size-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>{t("mktPlans.plan.automationsLimit", { n: FREE_ACTIVE_AUTOMATIONS })}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="size-3.5 text-emerald-400 shrink-0 mt-0.5" />
                   <span>{t("mktPlans.plan.broadcasts")}</span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -183,6 +188,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
                 ...(ve.plan_days > 0 ? [t("mktPlans.ve.days", { days: ve.plan_days, n: PACK_STEP.toLocaleString("en-US") })] : []),
                 t("mktPlans.ve.noExpiry"),
                 t("mktPlans.sub.accounts"),
+                t("mktPlans.sub.automations"),
                 t("mktPlans.sub.broadcasts"),
                 t("mktPlans.sub.store"),
                 t("mktPlans.sub.playground"),
@@ -224,6 +230,7 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
               {[
                 t("mktPlans.sub.credits", { n: pricing.subscription.plan_tokens.toLocaleString("en-US") }),
                 t("mktPlans.sub.accounts"),
+                t("mktPlans.sub.automations"),
                 t("mktPlans.sub.broadcasts"),
                 t("mktPlans.sub.store"),
                 t("mktPlans.sub.playground"),
@@ -275,9 +282,13 @@ export function PricingCards({ pricing }: { pricing: PublicPricing }) {
   );
 }
 
-/** What each AI action costs, from the billing settings. */
+/** Free, with or without credits (mktPlans.costs.freeRows). */
+const FREE_ROWS = ["r1", "r2", "r3", "r4", "r5", "r6"] as const;
+
+/** What each AI action costs, from the billing settings, and what is free. */
 export function TokenCosts({ pricing }: { pricing: PublicPricing }) {
   const { t } = useI18n();
+  const freeRows = FREE_ROWS.map((k) => t(`mktPlans.costs.freeRows.${k}`));
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div className="text-center space-y-2">
@@ -293,10 +304,19 @@ export function TokenCosts({ pricing }: { pricing: PublicPricing }) {
             </tr>
           </thead>
           <tbody>
-            {pricing.credits.costs.map((c) => (
+            {pricing.credits.costs.filter((c) => c.credits > 0).map((c) => (
               <tr key={c.action} className="border-b border-[var(--m-border-primary)]/50 last:border-0">
                 <td className="p-4 font-semibold text-[var(--m-text-secondary)]">{t(`billing.costs.${c.action}`)}</td>
                 <td className="p-4 text-right text-emerald-400 font-semibold">{t("billing.costs.unit", { n: c.credits })}</td>
+              </tr>
+            ))}
+            <tr className="border-b border-[var(--m-border-primary)] bg-[var(--m-bg-secondary)]/40">
+              <th colSpan={2} scope="colgroup" className="p-4 text-[var(--m-text-secondary)] font-bold">{t("mktPlans.costs.freeTitle")}</th>
+            </tr>
+            {freeRows.map((row) => (
+              <tr key={row} className="border-b border-[var(--m-border-primary)]/50 last:border-0">
+                <td className="p-4 font-semibold text-[var(--m-text-secondary)]">{row}</td>
+                <td className="p-4 text-right text-emerald-400 font-semibold">{t("billing.costs.free")}</td>
               </tr>
             ))}
           </tbody>

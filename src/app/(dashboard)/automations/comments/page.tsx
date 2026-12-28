@@ -27,6 +27,8 @@ interface Rule {
   keywords: string[];
   public_replies: string[];
   private_message: string | null;
+  /** The AI writes the public reply (1 credit); the fixed replies are its guide and fallback. */
+  ai_reply: boolean;
   enabled: boolean;
   replies_count: number;
   last_triggered_at: string | null;
@@ -54,7 +56,7 @@ interface ReplyLog {
   comment_rules: { name: string } | null;
 }
 
-/** What answering a comment costs, the balance, and whether the plan adds extra credits when it runs out. */
+/** What a reply written by the AI costs (fixed replies are free), the balance, and whether the plan adds extra credits. */
 interface CommentBilling {
   subscribed: boolean;
   cost: number;
@@ -79,10 +81,11 @@ interface Draft {
   keywords: string;
   public_replies: string[];
   private_message: string;
+  ai_reply: boolean;
   enabled: boolean;
 }
 
-const EMPTY: Draft = { id: null, name: "", channel_id: "", post_id: null, post_label: null, match: "all", keywords: "", public_replies: [""], private_message: "", enabled: true };
+const EMPTY: Draft = { id: null, name: "", channel_id: "", post_id: null, post_label: null, match: "all", keywords: "", public_replies: [""], private_message: "", ai_reply: false, enabled: true };
 
 const STATUS_VARIANT: Record<ReplyLog["status"], "default" | "secondary" | "destructive" | "outline"> = {
   replied: "default",
@@ -111,30 +114,24 @@ function when(iso: string | null, locale: string) {
   return new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
 }
 
-/** Each answered comment uses credits: with the plan it never stops (extra credits); without it, it pauses at 0. */
-function CommentPlanNote({ billing }: { billing: CommentBilling }) {
+/** Fixed replies are free; only rules that answer with the AI use credits (and fall back to the fixed reply without them). */
+function CommentPlanNote({ billing, aiRules }: { billing: CommentBilling; aiRules: number }) {
   const t = useT();
-  if (billing.cost <= 0) return null;
-  if (billing.subscribed) {
-    return (
-      <p role="status" className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 text-sm text-emerald-800 dark:text-emerald-200">
-        {t("comments.plan.subscribed", { cost: billing.cost })}
-      </p>
-    );
-  }
-  const out = billing.credits < billing.cost;
+  const out = aiRules > 0 && !billing.subscribed && billing.cost > 0 && billing.credits < billing.cost;
   return (
     <div
       role="status"
       className={cn(
         "flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3 text-sm",
-        out ? "border-destructive/40 bg-destructive/10 text-destructive" : "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200",
+        out ? "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200" : "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200",
       )}
     >
-      <p>{out ? t("comments.plan.out") : t("comments.plan.metered", { cost: billing.cost, credits: billing.credits })}</p>
-      <Link href="/settings?tab=invoicing&plan=1" className={cn(buttonVariants({ size: "sm", variant: out ? "default" : "outline" }))}>
-        {t("comments.plan.subscribe")}
-      </Link>
+      <p>{out ? t("comments.plan.out") : t("comments.plan.free", { cost: billing.cost })}</p>
+      {out && (
+        <Link href="/settings?tab=invoicing&plan=1" className={cn(buttonVariants({ size: "sm", variant: "outline" }))}>
+          {t("comments.plan.subscribe")}
+        </Link>
+      )}
     </div>
   );
 }
@@ -179,6 +176,7 @@ export default function CommentRulesPage() {
             keywords: rule.keywords.join(", "),
             public_replies: rule.public_replies.length ? rule.public_replies : [""],
             private_message: rule.private_message ?? "",
+            ai_reply: rule.ai_reply,
             enabled: rule.enabled,
           }
         : { ...EMPTY, channel_id: data?.channels.length === 1 ? data.channels[0].id : "" },
@@ -212,6 +210,7 @@ export default function CommentRulesPage() {
       keywords,
       public_replies: draft.public_replies.map((r) => r.trim()).filter(Boolean),
       private_message: draftTiktokAt(draft.channel_id) ? null : draft.private_message.trim() || null,
+      ai_reply: draft.ai_reply,
       enabled: draft.enabled,
     };
     const res = await fetch(draft.id ? `/api/comment-rules/${draft.id}` : "/api/comment-rules", {
@@ -227,6 +226,7 @@ export default function CommentRulesPage() {
       return;
     }
     const body = res ? await res.json().catch(() => ({})) : {};
+    if (body.error === "automation_limit") return setFormError(t("billing.automationLimit"));
     const key = ["name", "reply", "too_long", "channel", "reply_tiktok", "too_long_tiktok"].includes(body.error) ? body.error : "generic";
     setFormError(t(`comments.form.errors.${key}`));
   };
@@ -239,7 +239,8 @@ export default function CommentRulesPage() {
       body: JSON.stringify({ enabled }),
     }).catch(() => null);
     if (!res?.ok) {
-      toast.error(t("comments.form.errors.generic"));
+      const body = res ? await res.json().catch(() => ({})) : {};
+      toast.error(body.error === "automation_limit" ? t("billing.automationLimit") : t("comments.form.errors.generic"));
       void load();
     }
   };
@@ -309,7 +310,7 @@ export default function CommentRulesPage() {
         </div>
       ) : (
         <>
-          {data.billing && <CommentPlanNote billing={data.billing} />}
+          {data.billing && <CommentPlanNote billing={data.billing} aiRules={data.rules.filter((r) => r.ai_reply && r.enabled).length} />}
 
           <ul className="space-y-1 text-xs text-muted-foreground">
             <li>{t("comments.reconnectTip")}</li>
@@ -375,7 +376,9 @@ export default function CommentRulesPage() {
                       <div className="flex gap-2">
                         <dt className="sr-only">{t("comments.form.public")}</dt>
                         <dd className="text-muted-foreground">
-                          {rule.public_replies.length === 0
+                          {rule.ai_reply
+                            ? t("comments.aiBadge")
+                            : rule.public_replies.length === 0
                             ? t("comments.noPublic")
                             : rule.public_replies.length === 1
                               ? t("comments.publicOne")
@@ -592,9 +595,17 @@ export default function CommentRulesPage() {
                 </div>
               )}
 
+              <div className="space-y-1">
+                <label className="flex items-center gap-2 text-sm font-medium">
+                  <Switch checked={draft.ai_reply} onCheckedChange={(v) => setDraft({ ...draft, ai_reply: v })} aria-describedby="cr-ai-help" />
+                  {t("comments.form.ai")}
+                </label>
+                <p id="cr-ai-help" className="text-xs text-muted-foreground">{t("comments.form.aiHelp", { cost: data?.billing?.cost ?? 1 })}</p>
+              </div>
+
               <fieldset className="space-y-2">
-                <legend className="text-sm font-medium">{t("comments.form.public")}</legend>
-                <p className="text-xs text-muted-foreground">{t("comments.form.publicHelp")}</p>
+                <legend className="text-sm font-medium">{t(draft.ai_reply ? "comments.form.publicAi" : "comments.form.public")}</legend>
+                <p className="text-xs text-muted-foreground">{t(draft.ai_reply ? "comments.form.publicAiHelp" : "comments.form.publicHelp")}</p>
                 {draft.public_replies.map((reply, i) => (
                   <div key={i} className="flex items-start gap-2">
                     <Textarea

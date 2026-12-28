@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { AUTOMATION_LIMIT, canActivateAutomation } from '@/lib/billing/automation-limit'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { isUuid } from '@/lib/workspace/constants'
 import { parseRuleInput } from '@/lib/comments/model'
@@ -17,6 +18,11 @@ export async function PATCH(request: Request, { params }: Ctx) {
   if (!body) return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
 
   const now = new Date()
+  // Free plan: at most 2 active automations in total (turning this rule on).
+  if (body.enabled !== false) {
+    const current = await db.comment_rules.findFirst({ where: { id }, select: { enabled: true } })
+    if (current && !current.enabled && !(await canActivateAutomation(workspace.id, { kind: 'comment_rule', id }))) return NextResponse.json({ error: AUTOMATION_LIMIT }, { status: 402 })
+  }
   if (Object.keys(body).length === 1 && typeof body.enabled === 'boolean') {
     const r = await db.comment_rules.updateMany({ where: { id }, data: { enabled: body.enabled, updated_at: now } })
     return r.count ? NextResponse.json({ ok: true }) : NextResponse.json({ error: 'Not found' }, { status: 404 })

@@ -10,7 +10,7 @@
         "read": "Leer lo que tú ves: bandeja, contactos, catálogo, citas, pedidos y reportes.",
         "configure": "Crear y cambiar lo que tu rol permite: contactos, tareas y oportunidades; y si eres administrador, agentes de IA, preguntas frecuentes, reglas, automatizaciones y flujos.",
         "reply": "Responder mensajes a tus clientes: cada mensaje descuenta 1 crédito.",
-        "credits": "Lo que ya consume créditos en Whasalia (IA, seguimientos, recordatorios) los seguirá consumiendo."
+        "credits": "Lo que ya consume créditos en Whasalia (la IA) los seguirá consumiendo."
       },
       "cannot": "No podrá ver ni cambiar tu facturación, miembros ni canales, ni lanzar difusiones.",
       "log": "Todo lo que haga queda en Ajustes → Conector MCP, donde puedes deshacer cambios o desconectarlo.",

@@ -1,4 +1,5 @@
 import 'server-only'
+import { audioSeconds, billedMinutes, estimatedAudioSeconds, pdfPages } from './media-units'
 import { prisma } from '@/lib/db/prisma'
 import { tenantDb } from '@/lib/db/tenant'
 import { canSpend, spend } from '@/lib/billing/credits'
@@ -106,7 +107,10 @@ export async function transcribeMessage(opts: MediaAssistOptions): Promise<{ tra
       meter: { workspaceId: opts.workspaceId, purpose: 'transcription', conversationId: msg.conversation_id, ...opts.meterExtra },
     })
     const transcript = result.text.trim()
-    await spend(opts.workspaceId, 'transcription', { conversationId: msg.conversation_id })
+    // Per started minute: the container's length, else the provider's, else an estimate from the size.
+    const seconds = audioSeconds(media.bytes) ?? result.audioSeconds ?? estimatedAudioSeconds(media.bytes.byteLength)
+    const minutes = billedMinutes(seconds)
+    await spend(opts.workspaceId, 'transcription', { conversationId: msg.conversation_id, times: minutes, note: `${minutes} min` })
     await tenantDb(opts.workspaceId).messages.updateMany({
       where: { id: msg.id, workspace_id: opts.workspaceId },
       data: { transcript, ai_processed_at: new Date().toISOString() },
@@ -139,7 +143,9 @@ export async function readMessageMedia(
       meter: { workspaceId: opts.workspaceId, purpose: 'vision', conversationId: msg.conversation_id, ...opts.meterExtra },
     })
     const text = result.text.trim().slice(0, 4000)
-    await spend(opts.workspaceId, 'vision', { conversationId: msg.conversation_id })
+    // An image counts once; a PDF once per page.
+    const pages = kind === 'pdf' ? pdfPages(media.bytes) : 1
+    await spend(opts.workspaceId, 'vision', { conversationId: msg.conversation_id, times: pages, note: kind === 'pdf' ? `${pages} pág.` : null })
     await tenantDb(opts.workspaceId).messages.updateMany({
       where: { id: msg.id, workspace_id: opts.workspaceId },
       data: { ai_media_text: text, ai_processed_at: new Date().toISOString() },
@@ -269,7 +275,7 @@ export async function summarizeConversation(input: { workspaceId: string; conver
 }
 
 // Same wording as the agent prompt (src/lib/ai/prompt.ts).
-const TONE_TEXT: Record<string, string> = {
+export const TONE_TEXT: Record<string, string> = {
   friendly: 'warm, friendly and close',
   professional: 'professional and clear',
   formal: 'formal and respectful (use "usted" in Spanish)',

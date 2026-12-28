@@ -7,6 +7,7 @@ import { fillReply, pickPublicReply, pickRule, type CommentEvent } from './model
 import { GraphError, replyToComment, sendPrivateReply } from './meta'
 import { TiktokError, replyToTiktokComment } from '@/lib/tiktok/api'
 import { TIKTOK_REPLY_MAX } from '@/lib/tiktok/model'
+import { writeCommentReply } from './ai'
 import { canSpend, creditBalance, spend } from '@/lib/billing/credits'
 import { actionCost } from '@/lib/billing/pricing'
 import { workspaceBillingSettings } from '@/lib/billing/special-plan-store'
@@ -20,9 +21,9 @@ export type CommentOutcome = 'no_rule' | 'duplicate' | 'skipped' | 'no_tokens' |
  * Answers one new comment with the first rule that matches it: a public
  * reply under the comment and/or a private message to its author, which
  * opens (or continues) their conversation in the inbox. Each comment is
- * handled once, and each person is answered once per post. Every answered
- * comment costs credits ('comment_reply'); a subscriber gets extra credits
- * when they run out, anyone else is only logged once out of credits.
+ * handled once, and each person is answered once per post. A fixed reply
+ * is free; a reply written by the AI (rule.ai_reply) costs a 'comment_reply'
+ * and, without credits or if the AI fails, falls back to the fixed reply.
  */
 export async function handleComment(channel: LoadedChannel, ev: CommentEvent): Promise<CommentOutcome> {
   const db = tenantDb(channel.workspace_id)
@@ -35,13 +36,13 @@ export async function handleComment(channel: LoadedChannel, ev: CommentEvent): P
   const rules = await db.comment_rules.findMany({
     // A detached rule (its account was deleted) has no channel but isn't "every account".
     where: { enabled: true, detached_external_id: null, OR: [{ channel_id: null }, { channel_id: channel.id }] },
-    select: { id: true, channel_id: true, post_id: true, keywords: true, enabled: true, position: true, public_replies: true, private_message: true },
+    select: { id: true, channel_id: true, post_id: true, keywords: true, enabled: true, position: true, public_replies: true, private_message: true, ai_reply: true },
   })
   const rule = pickRule(rules, { channelId: channel.id, postId: ev.postId, text: ev.text })
   if (!rule) return 'no_rule'
   // TikTok has no private message from a comment: a rule with only a private message doesn't apply there.
   const tiktok = channel.type === 'tiktok'
-  if (tiktok && !rule.public_replies.some((r) => r.trim())) return 'no_rule'
+  if (tiktok && !rule.ai_reply && !rule.public_replies.some((r) => r.trim())) return 'no_rule'
 
   const answeredBefore = ev.postId
     ? await db.comment_replies.findFirst({
@@ -49,7 +50,11 @@ export async function handleComment(channel: LoadedChannel, ev: CommentEvent): P
         select: { id: true },
       })
     : null
-  const hasTokens = answeredBefore ? true : await canSpend(channel.workspace_id, 'comment_reply')
+  const fixedText = pickPublicReply(rule.public_replies)
+  const privateText = !tiktok && rule.private_message?.trim() ? fillReply(rule.private_message, ev.from.name) : null
+  // Only the AI costs credits: a rule that would answer with nothing but the AI needs them.
+  const useAi = !answeredBefore && rule.ai_reply && (await canSpend(channel.workspace_id, 'comment_reply'))
+  const hasTokens = answeredBefore ? true : useAi || !!fixedText || !!privateText
 
   // Claim the comment first: Meta retries webhooks, and a retry must not reply twice.
   let row: { id: string }
@@ -79,12 +84,23 @@ export async function handleComment(channel: LoadedChannel, ev: CommentEvent): P
   let publicReplyId: string | null = null
   let privateMessageId: string | null = null
   let conversationId: string | null = null
-  const publicText = pickPublicReply(rule.public_replies)
-  const privateText = !tiktok && rule.private_message?.trim() ? fillReply(rule.private_message, ev.from.name) : null
+  const aiText = useAi
+    ? await writeCommentReply({
+        workspaceId: channel.workspace_id,
+        agentId: channel.ai_agent_id ?? null,
+        platform: channel.type === 'tiktok' ? 'tiktok' : channel.type === 'messenger' ? 'messenger' : 'instagram',
+        comment: ev.text,
+        authorName: ev.from.name,
+        examples: rule.public_replies.filter((r) => r.trim()),
+        privateMessage: !!privateText,
+        maxChars: tiktok ? Math.min(TIKTOK_REPLY_MAX, 300) : 300,
+      })
+    : null
+  const publicText = aiText ?? fixedText
 
   if (publicText) {
     try {
-      const text = fillReply(publicText, ev.from.name)
+      const text = aiText ?? fillReply(publicText, ev.from.name)
       publicReplyId = tiktok
         ? await replyToTiktokComment(channel, ev.postId ?? '', ev.commentId, text)
         : await replyToComment(channel, ev.commentId, text)
@@ -110,7 +126,8 @@ export async function handleComment(channel: LoadedChannel, ev: CommentEvent): P
     data: { status, public_reply_id: publicReplyId, private_message_id: privateMessageId, conversation_id: conversationId, error: errors.join(' · ').slice(0, 500) || null },
   })
   if (status !== 'failed') {
-    await spend(channel.workspace_id, 'comment_reply', { conversationId })
+    // Charged only when the AI's reply was published.
+    if (aiText && publicReplyId) await spend(channel.workspace_id, 'comment_reply', { conversationId })
     await db.comment_rules.updateMany({ where: { id: rule.id }, data: { replies_count: { increment: 1 }, last_triggered_at: new Date() } })
   }
   return status
@@ -168,7 +185,7 @@ export async function handleComments(channel: LoadedChannel, events: CommentEven
 export const COMMENT_CHANNEL_TYPES = ['instagram', 'messenger', 'tiktok'] as const
 
 /** Instagram, Facebook and TikTok accounts of the workspace (the ones rules can apply to). */
-/** What answering a comment costs this workspace, its balance, and whether the plan tops it up. */
+/** What a reply written by the AI costs this workspace (fixed replies are free), its balance, and whether the plan tops it up. */
 export async function commentBilling(workspaceId: string): Promise<{ subscribed: boolean; cost: number; credits: number }> {
   const [subscribed, settings, credits] = await Promise.all([hasActiveSubscription(workspaceId), workspaceBillingSettings(workspaceId), creditBalance(workspaceId)])
   return { subscribed, cost: actionCost('comment_reply', settings), credits }
@@ -208,14 +225,14 @@ async function ruleChannelType(workspaceId: string, channelId: string | null): P
  * Checks a parsed rule against its account. TikTok only allows public replies
  * (up to 1,200 characters), so a TikTok rule needs one and keeps no private message.
  */
-export async function fitRuleToChannel<R extends { channel_id: string | null; public_replies: string[]; private_message: string | null }>(
+export async function fitRuleToChannel<R extends { channel_id: string | null; public_replies: string[]; private_message: string | null; ai_reply?: boolean }>(
   workspaceId: string,
   rule: R,
 ): Promise<{ ok: true; rule: R } | { ok: false; error: 'channel' | 'reply_tiktok' | 'too_long_tiktok' }> {
   const type = await ruleChannelType(workspaceId, rule.channel_id)
   if (type === false) return { ok: false, error: 'channel' }
   if (type !== 'tiktok') return { ok: true, rule }
-  if (rule.public_replies.length === 0) return { ok: false, error: 'reply_tiktok' }
+  if (rule.public_replies.length === 0 && !rule.ai_reply) return { ok: false, error: 'reply_tiktok' }
   if (rule.public_replies.some((r) => r.length > TIKTOK_REPLY_MAX)) return { ok: false, error: 'too_long_tiktok' }
   return { ok: true, rule: { ...rule, private_message: null } }
 }

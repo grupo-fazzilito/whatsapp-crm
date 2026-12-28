@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { AUTOMATION_LIMIT, canActivateAutomation } from '@/lib/billing/automation-limit'
 import { requireWorkspace } from '@/lib/workspace/context'
 import { getTemplate, localizedTemplate, templateLabels } from '@/lib/automations/templates'
 import { getT } from '@/i18n/server'
@@ -70,6 +71,8 @@ export async function POST(request: Request) {
   // (is_active=false) are allowed to be incomplete so users can save
   // progress mid-build.
   let warnings: ValidationIssue[] = []
+  // Free plan: at most 2 active automations in total.
+  if (is_active && !(await canActivateAutomation(workspace.id))) return NextResponse.json({ error: AUTOMATION_LIMIT }, { status: 402 })
   if (is_active) {
     const stepsForCheck = (effectiveSteps ?? []) as unknown as { step_type: string; step_config: Record<string, unknown> }[]
     const channels = await db.channels

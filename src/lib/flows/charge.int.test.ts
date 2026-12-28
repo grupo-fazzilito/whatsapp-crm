@@ -1,4 +1,4 @@
-// A flow costs 1 credit per run, whatever its number of messages.
+// Flows are free (2026-12-13): a run charges nothing, however many messages it sends.
 //   TEST_DATABASE_URL=postgresql://crm:crm@127.0.0.1:5434/crm npx vitest run src/lib/flows/charge
 import { randomUUID } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
@@ -13,7 +13,7 @@ describe.skipIf(!pg)('flow run charge', async () => {
   if (!pg) return
   const { prisma, workspace, cleanup } = pg
   const credits = await import('@/lib/billing/credits')
-  const { flowRunCharged, chargeFlowRun } = await import('./charge')
+  const { chargeFlowRun } = await import('./charge')
   let ws: Awaited<ReturnType<typeof workspace>>
 
   beforeAll(async () => {
@@ -25,16 +25,11 @@ describe.skipIf(!pg)('flow run charge', async () => {
     await prisma.$disconnect()
   })
 
-  it('charges the first message of a run only, and each run once', async () => {
+  it('flows are free: running them takes no credits', async () => {
     const before = await credits.creditBalance(ws.workspaceId)
-    const runA = randomUUID()
-    const runB = randomUUID()
-    expect(await flowRunCharged(ws.workspaceId, runA)).toBe(false)
-    await chargeFlowRun(ws.workspaceId, runA, null as unknown as string)
-    // Later messages of the same run see it paid.
-    expect(await flowRunCharged(ws.workspaceId, runA)).toBe(true)
-    expect(await flowRunCharged(ws.workspaceId, runB)).toBe(false)
-    await chargeFlowRun(ws.workspaceId, runB, null as unknown as string)
-    expect(await credits.creditBalance(ws.workspaceId)).toBe(before - 2)
+    await chargeFlowRun(ws.workspaceId, randomUUID(), null as unknown as string)
+    await chargeFlowRun(ws.workspaceId, randomUUID(), null as unknown as string)
+    expect(await credits.creditBalance(ws.workspaceId)).toBe(before)
+    expect(await credits.canSpend(ws.workspaceId, 'automation_message')).toBe(true)
   })
 })

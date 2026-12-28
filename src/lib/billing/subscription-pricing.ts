@@ -19,8 +19,8 @@ export const DEFAULT_SUBSCRIPTION: SubscriptionPricing = {
   currency: 'PEN',
   plan_tokens: 2000,
   step_tokens: 1000,
-  base_price: 39.9,
-  step_price: 14.9,
+  base_price: 39.99,
+  step_price: 14.99,
 }
 
 const num = (v: unknown, min: number, max: number, fallback: number) => {

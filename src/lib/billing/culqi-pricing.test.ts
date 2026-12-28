@@ -6,13 +6,13 @@ import { customerPayload } from './culqi'
 describe('the plan in soles (Peru, Culqi)', () => {
   const pen = DEFAULT_SUBSCRIPTION
 
-  it('S/ 39.90 a month; extra credits S/ 14.90 per 1,000, prorated', () => {
+  it('S/ 39.99 a month; extra credits S/ 14.99 per 1,000, prorated', () => {
     expect(pen.currency).toBe('PEN')
-    expect(planCents(pen)).toBe(3990)
-    expect(formatPlanCents(3990)).toBe('S/ 39.90')
-    expect(overageCentsFor(1000, pen)).toBe(1490)
-    expect(overageCentsFor(100, pen)).toBe(149)
-    expect(overageCentsFor(9000, pen)).toBe(13410)
+    expect(planCents(pen)).toBe(3999)
+    expect(formatPlanCents(3999)).toBe('S/ 39.99')
+    expect(overageCentsFor(1000, pen)).toBe(1499)
+    expect(overageCentsFor(100, pen)).toBe(150)
+    expect(overageCentsFor(9000, pen)).toBe(13491)
     expect(overageCentsFor(0, pen)).toBe(0)
   })
 })
