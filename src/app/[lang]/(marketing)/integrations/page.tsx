@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Boxes, CalendarCheck, CalendarClock, Check, Code2, Camera, Contact, Globe, MessageCircle, MessagesSquare, PlugZap, Send, ShieldCheck, ShoppingCart, Sparkles } from "lucide-react";
+import { ArrowRight, Boxes, CalendarCheck, CalendarClock, Check, Code2, Camera, Contact, Globe, MessageCircle, MessagesSquare, Music2, PlugZap, Send, ShieldCheck, ShoppingCart, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/marketing/spotlight-card";
 import { useI18n, useLocalePath } from "@/i18n/client";
 
@@ -14,6 +14,7 @@ const ITEMS = [
   { key: "instagram", icon: Camera, category: "channels" },
   { key: "messenger", icon: MessagesSquare, category: "channels" },
   { key: "telegram", icon: Send, category: "channels" },
+  { key: "tiktok", icon: Music2, category: "channels" },
   { key: "webchat", icon: Globe, category: "channels" },
   { key: "calendly", icon: CalendarClock, category: "schedule" },
   { key: "odoo", icon: Boxes, category: "erp" },

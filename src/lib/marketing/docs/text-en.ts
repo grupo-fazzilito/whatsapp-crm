@@ -101,6 +101,15 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
       "It's a channel with no approvals, no cost per message and no 24-hour window. One catch: a bot can't write first, so the customer has to open the bot and message it.",
     ],
   },
+  "tiktok": {
+    term: "TikTok",
+    short: "The official connection of your TikTok Business account with Whasalia to read and reply to the comments on your videos.",
+    body: [
+      "Whasalia connects through TikTok's official API. You connect your account in Channels → Connect channel → TikTok → “Continue with TikTok”, sign in to TikTok and authorize Whasalia. Only Business accounts can be connected.",
+      "Once connected, you see the comments on your videos in Automations → Comments → “Comments on your posts”, reply as your account, hide them and create rules that reply on their own: free with fixed text, or with AI using credits.",
+      "TikTok direct messages depend on TikTok enabling its messaging API for Whasalia; for now it works with comments.",
+    ],
+  },
   "telegram-business": {
     term: "Telegram Business",
     short: "The Telegram Premium feature that lets your bot answer the chats of your personal Telegram account.",
@@ -1585,6 +1594,54 @@ export const HELP_EN: Record<string, HelpText> = {
           "Conversations arrive in the Inbox with the web chat icon.",
           "You can assign an AI agent to the channel so it answers at any hour.",
           "The details the form asks for are saved on the contact's record.",
+        ],
+      },
+    ],
+  },
+  "conectar-tiktok": {
+    title: "Connect TikTok",
+    summary: "Connect your TikTok Business account through TikTok's official authorization and reply to the comments on your videos from Whasalia, by hand or with automatic rules.",
+    sections: [
+      {
+        heading: "Requirements",
+        bullets: [
+          "Be an admin of the business in Whasalia.",
+          "A TikTok Business account. If yours is personal, switch it in TikTok: Profile → ☰ → Settings and privacy → Account → Switch to Business Account.",
+          "A TikTok account can be connected to only one Whasalia business at a time.",
+          "On the free plan you can connect 1 TikTok account; with the monthly plan, as many as you want.",
+        ],
+      },
+      {
+        heading: "Connect the account",
+        steps: [
+          "In Whasalia go to Channels, click “Connect channel” and choose TikTok.",
+          "Click “Continue with TikTok”. TikTok opens.",
+          "Sign in with your Business account and accept the permissions: account info, videos and comments.",
+          "You come back to Whasalia and see the TikTok card with your account's name and picture.",
+        ],
+      },
+      {
+        heading: "See and reply to comments",
+        steps: [
+          "Go to Automations → Comments → “Comments on your posts”.",
+          "Choose your TikTok account and one of your videos.",
+          "You see the comments live, marked as Unanswered, Replied or Hidden.",
+          "Write your reply: it's published on TikTok as your account. You can also hide a comment and show it again.",
+        ],
+      },
+      {
+        heading: "Automatic replies",
+        bullets: [
+          "In Automations → Comments create a rule with keywords (for example “price” or “info”) and choose which videos it applies to, or all of them.",
+          "With fixed text, replying is free. If you turn on “Reply with AI”, the AI writes each reply from your business information and uses credits.",
+          "On TikTok the reply is public, on the comment; no private message is sent.",
+        ],
+      },
+      {
+        heading: "Disconnect or authorize again",
+        paragraphs: [
+          "You can disconnect the account from its card in Channels. If TikTok asks to authorize again (for example, because the permission expired), the card says so: click “Update connection” and accept again in TikTok.",
+          "TikTok direct messages depend on TikTok enabling its messaging API for Whasalia; for now it works with comments.",
         ],
       },
     ],

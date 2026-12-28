@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 
 /** Integrations included in every plan (each links to its page). */
 const INTEGRATIONS: { name: string; slug: string }[] = [
+  { name: "TikTok", slug: "tiktok" },
   { name: "Google Calendar", slug: "google-calendar" },
   { name: "Calendly", slug: "calendly" },
   { name: "WooCommerce", slug: "woocommerce" },
