@@ -126,6 +126,7 @@ export const resultCompat = Prisma.defineExtension({
     },
     platform_notifications: {
       created_at: { needs: { created_at: true }, compute: (r) => r.created_at.toISOString() },
+      emailed_at: { needs: { emailed_at: true }, compute: (r) => r.emailed_at === null ? null : r.emailed_at.toISOString() },
     },
     calendar_connections: {
       token_expires_at: { needs: { token_expires_at: true }, compute: (r) => r.token_expires_at === null ? null : r.token_expires_at.toISOString() },

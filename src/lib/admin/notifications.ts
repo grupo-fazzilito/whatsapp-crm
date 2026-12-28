@@ -28,6 +28,25 @@ export function disabledTypes(value: unknown): AdminNotificationType[] {
   return Array.isArray(list) ? list.filter(isAdminNotificationType) : DEFAULT_DISABLED
 }
 
+export interface AdminEmailSettings {
+  /** Also send the enabled notifications by email. */
+  email: boolean
+  /** Where they go (one address). */
+  emailTo: string
+}
+
+const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/
+export const isEmailAddress = (v: unknown): v is string => typeof v === 'string' && v.length <= 200 && EMAIL_RE.test(v.trim())
+
+/** platform_settings 'admin_notifications' → the email settings (on, to the company address, by default). */
+export function emailSettings(value: unknown, fallbackTo: string): AdminEmailSettings {
+  const v = (value ?? {}) as { email?: unknown; email_to?: unknown }
+  return {
+    email: typeof v.email === 'boolean' ? v.email : true,
+    emailTo: isEmailAddress(v.email_to) ? v.email_to.trim() : fallbackTo,
+  }
+}
+
 /** Where a notification leads in the admin panel. */
 export function notificationLink(type: string): string {
   if (type.startsWith('ticket.')) return '/admin-panel/support'
