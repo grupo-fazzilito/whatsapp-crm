@@ -5,7 +5,7 @@ import crypto from "crypto";
 import { acceptInvitation, findPendingInvitation } from "@/lib/workspace/invitations";
 import { createUserWithPassword, findUserByEmail } from "@/lib/auth/users";
 import { COMPANY } from "@/lib/company";
-import { countryDefaults, marketOf } from "@/lib/workspace/countries";
+import { countryDefaults, marketOf, newMarketOf } from "@/lib/workspace/countries";
 
 interface OtpEntry {
   code: string;
@@ -167,10 +167,11 @@ export async function POST(req: NextRequest) {
               full_name: fullName,
               business_name: businessName,
               business_type: businessType,
-              // Only the markets (Peru, Venezuela): the country decides how it pays.
-              country: marketOf(country),
-              currency: currency || countryDefaults(marketOf(country)).currency,
-              timezone: timezone || countryDefaults(marketOf(country)).timezone,
+              // Only the open markets: the country decides how it pays. A paused
+              // market (Venezuela) falls back to Peru with Peru's defaults.
+              country: newMarketOf(country),
+              currency: (newMarketOf(country) === marketOf(country) && currency) || countryDefaults(newMarketOf(country)).currency,
+              timezone: (newMarketOf(country) === marketOf(country) && timezone) || countryDefaults(newMarketOf(country)).timezone,
               locale,
             },
         });

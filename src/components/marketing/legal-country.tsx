@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
+import { isOpenMarket } from "@/lib/workspace/countries";
 
 /** ?pais=venezuela on a legal page shows its Venezuelan version (Peru otherwise). */
 export const LEGAL_VE_PARAM = "venezuela";
@@ -12,6 +13,9 @@ export const LEGAL_VE_PARAM = "venezuela";
 export function LegalCountrySwitch({ ve }: { ve: boolean }) {
   const { t } = useI18n();
   const pathname = usePathname();
+  // Venezuela paused: no switch, but ?pais=venezuela still shows its version
+  // (for businesses that signed up there).
+  if (!isOpenMarket("VE") && !ve) return null;
   const tab = (active: boolean) =>
     cn(
       "rounded-full px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60",

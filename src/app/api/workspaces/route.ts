@@ -5,7 +5,7 @@ import { tenantDb } from '@/lib/db/tenant'
 import { getWorkspaceContext, listMemberships, workspaceCookieOptions } from '@/lib/workspace/context'
 import { WORKSPACE_COOKIE } from '@/lib/workspace/constants'
 import { INDUSTRY_IDS } from '@/lib/industries'
-import { countryDefaults, marketOf } from '@/lib/workspace/countries'
+import { countryDefaults, marketOf, newMarketOf } from '@/lib/workspace/countries'
 
 // GET — active workspace + every membership (for the switcher).
 export async function GET() {
@@ -46,15 +46,18 @@ export async function POST(req: NextRequest) {
   let ws
   try {
     const [row] = await prisma.$queryRaw<{ slug: string }[]>`SELECT public.make_ws_slug(${name}::text) AS slug`
+    const market = newMarketOf(body.country)
+    const sameMarket = market === marketOf(body.country)
     ws = await prisma.workspaces.create({
       data: {
         name,
         slug: row?.slug as string,
         industry,
-        // Only the markets (Peru, Venezuela): the country decides how it pays.
-        country: marketOf(body.country),
-        currency: body.currency || countryDefaults(marketOf(body.country)).currency,
-        timezone: body.timezone || countryDefaults(marketOf(body.country)).timezone,
+        // Only the open markets: the country decides how it pays. A paused
+        // market (Venezuela) falls back to Peru with Peru's defaults.
+        country: market,
+        currency: (sameMarket && body.currency) || countryDefaults(market).currency,
+        timezone: (sameMarket && body.timezone) || countryDefaults(market).timezone,
         locale: body.locale === 'en' ? 'en' : 'es',
         created_by: user.id,
       },

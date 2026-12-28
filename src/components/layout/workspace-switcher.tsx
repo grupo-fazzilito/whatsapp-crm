@@ -152,16 +152,19 @@ function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; onOpenCh
               ))}
             </select>
           </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="ws-country">{t("workspace.country")}</Label>
-            <select id="ws-country" className={selectClass} value={country} onChange={(e) => setCountry(e.target.value)}>
-              {SALES_COUNTRIES.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.name[locale]} ({c.currency})
-                </option>
-              ))}
-            </select>
-          </div>
+          {/* One open market: nothing to choose (Venezuela paused). */}
+          {SALES_COUNTRIES.length > 1 && (
+            <div className="space-y-1.5">
+              <Label htmlFor="ws-country">{t("workspace.country")}</Label>
+              <select id="ws-country" className={selectClass} value={country} onChange={(e) => setCountry(e.target.value)}>
+                {SALES_COUNTRIES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.name[locale]} ({c.currency})
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               {t("common.cancel")}
