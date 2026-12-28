@@ -294,6 +294,26 @@
       "a2": "120 solicitudes por minuto por clave.",
       "q3": "¿Dónde está la documentación?",
       "a3": "En whasalia.com/api-docs, con todos los recursos, errores y ejemplos."
+    },
+    "tiktok": {
+      "name": "TikTok",
+      "metaTitle": "Responder comentarios de TikTok automáticamente | Whasalia",
+      "metaDesc": "Conecta tu cuenta de TikTok Business a Whasalia: lee y responde los comentarios de tus videos, ocúltalos y crea respuestas automáticas con texto fijo o IA.",
+      "h1": "Responde los comentarios de TikTok sin salir de Whasalia",
+      "intro": "Conecta tu cuenta de TikTok Business con la autorización oficial de TikTok y atiende los comentarios de tus videos desde el mismo lugar donde manejas el resto de tus canales.",
+      "f1": "Los comentarios de tus videos en vivo: respóndelos como tu cuenta o ocúltalos.",
+      "f2": "Reglas por palabra clave que responden solas: gratis con texto fijo o con IA usando créditos.",
+      "f3": "Elige a qué videos aplica cada regla, o a todos.",
+      "f4": "Conexión oficial de TikTok: puedes desconectarla cuando quieras.",
+      "s1": "En Whasalia, Canales → TikTok → Continuar con TikTok.",
+      "s2": "Inicia sesión en TikTok con tu cuenta Business y acepta los permisos.",
+      "s3": "Ve a Automatizaciones → Comentarios para ver los comentarios y crear reglas.",
+      "q1": "¿Necesito una cuenta Business de TikTok?",
+      "a1": "Sí. La API oficial de TikTok solo permite conectar cuentas Business.",
+      "q2": "¿Cuánto cuesta responder comentarios?",
+      "a2": "Responder con texto fijo es gratis. Si eliges que la IA escriba cada respuesta, usa créditos de IA.",
+      "q3": "¿Puedo responder los mensajes directos de TikTok?",
+      "a3": "Por ahora Whasalia trabaja con los comentarios de tus videos; los mensajes directos dependen de que TikTok habilite su API de mensajes para la app."
     }
   }
 }

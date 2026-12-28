@@ -101,6 +101,15 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
       "Es un canal sin aprobaciones, sin costo por mensaje y sin ventana de 24 horas. Eso sí, un bot no puede escribir primero: el cliente debe abrir el bot y escribirle.",
     ],
   },
+  "tiktok": {
+    term: "TikTok",
+    short: "La conexión oficial de tu cuenta de TikTok Business con Whasalia para leer y responder los comentarios de tus videos.",
+    body: [
+      "Whasalia se conecta con la API oficial de TikTok. Conectas tu cuenta en Canales → Conectar canal → TikTok → «Continuar con TikTok», inicias sesión en TikTok y autorizas a Whasalia. Solo se pueden conectar cuentas de empresa (Business).",
+      "Con la cuenta conectada ves los comentarios de tus videos en Automatizaciones → Comentarios → «Comentarios de tus publicaciones», los respondes como tu cuenta, los ocultas y creas reglas que responden solas: gratis con texto fijo o con IA usando créditos.",
+      "Los mensajes directos de TikTok dependen de que TikTok habilite su API de mensajes para Whasalia; por ahora se trabaja con los comentarios.",
+    ],
+  },
   "telegram-business": {
     term: "Telegram Business",
     short: "La función de Telegram Premium que deja que tu bot conteste los chats de tu cuenta personal de Telegram.",
@@ -1585,6 +1594,54 @@ export const HELP_ES: Record<string, HelpText> = {
           "Las conversaciones llegan a la Bandeja con el ícono del chat web.",
           "Puedes asignar un agente de IA al canal para que responda a cualquier hora.",
           "Los datos que pide el formulario quedan en la ficha del contacto.",
+        ],
+      },
+    ],
+  },
+  "conectar-tiktok": {
+    title: "Conectar TikTok",
+    summary: "Conecta tu cuenta de TikTok Business con la autorización oficial de TikTok y responde los comentarios de tus videos desde Whasalia, a mano o con reglas automáticas.",
+    sections: [
+      {
+        heading: "Requisitos",
+        bullets: [
+          "Ser administrador del negocio en Whasalia.",
+          "Una cuenta de empresa de TikTok. Si es personal, cámbiala en TikTok: Perfil → ☰ → Ajustes y privacidad → Cuenta → Cambiar a cuenta de empresa.",
+          "Una cuenta de TikTok solo puede estar conectada en un negocio de Whasalia a la vez.",
+          "En el plan gratis puedes conectar 1 cuenta de TikTok; con el plan mensual, las que quieras.",
+        ],
+      },
+      {
+        heading: "Conectar la cuenta",
+        steps: [
+          "En Whasalia ve a Canales, pulsa «Conectar canal» y elige TikTok.",
+          "Pulsa «Continuar con TikTok». Se abre TikTok.",
+          "Inicia sesión con tu cuenta de empresa y acepta los permisos: información de la cuenta, videos y comentarios.",
+          "Vuelves a Whasalia y ves la tarjeta de TikTok con el nombre y la foto de tu cuenta.",
+        ],
+      },
+      {
+        heading: "Ver y responder comentarios",
+        steps: [
+          "Ve a Automatizaciones → Comentarios → «Comentarios de tus publicaciones».",
+          "Elige tu cuenta de TikTok y uno de tus videos.",
+          "Verás los comentarios en vivo, marcados como Sin responder, Respondido u Oculto.",
+          "Escribe tu respuesta: se publica en TikTok como tu cuenta. También puedes ocultar un comentario y volver a mostrarlo.",
+        ],
+      },
+      {
+        heading: "Respuestas automáticas",
+        bullets: [
+          "En Automatizaciones → Comentarios crea una regla con palabras clave (por ejemplo «precio» o «info») y elige a qué videos aplica, o a todos.",
+          "Con texto fijo, responder es gratis. Si activas «Responder con IA», la IA escribe cada respuesta con la información de tu negocio y usa créditos.",
+          "En TikTok la respuesta es pública, en el comentario; no se envía un mensaje privado.",
+        ],
+      },
+      {
+        heading: "Desconectar o volver a autorizar",
+        paragraphs: [
+          "Puedes desconectar la cuenta desde su tarjeta en Canales. Si TikTok pide volver a autorizar (por ejemplo, porque venció el permiso), la tarjeta lo indica: pulsa «Actualizar conexión» y vuelve a aceptar en TikTok.",
+          "Los mensajes directos de TikTok dependen de que TikTok habilite su API de mensajes para Whasalia; por ahora se trabaja con los comentarios.",
         ],
       },
     ],

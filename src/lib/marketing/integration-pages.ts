@@ -16,6 +16,7 @@ export const INTEGRATION_PAGES: IntegrationPage[] = [
   { slug: 'instagram', key: 'instagram', category: 'channels', related: ['whatsapp', 'messenger', 'web-chat'] },
   { slug: 'messenger', key: 'messenger', category: 'channels', related: ['whatsapp', 'instagram', 'telegram'] },
   { slug: 'telegram', key: 'telegram', category: 'channels', related: ['whatsapp', 'messenger', 'web-chat'] },
+  { slug: 'tiktok', key: 'tiktok', category: 'channels', related: ['instagram', 'messenger', 'whatsapp'] },
   { slug: 'web-chat', key: 'webchat', category: 'channels', related: ['whatsapp', 'instagram', 'woocommerce'] },
   { slug: 'google-calendar', key: 'gcal', category: 'schedule', related: ['calendly', 'whatsapp', 'odoo'] },
   { slug: 'calendly', key: 'calendly', category: 'schedule', related: ['google-calendar', 'whatsapp', 'api'] },
