@@ -1,5 +1,6 @@
 "use client";
 
+import { CookieSettingsButton } from "@/components/analytics/cookie-consent";
 import { Logo } from "@/components/brand/logo";
 import React from "react";
 import Link from "next/link";
@@ -129,6 +130,12 @@ export function Footer() {
         >
           <BookOpen className="size-4 text-emerald-400" aria-hidden /> {t("mktShell.footer.complaints")}
         </Link>
+        <div>
+          <CookieSettingsButton
+            label={t("mktShell.footer.cookieSettings")}
+            className="text-[11px] font-semibold text-[var(--m-text-tertiary)] underline-offset-2 hover:text-[var(--m-text-heading)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded"
+          />
+        </div>
         <div className="text-[10px] text-[var(--m-text-muted)] pt-2">
           {t("mktShell.footer.rights", { company: COMPANY.legalName, taxId: `${COMPANY.taxIdLabel} ${COMPANY.taxId}` })}
         </div>

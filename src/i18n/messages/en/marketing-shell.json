@@ -38,7 +38,8 @@
       "apiDocs": "API docs",
       "help": "Help center",
       "glossary": "Glossary",
-      "alternatives": "Alternatives"
+      "alternatives": "Alternatives",
+      "cookieSettings": "Cookie preferences"
     },
     "meta": {
       "home": {
@@ -151,6 +152,13 @@
       "label": "Theme selection",
       "light": "Light",
       "dark": "Dark"
+    },
+    "cookies": {
+      "title": "We use cookies",
+      "body": "We use essential cookies to make the site work and, only if you accept them, analytics cookies from Google Analytics and Microsoft Clarity to understand how the site is used and improve it. If you reject them, they are not loaded. You can change your answer anytime in \"Cookie preferences\" at the bottom of the page.",
+      "more": "Learn more",
+      "accept": "Accept",
+      "reject": "Reject"
     }
   },
   "mktChangelog": {
