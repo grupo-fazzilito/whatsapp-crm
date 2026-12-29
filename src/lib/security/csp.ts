@@ -26,9 +26,11 @@ export const SCRIPT_HOSTS = [
   'https://3ds.culqi.com',
   'https://www.googletagmanager.com',
   'https://connect.facebook.net',
+  'https://www.clarity.ms',
+  'https://scripts.clarity.ms',
 ]
 
-/** Browser → third party requests: Culqi (card → token, 3DS), GA4 hits, Facebook SDK. */
+/** Browser → third party requests: Culqi (card → token, 3DS), GA4 hits, Facebook SDK, Microsoft Clarity (only after cookie consent). */
 export const CONNECT_HOSTS = [
   'https://*.culqi.com',
   'https://*.google-analytics.com',
@@ -36,6 +38,8 @@ export const CONNECT_HOSTS = [
   'https://www.googletagmanager.com',
   'https://*.facebook.com',
   'https://*.facebook.net',
+  'https://*.clarity.ms',
+  'https://c.bing.com',
 ]
 
 export type CspKind =

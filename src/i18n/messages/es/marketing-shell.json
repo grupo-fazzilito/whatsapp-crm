@@ -38,7 +38,8 @@
       "apiDocs": "Documentación de la API",
       "help": "Centro de ayuda",
       "glossary": "Glosario",
-      "alternatives": "Alternativas"
+      "alternatives": "Alternativas",
+      "cookieSettings": "Preferencias de cookies"
     },
     "meta": {
       "home": {
@@ -151,6 +152,13 @@
       "label": "Elegir tema",
       "light": "Claro",
       "dark": "Oscuro"
+    },
+    "cookies": {
+      "title": "Usamos cookies",
+      "body": "Usamos cookies necesarias para que el sitio funcione y, solo si las aceptas, cookies de analítica de Google Analytics y Microsoft Clarity para entender cómo se usa el sitio y mejorarlo. Si las rechazas, no se cargan. Puedes cambiar tu respuesta cuando quieras en «Preferencias de cookies», al pie de la página.",
+      "more": "Más información",
+      "accept": "Aceptar",
+      "reject": "Rechazar"
     }
   },
   "mktChangelog": {

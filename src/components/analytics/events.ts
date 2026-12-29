@@ -1,31 +1,18 @@
 'use client';
 
 import { GA_ENABLED, GA_ID } from './ga-id';
+import { loadGa } from './loaders';
 
 type Gtag = (...args: unknown[]) => void;
-type Win = Window & { gtag?: Gtag; dataLayer?: unknown[] };
 
 /**
- * The page's gtag. Inside the app Analytics isn't loaded (no page views
- * there), so it is loaded here on demand, without counting a page view.
+ * The page's gtag, only if the visitor accepted analytics cookies (otherwise
+ * nothing is loaded or sent). Inside the app Analytics isn't loaded (no page
+ * views there), so it is loaded here on demand, without counting a page view.
  */
 function gtag(): Gtag | null {
   if (!GA_ENABLED) return null;
-  const w = window as Win;
-  if (typeof w.gtag === 'function') return w.gtag;
-  w.dataLayer = w.dataLayer || [];
-  w.gtag = function () {
-    // gtag.js expects the `arguments` object itself.
-    // eslint-disable-next-line prefer-rest-params
-    w.dataLayer!.push(arguments);
-  };
-  w.gtag('js', new Date());
-  w.gtag('config', GA_ID, { send_page_view: false });
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-  document.head.appendChild(s);
-  return w.gtag;
+  return loadGa(window as never, document as never, GA_ID, false);
 }
 
 /** GA4 `sign_up` (mark it as a key event in Google Analytics). */

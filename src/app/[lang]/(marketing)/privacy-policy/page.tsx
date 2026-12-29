@@ -91,7 +91,7 @@ function PrivacyPolicyPageContent({ ve }: { ve: boolean }) {
           </section>
         )}
 
-        <section className="space-y-3">
+        <section id="cookies" className="space-y-3 scroll-mt-24">
           <h3 className="text-lg font-bold text-[var(--m-text-heading)]">{t(`${ns}.s4.title`)}</h3>
           <p>
             {t(`${ns}.s4.body`)}
