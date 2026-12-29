@@ -18,6 +18,7 @@ describe.skipIf(!pg)('SUNAT receipts on PostgreSQL', async () => {
   const { setPlatformSetting } = await import('@/lib/platform/settings')
   const receipts = await import('./receipts')
   const { forgetSunatTokens } = await import('./client')
+  let production = false
   let a: Awaited<ReturnType<typeof workspace>>
   let previous: unknown = null
 
@@ -32,6 +33,7 @@ describe.skipIf(!pg)('SUNAT receipts on PostgreSQL', async () => {
     const body = init?.body ? JSON.parse(String(init.body)) : null
     calls.push({ method: init?.method ?? 'GET', path, body, auth: new Headers(init?.headers).get('authorization') })
     if (path === '/auth/login') return json(200, { access_token: 'tok-1', token_type: 'Bearer' })
+    if (/^\/v1\/companies\/\d+\/sunat$/.test(path)) return json(200, { data: { ruc: '20123456789', modo_produccion: production } })
     if (/^\/v1\/(boletas|invoices)$/.test(path)) {
       const id = nextId++
       const total = (body.detalles as { mto_valor_unitario: number }[]).reduce((s, d) => s + Math.round(d.mto_valor_unitario * 100) + Math.floor((Math.round(d.mto_valor_unitario * 100) * 18 + 50) / 100), 0)
@@ -61,6 +63,8 @@ describe.skipIf(!pg)('SUNAT receipts on PostgreSQL', async () => {
     calls.length = 0
     sent.length = 0
     forgetSunatTokens()
+    receipts.forgetSunatMode()
+    production = false
   })
   afterAll(async () => {
     vi.unstubAllGlobals()
@@ -140,6 +144,22 @@ describe.skipIf(!pg)('SUNAT receipts on PostgreSQL', async () => {
     expect(await prisma.sunat_receipts.findUnique({ where: { invoice_id: 'chr_sunat_old' } })).toBeNull()
   })
 
+  it('a Culqi sandbox charge gets its receipt only while SUNAT is in beta', async () => {
+    production = true
+    await invoice('chr_test_sunatprod', 3990)
+    await receipts.queueReceipt('chr_test_sunatprod')
+    expect(await prisma.sunat_receipts.findUnique({ where: { invoice_id: 'chr_test_sunatprod' } })).toBeNull()
+    await receipts.runSunatReceipts()
+    expect(await prisma.sunat_receipts.findUnique({ where: { invoice_id: 'chr_test_sunatprod' } })).toBeNull()
+    expect(calls.some((c) => /\/v1\/(boletas|invoices)$/.test(c.path))).toBe(false)
+
+    receipts.forgetSunatMode()
+    production = false
+    await invoice('chr_test_sunatbeta', 3990)
+    await receipts.queueReceipt('chr_test_sunatbeta')
+    expect(await prisma.sunat_receipts.findUniqueOrThrow({ where: { invoice_id: 'chr_test_sunatbeta' } })).toMatchObject({ status: 'accepted' })
+  })
+
   it('Facturación Perú lists the month\'s charges with their receipt, and «Emitir» only after SUNAT was on', async () => {
     const { peruInvoices } = await import('./admin-list')
     const month = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima', year: 'numeric', month: '2-digit' }).format(new Date()).slice(0, 7)
@@ -148,6 +168,7 @@ describe.skipIf(!pg)('SUNAT receipts on PostgreSQL', async () => {
     const mine = new Map(rows.filter((r) => r.workspace_id === a.workspaceId).map((r) => [r.invoice_id, r]))
     expect(mine.get('chr_sunat_ok')).toMatchObject({ status: 'accepted', kind: 'boleta', business: 'Sunat Biz', amount_cents: 3990, can_retry: false, customer: { doc_number: '12345678', name: 'Ana Pérez' } })
     expect(mine.get('chr_sunat_ok')?.number).toMatch(/^B001-\d+$/)
-    expect(mine.get('chr_sunat_noacct')).toMatchObject({ status: 'error', can_retry: true })
+    expect(mine.get('chr_sunat_noacct')).toMatchObject({ status: 'error', can_retry: true, test: false })
+    expect(mine.get('chr_test_sunatprod')).toMatchObject({ status: 'none', test: true, can_retry: true })
   })
 })

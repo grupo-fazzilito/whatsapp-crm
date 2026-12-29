@@ -209,7 +209,10 @@
         "missing": "Mispidi not set up",
         "testMode": "Test mode (?test=true) on"
       }
-    }
+    },
+    "culqiKeys": "Culqi keys: test {test} · live {live}. Businesses marked «Culqi sandbox» (Clients) pay with the test ones.",
+    "keySet": "set",
+    "keyMissing": "not set"
   },
   "metaUsage": {
     "tab": "WhatsApp (Meta)",

@@ -225,6 +225,8 @@
       "error": "Con error",
       "rejected": "Rechazado",
       "none": "Sin comprobante"
-    }
+    },
+    "test": "Prueba",
+    "testInProduction": "Cobro de prueba: no se factura con SUNAT en producción"
   }
 }

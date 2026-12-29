@@ -3,7 +3,7 @@ import { getSessionUser } from '@/lib/auth/session'
 import { isPlatformAdmin } from '@/lib/admin/guard'
 import { normalizeBilling, type BillingSettings } from '@/lib/billing/pricing'
 import { getBillingSettings, saveBillingSettings } from '@/lib/billing/settings'
-import { culqiConfig } from '@/lib/billing/culqi'
+import { culqiKeys, defaultCulqiMode } from '@/lib/billing/culqi'
 import { configFor } from '@/lib/billing/mispidi'
 
 // Platform admin: the plan's prices (Peru), Venezuela's credit price and the
@@ -11,12 +11,13 @@ import { configFor } from '@/lib/billing/mispidi'
 // MISPIDI_*); this only says whether they are set.
 
 async function view() {
-  const culqi = culqiConfig()
   // Test keys (pk_test_) charge nothing: handy while Culqi reviews the site.
   const mispidi = configFor(false)
   return {
     billing: await getBillingSettings(),
-    culqi: culqi ? (culqi.publicKey.startsWith('pk_live_') ? 'live' : 'test') : null,
+    /** The platform's mode (live once its keys are set) and which pairs are set; businesses marked «Culqi sandbox» use test. */
+    culqi: defaultCulqiMode(),
+    culqi_keys: { test: !!culqiKeys().test, live: !!culqiKeys().live },
     mispidi: mispidi ? (/sandbox|sim\./.test(mispidi.baseUrl) ? 'test' : 'live') : null,
     /** MISPIDI_TEST_* set: ?test=true pays on Mispidi's sandbox. */
     mispidi_test: !!configFor(true),

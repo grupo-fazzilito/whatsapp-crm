@@ -2364,6 +2364,7 @@ model workspaces {
   special_plan_dues             special_plan_dues[]
   extra_accounts_since          DateTime?                       @db.Timestamptz(6)
   unlimited_accounts            Boolean                         @default(false)
+  culqi_sandbox                 Boolean                         @default(false)
   plan_changed_at               DateTime                        @default(now()) @db.Timestamptz(6)
   /// Paid plan bought with prepaid credits (Venezuela): paid features until then.
   paid_until                    DateTime?                       @db.Timestamptz(6)

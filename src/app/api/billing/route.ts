@@ -8,7 +8,7 @@ import { mergeCosts, planView, specialPricing } from '@/lib/billing/special-plan
 import { workspacePlan } from '@/lib/billing/plan-store'
 import { getTokenSubscription } from '@/lib/billing/subscriptions'
 import { overageUsage, subscriptionInvoices } from '@/lib/billing/overage'
-import { culqiConfig } from '@/lib/billing/culqi'
+import { culqiCheckout } from '@/lib/billing/culqi-subscriptions'
 import { configFor } from '@/lib/billing/mispidi'
 import { listPurchases } from '@/lib/billing/ve-purchases'
 import { hasActiveSubscription } from '@/lib/billing/subscriptions'
@@ -34,6 +34,8 @@ export async function GET() {
   monthStart.setUTCHours(0, 0, 0, 0)
 
   const market = marketOf(guard.ctx.workspace.country)
+  // Its Culqi keys: sandbox when the admin marked it as a test business.
+  const checkout = await culqiCheckout(ws).catch(() => null)
   const [billed, assigned] = await Promise.all([billedSpecialPlan(ws).catch(() => null), assignedSpecialPlan(ws).catch(() => null)])
   // Venezuela: prepaid credits with Mispidi, and the paid plan they bought.
   const [paid, purchases, paidUntil] = await Promise.all([
@@ -90,9 +92,9 @@ export async function GET() {
     next_special_plan: assigned && assigned.id !== billed?.id ? planView(assigned) : null,
     /** Back to the standard plan at the next renewal. */
     back_to_standard: !!billed && !assigned,
-    subscription_ready: !!culqiConfig(),
+    subscription_ready: !!checkout,
     /** Culqi Checkout runs in the browser with the public key (never the secret one). */
-    culqi_public_key: culqiConfig()?.publicKey ?? null,
+    culqi_public_key: checkout?.publicKey ?? null,
     account: account.data ?? null,
     ledger: ledger.data ?? [],
     usage_month: byAction,

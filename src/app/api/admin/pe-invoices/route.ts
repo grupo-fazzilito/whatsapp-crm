@@ -19,7 +19,9 @@ export async function GET(request: Request) {
       headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="facturacion-peru-${month}.csv"` },
     })
   }
-  const accepted = data.rows.filter((r) => r.status === 'accepted')
+  // Sandbox charges (no real money) stay in the list but not in the totals.
+  const real = data.rows.filter((r) => !r.test)
+  const accepted = real.filter((r) => r.status === 'accepted')
   const counts: Record<string, number> = {}
   for (const r of data.rows) counts[r.status] = (counts[r.status] ?? 0) + 1
   return NextResponse.json({
@@ -28,7 +30,7 @@ export async function GET(request: Request) {
     since: data.since,
     rows: data.rows,
     counts,
-    totals: { charges: data.rows.length, charged_cents: data.rows.reduce((s, r) => s + r.amount_cents, 0), accepted: accepted.length, accepted_cents: accepted.reduce((s, r) => s + r.amount_cents, 0) },
+    totals: { charges: real.length, charged_cents: real.reduce((s, r) => s + r.amount_cents, 0), accepted: accepted.length, accepted_cents: accepted.reduce((s, r) => s + r.amount_cents, 0) },
   })
 }
 

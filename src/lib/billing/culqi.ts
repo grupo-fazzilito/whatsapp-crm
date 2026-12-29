@@ -12,17 +12,57 @@ import 'server-only'
 
 const API = 'https://api.culqi.com/v2'
 
+export type CulqiMode = 'test' | 'live'
+
 export interface CulqiConfig {
+  mode: CulqiMode
   publicKey: string
   secretKey: string
 }
 
-/** Keys from the environment (CULQI_PUBLIC_KEY / CULQI_SECRET_KEY), or null when not set. */
-export function culqiConfig(env: Record<string, string | undefined> = process.env): CulqiConfig | null {
-  const publicKey = env.CULQI_PUBLIC_KEY?.trim()
-  const secretKey = env.CULQI_SECRET_KEY?.trim()
-  if (!publicKey || !secretKey || !/^pk_(test|live)_/.test(publicKey) || !/^sk_(test|live)_/.test(secretKey)) return null
-  return { publicKey, secretKey }
+type Env = Record<string, string | undefined>
+
+function pair(publicKey: string | undefined, secretKey: string | undefined): CulqiConfig | null {
+  const pk = publicKey?.trim()
+  const sk = secretKey?.trim()
+  const p = pk?.match(/^pk_(test|live)_/)
+  const s = sk?.match(/^sk_(test|live)_/)
+  if (!pk || !sk || !p || !s || p[1] !== s[1]) return null
+  return { mode: p[1] as CulqiMode, publicKey: pk, secretKey: sk }
+}
+
+/**
+ * Both key pairs: CULQI_TEST_* (pk_test_/sk_test_) and CULQI_LIVE_*
+ * (pk_live_/sk_live_). The older CULQI_PUBLIC_KEY / CULQI_SECRET_KEY still
+ * work and fill the slot their prefix says.
+ */
+export function culqiKeys(env: Env = process.env): Partial<Record<CulqiMode, CulqiConfig>> {
+  const out: Partial<Record<CulqiMode, CulqiConfig>> = {}
+  const test = pair(env.CULQI_TEST_PUBLIC_KEY, env.CULQI_TEST_SECRET_KEY)
+  const live = pair(env.CULQI_LIVE_PUBLIC_KEY, env.CULQI_LIVE_SECRET_KEY)
+  if (test?.mode === 'test') out.test = test
+  if (live?.mode === 'live') out.live = live
+  const legacy = pair(env.CULQI_PUBLIC_KEY, env.CULQI_SECRET_KEY)
+  if (legacy && !out[legacy.mode]) out[legacy.mode] = legacy
+  return out
+}
+
+/** The mode for businesses not marked as sandbox: live when its keys are set, else test (before Culqi goes live). */
+export function defaultCulqiMode(env: Env = process.env): CulqiMode | null {
+  const keys = culqiKeys(env)
+  return keys.live ? 'live' : keys.test ? 'test' : null
+}
+
+/** The keys of a mode (default: the platform's mode), or null when not set. */
+export function culqiConfig(mode?: CulqiMode | null, env: Env = process.env): CulqiConfig | null {
+  const m = mode ?? defaultCulqiMode(env)
+  return m ? (culqiKeys(env)[m] ?? null) : null
+}
+
+/** The mode a Culqi id was made in (tkn_test_…, cus_live_…, chr_test_…), or null. */
+export function culqiModeOf(id: string | null | undefined): CulqiMode | null {
+  const m = id?.match(/^[a-z]{3}_(test|live)_/)
+  return m ? (m[1] as CulqiMode) : null
 }
 
 export class CulqiError extends Error {

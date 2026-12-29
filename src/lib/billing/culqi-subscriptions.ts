@@ -4,7 +4,7 @@ import { normalizeRaw } from '@/lib/db/compat'
 import { getBillingSettings } from './settings'
 import { notifyBilling } from './credits'
 import { closeOverage } from './overage'
-import { cardLabel, chargeCard, createCard, createCustomer, culqiConfig, CulqiError, needs3DS, type CulqiCard, type CulqiConfig, type Culqi3DSResult } from './culqi'
+import { cardLabel, chargeCard, createCard, createCustomer, culqiConfig, CulqiError, culqiKeys, culqiModeOf, needs3DS, type CulqiCard, type CulqiConfig, type CulqiMode, type Culqi3DSResult } from './culqi'
 import { defaultOverageLimit, planCents, validOverageLimit, type SubscriptionPricing } from './subscription-pricing'
 import { queueReceipt } from './sunat/receipts'
 import { assignedSpecialPlan, planByLink } from './special-plan-store'
@@ -48,6 +48,27 @@ type Result<T = object> = ({ ok: true } & T) | { ok: false; error: CulqiSubscrib
 export interface CardPresent {
   deviceId?: string | null
   authentication3DS?: Culqi3DSResult | null
+}
+
+/**
+ * The keys a business pays with when it subscribes: test when the admin marked
+ * it as «Culqi sandbox», else the platform's (live once its keys are set).
+ */
+export async function culqiConfigFor(workspaceId: string): Promise<CulqiConfig | null> {
+  const ws = await prisma.workspaces.findUnique({ where: { id: workspaceId }, select: { culqi_sandbox: true } })
+  return culqiConfig(ws?.culqi_sandbox ? 'test' : null)
+}
+
+/** The keys of a subscription: always the mode its Culqi customer was made in, so its renewals never switch. */
+function subscriptionConfig(customerId: string | null | undefined): CulqiConfig | null {
+  return culqiConfig(culqiModeOf(customerId))
+}
+
+/** For Culqi Checkout in the browser: the active plan's mode (a new card, «Pay now»), else the business's. */
+export async function culqiCheckout(workspaceId: string): Promise<{ mode: CulqiMode; publicKey: string } | null> {
+  const row = await prisma.token_subscriptions.findUnique({ where: { workspace_id: workspaceId }, select: { provider: true, status: true, customer_id: true } })
+  const cfg = row && row.provider === PROVIDER && ACTIVE.has(row.status) ? subscriptionConfig(row.customer_id) : await culqiConfigFor(workspaceId)
+  return cfg ? { mode: cfg.mode, publicKey: cfg.publicKey } : null
 }
 
 async function planPricing(): Promise<SubscriptionPricing> {
@@ -142,9 +163,9 @@ async function saveCard(cfg: CulqiConfig, customerId: string, tokenId: string): 
  * result), save the card and give the credits. Also for a business whose plan ended.
  */
 export async function subscribeCulqi(input: { workspaceId: string; tokenId: unknown; overageLimit?: unknown; planToken?: unknown } & CardPresent): Promise<Result> {
-  const cfg = culqiConfig()
+  const cfg = await culqiConfigFor(input.workspaceId)
   if (!cfg) return { ok: false, error: 'gateway_not_configured' }
-  if (typeof input.tokenId !== 'string' || !/^tkn_(test|live)_[A-Za-z0-9]+$/.test(input.tokenId)) return { ok: false, error: 'invalid_token' }
+  if (typeof input.tokenId !== 'string' || !/^tkn_(test|live)_[A-Za-z0-9]+$/.test(input.tokenId) || culqiModeOf(input.tokenId) !== cfg.mode) return { ok: false, error: 'invalid_token' }
   // A special plan: from its hidden link, or the one the admin assigned to this business.
   let special: SpecialPlan | null = null
   if (input.planToken !== undefined && input.planToken !== null) {
@@ -166,7 +187,8 @@ export async function subscribeCulqi(input: { workspaceId: string; tokenId: unkn
   const who = await payer(input.workspaceId)
   if (!who) return { ok: false, error: 'billing_profile_incomplete' }
 
-  let customerId = current?.provider === PROVIDER ? current.customer_id : null
+  // The Culqi customer is reused only in the same mode (a sandbox customer doesn't exist with the live keys).
+  let customerId = current?.provider === PROVIDER && culqiModeOf(current.customer_id) === cfg.mode ? current.customer_id : null
   try {
     if (!customerId) customerId = (await createCustomer(cfg, who)).id
   } catch (err) {
@@ -234,11 +256,12 @@ export async function subscribeCulqi(input: { workspaceId: string; tokenId: unkn
  * and is saved once paid.
  */
 export async function updateCulqiCard(workspaceId: string, tokenId: unknown, now = new Date(), present: CardPresent = {}): Promise<Result<{ renewed: boolean }>> {
-  const cfg = culqiConfig()
-  if (!cfg) return { ok: false, error: 'gateway_not_configured' }
   if (typeof tokenId !== 'string' || !/^tkn_(test|live)_[A-Za-z0-9]+$/.test(tokenId)) return { ok: false, error: 'invalid_token' }
   const row = await prisma.token_subscriptions.findUnique({ where: { workspace_id: workspaceId } })
   if (!row || row.provider !== PROVIDER || !ACTIVE.has(row.status)) return { ok: false, error: 'not_subscribed' }
+  const cfg = subscriptionConfig(row.customer_id)
+  if (!cfg) return { ok: false, error: 'gateway_not_configured' }
+  if (culqiModeOf(tokenId) !== cfg.mode) return { ok: false, error: 'invalid_token' }
   if (row.status !== 'past_due') {
     let card
     try {
@@ -251,7 +274,7 @@ export async function updateCulqiCard(workspaceId: string, tokenId: unknown, now
   }
   // Paying now: no waiting for the daily retry (unless a charge started in the last minutes is still running).
   await prisma.token_subscriptions.updateMany({ where: { workspace_id: workspaceId, renewing_at: { lt: new Date(now.getTime() - 5 * 60_000) } }, data: { renewing_at: null } })
-  const out = await renewOne(cfg, workspaceId, now, { tokenId, ...present })
+  const out = await renewOne(workspaceId, now, { tokenId, ...present })
   if (out.outcome === 'renewed' || out.outcome === 'ended') return { ok: true, renewed: true }
   if (out.outcome === 'needs_3ds') return { ok: false, error: 'needs_3ds', amountCents: out.amountCents }
   return { ok: false, error: 'payment_failed', detail: out.detail ?? null }
@@ -312,7 +335,7 @@ const NEEDS_3DS_ERROR = 'Tu banco pide verificar este pago (3D Secure). Paga aho
  * with a new card token ("Pay now"): 3D Secure can be asked, and the card is
  * saved once paid. Returns what happened.
  */
-async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, present?: { tokenId: string } & CardPresent, opts: { closeAll?: boolean } = {}): Promise<Renewal> {
+async function renewOne(workspaceId: string, now: Date, present?: { tokenId: string } & CardPresent, opts: { closeAll?: boolean } = {}): Promise<Renewal> {
   // Claim it: two cron runs (or a card update) never charge twice; a failure waits RETRY_MS.
   const claimed = await prisma.token_subscriptions.updateMany({
     where: { workspace_id: workspaceId, provider: PROVIDER, OR: [{ renewing_at: null }, { renewing_at: { lt: new Date(now.getTime() - RETRY_MS) } }] },
@@ -322,6 +345,12 @@ async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, presen
   const row = await prisma.token_subscriptions.findUniqueOrThrow({ where: { workspace_id: workspaceId } })
   const release = () => prisma.token_subscriptions.updateMany({ where: { workspace_id: workspaceId }, data: { renewing_at: null } })
   if (!row.current_period_end || !ACTIVE.has(row.status)) return { outcome: 'skipped' }
+  // Its own mode's keys (a sandbox plan renews in sandbox); missing keys: tried again later.
+  const cfg = subscriptionConfig(row.customer_id)
+  if (!cfg) {
+    await release()
+    return { outcome: 'skipped', detail: 'gateway_not_configured' }
+  }
   const periodEnd = new Date(row.current_period_end)
   if (periodEnd.getTime() > now.getTime()) {
     await release()
@@ -458,21 +487,18 @@ async function renewOne(cfg: CulqiConfig, workspaceId: string, now: Date, presen
  * retries and «Pay now»). Unused credits of the old plan go away.
  */
 export async function switchCulqiNow(workspaceId: string, now = new Date()): Promise<Renewal> {
-  const cfg = culqiConfig()
-  if (!cfg) return { outcome: 'skipped', detail: 'gateway_not_configured' }
   const done = await prisma.token_subscriptions.updateMany({
     where: { workspace_id: workspaceId, provider: PROVIDER, status: { in: [...ACTIVE] }, cancel_at_period_end: false },
     data: { current_period_end: now, renewing_at: null },
   })
   if (!done.count) return { outcome: 'skipped' }
-  return renewOne(cfg, workspaceId, now, undefined, { closeAll: true })
+  return renewOne(workspaceId, now, undefined, { closeAll: true })
 }
 
 /** Billing cron: every Culqi plan whose month ended. */
 export async function renewCulqiSubscriptions(now = new Date()): Promise<Record<string, number>> {
-  const cfg = culqiConfig()
   const out: Record<string, number> = { renewed: 0, ended: 0, failed: 0, skipped: 0, needs_3ds: 0 }
-  if (!cfg) return out
+  if (!Object.keys(culqiKeys()).length) return out
   const due = await prisma.token_subscriptions.findMany({
     // A business waiting to be deleted with its owner's account is never charged (renewed if the deletion is cancelled).
     where: { provider: PROVIDER, status: { in: [...ACTIVE] }, current_period_end: { lte: now }, workspaces: { deletion_pending_until: null } },
@@ -481,7 +507,7 @@ export async function renewCulqiSubscriptions(now = new Date()): Promise<Record<
   })
   for (const { workspace_id } of due) {
     try {
-      out[(await renewOne(cfg, workspace_id, now)).outcome] += 1
+      out[(await renewOne(workspace_id, now)).outcome] += 1
     } catch (err) {
       // The claim stays: a charge may have gone through, so it is not retried before RETRY_MS (check Culqi's panel).
       console.error(`[culqi] renewal for ${workspace_id} crashed:`, err instanceof Error ? err.message : err)

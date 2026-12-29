@@ -31,10 +31,10 @@ export async function GET() {
   if (!(await isAuthed()))
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  let workspaces: { id: string; name: string; country: string | null; paid_until: string | null; industry: string; business_type_detail: string | null; city: string | null; phone: string | null; created_at: string | null; created_by: string | null; unlimited_accounts: boolean }[];
+  let workspaces: { id: string; name: string; country: string | null; paid_until: string | null; industry: string; business_type_detail: string | null; city: string | null; phone: string | null; created_at: string | null; created_by: string | null; unlimited_accounts: boolean; culqi_sandbox: boolean }[];
   try {
     workspaces = (await prisma.workspaces.findMany({
-      select: { id: true, name: true, country: true, paid_until: true, industry: true, business_type_detail: true, city: true, phone: true, created_at: true, created_by: true, unlimited_accounts: true },
+      select: { id: true, name: true, country: true, paid_until: true, industry: true, business_type_detail: true, city: true, phone: true, created_at: true, created_by: true, unlimited_accounts: true, culqi_sandbox: true },
       orderBy: { created_at: "desc" },
     })) as unknown as typeof workspaces;
   } catch (err) {
@@ -144,6 +144,7 @@ export async function GET() {
       market:          marketOf(w.country),
       country:         w.country,
       unlimited_accounts: w.unlimited_accounts,
+      culqi_sandbox:   w.culqi_sandbox,
       // Venezuela: the days bought with credits count as the paid plan, until paid_until.
       ...(w.paid_until && new Date(w.paid_until) > new Date()
         ? { plan: "subscribed" as const, plan_renews_at: w.paid_until }
@@ -192,7 +193,7 @@ export async function PATCH(req: NextRequest) {
   if (!(await isAuthed()))
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const { id, action, value } = await req.json() as { id: string; action: "activate" | "deactivate" | "set_unlimited_accounts" | "set_market"; value?: boolean | string };
+  const { id, action, value } = await req.json() as { id: string; action: "activate" | "deactivate" | "set_unlimited_accounts" | "set_market" | "set_culqi_sandbox"; value?: boolean | string };
   if (!id || !action)
     return NextResponse.json({ error: "Missing id or action" }, { status: 400 });
 
@@ -207,6 +208,13 @@ export async function PATCH(req: NextRequest) {
   if (action === "set_unlimited_accounts") {
     if (typeof value !== "boolean") return NextResponse.json({ error: "Invalid value" }, { status: 400 });
     await prisma.workspaces.updateMany({ where: { id }, data: { unlimited_accounts: value, ...(value ? { extra_accounts_since: null } : {}) } });
+    return NextResponse.json({ ok: true });
+  }
+
+  // Test business: Culqi charges it with the test keys (no real money). Its current plan keeps the mode it was made in.
+  if (action === "set_culqi_sandbox") {
+    if (typeof value !== "boolean") return NextResponse.json({ error: "Invalid value" }, { status: 400 });
+    await prisma.workspaces.updateMany({ where: { id }, data: { culqi_sandbox: value } });
     return NextResponse.json({ ok: true });
   }
 
