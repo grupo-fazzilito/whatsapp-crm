@@ -23,7 +23,7 @@ import { runTelegramBroadcasts } from '@/lib/broadcasts/telegram'
 import { runCommerceCron } from '@/lib/commerce/sync'
 import { wakeDueSnoozes } from '@/lib/inbox/snooze'
 import { closeInactiveConversations } from '@/lib/inbox/auto-close'
-import { sendAdminEmailAlerts } from '@/lib/admin/email-alerts'
+import { sendAdminDigest } from '@/lib/admin/daily-digest'
 
 /**
  * Drain due `automation_pending_executions` rows, then fire due
@@ -233,10 +233,10 @@ export async function GET(request: Request) {
     autoClosed = { error: err instanceof Error ? err.message : String(err) }
   }
 
-  // Super admin notifications by email (support@ by default).
-  let adminEmails: Awaited<ReturnType<typeof sendAdminEmailAlerts>> | { error: string }
+  // The super admin's daily report by email (support@ by default), once a day from 6 pm Lima.
+  let adminEmails: Awaited<ReturnType<typeof sendAdminDigest>> | { error: string }
   try {
-    adminEmails = await sendAdminEmailAlerts()
+    adminEmails = await sendAdminDigest()
   } catch (err) {
     adminEmails = { error: err instanceof Error ? err.message : String(err) }
   }

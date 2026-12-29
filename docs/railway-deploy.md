@@ -75,7 +75,7 @@ sh -c 'for p in /api/automations/cron /api/flows/cron /api/business/bookings/rem
 
 | Endpoint | Qué hace |
 |---|---|
-| `/api/automations/cron` | Automatizaciones en espera, seguimientos, carritos abandonados, recordatorios de tareas, Google Calendar. |
+| `/api/automations/cron` | Automatizaciones en espera, seguimientos, carritos abandonados, recordatorios de tareas, Google Calendar y el resumen diario del superadmin (6:00 p. m. Lima). |
 | `/api/flows/cron` | Cierra los flujos que se quedaron esperando una respuesta. |
 | `/api/business/bookings/reminders` | Recordatorios de reservas (24 h, 4 h, 2 h). |
 | `/api/business/follow-ups` | Encuesta de satisfacción y seguimiento después de una reserva. |

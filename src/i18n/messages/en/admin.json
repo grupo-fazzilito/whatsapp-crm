@@ -229,16 +229,10 @@
         }
       },
       "emailToggle": "Also send by email",
-      "emailHelp": "Enabled notifications also arrive by email, grouped in one message every few minutes.",
+      "emailHelp": "One daily report at 6:00 p.m. (Lima time) with everything that happened: sign-ups, plans, payments, cancellations, complaints, tickets and more.",
       "emailTo": "Send to",
       "emailSave": "Save email",
-      "emailInvalid": "Enter a valid email.",
-      "email": {
-        "subject": "Whasalia · {n} new notifications",
-        "heading": "Notifications",
-        "open": "Open in the panel",
-        "footer": "You can change what arrives by email in the admin panel → Settings → Notifications."
-      }
+      "emailInvalid": "Enter a valid email."
     },
     "clients": {
       "channels": "Channels",
@@ -418,6 +412,63 @@
       "activateClient": "Activate client",
       "deactivateClient": "Deactivate client",
       "deleteClient": "Delete client"
+    },
+    "digest": {
+      "title": "Daily report",
+      "subject": "Whasalia · Report for {date}: {summary}",
+      "heading": "What happened on Whasalia up to {date}, 6:00 p.m.",
+      "quiet": "nothing new",
+      "quietBody": "Quiet day: no sign-ups, payments, cancellations, complaints or tickets.",
+      "more": "… and {n} more (see them in the panel)",
+      "open": "Open in the panel",
+      "test": "test",
+      "until": "active until {date}",
+      "total": "Total charged: {amount}",
+      "testPayments": "{n} test charges not added",
+      "footer": "Sent once a day at 6:00 p.m. (Lima time). Change the address in the admin panel → Settings → Notifications.",
+      "reason": {
+        "canceled": "canceled",
+        "payment_failed": "didn't pay"
+      },
+      "channel": {
+        "connected": "connected",
+        "disconnected": "disconnected",
+        "removed": "removed"
+      },
+      "kind": {
+        "reclamo": "Claim",
+        "queja": "Complaint"
+      },
+      "labels": {
+        "users": "New users",
+        "workspaces": "New businesses",
+        "subscriptions": "New subscriptions",
+        "cancellations": "Scheduled cancellations",
+        "ended": "Plans ended",
+        "deletions": "Accounts closed",
+        "payments": "Payments",
+        "failed": "Failed payments",
+        "depleted": "Out of credits",
+        "channels": "Channel changes",
+        "complaints": "Complaints book",
+        "tickets": "Support tickets",
+        "sunat": "SUNAT receipts with errors"
+      },
+      "sections": {
+        "users": "{n} new users",
+        "workspaces": "{n} new businesses",
+        "subscriptions": "{n} subscribed",
+        "cancellations": "{n} canceled their plan (active until the month ends)",
+        "ended": "{n} plans ended",
+        "deletions": "{n} asked to close their account",
+        "payments": "{n} payments charged",
+        "failed": "{n} failed payments",
+        "depleted": "{n} businesses ran out of credits",
+        "channels": "{n} channel changes",
+        "complaints": "{n} new claims or complaints in the Complaints book",
+        "tickets": "{n} new support tickets",
+        "sunat": "{n} SUNAT receipts with errors"
+      }
     }
   },
   "channelAbuse": {

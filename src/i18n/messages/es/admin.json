@@ -229,16 +229,10 @@
         }
       },
       "emailToggle": "Enviar también por correo",
-      "emailHelp": "Las notificaciones activadas llegan además por correo, juntas en un solo mensaje cada pocos minutos.",
+      "emailHelp": "Llega un resumen al día, a las 6:00 p. m. (hora de Lima), con todo lo que pasó: registros, suscripciones, pagos, bajas, reclamos, tickets y más.",
       "emailTo": "Correo de destino",
       "emailSave": "Guardar correo",
-      "emailInvalid": "Escribe un correo válido.",
-      "email": {
-        "subject": "Whasalia · {n} notificaciones nuevas",
-        "heading": "Notificaciones",
-        "open": "Abrir en el panel",
-        "footer": "Puedes cambiar qué llega por correo en el panel de administración → Configuración → Notificaciones."
-      }
+      "emailInvalid": "Escribe un correo válido."
     },
     "clients": {
       "channels": "Canales",
@@ -418,6 +412,63 @@
       "activateClient": "Activar cliente",
       "deactivateClient": "Desactivar cliente",
       "deleteClient": "Eliminar cliente"
+    },
+    "digest": {
+      "title": "Resumen del día",
+      "subject": "Whasalia · Resumen del {date}: {summary}",
+      "heading": "Lo que pasó en Whasalia hasta el {date}, 6:00 p. m.",
+      "quiet": "sin novedades",
+      "quietBody": "Día sin novedades: no hubo registros, pagos, bajas, reclamos ni tickets.",
+      "more": "… y {n} más (míralos en el panel)",
+      "open": "Ver en el panel",
+      "test": "prueba",
+      "until": "activo hasta el {date}",
+      "total": "Total cobrado: {amount}",
+      "testPayments": "{n} cobros de prueba no sumados",
+      "footer": "Llega una vez al día, a las 6:00 p. m. (hora de Lima). Puedes cambiar el correo de destino en el panel de administración → Configuración → Notificaciones.",
+      "reason": {
+        "canceled": "canceló",
+        "payment_failed": "no pagó"
+      },
+      "channel": {
+        "connected": "conectado",
+        "disconnected": "desconectado",
+        "removed": "eliminado"
+      },
+      "kind": {
+        "reclamo": "Reclamo",
+        "queja": "Queja"
+      },
+      "labels": {
+        "users": "Nuevos usuarios",
+        "workspaces": "Nuevos negocios",
+        "subscriptions": "Nuevas suscripciones",
+        "cancellations": "Cancelaciones programadas",
+        "ended": "Planes terminados",
+        "deletions": "Cuentas dadas de baja",
+        "payments": "Pagos cobrados",
+        "failed": "Pagos fallidos",
+        "depleted": "Sin créditos",
+        "channels": "Cambios de canales",
+        "complaints": "Libro de Reclamaciones",
+        "tickets": "Tickets de soporte",
+        "sunat": "Comprobantes SUNAT con error"
+      },
+      "sections": {
+        "users": "{n} nuevos usuarios",
+        "workspaces": "{n} nuevos negocios",
+        "subscriptions": "{n} se pasaron a la suscripción",
+        "cancellations": "{n} cancelaron su suscripción (sigue activa hasta fin de mes)",
+        "ended": "{n} planes terminaron",
+        "deletions": "{n} pidieron dar de baja su cuenta",
+        "payments": "{n} pagos cobrados",
+        "failed": "{n} pagos fallidos",
+        "depleted": "{n} negocios se quedaron sin créditos",
+        "channels": "{n} cambios de canales",
+        "complaints": "{n} reclamos o quejas nuevos en el Libro de Reclamaciones",
+        "tickets": "{n} tickets de soporte nuevos",
+        "sunat": "{n} comprobantes SUNAT con error"
+      }
     }
   },
   "channelAbuse": {
