@@ -37,6 +37,7 @@ function TermsAndConditionsPageContent({ ve }: { ve: boolean }) {
             <li>{t(`${ns}.s1.i1`)}</li>
             <li>{t(`${ns}.s1.i2`)}</li>
             <li>{t(`${ns}.s1.i3`)}</li>
+            {!ve && <li>{t(`${ns}.s1.i4`)}</li>}
           </ul>
         </section>
 
@@ -94,6 +95,21 @@ function TermsAndConditionsPageContent({ ve }: { ve: boolean }) {
             <li>{t(`${ns}.s6.i2`)}</li>
           </ul>
         </section>
+
+        {!ve && (
+          <section className="space-y-3">
+            <h3 className="text-lg font-bold text-[var(--m-text-heading)]">{t(`${ns}.data.title`)}</h3>
+            <p>{t(`${ns}.data.body`)}</p>
+            <ul className="list-disc pl-5 space-y-1.5 text-[var(--m-text-tertiary)]">
+              <li>{t(`${ns}.data.i1`)}</li>
+              <li>{t(`${ns}.data.i2`)}</li>
+              <li>{t(`${ns}.data.i3`)}</li>
+              <li>{t(`${ns}.data.i4`)}</li>
+              <li>{t(`${ns}.data.i5`)}</li>
+              <li>{t(`${ns}.data.i6`)}</li>
+            </ul>
+          </section>
+        )}
 
         <section className="space-y-3">
           <h3 className="text-lg font-bold text-[var(--m-text-heading)]">{t(`${ns}.s7.title`)}</h3>
