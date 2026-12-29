@@ -276,6 +276,10 @@
         "VE": "Venezuela",
         "hint": "Define cómo paga: Perú con plan mensual (Culqi, soles); Venezuela con créditos prepagados (Mispidi, dólares).",
         "saveFailed": "No se pudo cambiar el país."
+      },
+      "culqiSandbox": {
+        "label": "Culqi sandbox (negocio de prueba)",
+        "hint": "Paga con las llaves de prueba de Culqi: no se cobra dinero real. Un plan ya activo sigue en el modo en que se creó. Su boleta solo se emite si SUNAT está en beta."
       }
     },
     "menu": {

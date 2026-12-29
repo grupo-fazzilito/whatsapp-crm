@@ -25,6 +25,7 @@ interface Row {
   error: string | null;
   next_try_at: string | null;
   can_retry: boolean;
+  test?: boolean;
 }
 
 interface Data {
@@ -184,6 +185,7 @@ export default function PeruInvoicesPage() {
                       <td className="whitespace-nowrap px-4 py-3 tabular-nums text-slate-200">{money(r.amount_cents)}</td>
                       <td className="max-w-xs px-4 py-3">
                         <span className={cn("whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-bold", STATUS_CLS[r.status])}>{t(`peInvoicesAdmin.status.${r.status}`)}</span>
+                        {r.test && <span className="ml-1 whitespace-nowrap rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">{t("peInvoicesAdmin.test")}</span>}
                         {r.attempts > 0 && r.status !== "accepted" && <p className="mt-1 text-[11px] text-slate-500">{t("peInvoicesAdmin.attempts", { n: r.attempts })}{r.next_try_at ? ` · ${t("peInvoicesAdmin.nextTry", { date: date(r.next_try_at) })}` : ""}</p>}
                         {r.error && r.status !== "accepted" && <p className="mt-1 break-words text-[11px] text-red-300">{r.error}</p>}
                       </td>
@@ -203,7 +205,7 @@ export default function PeruInvoicesPage() {
                               {t(r.status === "none" ? "peInvoicesAdmin.issue" : "peInvoicesAdmin.retry")}
                             </button>
                           ) : (
-                            <span className="text-[11px] text-slate-500">{r.status === "none" ? t(data.enabled ? "peInvoicesAdmin.beforeSince" : "peInvoicesAdmin.offShort") : "—"}</span>
+                            <span className="text-[11px] text-slate-500">{r.test && data.enabled ? t("peInvoicesAdmin.testInProduction") : r.status === "none" ? t(data.enabled ? "peInvoicesAdmin.beforeSince" : "peInvoicesAdmin.offShort") : "—"}</span>
                           )}
                         </div>
                       </td>

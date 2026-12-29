@@ -6,6 +6,7 @@ import { overageByInvoice } from '../overage'
 import { getSunatConfig, type SunatConfig } from './config'
 import { SunatApiError, sunatJson, sunatRequest } from './client'
 import { apiDocument, issueDate, receiptDraft, type ReceiptKind } from './draft'
+import { culqiModeOf } from '../culqi'
 
 // SUNAT boleta / factura of every plan charge, through the shared api-sunat
 // service: create the document, send it to SUNAT, mail the business. Each
@@ -21,6 +22,38 @@ const BATCH = 20
 
 const path = (kind: string) => (kind === 'factura' ? '/v1/invoices' : '/v1/boletas')
 const backoff = (attempts: number) => Math.min(5 * 60_000 * 2 ** Math.max(0, attempts - 1), MAX_DELAY_MS)
+
+/** A Culqi sandbox charge (chr_test_…): no real money. */
+export const isTestCharge = (invoiceId: string) => culqiModeOf(invoiceId) === 'test'
+
+const MODE_TTL_MS = 60_000
+let modeCache: { at: number; production: boolean } | null = null
+
+/** Whether Whasalia's company in api-sunat is in production (cached a minute); null when it can't be read. */
+export async function sunatProduction(cfg: SunatConfig): Promise<boolean | null> {
+  if (modeCache && Date.now() - modeCache.at < MODE_TTL_MS) return modeCache.production
+  try {
+    const res = await sunatJson<{ data?: { modo_produccion?: boolean } }>(cfg, `/v1/companies/${cfg.companyId}/sunat`)
+    modeCache = { at: Date.now(), production: !!res.data?.modo_produccion }
+    return modeCache.production
+  } catch (err) {
+    console.warn('[sunat] mode not read:', err instanceof Error ? err.message : err)
+    return null
+  }
+}
+
+/** Tests: forget the cached beta / production mode. */
+export function forgetSunatMode() {
+  modeCache = null
+}
+
+/**
+ * Sandbox charges get a receipt only while SUNAT is in beta (to try the whole
+ * flow); in production, or when the mode can't be read, they are left alone.
+ */
+async function skipTestCharge(cfg: SunatConfig, invoiceId: string): Promise<boolean> {
+  return isTestCharge(invoiceId) && (await sunatProduction(cfg)) !== false
+}
 
 async function draftFor(invoiceId: string) {
   const inv = await prisma.subscription_invoices.findUnique({ where: { invoice_id: invoiceId } })
@@ -41,6 +74,7 @@ export async function queueReceipt(invoiceId: string): Promise<void> {
   try {
     const cfg = await getSunatConfig()
     if (!cfg) return
+    if (await skipTestCharge(cfg, invoiceId)) return
     const d = await draftFor(invoiceId)
     if (!d || new Date(d.inv.created_at).getTime() < cfg.since.getTime()) return
     if (!d.result.ok && d.result.error === 'zero_amount') return
@@ -65,6 +99,8 @@ type Outcome = 'accepted' | 'issued' | 'error' | 'rejected' | 'skipped'
 
 /** One step forward for one receipt (claimed, so two runs never do it twice). */
 async function processReceipt(cfg: SunatConfig, invoiceId: string): Promise<Outcome> {
+  // SUNAT moved to production while a sandbox receipt was on its way: it stops here.
+  if (await skipTestCharge(cfg, invoiceId)) return 'skipped'
   const now = new Date()
   const claimed = await prisma.sunat_receipts.updateMany({
     where: { invoice_id: invoiceId, status: { in: ['pending', 'issued', 'error'] }, next_try_at: { lte: now } },
@@ -186,14 +222,16 @@ async function mailReceipt(invoiceId: string) {
 export async function runSunatReceipts(): Promise<{ processed: number; accepted: number }> {
   const cfg = await getSunatConfig()
   if (!cfg) return { processed: 0, accepted: 0 }
+  // In production (or mode unknown) sandbox charges are left out, so they never take the batch's places.
+  const noTest = (await sunatProduction(cfg)) !== false ? { NOT: { invoice_id: { startsWith: 'chr_test_' } } } : {}
   const missing = await prisma.subscription_invoices.findMany({
-    where: { created_at: { gte: cfg.since }, amount_cents: { gt: 0 }, sunat_receipts: { is: null } },
+    where: { created_at: { gte: cfg.since }, amount_cents: { gt: 0 }, sunat_receipts: { is: null }, ...noTest },
     select: { invoice_id: true },
     take: BATCH,
   })
   for (const m of missing) await queueReceipt(m.invoice_id)
   const due = await prisma.sunat_receipts.findMany({
-    where: { status: { in: ['pending', 'issued', 'error'] }, next_try_at: { lte: new Date() } },
+    where: { status: { in: ['pending', 'issued', 'error'] }, next_try_at: { lte: new Date() }, ...noTest },
     orderBy: { next_try_at: 'asc' },
     select: { invoice_id: true },
     take: BATCH,

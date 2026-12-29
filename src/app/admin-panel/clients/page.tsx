@@ -42,6 +42,7 @@ interface Client {
   channels: ClientChannel[];
   /** Courtesy: unlimited accounts without the plan. */
   unlimited_accounts?: boolean;
+  culqi_sandbox?: boolean;
   /** Peru (monthly plan, Culqi) or Venezuela (prepaid credits, Mispidi). */
   market: Market;
   /** Paid plan: subscribed, canceling at month end, past due, or free. */
@@ -213,6 +214,18 @@ export default function AdminClientsPage() {
     setDetail(prev => prev && prev.id === c.id ? { ...prev, unlimited_accounts: value } : prev);
   };
 
+  const setCulqiSandbox = async (c: Client, value: boolean) => {
+    setSavingFlags(true);
+    const res = await fetch("/api/admin/clients", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: c.id, action: "set_culqi_sandbox", value }),
+    }).catch(() => null);
+    setSavingFlags(false);
+    if (!res?.ok) return;
+    setClients(p => p.map(x => x.id === c.id ? { ...x, culqi_sandbox: value } : x));
+    setDetail(prev => prev && prev.id === c.id ? { ...prev, culqi_sandbox: value } : prev);
+  };
 
   const setMarket = async (c: Client, market: Market) => {
     setSavingFlags(true);
@@ -607,6 +620,21 @@ export default function AdminClientsPage() {
                     <span>
                       {t("admin.clients.unlimited.label")}
                       <span className="block text-[10px] text-slate-500">{t("admin.clients.unlimited.hint")}</span>
+                    </span>
+                  </label>
+
+                  {/* Test business: Culqi charges it with the test keys */}
+                  <label className="flex items-start gap-2.5 text-sm text-slate-200">
+                    <input
+                      type="checkbox"
+                      className="mt-0.5 size-4 accent-amber-500"
+                      checked={!!detail.culqi_sandbox}
+                      disabled={savingFlags}
+                      onChange={(e) => void setCulqiSandbox(detail, e.target.checked)}
+                    />
+                    <span>
+                      {t("admin.clients.culqiSandbox.label")}
+                      <span className="block text-[10px] text-slate-500">{t("admin.clients.culqiSandbox.hint")}</span>
                     </span>
                   </label>
 

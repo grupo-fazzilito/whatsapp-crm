@@ -16,7 +16,7 @@ describe('Facturación Perú', () => {
     const csv = peruInvoicesCsv([{
       invoice_id: 'i1', business: 'Barbería "Leo", SAC', workspace_id: 'w', reason: null, amount_cents: 3999,
       created_at: '2026-12-28T10:00:00.000Z', status: 'accepted', kind: 'boleta', number: 'B001-1',
-      customer: { doc_number: '12345678', name: 'Leo', email: null }, attempts: 1, error: null, next_try_at: null, can_retry: false,
+      customer: { doc_number: '12345678', name: 'Leo', email: null }, attempts: 1, error: null, next_try_at: null, can_retry: false, test: false,
     }])
     const lines = csv.replace('\uFEFF', '').trim().split('\n')
     expect(lines[0]).toBe('fecha,negocio,comprobante,numero,documento_cliente,cliente,total_soles,estado,error')

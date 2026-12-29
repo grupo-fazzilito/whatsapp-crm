@@ -225,6 +225,8 @@
       "error": "Error",
       "rejected": "Rejected",
       "none": "No receipt"
-    }
+    },
+    "test": "Test",
+    "testInProduction": "Test charge: not invoiced while SUNAT is in production"
   }
 }

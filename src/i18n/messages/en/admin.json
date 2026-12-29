@@ -276,6 +276,10 @@
         "VE": "Venezuela",
         "hint": "Sets how it pays: Peru with the monthly plan (Culqi, soles); Venezuela with prepaid credits (Mispidi, dollars).",
         "saveFailed": "Could not change the country."
+      },
+      "culqiSandbox": {
+        "label": "Culqi sandbox (test business)",
+        "hint": "Pays with Culqi's test keys: no real money is charged. A plan already active keeps the mode it was made in. Its receipt is issued only while SUNAT is in beta."
       }
     },
     "menu": {

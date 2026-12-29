@@ -20,13 +20,15 @@ export function BillingCard() {
   const { t } = useI18n();
   const [billing, setBilling] = useState<BillingSettings | null>(null);
   const [culqi, setCulqi] = useState<Culqi>(null);
+  const [culqiKeys, setCulqiKeys] = useState<{ test: boolean; live: boolean } | null>(null);
   const [mispidi, setMispidi] = useState<Mispidi>(null);
   const [mispidiTest, setMispidiTest] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const apply = (d: { billing: BillingSettings; culqi: Culqi; mispidi?: Mispidi; mispidi_test?: boolean }) => {
+  const apply = (d: { billing: BillingSettings; culqi: Culqi; culqi_keys?: { test: boolean; live: boolean }; mispidi?: Mispidi; mispidi_test?: boolean }) => {
+    setCulqiKeys(d.culqi_keys ?? null);
     setBilling(d.billing);
     setCulqi(d.culqi);
     setMispidi(d.mispidi ?? null);
@@ -82,6 +84,11 @@ export function BillingCard() {
             <Coins className="size-4 text-emerald-400" aria-hidden /> {t("billingAdmin.title")}
           </h2>
           <p className="mt-1 text-xs text-slate-400">{t("billingAdmin.subtitle")}</p>
+          {culqiKeys && (
+            <p className="mt-1 text-[11px] text-slate-500">
+              {t("billingAdmin.culqiKeys", { test: t(culqiKeys.test ? "billingAdmin.keySet" : "billingAdmin.keyMissing"), live: t(culqiKeys.live ? "billingAdmin.keySet" : "billingAdmin.keyMissing") })}
+            </p>
+          )}
         </div>
         <span
           className={cn(
