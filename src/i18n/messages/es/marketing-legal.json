@@ -2,60 +2,62 @@
   "mktPrivacy": {
     "badge": "Documento legal",
     "title": "Política de privacidad",
-    "updated": "Última actualización: 27 de noviembre de 2026",
-    "intro": "Esta Política de privacidad (la \"Política\") describe cómo Whasalia (\"nosotros\" o \"nuestro\") recopila, usa, conserva y divulga la información de los usuarios de nuestra Plataforma. Al acceder a la plataforma SaaS de Whasalia o usarla, aceptas las prácticas descritas en esta Política. Si no estás de acuerdo, te pedimos que no uses la Plataforma.",
+    "updated": "Última actualización: 29 de diciembre de 2026",
+    "intro": "Esta Política de privacidad (la \"Política\") describe cómo Whasalia (\"nosotros\" o \"nuestro\") recopila, usa, conserva y comparte los datos personales de quienes usan nuestra Plataforma. Whasalia es un servicio de Grupo Fazzilito E.I.R.L., con RUC 20616065484 y domicilio en Av. Daniel Alcides Carrión 1886, Huancayo, Junín, Perú, que es el titular de los bancos de datos de sus usuarios y el responsable de su tratamiento, conforme a la Ley N.° 29733, Ley de Protección de Datos Personales, y su reglamento. Al crear una cuenta o usar la Plataforma, declaras haber leído esta Política y das tu consentimiento para el tratamiento que aquí se describe.",
     "s1": {
-      "title": "1. Recopilación de datos de usuario",
+      "title": "1. Datos que recopilamos",
       "body": "Recopilamos los datos personales que nos proporcionas directamente durante el registro, la configuración y las consultas de soporte. Esto puede incluir:",
       "i1": "Tu nombre, el nombre de tu empresa, tu dirección de facturación y los datos de tu cuenta.",
       "i2": "Dirección de correo electrónico (p. ej., datos de soporte, registros de correspondencia).",
-      "i3": "Números de tu cuenta de WhatsApp Business (WABA) y tokens de integración."
+      "i3": "Números de tu cuenta de WhatsApp Business (WABA) y tokens de integración.",
+      "i4": "Datos de facturación: tipo y número de documento (DNI, CE, pasaporte o RUC), razón social, dirección, ciudad y teléfono, para cobrarte y emitir tus comprobantes electrónicos. Los datos de tu tarjeta los recibe directamente Culqi; Whasalia no los ve ni los guarda.",
+      "i5": "Datos de uso: inicios de sesión, dirección IP, tipo de navegador y las acciones que haces en la Plataforma, para seguridad, soporte y mejora del servicio."
     },
     "s2": {
-      "title": "2. Almacenamiento de datos del CRM",
-      "body": "Todos los datos de contacto, etiquetas, registros, campos personalizados e historiales de conversación que se cargan o generan en el panel del CRM se almacenan de forma segura en nuestra base de datos. Empleamos una arquitectura de alojamiento avanzada para garantizar el aislamiento de los datos, una alta disponibilidad y copias de seguridad cifradas periódicas. Los registros de tus clientes siguen siendo de tu propiedad, y actuamos estrictamente como encargados del tratamiento de esta información."
+      "title": "3. Datos de tus clientes en el CRM",
+      "body": "Los contactos, etiquetas, campos personalizados e historiales de conversación que cargas o generas en el CRM se guardan en nuestra base de datos, aislados por negocio, con copias de seguridad cifradas. Esos datos son de tu negocio: tú eres el titular de ese banco de datos y el responsable de su tratamiento, y Whasalia actúa como encargado, tratándolos solo para prestarte el servicio, según lo que establecen nuestros Términos y condiciones (sección «Protección de datos personales»)."
     },
     "s3": {
-      "title": "3. Comunicación por WhatsApp",
+      "title": "4. Comunicación por WhatsApp y otros canales",
       "body": "Para facilitar las comunicaciones a través de la API de WhatsApp Business, transmitimos el contenido de los mensajes (plantillas de texto, respuestas rápidas, variables dinámicas y archivos multimedia) directamente a los servidores de Meta. Estas comunicaciones cumplen plenamente con las políticas de WhatsApp Business Platform. No inspeccionamos el contenido de los mensajes, salvo en la medida técnicamente necesaria para prestar el servicio, activar flujos de trabajo o depurar el rendimiento de la API."
     },
     "s4": {
-      "title": "4. Cookies y tecnologías de seguimiento",
-      "body": "Utilizamos cookies persistentes y de sesión para reconocer las sesiones de usuarios autenticados, guardar las preferencias de configuración del panel y supervisar la estabilidad de la plataforma. Puedes desactivar las cookies en la configuración de tu navegador, aunque hacerlo podría afectar el rendimiento de la plataforma e impedir el acceso a ciertos servicios interactivos."
+      "title": "6. Cookies y analítica",
+      "body": "Usamos cookies propias necesarias para mantener tu sesión iniciada y recordar tus preferencias; sin ellas la Plataforma no funciona. En el sitio público y en las páginas de registro usamos además herramientas de analítica: Google Analytics 4 (Google), que mide visitas, páginas vistas y conversiones como registros y compras, y Microsoft Clarity (Microsoft), que registra de forma agregada clics, desplazamientos y mapas de calor para entender cómo se usa el sitio y oculta por defecto lo que escribes en los formularios. Estas herramientas no se cargan dentro del panel donde gestionas tus conversaciones y contactos. Puedes bloquear o borrar las cookies desde tu navegador, o usar el complemento oficial de Google para no ser medido por Google Analytics; bloquear las cookies de analítica no afecta el uso de la Plataforma."
     },
     "s5": {
-      "title": "5. Analítica y métricas de uso",
-      "body": "Para mantener una alta disponibilidad del servicio y diagnosticar anomalías de rendimiento, registramos parámetros del sistema, tipos de navegador, eventos de registro e interacciones en pantalla. Esta analítica nos ayuda a optimizar los tiempos de carga, evaluar la eficacia de los flujos de usuario y auditar la seguridad de los inicios de sesión sospechosos."
+      "title": "7. Registros del sistema",
+      "body": "Para mantener el servicio disponible y seguro registramos datos técnicos como errores, tiempos de respuesta, inicios de sesión y direcciones IP. Los usamos para diagnosticar fallas, detectar accesos sospechosos y mejorar el rendimiento."
     },
     "s6": {
-      "title": "6. Prácticas de seguridad",
+      "title": "8. Seguridad",
       "body": "La seguridad es fundamental en la arquitectura de Whasalia. Todas las transferencias de datos entre el navegador y nuestros servidores se cifran con TLS 1.3 (HTTPS). Las bases de datos principales están aisladas, y las transacciones de pago se delegan por completo a pasarelas de pago de terceros que cumplen con PCI-DSS (Culqi)."
     },
     "s7": {
-      "title": "7. Derechos del usuario y portabilidad de datos",
-      "body": "Conforme a la normativa de protección de datos aplicable (incluida la Ley N.° 29733, Ley de Protección de Datos Personales del Perú, y su reglamento), conservas el derecho a solicitar el acceso, la rectificación, la cancelación o la oposición al tratamiento de la información personal almacenada en tu cuenta, así como su exportación. Para ejercer estos derechos, escríbenos al correo indicado al final de esta política."
+      "title": "11. Tus derechos",
+      "body": "Conforme a la Ley N.° 29733 y su reglamento, puedes pedir en cualquier momento el acceso, la rectificación, la cancelación o la oposición al tratamiento de tus datos personales (derechos ARCO), así como su exportación, y revocar tu consentimiento. Escríbenos al correo indicado al final de esta Política desde el correo de tu cuenta; te responderemos en los plazos que fija la ley. Si consideras que no atendimos tu solicitud, puedes presentar un reclamo ante la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos."
     },
     "s8": {
-      "title": "8. Solicitudes de eliminación de datos",
+      "title": "12. Eliminación de datos",
       "before": "Puedes solicitar en cualquier momento la eliminación completa y permanente de tu perfil, de los registros de contactos del CRM y del historial de metadatos. Consulta nuestra página dinámica de ",
       "link": "Instrucciones para eliminar datos",
       "after": " o escribe por correo electrónico a nuestro equipo de soporte. Una vez validada la solicitud, la eliminación se procesa en un plazo de 7 días hábiles."
     },
     "s9": {
-      "title": "9. Integraciones de terceros",
+      "title": "14. Integraciones de terceros",
       "body": "Whasalia se integra con software de terceros (como sistemas de comercio electrónico, herramientas de hojas de cálculo y redes de mensajería). No somos responsables de las políticas de privacidad de estas plataformas externas. Te recomendamos revisar sus propios términos antes de configurar endpoints de webhook o permisos de sincronización."
     },
     "authorities": {
-      "title": "11. Solicitudes de autoridades públicas",
+      "title": "16. Solicitudes de autoridades públicas",
       "body": "Solo entregamos datos personales a una autoridad pública cuando la ley nos obliga a hacerlo. Cada solicitud la revisamos para comprobar que sea legal y válida; si la consideramos ilícita o excesiva, la impugnamos por las vías legales disponibles. Cuando debemos responder, entregamos solo la información mínima necesaria para cumplir con la solicitud. Dejamos constancia de cada solicitud, de nuestra respuesta, de la autoridad que la hizo y de su fundamento legal. Si la ley lo permite, avisamos al negocio afectado antes de entregar sus datos."
     },
     "s10": {
-      "title": "12. Contacto e información regulatoria",
+      "title": "17. Contacto e información regulatoria",
       "body": "Si tienes preguntas o solicitudes sobre tus datos, ponte en contacto con Whasalia:",
       "emailLabel": "Correo electrónico:"
     },
     "google": {
-      "title": "10. Datos de usuario de Google (Google Calendar)",
+      "title": "15. Datos de usuario de Google (Google Calendar)",
       "intro": "Whasalia ofrece una integración opcional con Google Calendar. Cada negocio decide si la activa desde Ajustes → Integraciones, conectando un calendario general del negocio o el de cada profesional, con su propia cuenta de Google.",
       "access": "Datos a los que accedemos: la dirección de correo de la cuenta conectada (permisos openid y email), los eventos que Whasalia crea en ese calendario (permiso calendar.events) y los rangos de tiempo ocupado del calendario, solo inicio y fin (permiso calendar.freebusy). No leemos títulos, descripciones ni invitados de los eventos que no creó Whasalia.",
       "use": "Para qué los usamos: crear un evento por cada cita agendada en Whasalia, actualizarlo o borrarlo cuando la cita cambia o se cancela, aplicar en la cita los cambios hechos a esos mismos eventos en Google Calendar, y no ofrecer a los clientes horarios que ya están ocupados. No usamos estos datos para ningún otro fin.",
@@ -65,24 +67,64 @@
       "limitedBefore": "El uso y la transferencia a cualquier otra aplicación de la información recibida de las API de Google por parte de Whasalia cumplirá con la ",
       "limitedLink": "Política de datos del usuario de los servicios de las API de Google",
       "limitedAfter": ", incluidos los requisitos de uso limitado (Limited Use)."
+    },
+    "purposes": {
+      "title": "2. Para qué usamos tus datos",
+      "body": "Tratamos tus datos solo para estos fines:",
+      "i1": "Crear y administrar tu cuenta y prestarte el servicio que contratas.",
+      "i2": "Cobrar el plan, emitir boletas y facturas electrónicas ante SUNAT y cumplir nuestras obligaciones tributarias y legales.",
+      "i3": "Darte soporte, enviarte avisos del servicio (cobros, seguridad, cambios en las condiciones) y atender tus reclamos.",
+      "i4": "Proteger la Plataforma: prevenir fraudes, abusos y accesos no autorizados.",
+      "i5": "Medir cómo se usa el sitio para mejorarlo. Solo te enviaremos publicidad si lo aceptas, y puedes retirar ese permiso cuando quieras.",
+      "after": "Los datos marcados como obligatorios en los formularios son necesarios para prestarte el servicio o facturarte: sin ellos no podemos crear tu cuenta o activar el plan."
+    },
+    "transfers": {
+      "title": "5. Proveedores y transferencias internacionales",
+      "body": "Para prestar el servicio compartimos datos con estos proveedores, que los tratan por encargo nuestro y solo para lo indicado. Algunos están fuera del Perú, por lo que hay un flujo transfronterizo de datos personales:",
+      "i1": "Railway Corporation (Estados Unidos): alojamiento de la Plataforma y de la base de datos.",
+      "i2": "Meta Platforms (Estados Unidos e Irlanda): envío y recepción de mensajes de WhatsApp, Messenger e Instagram.",
+      "i3": "OpenAI (Estados Unidos): procesamiento con IA de audios, imágenes y documentos PDF, cuando los agentes de IA lo necesitan.",
+      "i4": "DeepSeek (China): generación con IA de respuestas de texto de los agentes de IA.",
+      "i5": "MailerSend (Unión Europea): envío de correos del servicio (códigos de acceso, avisos y comprobantes).",
+      "i6": "Culqi (Perú): procesamiento de los pagos con tarjeta.",
+      "i7": "SUNAT (Perú): emisión de boletas y facturas electrónicas.",
+      "i8": "Google (Estados Unidos) y Microsoft (Estados Unidos): analítica del sitio web con Google Analytics y Microsoft Clarity (ver sección 6) y, si la activas, la integración con Google Calendar.",
+      "after": "A los proveedores de IA solo enviamos el contenido necesario para generar cada respuesta. Elegimos proveedores que ofrecen medidas de seguridad adecuadas y comunicamos estos flujos a la Autoridad Nacional de Protección de Datos Personales cuando la ley lo exige. Al aceptar esta Política consientes estas transferencias. Si cambiamos de proveedor, actualizaremos esta lista."
+    },
+    "incidents": {
+      "title": "9. Incidentes de seguridad",
+      "body": "Si ocurre un incidente que afecte tus datos personales, lo investigaremos y tomaremos medidas para contenerlo. Lo comunicaremos a la Autoridad Nacional de Protección de Datos Personales y a las personas afectadas, en los plazos y la forma que exige la normativa, con lo que se sepa del incidente y lo que pueden hacer para protegerse."
+    },
+    "retention": {
+      "title": "10. Cuánto tiempo conservamos tus datos",
+      "i1": "Datos de tu cuenta y de tu CRM: mientras tu cuenta esté activa. Si eliminas tu cuenta desde la Plataforma, se borran de forma definitiva al vencer el plazo de arrepentimiento que se indica al pedirlo.",
+      "i2": "Datos de cobros y comprobantes: durante el plazo que exigen las normas tributarias (cinco años), aunque elimines tu cuenta.",
+      "i3": "Reclamos y quejas del Libro de Reclamaciones: durante el plazo que exige su reglamento.",
+      "i4": "Copias de seguridad: se renuevan periódicamente; los datos borrados desaparecen de ellas cuando se reemplazan."
+    },
+    "minors": {
+      "title": "13. Menores de edad",
+      "body": "Whasalia es un servicio para negocios y solo pueden crear una cuenta personas mayores de 18 años. No recopilamos a sabiendas datos de menores de edad como usuarios; si detectamos una cuenta de un menor, la eliminaremos."
     }
   },
   "mktRefund": {
     "badge": "Política de reembolso",
     "title": "Política de pagos y reembolsos",
-    "updated": "Última actualización: 14 de octubre de 2026",
-    "intro": "Whasalia es gratis para siempre con el plan Free Forever. Lo único que se paga son los créditos de IA que usan tus agentes. Esta política explica cómo funcionan esos pagos y cuándo procede un reembolso.",
+    "updated": "Última actualización: 29 de diciembre de 2026",
+    "intro": "Whasalia tiene un plan gratuito para siempre y un plan mensual opcional. Esta política explica cómo se cobra el plan mensual y cuándo procede un reembolso.",
     "s1": {
-      "title": "1. Plan Free Forever",
-      "body": "El uso de la plataforma Whasalia es gratuito con el plan Free Forever: no cobramos mensualidad, configuración ni permanencia.",
+      "title": "1. Plan gratuito",
+      "body": "Usar Whasalia con el plan gratuito no cuesta nada: no cobramos configuración ni permanencia.",
       "i1": "No pedimos tarjeta para crear tu cuenta.",
-      "i2": "Si en el futuro ofrecemos planes de pago, serán opcionales y te avisaremos antes de cualquier cobro.",
+      "i2": "Solo pagas si eliges el plan mensual: antes de suscribirte ves el precio y lo aceptas.",
       "i3": "Puedes dejar de usar Whasalia cuando quieras, sin penalidad."
     },
     "s2": {
-      "title": "2. Créditos de IA",
-      "body": "Los créditos de IA son prepagados y solo se descuentan cuando un agente de IA realiza una acción, por ejemplo responder un mensaje. Si te quedas sin créditos, los agentes se pausan y el resto de la plataforma sigue funcionando.",
-      "i1": "Los créditos comprados no son reembolsables ni transferibles a otro negocio, y vencen en el plazo indicado al momento de la compra."
+      "title": "2. Plan mensual y créditos de IA",
+      "body": "El plan mensual se cobra por adelantado con tarjeta (Culqi) y se renueva cada mes hasta que lo canceles. Incluye créditos de IA para el mes; los créditos adicionales que uses cuando se acaban se cobran prorrateados con la renovación siguiente, hasta el límite que elijas.",
+      "i1": "El mes ya pagado y los créditos no se reembolsan ni se transfieren a otro negocio. Si cancelas, el plan sigue activo hasta el fin del periodo pagado y no se vuelve a cobrar, salvo los créditos adicionales que ya usaste.",
+      "i2": "Si una renovación no se puede cobrar, la reintentamos cada día durante 3 días; puedes pagarla con «Pagar ahora». Si no se logra cobrar, tu negocio vuelve al plan gratuito.",
+      "i3": "Por cada cobro emitimos la boleta o factura electrónica correspondiente, que puedes descargar desde Ajustes → Facturación."
     },
     "s3": {
       "title": "3. Cobros de Meta",
@@ -108,14 +150,15 @@
   "mktTermsConditions": {
     "badge": "Documento legal",
     "title": "Términos y condiciones",
-    "updated": "Última actualización: 23 de junio de 2026",
+    "updated": "Última actualización: 29 de diciembre de 2026",
     "intro": "Te damos la bienvenida a Whasalia. Estos Términos y condiciones (los \"Términos\") rigen tu acceso y uso del sitio web, el panel SaaS, los motores de automatización, las API y las interfaces de gestión de relaciones con clientes que ofrece Whasalia (\"nosotros\" o \"nuestro\"). Al suscribirte a nuestra Plataforma o utilizarla, aceptas cumplir estos Términos y quedar obligado por ellos.",
     "s1": {
-      "title": "1. Plan, créditos de IA y pagos",
-      "body": "Crear una cuenta en Whasalia otorga a tu negocio una licencia no exclusiva, intransferible y revocable para usar la plataforma con el plan gratuito o con el plan mensual que contrate.",
-      "i1": "Las acciones de IA se pagan con créditos prepagados, que se compran antes de usarlos y vencen en el plazo indicado al comprarlos.",
-      "i2": "Los servicios a medida (configuración asistida, desarrollos o consultoría) se cotizan y pagan aparte, antes de empezar.",
-      "i3": "Si en el futuro ofrecemos planes de pago, serán opcionales y te avisaremos antes de cualquier cobro."
+      "title": "1. Planes, créditos de IA y pagos",
+      "body": "Crear una cuenta en Whasalia otorga a tu negocio una licencia no exclusiva, intransferible y revocable para usar la Plataforma con el plan gratuito o con el plan mensual.",
+      "i1": "El plan gratuito no vence y no pide tarjeta. Incluye 1 cuenta por servicio y las funciones indicadas en la página de precios.",
+      "i2": "El plan mensual se paga por adelantado con tarjeta a través de Culqi, al precio publicado en la página de precios (IGV incluido), y se renueva cada mes en la misma fecha hasta que lo canceles. Incluye créditos de IA para ese mes, que vencen al terminar el periodo.",
+      "i3": "Si se acaban los créditos del mes, la IA sigue con créditos adicionales hasta el límite que elijas, y se cobran prorrateados con la renovación siguiente. Puedes cancelar cuando quieras: el plan sigue activo hasta el fin del periodo pagado y ese día se cobran solo los créditos adicionales usados. Por cada cobro emitimos boleta o factura electrónica.",
+      "i4": "Los servicios a medida (configuración asistida, desarrollos o consultoría) se cotizan y pagan aparte, antes de empezar."
     },
     "s2": {
       "title": "2. Responsabilidades del usuario y uso aceptable",
@@ -150,19 +193,29 @@
       "i2": "No controlamos las conexiones de los operadores de los clientes ni la cobertura de red de los destinatarios."
     },
     "s7": {
-      "title": "7. Ley aplicable y jurisdicción",
+      "title": "8. Ley aplicable y jurisdicción",
       "body": "Estos Términos y cualquier controversia derivada del uso de esta Plataforma se regirán, interpretarán y harán cumplir de conformidad con las leyes de la República del Perú. Toda controversia quedará sometida a la jurisdicción de los jueces y tribunales de Huancayo, Junín, Perú."
     },
     "s8": {
-      "title": "8. Contacto",
+      "title": "9. Contacto",
       "body": "Si tienes preguntas sobre estos Términos y condiciones, ponte en contacto con Whasalia:",
       "emailLabel": "Correo electrónico:"
+    },
+    "data": {
+      "title": "7. Protección de datos personales (encargo de tratamiento)",
+      "body": "Cuando usas Whasalia para gestionar los datos de tus clientes y contactos, tu negocio es el titular de ese banco de datos y el responsable de su tratamiento, y Whasalia (Grupo Fazzilito E.I.R.L.) actúa como encargado del tratamiento. Con esta cláusula ambos aceptamos lo siguiente:",
+      "i1": "Whasalia trata los datos de tus contactos solo para prestarte el servicio y según tus instrucciones, que son la configuración que haces en la Plataforma. No los usa para fines propios, no los vende y no los usa para entrenar modelos de inteligencia artificial.",
+      "i2": "Tú garantizas que tienes una base legal para tratar esos datos y escribir a tus contactos (por ejemplo, su consentimiento), que les informas en tu propia política de privacidad que usas Whasalia y sus proveedores, y que atiendes sus pedidos de acceso, rectificación, cancelación u oposición. La Plataforma te permite exportar, editar y eliminar contactos para hacerlo.",
+      "i3": "Whasalia guarda confidencialidad sobre esos datos, aplica medidas de seguridad técnicas y organizativas, y solo da acceso al personal que lo necesita para prestar el servicio o darte soporte.",
+      "i4": "Autorizas a Whasalia a usar los proveedores (subencargados) que figuran en la Política de privacidad, incluidos los que están fuera del Perú. Si cambiamos de proveedor, actualizaremos esa lista.",
+      "i5": "Si un incidente de seguridad afecta los datos de tus contactos, te avisaremos sin demora indebida para que puedas cumplir tus propias obligaciones.",
+      "i6": "Puedes exportar tus datos en cualquier momento. Al eliminar tu cuenta o tu negocio, borramos los datos de tus contactos, salvo lo que la ley nos obligue a conservar."
     }
   },
   "mktTermsService": {
     "badge": "Documento legal",
     "title": "Términos del servicio",
-    "updated": "Última actualización: 10 de marzo de 2026",
+    "updated": "Última actualización: 29 de diciembre de 2026",
     "intro": "Estos Términos del servicio (los \"Términos\") rigen tu uso de Whasalia (la \"Plataforma\"), un SaaS de automatización para WhatsApp, y de cualquier contenido, servicio o función que se ofrezca en la Plataforma o a través de ella. Al acceder a Whasalia o usarla, aceptas quedar obligado por estos Términos, nuestra Política de privacidad y cualquier otra política a la que aquí se haga referencia. Si no estás de acuerdo, te pedimos que no uses la Plataforma.",
     "s1": {
       "title": "1. Acceso y registro",
@@ -183,7 +236,7 @@
     },
     "s4": {
       "title": "4. Pagos y reembolsos",
-      "body": "La plataforma es gratuita con el plan Free Forever. Las acciones de IA se pagan con créditos prepagados, procesados por proveedores de pago externos. Las compras de créditos son definitivas y no reembolsables, salvo lo que indique nuestra Política de pagos y reembolsos."
+      "body": "Whasalia tiene un plan gratuito y un plan mensual opcional que se paga con tarjeta a través de un proveedor de pagos externo (Culqi). El precio, la renovación, la cancelación y los créditos de IA se explican en nuestros Términos y condiciones, y los reembolsos en nuestra Política de pagos y reembolsos."
     },
     "s5": {
       "title": "5. Propiedad intelectual",

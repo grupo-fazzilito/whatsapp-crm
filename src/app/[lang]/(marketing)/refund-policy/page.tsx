@@ -47,6 +47,8 @@ function RefundPolicyPageContent({ ve }: { ve: boolean }) {
           </p>
           <ul className="list-disc pl-5 space-y-1 text-[var(--m-text-tertiary)]">
             <li>{t(`${ns}.s2.i1`)}</li>
+            {!ve && <li>{t(`${ns}.s2.i2`)}</li>}
+            {!ve && <li>{t(`${ns}.s2.i3`)}</li>}
           </ul>
         </section>
 
