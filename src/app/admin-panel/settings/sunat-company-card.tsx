@@ -7,6 +7,7 @@ import { useI18n } from "@/i18n/client";
 const inputCls = "w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-500/50";
 const labelCls = "block text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1.5";
 const TEXT = ["razon_social", "nombre_comercial", "direccion", "ubigeo", "distrito", "provincia", "departamento"] as const;
+const PRINT = ["telefono", "email", "web"] as const;
 
 export interface SunatCompany {
   ruc: string;
@@ -17,6 +18,10 @@ export interface SunatCompany {
   distrito: string | null;
   provincia: string | null;
   departamento: string | null;
+  telefono: string | null;
+  email: string | null;
+  web: string | null;
+  logo_set: boolean;
   modo_produccion: boolean;
   usuario_sol: string | null;
   clave_sol_set: boolean;
@@ -35,6 +40,9 @@ export function SunatCompanyCard({ embedded = false, onSaved }: { embedded?: boo
   const [c, setC] = useState<SunatCompany | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [text, setText] = useState<Record<(typeof TEXT)[number], string>>({ razon_social: "", nombre_comercial: "", direccion: "", ubigeo: "", distrito: "", provincia: "", departamento: "" });
+  const [print, setPrint] = useState<Record<(typeof PRINT)[number], string>>({ telefono: "", email: "", web: "" });
+  const logoRef = useRef<HTMLInputElement>(null);
+  const [removeLogo, setRemoveLogo] = useState(false);
   const [sol, setSol] = useState({ usuario_sol: "", clave_sol: "", certificado_password: "" });
   const [mode, setMode] = useState<"0" | "1">("0");
   const fileRef = useRef<HTMLInputElement>(null);
@@ -45,6 +53,9 @@ export function SunatCompanyCard({ embedded = false, onSaved }: { embedded?: boo
   const apply = useCallback((d: SunatCompany) => {
     setC(d);
     setText({ razon_social: d.razon_social ?? "", nombre_comercial: d.nombre_comercial ?? "", direccion: d.direccion ?? "", ubigeo: d.ubigeo ?? "", distrito: d.distrito ?? "", provincia: d.provincia ?? "", departamento: d.departamento ?? "" });
+    setPrint({ telefono: d.telefono ?? "", email: d.email ?? "", web: d.web ?? "" });
+    setRemoveLogo(false);
+    if (logoRef.current) logoRef.current.value = "";
     setSol({ usuario_sol: d.usuario_sol ?? "", clave_sol: "", certificado_password: "" });
     setMode(d.modo_produccion ? "1" : "0");
     if (fileRef.current) fileRef.current.value = "";
@@ -70,6 +81,10 @@ export function SunatCompanyCard({ embedded = false, onSaved }: { embedded?: boo
     form.set("modo_produccion", mode);
     const file = fileRef.current?.files?.[0];
     if (file) form.set("certificado", file, file.name);
+    for (const k of PRINT) form.set(k, print[k]);
+    const logo = logoRef.current?.files?.[0];
+    if (logo) form.set("logo", logo, logo.name);
+    else if (removeLogo) form.set("logo_remove", "1");
     const r = await fetch("/api/admin/settings/sunat/company", { method: "POST", body: form });
     const d = await r.json().catch(() => ({}));
     setBusy(false);
@@ -165,6 +180,32 @@ export function SunatCompanyCard({ embedded = false, onSaved }: { embedded?: boo
                 </div>
               ))}
             </div>
+          </fieldset>
+
+          <fieldset className="space-y-3">
+            <legend className="text-xs font-bold uppercase tracking-wide text-slate-300">{t("adminSunat.company.print")}</legend>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <label htmlFor="sc-logo" className={labelCls}>{t("adminSunat.company.fields.logo")}</label>
+                <input ref={logoRef} id="sc-logo" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" className={`${inputCls} file:mr-3 file:rounded-lg file:border-0 file:bg-slate-700 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-white`} aria-describedby={errors.logo?.length ? "sc-logo-err sc-logo-state" : "sc-logo-state"} aria-invalid={errors.logo?.length ? true : undefined} />
+                <p id="sc-logo-state" className={`mt-1 text-xs ${c.logo_set ? "text-emerald-300" : "text-amber-300"}`}>{t(c.logo_set ? "adminSunat.company.logoSet" : "adminSunat.company.logoNone")}</p>
+                {c.logo_set && (
+                  <label className="mt-1 flex items-center gap-2 text-xs text-slate-300">
+                    <input type="checkbox" checked={removeLogo} onChange={(e) => setRemoveLogo(e.target.checked)} className="accent-emerald-500" />
+                    {t("adminSunat.company.logoRemove")}
+                  </label>
+                )}
+                {err("logo")}
+              </div>
+              {PRINT.map((k) => (
+                <div key={k} className={k === "web" ? "sm:col-span-2" : ""}>
+                  <label htmlFor={`sc-${k}`} className={labelCls}>{t(`adminSunat.company.fields.${k}`)}</label>
+                  <input id={`sc-${k}`} type={k === "email" ? "email" : k === "telefono" ? "tel" : "text"} inputMode={k === "web" ? "url" : undefined} value={print[k]} maxLength={k === "telefono" ? 30 : 200} placeholder={k === "web" ? "whasalia.com" : undefined} onChange={(e) => setPrint((x) => ({ ...x, [k]: e.target.value }))} className={inputCls} {...aria(k)} />
+                  {err(k)}
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-slate-400">{t("adminSunat.company.printHelp")}</p>
           </fieldset>
 
           <fieldset className="space-y-2">

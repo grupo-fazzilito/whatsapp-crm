@@ -168,9 +168,18 @@
         "ubigeo": "Ubigeo",
         "distrito": "District",
         "provincia": "Province",
-        "departamento": "Department"
+        "departamento": "Department",
+        "logo": "Logo (PNG or JPG, up to 512 KB)",
+        "telefono": "Phone",
+        "email": "Email",
+        "web": "Website"
       },
-      "edit": "Company details"
+      "edit": "Company details",
+      "print": "Printed receipt (PDF)",
+      "printHelp": "What the customer sees on the receipt or invoice: the logo at the top, the trade name as the brand with the legal name below, and these contact details. The web appears in «Consulte su comprobante en». Printed on half a sheet (A5).",
+      "logoSet": "Logo uploaded.",
+      "logoNone": "No logo: the receipt has none.",
+      "logoRemove": "Remove the logo"
     },
     "connection": "api-sunat connection",
     "notSet": "Not set",
