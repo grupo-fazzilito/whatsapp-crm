@@ -52,6 +52,17 @@ const nextConfig: NextConfig = {
         destination: "/about-us",
         permanent: true,
       },
+      // Customer stories were invented examples: the page is gone.
+      {
+        source: "/:lang(es|en)/customer-stories",
+        destination: "/:lang",
+        permanent: true,
+      },
+      {
+        source: "/customer-stories",
+        destination: "/",
+        permanent: true,
+      },
       {
         source: "/contact",
         destination: "/contact-us",

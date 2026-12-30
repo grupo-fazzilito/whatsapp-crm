@@ -32,22 +32,6 @@
       "f2Title": "Instant Booking Sync",
       "f2Desc": "Lets customers check open slots and book on WhatsApp, Instagram or Messenger."
     },
-    "proof": {
-      "badge": "✨ Social Proof",
-      "title": "Trusted by growing businesses",
-      "subtitle": "Scale customer engagement and run your team with a CRM for WhatsApp, Instagram and Messenger that follows Meta’s rules."
-    },
-    "testimonials": {
-      "eyebrow": "Success Stories",
-      "title": "What our clients are saying",
-      "subtitle": "Read comments from clinic managers, e-commerce brands, and sales leaders.",
-      "t1Role": "Clinic Operations Director",
-      "t1Content": "Switching to Whasalia automated our patient booking flow. Clients schedule check-ups directly on WhatsApp, and the AI resolves clinic FAQs instantly. Handovers to our front desk are perfectly seamless.",
-      "t2Role": "Founder & CEO",
-      "t2Content": "Our customer engagement rates skyrocketed with Whasalia's automated order status and shipping alerts. Using the official WhatsApp Business API ensures we maintain a solid reputation and perfect compliance.",
-      "t3Role": "Lead Product Owner",
-      "t3Content": "Whasalia's visual pipeline editor is custom-built for chat threads. We easily classify inbound leads, auto-assign tickets to support agents, and monitor drop-offs with absolute visual clarity."
-    },
     "crm": {
       "eyebrow": "CRM Pipelines",
       "title": "A Sales Pipeline Designed for Chats.",
@@ -104,12 +88,6 @@
       "c2Sub": "Demo Calendly sync",
       "c3Title": "Closed Won",
       "c3Sub": "Payment Completed"
-    },
-    "metrics": {
-      "businesses": "Businesses Served",
-      "messages": "Messages Sent",
-      "uptime": "Uptime Guarantee",
-      "rating": "Customer Rating"
     },
     "animated": {
       "deliverability": "Deliverability",

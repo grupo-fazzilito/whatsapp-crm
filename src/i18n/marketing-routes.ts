@@ -19,7 +19,6 @@ const PAGES = [
   '/whatsapp-marketing',
   '/enterprise',
   '/security',
-  '/customer-stories',
   '/blog',
   '/about',
   '/about-us',

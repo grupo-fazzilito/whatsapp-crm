@@ -32,22 +32,6 @@
       "f2Title": "Agenda sincronizada al instante",
       "f2Desc": "Permite a tus clientes consultar horarios disponibles y reservar por WhatsApp, Instagram o Messenger."
     },
-    "proof": {
-      "badge": "✨ Casos reales",
-      "title": "La confianza de negocios en crecimiento",
-      "subtitle": "Escala la atención a tus clientes y organiza a tu equipo con un CRM para WhatsApp, Instagram y Messenger que cumple las normas de Meta."
-    },
-    "testimonials": {
-      "eyebrow": "Historias de éxito",
-      "title": "Lo que dicen nuestros clientes",
-      "subtitle": "Lee los comentarios de gerentes de clínicas, marcas de e-commerce y líderes de ventas.",
-      "t1Role": "Directora de Operaciones Clínicas",
-      "t1Content": "Cambiarnos a Whasalia automatizó todo el flujo de citas de nuestros pacientes. Agendan sus revisiones directamente en WhatsApp y la IA responde al instante las preguntas frecuentes de la clínica. El traspaso a nuestra recepción es impecable.",
-      "t2Role": "Fundador y CEO",
-      "t2Content": "Nuestras tasas de interacción se dispararon con las alertas automáticas de estado de pedido y envío de Whasalia. Usar la API oficial de WhatsApp Business nos asegura una reputación sólida y un cumplimiento perfecto.",
-      "t3Role": "Líder de Producto",
-      "t3Content": "El editor visual de pipelines de Whasalia está hecho a la medida para conversaciones de chat. Clasificamos fácilmente los leads entrantes, asignamos tickets automáticamente a los agentes de soporte y detectamos abandonos con total claridad."
-    },
     "crm": {
       "eyebrow": "Pipelines de CRM",
       "title": "Un pipeline de ventas diseñado para chats.",
@@ -104,12 +88,6 @@
       "c2Sub": "Demo sincronizada con Calendly",
       "c3Title": "Ganados",
       "c3Sub": "Pago completado"
-    },
-    "metrics": {
-      "businesses": "Negocios atendidos",
-      "messages": "Mensajes enviados",
-      "uptime": "Disponibilidad garantizada",
-      "rating": "Calificación de clientes"
     },
     "animated": {
       "deliverability": "Entregabilidad",
