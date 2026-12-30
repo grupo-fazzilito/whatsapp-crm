@@ -5,8 +5,9 @@ import { pgTest } from '@/lib/test-utils/pg'
 
 vi.mock('server-only', () => ({}))
 vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => undefined }) }))
-const sent = vi.hoisted(() => [] as { to: string; subject: string }[])
-vi.mock('@/lib/email/send', () => ({ sendEmail: async (m: { to: string; subject: string }) => { sent.push(m); return { delivered: true } } }))
+type Mail = { to: string; subject: string; text: string; html?: string; attachments?: { filename: string; content: Buffer; inlineId?: string }[] }
+const sent = vi.hoisted(() => [] as Mail[])
+vi.mock('@/lib/email/send', () => ({ sendEmail: async (m: Mail) => { sent.push(m); return { delivered: true } } }))
 
 const pg = await pgTest()
 
@@ -26,6 +27,7 @@ describe.skipIf(!pg)('SUNAT receipts on PostgreSQL', async () => {
   const calls: { method: string; path: string; body: unknown; auth: string | null }[] = []
   let sendAnswer: () => { status: number; body: unknown } = () => ({ status: 200, body: { success: true, data: { estado_sunat: 'ACEPTADO', respuesta_sunat: JSON.stringify({ code: '0', description: 'La Boleta numero B001-1, ha sido aceptada' }) } } })
   let nextId = 100
+  const docs = new Map<number, Record<string, unknown>>()
   const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
   const fakeFetch = vi.fn(async (input: string | URL, init?: RequestInit) => {
     const url = new URL(String(input))
@@ -37,6 +39,14 @@ describe.skipIf(!pg)('SUNAT receipts on PostgreSQL', async () => {
     if (/^\/v1\/(boletas|invoices)$/.test(path)) {
       const id = nextId++
       const total = (body.detalles as { mto_valor_unitario: number }[]).reduce((s, d) => s + Math.round(d.mto_valor_unitario * 100) + Math.floor((Math.round(d.mto_valor_unitario * 100) * 18 + 50) / 100), 0)
+      const base = (body.detalles as { mto_valor_unitario: number }[]).reduce((s, d) => s + Math.round(d.mto_valor_unitario * 100), 0)
+      docs.set(id, {
+        id, tipo_documento: path.endsWith('invoices') ? '01' : '03', serie: body.serie, correlativo: String(id).padStart(6, '0'), fecha_emision: `${body.fecha_emision}T00:00:00.000000Z`, moneda: 'PEN',
+        mto_oper_gravadas: (base / 100).toFixed(2), mto_igv: ((total - base) / 100).toFixed(2), mto_imp_venta: (total / 100).toFixed(2), codigo_hash: 'hash123=',
+        detalles: (body.detalles as { descripcion: string; mto_valor_unitario: number }[]).map((d) => ({ descripcion: d.descripcion, cantidad: 1, mto_valor_unitario: d.mto_valor_unitario })),
+        client: body.client,
+        company: { ruc: '20616065484', razon_social: 'GRUPO FAZZILITO E.I.R.L.', nombre_comercial: 'Whasalia', direccion: 'Av. Daniel Alcides Carrión 1886', web: 'https://whasalia.com' },
+      })
       return json(201, { success: true, data: { id, serie: body.serie, correlativo: String(id).padStart(6, '0'), mto_imp_venta: (total / 100).toFixed(2) } })
     }
     if (path.endsWith('/send-sunat')) {
@@ -44,6 +54,9 @@ describe.skipIf(!pg)('SUNAT receipts on PostgreSQL', async () => {
       return json(r.status, r.body)
     }
     if (path.endsWith('/generate-pdf')) return json(200, { data: { pdf_path: 'x.pdf', format: 'A4' } })
+    const doc = /^\/v1\/(boletas|invoices)\/(\d+)$/.exec(path)
+    if (doc && (init?.method ?? 'GET') === 'GET') return docs.has(Number(doc[2])) ? json(200, { success: true, data: docs.get(Number(doc[2])) }) : json(404, { message: 'not found' })
+    if (path.endsWith('/download-xml')) return new Response('<Invoice/>', { status: 200, headers: { 'Content-Type': 'application/xml' } })
     if (path.endsWith('/download-pdf')) return new Response('%PDF-1.4 fake', { status: 200, headers: { 'Content-Type': 'application/pdf' } })
     return json(404, { message: 'not found' })
   })
@@ -80,11 +93,24 @@ describe.skipIf(!pg)('SUNAT receipts on PostgreSQL', async () => {
     const r = await prisma.sunat_receipts.findUniqueOrThrow({ where: { invoice_id: 'chr_sunat_ok' } })
     expect(r).toMatchObject({ kind: 'boleta', serie: 'B001', status: 'accepted', sunat_code: '0', total_cents: 3990, attempts: 1 })
     expect(r.numero).toBeGreaterThan(0)
-    expect(calls.map((c) => `${c.method} ${c.path.replace(/\/\d+\//, '/:id/')}`)).toEqual(['POST /auth/login', 'POST /v1/boletas', 'POST /v1/boletas/:id/send-sunat'])
+    expect(calls.map((c) => `${c.method} ${c.path.replace(/\/\d+(\/|$)/, '/:id$1')}`)).toEqual([
+      'POST /auth/login', 'POST /v1/boletas', 'POST /v1/boletas/:id/send-sunat',
+      // The email: the document, its PDF (A5) and XML.
+      'GET /v1/boletas/:id', 'POST /v1/boletas/:id/generate-pdf', 'GET /v1/boletas/:id/download-pdf', 'GET /v1/boletas/:id/download-xml',
+    ])
     expect(calls[1].auth).toBe('Bearer tok-1')
     expect(calls[1].body).toMatchObject({ company_id: 7, branch_id: 8, client: { tipo_documento: '1', numero_documento: '12345678' }, detalles: [{ mto_valor_unitario: 33.81 }] })
     expect(sent).toHaveLength(1)
-    expect(sent[0]).toMatchObject({ to: 'ana@example.com', subject: `Boleta B001-${r.numero} de Whasalia por S/ 39.90` })
+    const number = `B001-${String(r.numero).padStart(8, '0')}`
+    expect(sent[0]).toMatchObject({ to: 'ana@example.com', subject: `Boleta electrónica ${number} · Whasalia` })
+    // The boleta itself is in the email, with the QR inline and the PDF and XML attached.
+    expect(sent[0].html).toContain('BOLETA DE VENTA ELECTRÓNICA')
+    expect(sent[0].html).toContain('Ana Pérez')
+    expect(sent[0].html).toContain('S/ 39.90')
+    expect(sent[0].html).toContain('TREINTA Y NUEVE CON 90/100 SOLES')
+    expect(sent[0].html).toContain('cid:receipt-qr')
+    expect(sent[0].attachments?.map((x) => [x.filename, x.inlineId ?? null])).toEqual([['qr.png', 'receipt-qr'], [`${number}.pdf`, null], [`${number}.xml`, null]])
+    expect(sent[0].attachments?.[0].content.subarray(1, 4).toString()).toBe('PNG')
 
     const file = await receipts.receiptFile(a.workspaceId, 'chr_sunat_ok', 'pdf')
     expect(await file?.text()).toBe('%PDF-1.4 fake')

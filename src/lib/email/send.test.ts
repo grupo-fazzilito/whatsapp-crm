@@ -31,3 +31,17 @@ describe('email sender', () => {
     await expect(sendEmail({ to: 'ana@example.com', subject: 'Hola', text: 'x' })).rejects.toThrow('MailerSend 422: The from.email domain must be verified.')
   })
 })
+
+describe('mailersendAttachments', () => {
+  it('files go as attachments, inline images with their id', async () => {
+    const { mailersendAttachments } = await import('./send')
+    expect(mailersendAttachments(undefined)).toBeUndefined()
+    expect(mailersendAttachments([
+      { filename: 'qr.png', content: Buffer.from('png'), inlineId: 'receipt-qr' },
+      { filename: 'B001-1.pdf', content: Buffer.from('pdf') },
+    ])).toEqual([
+      { content: Buffer.from('png').toString('base64'), filename: 'qr.png', disposition: 'inline', id: 'receipt-qr' },
+      { content: Buffer.from('pdf').toString('base64'), filename: 'B001-1.pdf', disposition: 'attachment' },
+    ])
+  })
+})

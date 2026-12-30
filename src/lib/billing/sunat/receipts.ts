@@ -1,12 +1,14 @@
 import 'server-only'
 import { prisma } from '@/lib/db/prisma'
-import { sendEmail } from '@/lib/email/send'
+import QRCode from 'qrcode'
+import { sendEmail, type EmailAttachment } from '@/lib/email/send'
 import { formatPlanCents } from '../subscription-pricing'
 import { overageByInvoice } from '../overage'
 import { getSunatConfig, type SunatConfig } from './config'
 import { SunatApiError, sunatJson, sunatRequest } from './client'
 import { apiDocument, issueDate, receiptDraft, type ReceiptKind } from './draft'
 import { culqiModeOf } from '../culqi'
+import { QR_CID, qrText, receiptNumber, renderReceiptEmail, type ApiReceipt } from './receipt-email'
 
 // SUNAT boleta / factura of every plan charge, through the shared api-sunat
 // service: create the document, send it to SUNAT, mail the business. Each
@@ -162,7 +164,7 @@ async function processReceipt(cfg: SunatConfig, invoiceId: string): Promise<Outc
         where: { invoice_id: invoiceId },
         data: { status: 'accepted', sunat_code: answer.code, sunat_description: answer.description, last_error: null, updated_at: new Date() },
       })
-      await mailReceipt(invoiceId).catch((e) => console.warn('[sunat] receipt email failed:', e instanceof Error ? e.message : e))
+      await mailReceipt(cfg, invoiceId).catch((e) => console.warn('[sunat] receipt email failed:', e instanceof Error ? e.message : e))
       return 'accepted'
     }
     // A CDR code 2000–3999 is SUNAT rejecting the document; anything else (network, SOAP, 5xx) is retried.
@@ -190,27 +192,75 @@ export function parseAnswer(raw: unknown): { code: string | null; description: s
   }
 }
 
-/** Tells the business its receipt is ready (once). */
-async function mailReceipt(invoiceId: string) {
+/** A receipt's file in api-sunat: pdf (half a sheet, A5), xml or cdr (zip); null when it can't be had. */
+async function remoteFile(cfg: SunatConfig, kind: string, remoteId: string, file: 'pdf' | 'xml' | 'cdr'): Promise<Response | null> {
+  const base = `${path(kind)}/${remoteId}`
+  if (file === 'pdf') {
+    const gen = await sunatRequest(cfg, `${base}/generate-pdf?format=A5`, { method: 'POST' })
+    if (!gen.ok) return null
+  }
+  const res = await sunatRequest(cfg, `${base}/download-${file}`)
+  return res.ok ? res : null
+}
+
+/** PDF and XML of the receipt to attach; the ones that can't be had are left out. */
+async function receiptAttachments(cfg: SunatConfig, kind: string, remoteId: string, number: string): Promise<EmailAttachment[]> {
+  const out: EmailAttachment[] = []
+  for (const [file, type] of [['pdf', 'application/pdf'], ['xml', 'application/xml']] as const) {
+    try {
+      const res = await remoteFile(cfg, kind, remoteId, file)
+      if (res) out.push({ filename: `${number}.${file}`, content: Buffer.from(await res.arrayBuffer()), contentType: type })
+    } catch (err) {
+      console.warn(`[sunat] ${number}.${file} not attached:`, err instanceof Error ? err.message : err)
+    }
+  }
+  return out
+}
+
+/** Sends the business its receipt (once): the boleta / factura in the email, with its PDF and XML attached. */
+async function mailReceipt(cfg: SunatConfig, invoiceId: string) {
   const claimed = await prisma.sunat_receipts.updateMany({ where: { invoice_id: invoiceId, emailed_at: null }, data: { emailed_at: new Date() } })
   if (!claimed.count) return
   const r = await prisma.sunat_receipts.findUniqueOrThrow({ where: { invoice_id: invoiceId }, include: { workspaces: { select: { name: true } } } })
   const to = (r.customer as { email?: string } | null)?.email
-  if (!to) return
-  const label = `${r.kind === 'factura' ? 'Factura' : 'Boleta'} ${r.serie}-${r.numero ?? ''}`
+  if (!to || !r.remote_id) return
   const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.whasalia.com').replace(/\/$/, '')
+  const billingUrl = `${site}/settings?tab=invoicing`
+  const label = `${r.kind === 'factura' ? 'Factura' : 'Boleta'} ${r.serie}-${r.numero ?? ''}`
+
+  let doc: ApiReceipt | null = null
+  try {
+    doc = (await sunatJson<{ data: ApiReceipt }>(cfg, `${path(r.kind)}/${r.remote_id}`)).data
+  } catch (err) {
+    console.warn(`[sunat] ${label}: document not read for the email:`, err instanceof Error ? err.message : err)
+  }
+
+  if (!doc) {
+    // Without the document, at least say it's ready and where to get it.
+    await sendEmail({
+      to,
+      subject: `${label} de Whasalia por ${formatPlanCents(r.total_cents)}`,
+      text: [`Hola, ${r.workspaces.name}:`, '', `Tu ${r.kind === 'factura' ? 'factura electrónica' : 'boleta electrónica'} ${r.serie}-${r.numero ?? ''} por ${formatPlanCents(r.total_cents)} (IGV incluido) ya fue aceptada por SUNAT.`, '', `Descárgala en Configuración → Facturación: ${billingUrl}`, '', 'Gracias por usar Whasalia.'].join('\n'),
+    })
+    return
+  }
+
+  const number = receiptNumber(doc)
+  const files = await receiptAttachments(cfg, r.kind, r.remote_id, number)
+  const qr = await QRCode.toBuffer(qrText(doc), { type: 'png', width: 220, margin: 1, errorCorrectionLevel: 'M' }).catch(() => null)
+  const mail = renderReceiptEmail({
+    receipt: doc,
+    kind: r.kind === 'factura' ? 'factura' : 'boleta',
+    greetingName: r.workspaces.name,
+    logoUrl: `${site}/images/logo/whasalia-logo-light.png`,
+    billingUrl,
+    withQr: !!qr,
+    withFiles: files.length > 0,
+  })
   await sendEmail({
     to,
-    subject: `${label} de Whasalia por ${formatPlanCents(r.total_cents)}`,
-    text: [
-      `Hola, ${r.workspaces.name}:`,
-      '',
-      `Tu ${label.toLowerCase().startsWith('factura') ? 'factura electrónica' : 'boleta electrónica'} ${r.serie}-${r.numero ?? ''} por ${formatPlanCents(r.total_cents)} (IGV incluido) ya fue aceptada por SUNAT.`,
-      '',
-      `Descárgala en Configuración → Facturación: ${site}/settings?tab=invoicing`,
-      '',
-      'Gracias por usar Whasalia.',
-    ].join('\n'),
+    ...mail,
+    attachments: [...(qr ? [{ filename: 'qr.png', content: qr, contentType: 'image/png', inlineId: QR_CID }] : []), ...files],
   })
 }
 
@@ -278,11 +328,5 @@ export async function receiptFile(workspaceId: string, invoiceId: string, file: 
   if (!cfg) return null
   const row = await prisma.sunat_receipts.findFirst({ where: { invoice_id: invoiceId, workspace_id: workspaceId, status: 'accepted' } })
   if (!row?.remote_id) return null
-  const base = `${path(row.kind)}/${row.remote_id}`
-  if (file === 'pdf') {
-    const gen = await sunatRequest(cfg, `${base}/generate-pdf?format=A5`, { method: 'POST' })
-    if (!gen.ok) return null
-  }
-  const res = await sunatRequest(cfg, `${base}/download-${file}`)
-  return res.ok ? res : null
+  return remoteFile(cfg, row.kind, row.remote_id, file)
 }
