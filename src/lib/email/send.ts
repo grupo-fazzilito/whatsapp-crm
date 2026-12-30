@@ -3,11 +3,31 @@ import nodemailer from 'nodemailer'
 
 const clean = (v: string | undefined) => (v ?? '').replace(/^["']|["']$/g, '')
 
+export interface EmailAttachment {
+  filename: string
+  content: Buffer
+  contentType?: string
+  /** Shown inside the HTML as <img src="cid:…"> instead of as a file. */
+  inlineId?: string
+}
+
 export interface SendEmailInput {
   to: string
   subject: string
   text: string
   html?: string
+  attachments?: EmailAttachment[]
+}
+
+/** MailerSend's attachment objects. Pure. */
+export function mailersendAttachments(list: EmailAttachment[] | undefined) {
+  if (!list?.length) return undefined
+  return list.map((a) => ({
+    content: a.content.toString('base64'),
+    filename: a.filename,
+    disposition: a.inlineId ? 'inline' : 'attachment',
+    ...(a.inlineId ? { id: a.inlineId } : {}),
+  }))
 }
 
 interface MailConfig {
@@ -61,7 +81,7 @@ export async function sendEmail(input: SendEmailInput): Promise<{ delivered: boo
     const res = await fetch('https://api.mailersend.com/v1/email', {
       method: 'POST',
       headers: { Authorization: `Bearer ${c.mailersendKey}`, 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      body: JSON.stringify({ from: sender, to: [{ email: input.to }], subject: input.subject, text: input.text, html: input.html }),
+      body: JSON.stringify({ from: sender, to: [{ email: input.to }], subject: input.subject, text: input.text, html: input.html, attachments: mailersendAttachments(input.attachments) }),
       signal: AbortSignal.timeout(15_000),
     })
     if (!res.ok) {
@@ -92,6 +112,13 @@ export async function sendEmail(input: SendEmailInput): Promise<{ delivered: boo
     greetingTimeout: 10_000,
     socketTimeout: 20_000,
   })
-  await transporter.sendMail({ from: `${sender.name} <${sender.email}>`, to: input.to, subject: input.subject, text: input.text, html: input.html })
+  await transporter.sendMail({
+    from: `${sender.name} <${sender.email}>`,
+    to: input.to,
+    subject: input.subject,
+    text: input.text,
+    html: input.html,
+    attachments: input.attachments?.map((a) => ({ filename: a.filename, content: a.content, contentType: a.contentType, ...(a.inlineId ? { cid: a.inlineId } : {}) })),
+  })
   return { delivered: true }
 }
