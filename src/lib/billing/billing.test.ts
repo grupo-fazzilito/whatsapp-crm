@@ -3,7 +3,7 @@ import { DEFAULT_BILLING, normalizeBilling } from './pricing'
 import { checkBillingAccount } from './account'
 
 describe('pricing', () => {
-  it('defaults: 100 welcome credits, 6 months, S/ 39.99 plan', () => {
+  it('defaults: 300 welcome credits, 6 months, S/ 39.99 plan', () => {
     expect(normalizeBilling(null)).toEqual(DEFAULT_BILLING)
     expect(DEFAULT_BILLING.subscription).toMatchObject({ currency: 'PEN', base_price: 39.99, plan_tokens: 2000 })
   })

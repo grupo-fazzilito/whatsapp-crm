@@ -372,7 +372,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     body: [
       "En Whasalia solo se paga lo automático, y se mide en créditos. Atender a mano nunca cuesta nada, sin importar cuántas personas tenga tu equipo.",
       "Solo usa créditos lo que hace la IA: respuestas y acciones de la IA (respuestas, seguimientos con IA, resúmenes, respuestas sugeridas, datos guardados en el CRM), los comentarios respondidos con IA, la lectura de audios (por cada minuto o fracción), de imágenes (por imagen) y de PDF (por página), las llamadas atendidas por la IA y los mensajes enviados desde el conector MCP o la API. Detectar comentarios, responderlos con texto fijo, los flujos, las automatizaciones y los recordatorios de citas son gratis y siguen funcionando aunque no te queden créditos. La lista completa con el costo de cada acción está en Ajustes → Créditos, en «Cuánto cuesta cada acción».",
-      "El plan gratis trae créditos de regalo para probar la IA y el plan mensual incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios). Si se acaban, la IA se pausa y los mensajes llegan a la bandeja para tu equipo.",
+      "El plan gratis trae créditos gratis que se renuevan cada mes y el plan mensual incluye un paquete de créditos cada mes (la cantidad actual está en la página de Precios). Si se acaban, la IA se pausa y los mensajes llegan a la bandeja para tu equipo.",
     ],
   },
   "creditos-adicionales": {
@@ -397,7 +397,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     term: "Plan gratis",
     short: "El plan gratis para siempre de Whasalia: todo el CRM, bandeja compartida y usuarios ilimitados, con 1 cuenta conectada por servicio.",
     body: [
-      "Whasalia tiene un plan gratis sin fecha de fin. Incluye todo el CRM, la bandeja compartida, usuarios ilimitados, reportes, hasta 2 automatizaciones activas (entre automatizaciones, flujos y reglas de comentarios), que no usan créditos, y créditos de regalo para probar la IA.",
+      "Whasalia tiene un plan gratis sin fecha de fin. Incluye todo el CRM, la bandeja compartida, usuarios ilimitados, reportes, hasta 2 automatizaciones activas (entre automatizaciones, flujos y reglas de comentarios), que no usan créditos, y créditos gratis para la IA que se renuevan cada mes.",
       "Permite 1 cuenta conectada por servicio: 1 WhatsApp, 1 Instagram, 1 página de Facebook, y así con cada canal. Los reportes en PDF también son gratis. Probar tus agentes de IA usa créditos, las difusiones tienen un límite de envíos al mes y el catálogo en PDF lleva la marca de Whasalia. Exportar a CSV, descargar respaldos y el catálogo de WhatsApp son solo del plan pago.",
       "Si los mismos canales se conectan en varias cuentas para recibir más créditos gratis, Whasalia puede retirar los créditos de esas cuentas. Lo ves en el aviso «Créditos retirados».",
       "Es ideal para empezar. Cuando necesites más cuentas o más créditos de IA, te pasas al plan mensual.",
@@ -1191,7 +1191,7 @@ export const GLOSSARY_ES: Record<string, GlossaryText> = {
     short: "La fecha hasta la que puedes usar tus créditos; los del plan mensual vencen al renovarse el plan y no se acumulan.",
     body: [
       "Los créditos tienen fecha de vencimiento: los que no usas a tiempo se pierden.",
-      "En Whasalia, los créditos del plan mensual y los créditos adicionales vencen cada vez que se renueva el plan: ese día recibes los créditos del nuevo mes, sin sumar los que sobraron. Los créditos de regalo también tienen su propia fecha de vencimiento.",
+      "En Whasalia, los créditos del plan mensual y los créditos adicionales vencen cada vez que se renueva el plan: ese día recibes los créditos del nuevo mes, sin sumar los que sobraron. En el plan gratis, los créditos gratis se renuevan cada mes en la fecha en que creaste tu cuenta: lo que sobró vence y vuelves a tener la cantidad completa.",
       "En Ajustes → Créditos ves cuántos créditos vencen y cuándo («… créditos vencen el …» o, con el plan, «… créditos se renuevan el …»). En «Movimientos», los que vencieron aparecen como «Vencimiento».",
     ],
   },
@@ -1311,7 +1311,7 @@ export const HELP_ES: Record<string, HelpText> = {
       {
         heading: "Qué incluye la cuenta gratis",
         paragraphs: [
-          "El plan gratis no vence. Incluye todo el CRM, la bandeja compartida, usuarios ilimitados, reportes, hasta 2 automatizaciones activas (entre automatizaciones, flujos y reglas de comentarios), que no usan créditos, 1 cuenta conectada por servicio y créditos de regalo para probar la IA.",
+          "El plan gratis no vence. Incluye todo el CRM, la bandeja compartida, usuarios ilimitados, reportes, hasta 2 automatizaciones activas (entre automatizaciones, flujos y reglas de comentarios), que no usan créditos, 1 cuenta conectada por servicio y créditos gratis para la IA que se renuevan cada mes.",
         ],
       },
       {
@@ -2594,7 +2594,7 @@ export const HELP_ES: Record<string, HelpText> = {
         bullets: [
           "Gratis para siempre: todo el CRM, bandeja compartida, usuarios ilimitados, reportes, automatizaciones y flujos.",
           "1 cuenta conectada por servicio: 1 WhatsApp, 1 Instagram, 1 página de Facebook, y así con cada canal.",
-          "Créditos de regalo para probar la IA.",
+          "Créditos gratis para la IA, renovados cada mes.",
           "Reportes en PDF incluidos. Probar tus agentes de IA usa créditos, las difusiones tienen un límite de envíos al mes y el catálogo en PDF lleva la marca de Whasalia.",
           "Exportar a CSV, descargar respaldos y el catálogo de WhatsApp son del plan pago.",
         ],
@@ -4383,7 +4383,7 @@ export const HELP_ES: Record<string, HelpText> = {
         heading: "Movimientos",
         paragraphs: ["En «Movimientos» ves cada entrada y salida de créditos con su tipo:"],
         bullets: [
-          "Bienvenida y Regalo: créditos de regalo.",
+          "Gratis del mes: los créditos gratis del plan gratis, renovados cada mes. Regalo: créditos que te dio el equipo de Whasalia.",
           "Plan mensual: los créditos de cada mes del plan.",
           "Créditos adicionales: los que usaste después de gastar los del mes.",
           "Uso: lo que gastaron las acciones automáticas.",

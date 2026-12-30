@@ -40,7 +40,7 @@ export async function GET() {
 
 ## Precios
 
-- **Plan gratis para siempre:** todo el CRM, bandeja compartida, usuarios ilimitados, reportes, automatizaciones y flujos; 1 cuenta conectada por servicio (1 WhatsApp, 1 Instagram, 1 página de Facebook…) y créditos de regalo para probar la IA.
+- **Plan gratis para siempre:** todo el CRM, bandeja compartida, usuarios ilimitados, reportes, automatizaciones y flujos; 1 cuenta conectada por servicio (1 WhatsApp, 1 Instagram, 1 página de Facebook…) y créditos gratis para la IA que se renuevan cada mes.
 - **Plan mensual: ${price} al mes (incluye IGV)** con ${plan.plan_tokens.toLocaleString('es-PE')} créditos para la IA cada mes, cuentas ilimitadas de cada servicio y créditos adicionales si se acaban, solo por lo que se usa, hasta el límite que elijas.
 - Solo la IA usa créditos: respuestas del agente de IA y comentarios respondidos con IA. Los flujos, las automatizaciones, los recordatorios y las respuestas fijas a comentarios no cuestan créditos, y atender a mano no cuesta nada, sin importar cuántos asesores tengas.
 - Meta cobra aparte los mensajes de plantilla de WhatsApp según sus tarifas oficiales; Whasalia no añade recargo.

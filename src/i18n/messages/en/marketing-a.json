@@ -244,7 +244,7 @@
     "tokens": {
       "name": "AI credits",
       "tagline": "You only pay for the AI you use.",
-      "welcome": "{n} free credits when you create your account"
+      "welcome": "{n} free credits every month"
     },
     "costs": {
       "title": "What uses credits?",
