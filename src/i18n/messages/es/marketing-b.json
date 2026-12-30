@@ -126,27 +126,6 @@
       "cta": "Descargar paquete de seguridad"
     }
   },
-  "mktStories": {
-    "badge": "casos de éxito",
-    "titleLine1": "Ayudamos a startups a",
-    "titleLine2": "cerrar 3x más negocios.",
-    "subtitle": "Lee casos de estudio y métricas de equipos de hipercrecimiento que escalan sus campañas de automatización en WhatsApp.",
-    "leadloop": {
-      "domain": "Agencia de leads B2B",
-      "metric": "+42% de conversión",
-      "desc": "LeadLoop implementó nuestro autorespondedor con IA en las conversaciones que llegan desde anuncios de Facebook, calificando 12,000 leads entrantes sin intervención humana.",
-      "quote": "Whasalia transformó por completo la eficiencia de nuestro equipo de ventas. Cerramos 3x más negocios con la mitad del equipo.",
-      "author": "Sarah Jenkins, VP de Crecimiento"
-    },
-    "pulse": {
-      "company": "Tienda Shopify 'Pulse'",
-      "domain": "E-commerce D2C",
-      "metric": "$24k recuperados",
-      "desc": "Pulse configuró sus carritos abandonados para enviar plantillas de descuento por WhatsApp 15 minutos después de salir del checkout.",
-      "quote": "Las tasas de apertura en WhatsApp son increíbles. Los correos se ignoran, pero la recuperación por WhatsApp superó el 22% en nuestra primera semana.",
-      "author": "Marcus Vance, Fundador"
-    }
-  },
   "mktBlog": {
     "badge": "artículos",
     "titleLine1": "Ideas editoriales",

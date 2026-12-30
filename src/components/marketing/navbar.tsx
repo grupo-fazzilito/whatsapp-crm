@@ -73,7 +73,6 @@ export function GlassNavbar() {
     { name: t("mktShell.nav.analytics"), href: lp("/analytics") },
     { name: t("mktShell.nav.enterprise"), href: lp("/enterprise") },
     { name: t("mktShell.nav.security"), href: lp("/security") },
-    { name: t("mktShell.nav.stories"), href: lp("/customer-stories") },
     { name: t("mktShell.nav.about"), href: lp("/about-us") },
     { name: t("mktShell.nav.careers"), href: lp("/careers") },
     { name: t("mktShell.nav.blog"), href: lp("/blog") },

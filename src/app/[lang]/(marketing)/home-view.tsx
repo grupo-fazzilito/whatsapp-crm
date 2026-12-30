@@ -3,16 +3,14 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, Bot, MessageSquare, Users, ChevronDown, ChevronUp, Landmark, Star } from "lucide-react";
+import { ArrowRight, Bot, Users, ChevronDown, ChevronUp, Landmark } from "lucide-react";
 import { ReferenceGrid } from "@/components/marketing/reference-grid";
-import { SpotlightCard } from "@/components/marketing/spotlight-card";
 import { PricingCards } from "@/components/marketing/pricing-cards";
 import type { PublicPricing } from "@/lib/billing/plans";
 import { MagneticButton } from "@/components/marketing/magnetic-button";
 import { AIChatSimulation } from "@/components/marketing/ai-chat-simulation";
 import { CRMPreviewBoard } from "@/components/marketing/crm-preview-board";
 import { ReferenceDashboard } from "@/components/marketing/reference-dashboard";
-import { SocialProofMetrics } from "@/components/marketing/social-proof-metrics";
 import { useI18n, useLocalePath } from "@/i18n/client";
 
 interface FAQItem {
@@ -24,30 +22,6 @@ export function HomeView({ pricing }: { pricing: PublicPricing }) {
   const { t } = useI18n();
   const lp = useLocalePath();
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-
-  const testimonials = [
-    {
-      name: "Dr. Ananya Sharma",
-      role: t("mktHome.testimonials.t1Role"),
-      company: "Aura Health Clinics",
-      content: t("mktHome.testimonials.t1Content"),
-      stars: 5,
-    },
-    {
-      name: "Rohan Mehta",
-      role: t("mktHome.testimonials.t2Role"),
-      company: "CraftedThreads E-Commerce",
-      content: t("mktHome.testimonials.t2Content"),
-      stars: 5,
-    },
-    {
-      name: "Sneha Nair",
-      role: t("mktHome.testimonials.t3Role"),
-      company: "VentureScale SaaS",
-      content: t("mktHome.testimonials.t3Content"),
-      stars: 5,
-    },
-  ];
 
   const faqs: FAQItem[] = [1, 2, 3, 4, 5].map((n) => ({
     q: t(`mktHome.faq.q${n}`),
@@ -302,67 +276,6 @@ export function HomeView({ pricing }: { pricing: PublicPricing }) {
         <div className="relative">
           <div className="absolute inset-0 bg-emerald-500/5 blur-[90px] pointer-events-none" />
           <AIChatSimulation />
-        </div>
-      </section>
-
-      {/* 5. SOCIAL PROOF / METRICS */}
-      <section className="py-24 px-4 md:px-6 border-y border-[var(--m-border-primary)] bg-[var(--m-bg-secondary)]/10 transition-colors duration-300 relative">
-        <div className="max-w-6xl mx-auto space-y-12 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-3xl mx-auto space-y-4"
-          >
-            <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-emerald-500/25 bg-emerald-950/20 text-emerald-400 text-[11px] font-semibold tracking-wide uppercase">
-              {t("mktHome.proof.badge")}
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[var(--m-text-heading)] transition-colors duration-300">
-              {t("mktHome.proof.title")}
-            </h2>
-            <p className="text-sm text-[var(--m-text-tertiary)] max-w-xl mx-auto transition-colors duration-300">
-              {t("mktHome.proof.subtitle")}
-            </p>
-          </motion.div>
-
-          <SocialProofMetrics />
-        </div>
-      </section>
-
-      {/* 6. TESTIMONIALS SECTION */}
-      <section className="py-24 px-4 md:px-6 max-w-6xl mx-auto space-y-12">
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">{t("mktHome.testimonials.eyebrow")}</span>
-          <h2 className="text-3xl sm:text-4xl font-semibold text-[var(--m-text-heading)] tracking-tight">
-            {t("mktHome.testimonials.title")}
-          </h2>
-          <p className="text-sm text-[var(--m-text-tertiary)]">
-            {t("mktHome.testimonials.subtitle")}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((item, idx) => (
-            <SpotlightCard key={idx} interactive={true} glowColor="rgba(20, 184, 166, 0.08)">
-              <div className="space-y-4 flex flex-col justify-between h-full">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-0.5 text-amber-400">
-                    {[...Array(item.stars)].map((_, i) => (
-                      <Star key={i} className="size-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-xs text-[var(--m-text-tertiary)] italic leading-relaxed pt-1">
-                    "{item.content}"
-                  </p>
-                </div>
-                <div className="border-t border-[var(--m-border-primary)]/50 pt-3 mt-4">
-                  <h4 className="text-xs font-bold text-[var(--m-text-primary)]">{item.name}</h4>
-                  <p className="text-[10px] text-[var(--m-text-muted)]">{item.role} • {item.company}</p>
-                </div>
-              </div>
-            </SpotlightCard>
-          ))}
         </div>
       </section>
 
