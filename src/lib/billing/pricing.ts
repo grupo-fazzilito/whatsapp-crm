@@ -38,7 +38,7 @@ export interface BillingSettings {
 
 export const DEFAULT_BILLING: BillingSettings = {
   expiry_months: 6,
-  welcome_credits: 100,
+  welcome_credits: 300,
   low_credit_threshold: 50,
   action_costs: { reply: 1, followup: 1, summary: 1, suggest: 1, transcription: 2, vision: 2, comment_reply: 1, reminder: 0, playground: 1, social_caption: 1, crm_action: 1, call_minute: 50, mcp_reply: 1, api_reply: 1, automation_message: 0, assistant: 1 },
   enforce: true,

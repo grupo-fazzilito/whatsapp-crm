@@ -73,7 +73,7 @@
       "empty": "Sin movimientos.",
       "kind": {
         "purchase": "Compra",
-        "welcome": "Bienvenida",
+        "welcome": "Gratis del mes",
         "grant": "Regalo",
         "usage": "Uso",
         "expiry": "Vencimiento",
@@ -146,7 +146,7 @@
     "title": "Plan y créditos",
     "subtitle": "Precio del plan mensual (Perú, en soles, cobrado con Culqi) y las reglas de los créditos de IA.",
     "expiryMonths": "Vencimiento (meses)",
-    "welcome": "Créditos de bienvenida",
+    "welcome": "Créditos gratis por mes (plan gratis, se renuevan cada mes)",
     "lowThreshold": "Avisar cuando queden (créditos)",
     "costs": "Créditos por acción",
     "enforce": "Cobrar créditos (si lo apagas, la IA responde sin descontar)",

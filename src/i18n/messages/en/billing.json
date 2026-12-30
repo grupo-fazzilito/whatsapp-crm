@@ -73,7 +73,7 @@
       "empty": "No activity.",
       "kind": {
         "purchase": "Purchase",
-        "welcome": "Welcome",
+        "welcome": "Free monthly",
         "grant": "Gift",
         "usage": "Usage",
         "expiry": "Expiry",
@@ -146,7 +146,7 @@
     "title": "Plan and credits",
     "subtitle": "Price of the monthly plan (Peru, in soles, charged with Culqi) and the AI credit rules.",
     "expiryMonths": "Expiry (months)",
-    "welcome": "Welcome credits",
+    "welcome": "Free credits per month (free plan, renewed monthly)",
     "lowThreshold": "Warn when this many credits are left",
     "costs": "Credits per action",
     "enforce": "Charge credits (when off, AI replies without deductions)",

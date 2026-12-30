@@ -372,7 +372,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     body: [
       "In Whasalia you only pay for what's automatic, and it's measured in credits. Answering by hand never costs anything, however many people are on your team.",
       "Only what the AI does uses credits: AI replies and actions (replies, AI follow-ups, summaries, suggested replies, data saved to the CRM), comments answered with AI, reading audio (per minute or part of one), images (per image) and PDFs (per page), calls answered by the AI and messages sent from the MCP connector or the API. Detecting comments, answering them with a fixed text, flows, automations and appointment reminders are free and keep working even with no credits left. The full list with each action's cost is in Settings → Credits, under “What each action costs”.",
-      "The free plan includes welcome credits to try the AI and the monthly plan includes a bundle of credits each month (the current amount is on the Pricing page). If they run out, the AI pauses and messages reach the inbox for your team.",
+      "The free plan includes free credits that renew every month and the monthly plan includes a bundle of credits each month (the current amount is on the Pricing page). If they run out, the AI pauses and messages reach the inbox for your team.",
     ],
   },
   "creditos-adicionales": {
@@ -397,7 +397,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     term: "Free plan",
     short: "Whasalia's free-forever plan: the whole CRM, shared inbox and unlimited users, with 1 connected account per service.",
     body: [
-      "Whasalia has a free plan with no end date. It includes the whole CRM, the shared inbox, unlimited users, reports, up to 2 active automations (across automations, flows and comment rules), which use no credits, plus welcome credits to try the AI.",
+      "Whasalia has a free plan with no end date. It includes the whole CRM, the shared inbox, unlimited users, reports, up to 2 active automations (across automations, flows and comment rules), which use no credits, plus free AI credits that renew every month.",
       "It allows 1 connected account per service: 1 WhatsApp, 1 Instagram, 1 Facebook page, and so on for each channel. PDF reports are free too. Testing your AI agents uses credits, broadcasts have a monthly sending limit and the PDF catalog carries the Whasalia mark. CSV exports, backups and the WhatsApp catalog are for the paid plan only.",
       "If the same channels are connected in several accounts to get more free credits, Whasalia may remove those accounts' credits. You see it in the “Credits removed” notice.",
       "It's ideal to get started. When you need more accounts or more AI credits, you move to the monthly plan.",
@@ -1191,7 +1191,7 @@ export const GLOSSARY_EN: Record<string, GlossaryText> = {
     short: "The date until which you can use your credits; the monthly plan's credits expire when the plan renews and don't carry over.",
     body: [
       "Credits have an expiry date: the ones you don't use in time are lost.",
-      "In Whasalia, the monthly plan's credits and extra credits expire every time the plan renews: that day you get the new month's credits, without adding what was left over. Welcome credits also have their own expiry date.",
+      "In Whasalia, the monthly plan's credits and extra credits expire every time the plan renews: that day you get the new month's credits, without adding what was left over. On the free plan, free credits renew every month on the date you created your account: what was left expires and you get the full amount again.",
       "In Settings → Credits you see how many credits expire and when (“… credits expire on …” or, with the plan, “… credits renew on …”). In “Activity”, expired credits show as “Expiry”.",
     ],
   },
@@ -1311,7 +1311,7 @@ export const HELP_EN: Record<string, HelpText> = {
       {
         heading: "What the free account includes",
         paragraphs: [
-          "The free plan doesn't expire. It includes the whole CRM, the shared inbox, unlimited users, reports, up to 2 active automations (across automations, flows and comment rules), which use no credits, 1 connected account per service and welcome credits to try the AI.",
+          "The free plan doesn't expire. It includes the whole CRM, the shared inbox, unlimited users, reports, up to 2 active automations (across automations, flows and comment rules), which use no credits, 1 connected account per service and free AI credits that renew every month.",
         ],
       },
       {
@@ -2594,7 +2594,7 @@ export const HELP_EN: Record<string, HelpText> = {
         bullets: [
           "Free forever: the whole CRM, shared inbox, unlimited users, reports, automations and flows.",
           "1 connected account per service: 1 WhatsApp, 1 Instagram, 1 Facebook page, and so on for each channel.",
-          "Welcome credits to try the AI.",
+          "Free AI credits, renewed every month.",
           "PDF reports included. Testing your AI agents uses credits, broadcasts have a monthly sending limit and the PDF catalog carries the Whasalia mark.",
           "CSV exports, backups and the WhatsApp catalog are for the paid plan.",
         ],
@@ -4383,7 +4383,7 @@ export const HELP_EN: Record<string, HelpText> = {
         heading: "Activity",
         paragraphs: ["In “Activity” you see every credit coming in and going out, with its type:"],
         bullets: [
-          "Welcome and Gift: free credits.",
+          "Free monthly: the free plan's credits, renewed every month. Gift: credits the Whasalia team gave you.",
           "Monthly plan: each month's plan credits.",
           "Extra credits: the ones you used after spending the month's credits.",
           "Usage: what automatic actions spent.",
