@@ -42,6 +42,30 @@ describe('companyForm', () => {
   })
 })
 
+describe('companyForm: printed receipt branding', () => {
+  it('passes phone, email, web (made a full https URL) and a PNG/JPG logo', () => {
+    const logo = new File([new Uint8Array(2000)], 'whasalia.png', { type: 'image/png' })
+    const r = companyForm(fd({ telefono: ' +51 999 888 777 ', email: 'support@whasalia.com', web: 'whasalia.com', logo }))
+    if (!r.ok) throw new Error(JSON.stringify(r.errors))
+    expect(r.form.get('telefono')).toBe('+51 999 888 777')
+    expect(r.form.get('email')).toBe('support@whasalia.com')
+    expect(r.form.get('web')).toBe('https://whasalia.com')
+    expect((r.form.get('logo') as File).name).toBe('whasalia.png')
+    expect(r.form.get('logo_remove')).toBeNull()
+  })
+
+  it('rejects a bad email, web or logo; logo_remove only without a new logo', () => {
+    expect(companyForm(fd({ email: 'nope' }))).toMatchObject({ ok: false, errors: { email: [expect.any(String)] } })
+    expect(companyForm(fd({ web: 'whasalia' }))).toMatchObject({ ok: false, errors: { web: [expect.any(String)] } })
+    expect(companyForm(fd({ logo: new File(['x'], 'logo.gif') }))).toMatchObject({ ok: false, errors: { logo: [expect.any(String)] } })
+    expect(companyForm(fd({ logo: new File([new Uint8Array(600_000)], 'big.jpg') }))).toMatchObject({ ok: false, errors: { logo: [expect.any(String)] } })
+    const rm = companyForm(fd({ logo_remove: '1' }))
+    expect(rm.ok && rm.form.get('logo_remove')).toBe('1')
+    const both = companyForm(fd({ logo_remove: '1', logo: new File([new Uint8Array(10)], 'l.jpg') }))
+    expect(both.ok && both.form.get('logo_remove')).toBeNull()
+  })
+})
+
 describe('updateSunatCompany', () => {
   beforeEach(() => {
     sunatJson.mockReset()

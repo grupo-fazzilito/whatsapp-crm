@@ -280,7 +280,7 @@ export async function receiptFile(workspaceId: string, invoiceId: string, file: 
   if (!row?.remote_id) return null
   const base = `${path(row.kind)}/${row.remote_id}`
   if (file === 'pdf') {
-    const gen = await sunatRequest(cfg, `${base}/generate-pdf?format=A4`, { method: 'POST' })
+    const gen = await sunatRequest(cfg, `${base}/generate-pdf?format=A5`, { method: 'POST' })
     if (!gen.ok) return null
   }
   const res = await sunatRequest(cfg, `${base}/download-${file}`)

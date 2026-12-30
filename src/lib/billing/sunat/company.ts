@@ -4,7 +4,8 @@ import { SunatApiError, sunatJson } from './client'
 
 // Whasalia's company in api-sunat (Superadmin → Comprobantes SUNAT → Datos de
 // la empresa): certificate, secondary SOL user, fiscal address and beta /
-// production. Everything goes straight to api-sunat; Whasalia keeps none of it.
+// production, plus what the printed receipt (PDF) shows: logo, phone, email and
+// web. Everything goes straight to api-sunat; Whasalia keeps none of it.
 
 export interface SunatCompany {
   ruc: string
@@ -15,6 +16,10 @@ export interface SunatCompany {
   distrito: string | null
   provincia: string | null
   departamento: string | null
+  telefono: string | null
+  email: string | null
+  web: string | null
+  logo_set: boolean
   modo_produccion: boolean
   usuario_sol: string | null
   clave_sol_set: boolean
@@ -23,9 +28,11 @@ export interface SunatCompany {
 
 export type CompanyResult = { ok: true; data: SunatCompany } | { ok: false; status: number; error: string; errors?: Record<string, string[]> }
 
-const TEXT_FIELDS = { razon_social: 200, nombre_comercial: 200, direccion: 250, distrito: 100, provincia: 100, departamento: 100, usuario_sol: 30, clave_sol: 100, certificado_password: 200 } as const
+const TEXT_FIELDS = { razon_social: 200, nombre_comercial: 200, direccion: 250, distrito: 100, provincia: 100, departamento: 100, usuario_sol: 30, clave_sol: 100, certificado_password: 200, telefono: 30, email: 200, web: 200 } as const
 const MAX_CERT_BYTES = 100 * 1024
 const CERT_EXT = /\.(pfx|p12|pem)$/i
+const MAX_LOGO_BYTES = 512 * 1024
+const LOGO_EXT = /\.(png|jpe?g)$/i
 
 /** Only the fields api-sunat takes, checked; empty ones are left out (they don't change). Pure. */
 export function companyForm(input: FormData): { ok: true; form: FormData } | { ok: false; errors: Record<string, string[]> } {
@@ -46,6 +53,22 @@ export function companyForm(input: FormData): { ok: true; form: FormData } | { o
     if (!/^\d{6}$/.test(ubigeo.trim())) errors.ubigeo = ['El ubigeo tiene 6 dígitos.']
     else out.set('ubigeo', ubigeo.trim())
   }
+  const email = out.get('email')
+  if (typeof email === 'string' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = ['El correo no es válido.']
+  const web = out.get('web')
+  if (typeof web === 'string') {
+    const full = /^https?:\/\//i.test(web) ? web : `https://${web}`
+    let okUrl = false
+    try { okUrl = /\./.test(new URL(full).hostname) } catch { /* not a URL */ }
+    if (okUrl) out.set('web', full)
+    else errors.web = ['Escribe la web completa, por ejemplo whasalia.com.']
+  }
+  const logo = input.get('logo')
+  if (logo && typeof logo !== 'string' && logo.size > 0) {
+    if (!LOGO_EXT.test(logo.name)) errors.logo = ['El logo debe ser una imagen PNG o JPG.']
+    else if (logo.size > MAX_LOGO_BYTES) errors.logo = ['El logo no debe pesar más de 512 KB.']
+    else out.set('logo', logo, logo.name)
+  } else if (input.get('logo_remove') === '1') out.set('logo_remove', '1')
   const mode = input.get('modo_produccion')
   if (mode === '0' || mode === '1') out.set('modo_produccion', mode)
   const cert = input.get('certificado')

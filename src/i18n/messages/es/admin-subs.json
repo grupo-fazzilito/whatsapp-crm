@@ -168,9 +168,18 @@
         "ubigeo": "Ubigeo",
         "distrito": "Distrito",
         "provincia": "Provincia",
-        "departamento": "Departamento"
+        "departamento": "Departamento",
+        "logo": "Logo (PNG o JPG, hasta 512 KB)",
+        "telefono": "Teléfono",
+        "email": "Correo",
+        "web": "Web"
       },
-      "edit": "Datos de la empresa"
+      "edit": "Datos de la empresa",
+      "print": "Representación impresa (PDF)",
+      "printHelp": "Lo que se ve en la boleta o factura que recibe el cliente: el logo arriba, el nombre comercial como marca con la razón social debajo, y estos datos de contacto. La web aparece en «Consulte su comprobante en». Se imprime en media hoja (A5).",
+      "logoSet": "Logo cargado.",
+      "logoNone": "Sin logo: el comprobante sale sin logo.",
+      "logoRemove": "Quitar el logo"
     },
     "connection": "Conexión con api-sunat",
     "notSet": "Sin configurar",
